@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Plan &amp; Exam Blueprint — Programming in Java</title>
+<style>
+  :root{--bg:#0f1117;--card:#1a1d2e;--accent:#6c63ff;--accent2:#00d4aa;--yellow:#f7c948;--red:#f87171;--text:#e2e8f0;--muted:#94a3b8;--border:#2d3748;--code:#2d3748}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}
+  header{background:linear-gradient(135deg,#6c63ff 0%,#00d4aa 100%);padding:3rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+  header::before{content:'';position:absolute;top:-80px;right:-40px;width:340px;height:340px;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%);pointer-events:none}
+  header .badge{display:inline-block;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);padding:.35rem 1.1rem;border-radius:20px;font-size:.8rem;margin-bottom:1rem;letter-spacing:.03em}
+  header h1{font-size:2.5rem;font-weight:800;color:#fff;line-height:1.2}
+  header p{font-size:1.05rem;color:rgba(255,255,255,.92);margin-top:.6rem;max-width:660px;margin-inline:auto}
+  nav{background:var(--card);border-bottom:2px solid var(--accent);display:flex;flex-wrap:wrap;gap:.25rem;padding:.75rem 1rem;position:sticky;top:0;z-index:100}
+  nav a{color:var(--muted);text-decoration:none;padding:.4rem .9rem;border-radius:6px;font-size:.82rem;transition:all .2s}
+  nav a:hover,nav a.active{background:var(--accent);color:#fff}
+  .container{max-width:1080px;margin:0 auto;padding:2rem 1.5rem 4rem}
+  section{margin-bottom:3rem;scroll-margin-top:70px}
+  h2{font-size:1.7rem;color:var(--accent);margin-bottom:.4rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .sub{color:var(--muted);font-size:.95rem;margin-bottom:1.2rem}
+  h3{font-size:1.12rem;color:var(--accent2);margin:1.4rem 0 .7rem;display:flex;align-items:center;gap:.5rem}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem}
+  code{background:var(--code);color:#89ddff;padding:.1rem .4rem;border-radius:4px;font-family:'Fira Code',monospace;font-size:.85em}
+  a.link{color:var(--accent)}
+  /* progress dashboard */
+  .dash{display:flex;align-items:center;gap:1.8rem;flex-wrap:wrap;justify-content:center}
+  .ring{--pct:0;width:130px;height:130px;border-radius:50%;background:conic-gradient(var(--accent2) calc(var(--pct)*1%),#2d3748 0);display:flex;align-items:center;justify-content:center;position:relative;transition:background .4s}
+  .ring::before{content:'';position:absolute;inset:12px;border-radius:50%;background:var(--card)}
+  .ring b{position:relative;font-size:1.9rem;font-weight:800;color:var(--accent2)}
+  .ring b span{font-size:.9rem}
+  .dash-info{flex:1;min-width:220px}
+  .dash-info p{margin-bottom:.5rem;font-size:.92rem;color:var(--muted)}
+  .dash-info .big{font-size:1.05rem;color:var(--text)}
+  .btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:.4rem 1rem;border-radius:20px;cursor:pointer;font-size:.82rem;transition:all .2s;font-family:inherit}
+  .btn:hover{border-color:var(--red);color:var(--red)}
+  /* blueprint table */
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;margin:.4rem 0;font-size:.88rem;min-width:640px}
+  th{background:var(--accent);color:#fff;padding:.6rem .8rem;text-align:left;font-weight:600}
+  td{padding:.6rem .8rem;border-bottom:1px solid var(--border);vertical-align:top}
+  tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+  .mod-cell b{color:var(--accent2)}
+  .mod-cell span{display:block;font-size:.78rem;color:var(--muted)}
+  .tag{display:inline-block;font-size:.68rem;font-weight:700;padding:.15rem .55rem;border-radius:10px;margin:.1rem .15rem 0 0;white-space:nowrap}
+  .t-prog{background:rgba(0,212,170,.18);color:var(--accent2)}
+  .t-mcq{background:rgba(108,99,255,.22);color:#a78bfa}
+  .t-theory{background:rgba(247,201,72,.16);color:var(--yellow)}
+  .prio{font-weight:800;text-align:center;font-size:1rem}
+  .p-hi{color:var(--red)}.p-md{color:var(--yellow)}.p-lo{color:var(--accent2)}
+  .wklink{color:var(--accent);text-decoration:none;font-size:.78rem;white-space:nowrap}
+  .wklink:hover{text-decoration:underline}
+  /* roadmap phases */
+  .phase{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:1.3rem 1.5rem;margin-bottom:1.1rem;position:relative}
+  .phase.done{border-left-color:var(--accent2);opacity:.85}
+  .phase-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;cursor:pointer}
+  .phase-head h3{margin:0;color:var(--text);font-size:1.18rem}
+  .phase-head .pd{font-size:.75rem;color:var(--muted);background:#12152a;border:1px solid var(--border);padding:.2rem .7rem;border-radius:20px}
+  .phase-goal{font-size:.85rem;color:var(--muted);margin:.5rem 0 .8rem}
+  .phase-mods{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.6rem}
+  .phase-mods a{font-size:.74rem;color:var(--accent);text-decoration:none;border:1px solid var(--border);padding:.2rem .65rem;border-radius:20px}
+  .phase-mods a:hover{border-color:var(--accent)}
+  /* checklist */
+  ul.check{list-style:none;padding:0;margin:.4rem 0 0}
+  ul.check li{display:flex;align-items:flex-start;gap:.65rem;padding:.55rem .7rem;border-radius:8px;transition:background .15s}
+  ul.check li:hover{background:rgba(255,255,255,.03)}
+  ul.check li.star{border-left:3px solid var(--yellow);padding-left:.55rem}
+  ul.check input{appearance:none;-webkit-appearance:none;width:20px;height:20px;min-width:20px;margin-top:3px;border:2px solid var(--border);border-radius:5px;cursor:pointer;position:relative;transition:all .15s}
+  ul.check input:checked{background:var(--accent2);border-color:var(--accent2)}
+  ul.check input:checked::after{content:'✓';position:absolute;top:-2px;left:3px;color:#0f1117;font-weight:800;font-size:.9rem}
+  ul.check label{cursor:pointer;font-size:.9rem;flex:1}
+  ul.check li.checked label{color:var(--muted);text-decoration:line-through}
+  .item-tag{font-size:.64rem;font-weight:700;padding:.1rem .45rem;border-radius:8px;margin-left:.35rem;vertical-align:middle}
+  .starico{color:var(--yellow)}
+  /* legend / filters */
+  .legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:1rem 0}
+  .legend span{display:inline-flex;align-items:center;gap:.35rem}
+  .dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .prof-tip{border-left:4px solid var(--yellow);background:rgba(247,201,72,.09);border-radius:0 8px 8px 0;padding:.9rem 1.1rem;margin:1rem 0;font-size:.92rem}
+  .prof-tip strong{color:var(--yellow)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+  .mini{background:#12152a;border:1px solid var(--border);border-radius:10px;padding:1rem 1.1rem}
+  .mini h4{color:var(--accent2);font-size:.95rem;margin-bottom:.5rem}
+  .mini ul{padding-left:1.1rem;font-size:.85rem;color:var(--muted)}
+  .mini ul li{margin-bottom:.25rem}
+  @media(max-width:700px){header h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">🎯 Exam Preparation · Built from syllabus + professor's final revision class</div>
+  <h1>Study Plan &amp; Exam Blueprint</h1>
+  <p>A prioritised, trackable roadmap that maps the 7 syllabus modules onto the 12 weekly modules — weighted by exactly what the professor said to expect in the exam.</p>
+</header>
+
+<nav>
+  <a href="index.html">🏠 Home</a>
+  <a href="#dashboard">📊 Progress</a>
+  <a href="#blueprint">🗺️ Blueprint</a>
+  <a href="#roadmap">📅 Roadmap</a>
+  <a href="#programs">💻 Must-Do Programs</a>
+  <a href="important-questions.html">📌 Important Qs</a>
+</nav>
+
+<div class="container">
+
+  <!-- ═══ DASHBOARD ═══ -->
+  <section id="dashboard">
+    <h2>📊 Your Preparation Progress</h2>
+    <div class="sub">Tick items in the roadmap below — your progress is saved in this browser automatically.</div>
+    <div class="card">
+      <div class="dash">
+        <div class="ring" id="ring"><b><span id="pctNum">0</span><span>%</span></b></div>
+        <div class="dash-info">
+          <p class="big"><b id="doneCount">0</b> of <b id="totalCount">0</b> study tasks complete</p>
+          <p id="phaseSummary">Start with Phase 1 — Core Java foundations carry a guaranteed program in the exam.</p>
+          <p style="font-size:.82rem">💡 The 4 ⭐ starred programs alone cover the highest-scoring, most-certain questions. Clear those first.</p>
+          <button class="btn" id="resetBtn">↺ Reset all progress</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BLUEPRINT ═══ -->
+  <section id="blueprint">
+    <h2>🗺️ Exam Blueprint — 7 Modules at a Glance</h2>
+    <div class="sub">Syllabus module ↔ weekly module mapping, with the question types the professor confirmed for each and a priority rating.</div>
+    <div class="prof-tip"><strong>The paper structure:</strong> "I take 3 sets of questions covering all 7 modules. From every module expect a program plus 1-mark and 2-mark MCQs." <strong>Golden rule:</strong> answer every question — partial attempts still earn marks.</div>
+    <div class="card">
+      <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Module (syllabus)</th><th>Weeks</th><th>What to expect</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="mod-cell"><b>M1 · OOP Concepts</b><span>Classes, constructors, inheritance, interfaces, packages</span></td>
+            <td><a class="wklink" href="week1.html">W1</a> <a class="wklink" href="week2.html">W2</a></td>
+            <td><span class="tag t-prog">Program (guaranteed)</span><span class="tag t-mcq">1 &amp; 2-mark MCQ</span><br><small>super / abstract / final / interface basics</small></td>
+            <td class="prio p-hi">HIGH</td>
+          </tr>
+          <tr>
+            <td class="mod-cell"><b>M2 · Exceptions, Threads, Files</b><span>Exception handling + multithreading + I/O</span></td>
+            <td><a class="wklink" href="week3.html">W3</a> <a class="wklink" href="week4.html">W4</a></td>
+            <td><span class="tag t-prog">2 programs likely</span><span class="tag t-mcq">MCQ</span><br><small>user-defined exception + thread program</small></td>
+            <td class="prio p-hi">HIGH</td>
+          </tr>
+          <tr>
+            <td class="mod-cell"><b>M3 · GUI Programming</b><span>Swing &amp; JavaFX only — <span style="color:var(--red)">AWT NOT asked</span></span></td>
+            <td><a class="wklink" href="week6.html">W6</a> <small>(W5 = AWT, skip)</small></td>
+            <td><span class="tag t-prog">Design-your-own form</span><span class="tag t-mcq">MCQ</span><br><small>JLabel/JButton/JTextField, Stage, HBox/VBox/Grid</small></td>
+            <td class="prio p-md">MED</td>
+          </tr>
+          <tr>
+            <td class="mod-cell"><b>M4 · JDBC</b><span>Database connectivity — CRUD</span></td>
+            <td><a class="wklink" href="week7.html">W7</a></td>
+            <td><span class="tag t-prog">Program (1 CRUD op)</span><span class="tag t-theory">Theory MCQ</span><br><small>only the middle connectivity code</small></td>
+            <td class="prio p-md">MED</td>
+          </tr>
+          <tr>
+            <td class="mod-cell"><b>M5 · Servlets &amp; JSP</b><span>MVC web applications</span></td>
+            <td><a class="wklink" href="week8.html">W8</a> <a class="wklink" href="week9.html">W9</a></td>
+            <td><span class="tag t-prog">Form program</span><span class="tag t-prog">JDBC program</span><span class="tag t-mcq">1 &amp; 2-mark MCQ</span><br><small>lifecycles + JSP implicit objects theory</small></td>
+            <td class="prio p-hi">HIGH</td>
+          </tr>
+          <tr>
+            <td class="mod-cell"><b>M6 · Frameworks</b><span>Spring, Spring Boot, Hibernate</span></td>
+            <td><a class="wklink" href="week10.html">W10</a></td>
+            <td><span class="tag t-theory">Theory MCQ (heavy)</span><span class="tag t-prog">Controller program</span><br><small>DI/IoC, coupling, AOP, annotations</small></td>
+            <td class="prio p-md">MED</td>
+          </tr>
+          <tr>
+            <td class="mod-cell"><b>M7 · Networking &amp; RMI</b><span>"The easiest chapter"</span></td>
+            <td><a class="wklink" href="week11.html">W11</a> <a class="wklink" href="week12.html">W12</a></td>
+            <td><span class="tag t-prog">TCP/UDP program</span><span class="tag t-prog">RMI program</span><span class="tag t-mcq">MCQ + theory</span><br><small>one side of a paired program is enough</small></td>
+            <td class="prio p-lo">EASY WINS</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--red)"></i> HIGH = guaranteed program(s), study first</span>
+        <span><i class="dot" style="background:var(--yellow)"></i> MED = program + theory</span>
+        <span><i class="dot" style="background:var(--accent2)"></i> EASY WINS = simple, high-yield — don't skip</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ROADMAP ═══ -->
+  <section id="roadmap">
+    <h2>📅 5-Phase Revision Roadmap</h2>
+    <div class="sub">A sensible order for a focused revision sprint. Each phase ends with its likely exam deliverable. Tick tasks as you finish — the ⭐ items are the professor's highest-priority calls.</div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--yellow)"></i> ⭐ Top priority (professor emphasised)</span>
+      <span><i class="dot" style="background:var(--accent2)"></i> Program</span>
+      <span><i class="dot" style="background:#a78bfa"></i> MCQ / Theory</span>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="phase" data-phase="1">
+      <div class="phase-head"><h3>Phase 1 · Core Java Foundations</h3><span class="pd">Modules 1 · Weeks 1–2</span></div>
+      <div class="phase-goal">🎯 Deliverable: one OOP program (inheritance/constructor) + confident 1 &amp; 2-mark MCQs.</div>
+      <div class="phase-mods"><a href="week1.html">Week 1 →</a><a href="week2.html">Week 2 →</a></div>
+      <ul class="check">
+        <li class="star"><input type="checkbox" id="p1a"><label for="p1a">Write an <b>inheritance</b> program using the <code>super</code> keyword (parent constructor/method call) <span class="item-tag t-prog">program</span> <span class="starico">⭐</span></label></li>
+        <li><input type="checkbox" id="p1b"><label for="p1b">Master the <b>abstract class vs interface</b> difference (declaration-only, must be implemented) <span class="item-tag t-theory">theory</span></label></li>
+        <li><input type="checkbox" id="p1c"><label for="p1c">Revise <code>final</code> (variable/method/class), constructors (default vs parameterized) <span class="item-tag t-mcq">MCQ</span></label></li>
+        <li><input type="checkbox" id="p1d"><label for="p1d">Revise <b>packages</b> — how to create &amp; the <code>import</code> keyword <span class="item-tag t-mcq">MCQ</span></label></li>
+        <li><input type="checkbox" id="p1e"><label for="p1e">Practise a class-with-constructor program (circle area / bank account) <span class="item-tag t-prog">program</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase" data-phase="2">
+      <div class="phase-head"><h3>Phase 2 · Exceptions &amp; Multithreading</h3><span class="pd">Module 2 · Weeks 3–4</span></div>
+      <div class="phase-goal">🎯 Deliverable: TWO programs likely — one exception-handling, one multithreaded.</div>
+      <div class="phase-mods"><a href="week3.html">Week 3 →</a><a href="week4.html">Week 4 →</a></div>
+      <ul class="check">
+        <li class="star"><input type="checkbox" id="p2a"><label for="p2a">Write a <b>user-defined exception</b> program (age &lt; 18 → invalid citizen; or validate marks/quantity) <span class="item-tag t-prog">program</span> <span class="starico">⭐</span></label></li>
+        <li class="star"><input type="checkbox" id="p2b"><label for="p2b">Write a <b>multithreaded</b> program (<code>Thread</code> class OR <code>Runnable</code> — either is allowed) <span class="item-tag t-prog">program</span> <span class="starico">⭐</span></label></li>
+        <li><input type="checkbox" id="p2c"><label for="p2c">Memorise: <code>5/0</code> → <b>ArithmeticException</b>; keywords <code>try/catch/finally/throw/throws</code> <span class="item-tag t-mcq">MCQ</span></label></li>
+        <li><input type="checkbox" id="p2d"><label for="p2d">Difference between <b>catch</b> and <b>finally</b>; purpose of <code>throw</code> <span class="item-tag t-theory">theory</span></label></li>
+        <li><input type="checkbox" id="p2e"><label for="p2e">Thread <b>lifecycle</b> states/methods; <code>sleep()</code>, <code>wait()</code>, <code>start()</code> vs <code>run()</code> <span class="item-tag t-mcq">MCQ</span></label></li>
+        <li><input type="checkbox" id="p2f"><label for="p2f">What is <b>synchronization</b> / the <code>synchronized</code> keyword <span class="item-tag t-theory">theory</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase" data-phase="3">
+      <div class="phase-head"><h3>Phase 3 · GUI + JDBC</h3><span class="pd">Modules 3 &amp; 4 · Weeks 6–7</span></div>
+      <div class="phase-goal">🎯 Deliverable: one GUI form (Swing/JavaFX) + one JDBC CRUD program. Skip AWT entirely.</div>
+      <div class="phase-mods"><a href="week6.html">Week 6 →</a><a href="week7.html">Week 7 →</a></div>
+      <ul class="check">
+        <li class="star"><input type="checkbox" id="p3a"><label for="p3a">Design your own <b>form</b> using <b>Swing OR JavaFX</b> (not AWT) <span class="item-tag t-prog">program</span> <span class="starico">⭐</span></label></li>
+        <li><input type="checkbox" id="p3b"><label for="p3b">Swing components: <code>JLabel</code>, <code>JButton</code>, <code>JTextField</code>; JavaFX top layer = <b>Stage</b> <span class="item-tag t-mcq">MCQ</span></label></li>
+        <li><input type="checkbox" id="p3c"><label for="p3c">Layouts: <b>GridLayout</b>, <b>HBox</b>, <b>VBox</b> — what each does <span class="item-tag t-mcq">MCQ</span></label></li>
+        <li class="star"><input type="checkbox" id="p3d"><label for="p3d">Write a <b>JDBC</b> program — one operation (insert / read / update), middle connectivity code only <span class="item-tag t-prog">program</span> <span class="starico">⭐</span></label></li>
+        <li><input type="checkbox" id="p3e"><label for="p3e">JDBC steps: <code>Class.forName</code> → <code>DriverManager</code> → Statement → ResultSet → close <span class="item-tag t-theory">theory</span></label></li>
+        <li><input type="checkbox" id="p3f"><label for="p3f">Statement vs PreparedStatement vs CallableStatement <span class="item-tag t-mcq">MCQ</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="phase" data-phase="4">
+      <div class="phase-head"><h3>Phase 4 · Servlets, JSP &amp; Frameworks</h3><span class="pd">Modules 5 &amp; 6 · Weeks 8–10</span></div>
+      <div class="phase-goal">🎯 Deliverable: form-handling + JDBC-with-Servlet/JSP programs; Spring controller + theory.</div>
+      <div class="phase-mods"><a href="week8.html">Week 8 →</a><a href="week9.html">Week 9 →</a><a href="week10.html">Week 10 →</a></div>
+      <ul class="check">
+        <li class="star"><input type="checkbox" id="p4a"><label for="p4a">Write a <b>form-handling</b> program (text/radio/checkbox) via Servlet or JSP <span class="item-tag t-prog">program</span> <span class="starico">⭐</span></label></li>
+        <li class="star"><input type="checkbox" id="p4b"><label for="p4b">Write a <b>JDBC-with-Servlet/JSP</b> program (form → database) <span class="item-tag t-prog">program</span> <span class="starico">⭐</span></label></li>
+        <li><input type="checkbox" id="p4c"><label for="p4c"><b>Servlet lifecycle</b> &amp; <b>JSP lifecycle</b>; JSP <b>implicit objects</b> + JSP tags <span class="item-tag t-theory">theory</span></label></li>
+        <li><input type="checkbox" id="p4d"><label for="p4d">Spring theory: <b>Dependency Injection / IoC</b>, coupling vs loose coupling, AOP <span class="item-tag t-theory">theory</span></label></li>
+        <li><input type="checkbox" id="p4e"><label for="p4e">Spring annotations (<code>@Controller</code>, <code>@RestController</code>, <code>@Autowired</code>); Struts vs Spring vs Hibernate <span class="item-tag t-mcq">MCQ</span></label></li>
+        <li><input type="checkbox" id="p4f"><label for="p4f">Write a Spring <b>controller</b> (map a URL → method → view) <span class="item-tag t-prog">program</span></label></li>
+      </ul>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="phase" data-phase="5">
+      <div class="phase-head"><h3>Phase 5 · Networking &amp; RMI (easy wins)</h3><span class="pd">Module 7 · Weeks 11–12</span></div>
+      <div class="phase-goal">🎯 Deliverable: one TCP/UDP program (one side is enough) + one RMI program. Do last — it's the simplest and highest-yield.</div>
+      <div class="phase-mods"><a href="week11.html">Week 11 →</a><a href="week12.html">Week 12 →</a></div>
+      <ul class="check">
+        <li class="star"><input type="checkbox" id="p5a"><label for="p5a">Write a <b>TCP</b> program (<code>Socket</code>/<code>ServerSocket</code>) — client OR server side only <span class="item-tag t-prog">program</span> <span class="starico">⭐</span></label></li>
+        <li class="star"><input type="checkbox" id="p5b"><label for="p5b">Write a <b>UDP</b> program (<code>DatagramSocket</code>/<code>DatagramPacket</code>) — may add string handling (uppercase / word count) <span class="item-tag t-prog">program</span> <span class="starico">⭐</span></label></li>
+        <li class="star"><input type="checkbox" id="p5c"><label for="p5c">Write an <b>RMI</b> program — 6 steps: interface → impl → server (<code>rebind</code>) → client (<code>lookup</code>) <span class="item-tag t-prog">program</span> <span class="starico">⭐</span></label></li>
+        <li><input type="checkbox" id="p5d"><label for="p5d">Memorise: <code>localhost</code> = <b>127.0.0.1</b>; TCP=connection-oriented/reliable, UDP=connectionless/unreliable <span class="item-tag t-mcq">MCQ</span></label></li>
+        <li><input type="checkbox" id="p5e"><label for="p5e">URL methods (<code>getProtocol/getHost/getPort/getFile</code>); <code>InetAddress.getByName</code>; IPv4 vs IPv6 <span class="item-tag t-mcq">MCQ</span></label></li>
+        <li><input type="checkbox" id="p5f"><label for="p5f">RMI theory: <b>stub/skeleton</b>, extends <code>Remote</code> → <code>RemoteException</code>, <code>UnicastRemoteObject</code>, <code>rebind</code>/<code>lookup</code> <span class="item-tag t-theory">theory</span></label></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ MUST-DO PROGRAMS ═══ -->
+  <section id="programs">
+    <h2>💻 The Must-Do Program Checklist</h2>
+    <div class="sub">If you only have time for the essentials, master these programs — the professor confirmed a program comes from every module.</div>
+    <div class="card">
+      <div class="grid2">
+        <div class="mini">
+          <h4>⭐ Guaranteed / high-priority</h4>
+          <ul>
+            <li>OOP inheritance + <code>super</code> (M1)</li>
+            <li>User-defined exception (M2)</li>
+            <li>Multithreading — Thread/Runnable (M2)</li>
+            <li>Swing/JavaFX form (M3)</li>
+            <li>JDBC single CRUD op (M4)</li>
+            <li>Servlet/JSP form handling (M5)</li>
+            <li>JDBC-with-Servlet/JSP (M5)</li>
+            <li>TCP or UDP program (M7)</li>
+            <li>RMI add(a,b) (M7)</li>
+          </ul>
+        </div>
+        <div class="mini">
+          <h4>📖 Theory blocks to lock in</h4>
+          <ul>
+            <li>abstract vs interface; final keyword</li>
+            <li>catch vs finally; exception keywords</li>
+            <li>thread lifecycle &amp; synchronization</li>
+            <li>Servlet &amp; JSP lifecycles; implicit objects</li>
+            <li>DI / IoC, coupling, AOP, annotations</li>
+            <li>TCP vs UDP; localhost = 127.0.0.1</li>
+            <li>stub/skeleton, Remote, UnicastRemoteObject</li>
+          </ul>
+        </div>
+      </div>
+      <div class="prof-tip" style="margin-top:1.2rem"><strong>Study only the slides.</strong> "Exam point of view, my slides are enough." But <em>understand</em> the code — why each class/exception/keyword is used — because MCQs give you a code snippet and ask you to find the answer.</div>
+      <div style="text-align:center;margin-top:1rem">
+        <a class="link" href="important-questions.html">📌 See the full question-by-question breakdown →</a>
+      </div>
+    </div>
+  </section>
+
+  <div style="text-align:center;margin-top:2rem;padding:2rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border)">
+    Study Plan built from the <b>Programming in Java</b> syllabus (OLMCA509) + the professor's final revision class &nbsp;•&nbsp;
+    <a class="link" href="index.html">Back to Module Index</a> &nbsp;•&nbsp;
+    <a class="link" href="important-questions.html" style="color:var(--accent2)">Important Questions →</a>
+  </div>
+</div>
+
+<script>
+// ── Progress tracking (localStorage) ──────────────────────────
+const KEY='java-study-plan-progress';
+const boxes=[...document.querySelectorAll('ul.check input[type=checkbox]')];
+const ring=document.getElementById('ring');
+const pctNum=document.getElementById('pctNum');
+const doneCount=document.getElementById('doneCount');
+const totalCount=document.getElementById('totalCount');
+const phaseSummary=document.getElementById('phaseSummary');
+totalCount.textContent=boxes.length;
+
+function load(){
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+  boxes.forEach(b=>{ if(saved[b.id]){ b.checked=true; b.closest('li').classList.add('checked'); }});
+}
+function save(){
+  const state={};
+  boxes.forEach(b=>{ if(b.checked) state[b.id]=1; });
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+}
+function refresh(){
+  const done=boxes.filter(b=>b.checked).length;
+  const pct=boxes.length?Math.round(done/boxes.length*100):0;
+  ring.style.setProperty('--pct',pct);
+  pctNum.textContent=pct;
+  doneCount.textContent=done;
+  // mark completed phases
+  document.querySelectorAll('.phase').forEach(ph=>{
+    const ins=[...ph.querySelectorAll('input')];
+    ph.classList.toggle('done', ins.length>0 && ins.every(i=>i.checked));
+  });
+  // summary message
+  if(pct===0) phaseSummary.textContent='Start with Phase 1 — Core Java foundations carry a guaranteed program in the exam.';
+  else if(pct===100) phaseSummary.innerHTML='🎉 All tasks complete — you have covered every program and theory block the professor flagged. Revise the ⭐ programs once more and you are exam-ready.';
+  else phaseSummary.textContent=`Great momentum — ${pct}% done. Keep clearing the ⭐ starred programs; they are the surest marks.`;
+}
+boxes.forEach(b=>b.addEventListener('change',()=>{
+  b.closest('li').classList.toggle('checked',b.checked);
+  save(); refresh();
+}));
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!confirm('Reset all study progress in this browser?')) return;
+  boxes.forEach(b=>{ b.checked=false; b.closest('li').classList.remove('checked'); });
+  save(); refresh();
+});
+// collapse/expand phase on header click (keep checkboxes usable)
+document.querySelectorAll('.phase-head').forEach(h=>{
+  h.addEventListener('click',e=>{
+    const list=h.closest('.phase').querySelector('ul.check');
+    const goal=h.closest('.phase').querySelector('.phase-goal');
+    const mods=h.closest('.phase').querySelector('.phase-mods');
+    const hidden=list.style.display==='none';
+    list.style.display=hidden?'':'none';
+    goal.style.display=hidden?'':'none';
+    mods.style.display=hidden?'':'none';
+  });
+});
+load(); refresh();
+
+// active nav highlight on scroll
+const secs=[...document.querySelectorAll('section')];
+const links=[...document.querySelectorAll('nav a[href^="#"]')];
+const map={}; links.forEach(l=>map[l.getAttribute('href').slice(1)]=l);
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); if(map[e.target.id]) map[e.target.id].classList.add('active'); }});
+},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>io.observe(s));
+</script>
+<script src="../claude-tutor.js"></script>
+</body>
+</html>
