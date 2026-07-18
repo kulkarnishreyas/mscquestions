@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 10 · Hierarchical Clustering — Data Mining</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Week 10 · Clustering</div>
+    <h1>Hierarchical &amp; Non-Hierarchical Clustering</h1>
+    <p>K-Medoids (PAM) as a robust partition method, then agglomerative and divisive hierarchical clustering with the single-, complete- and average-linkage rules, all read off a dendrogram.</p>
+  </header>
+
+  <nav class="toc">
+    <span class="box-title">On this page</span>
+    <ol>
+      <li><a href="#s1">K-Medoids (PAM)</a></li>
+      <li><a href="#s2">Hierarchical clustering ⭐</a></li>
+      <li><a href="#s3">Linkage methods ⭐</a></li>
+      <li><a href="#s4">Dendrograms</a></li>
+      <li><a href="#worked">Worked numericals</a></li>
+    </ol>
+  </nav>
+
+  <!-- S1 -->
+  <section class="section" id="s1">
+    <h2><span class="num">1</span>K-Medoids (PAM)</h2>
+    <p class="lead">Like K-Means, but the cluster reference point is an actual data point — the <strong>medoid</strong> — the point with the minimum total distance to all others in its cluster. This makes it far more <strong>robust to noise and outliers</strong>.</p>
+    <div class="box def">
+      <span class="box-title">Three K-Medoids algorithms</span>
+      <p><strong>PAM</strong> (Partitioning Around Medoids — most powerful, but slow), <strong>CLARA</strong> (for large data) and <strong>CLARANS</strong> (randomised).</p>
+    </div>
+    <div class="box key">
+      <span class="box-title">PAM steps</span>
+      <p>1. Choose k random medoids. 2. Assign points to the nearest medoid. 3. Compute total cost (sum of distances). 4. Swap a medoid with a non-medoid; recompute cost. 5. If cost drops, keep the swap; else undo. 6. Repeat until no change.</p>
+    </div>
+    <p>Advantages: robust to outliers, simple, faster than some partitioning methods. Disadvantages: not for arbitrarily shaped clusters; random initial medoids → results vary between runs.</p>
+  </section>
+
+  <!-- S2 -->
+  <section class="section" id="s2">
+    <h2><span class="num">2</span>Hierarchical clustering<span class="week-badge">Exam ⭐</span></h2>
+    <p>Hierarchical clustering builds a tree (<strong>dendrogram</strong>) of nested clusters. Two directions:</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 560 180" role="img" aria-label="Agglomerative vs divisive">
+        <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#34d399"/></marker><marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#f472b6"/></marker></defs>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <text x="280" y="18" fill="#34d399" font-weight="700">Agglomerative (bottom-up) →</text>
+          <text x="280" y="172" fill="#f472b6" font-weight="700">← Divisive (top-down)</text>
+          <g fill="#818cf8"><circle cx="120" cy="45" r="6"/><circle cx="180" cy="45" r="6"/><circle cx="240" cy="45" r="6"/><circle cx="340" cy="45" r="6"/><circle cx="400" cy="45" r="6"/></g>
+          <text x="120" y="65" fill="#94a3b8">5 singletons</text>
+          <rect x="150" y="90" width="260" height="30" rx="8" fill="#312e81" stroke="#818cf8"/><text x="280" y="110" fill="#e2e8f0">merge nearest pairs</text>
+          <rect x="200" y="135" width="160" height="26" rx="8" fill="#4338ca" stroke="#a5b4fc"/><text x="280" y="153" fill="#fff">1 cluster (all N)</text>
+          <line x1="440" y1="55" x2="440" y2="145" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+          <line x1="90" y1="145" x2="90" y2="55" stroke="#f472b6" stroke-width="2" marker-end="url(#b)"/>
+        </g>
+      </svg>
+      <figcaption>Agglomerative merges singletons upward; divisive splits one big cluster downward. They are exact opposites.</figcaption>
+    </figure>
+    <div class="box warn">
+      <span class="box-title">Limitations</span>
+      <p>A merge/split decision <strong>cannot be undone</strong>; sensitive to noise and outliers; struggles with different cluster sizes; poor on very large data; the data order can affect results.</p>
+    </div>
+  </section>
+
+  <!-- S3 -->
+  <section class="section" id="s3">
+    <h2><span class="num">3</span>Linkage methods<span class="week-badge">Exam ⭐</span></h2>
+    <p>The linkage rule defines the distance between two clusters:</p>
+    <div class="box formula-box">
+      <span class="box-title">Single · Complete · Average</span>
+      <div class="disp">Single (MIN): \(D(c_1,c_2)=\min D(x_1,x_2)\)</div>
+      <div class="disp">Complete (MAX): \(D(c_1,c_2)=\max D(x_1,x_2)\)</div>
+      <div class="disp">Average: \(D(c_1,c_2)=\dfrac{1}{|c_1||c_2|}\sum\sum D(x_1,x_2)\)</div>
+    </div>
+    <ul>
+      <li><strong>Single link</strong> — shortest distance between clusters (can "chain").</li>
+      <li><strong>Complete link</strong> — farthest distance; forms tighter, compact clusters.</li>
+      <li><strong>Average link</strong> — the mean pairwise distance.</li>
+      <li><strong>Centroid</strong> — distance between the two centroids; <strong>Ward's</strong> — merges to minimise the increase in within-cluster variance.</li>
+    </ul>
+  </section>
+
+  <!-- S4 -->
+  <section class="section" id="s4">
+    <h2><span class="num">4</span>Dendrograms</h2>
+    <p>A dendrogram plots merges by height (distance). To get a fixed number of clusters, draw a <strong>horizontal line</strong> — the branches it crosses are the clusters. In Python (scipy/sklearn), the optimal cluster count is where the largest vertical gap sits (e.g. the Mall-Customers example → 5 clusters with Ward linkage).</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 420 190" role="img" aria-label="Dendrogram with a cut line">
+        <g font-family="sans-serif" font-size="10" fill="#cbd5e1" stroke-linecap="round">
+          <line x1="40" y1="170" x2="400" y2="170" stroke="#475569"/>
+          <text x="60" y="185">A</text><text x="110" y="185">B</text><text x="180" y="185">C</text><text x="230" y="185">D</text><text x="300" y="185">E</text><text x="350" y="185">F</text>
+          <g stroke="#818cf8" stroke-width="2" fill="none">
+            <path d="M60,170 V140 H110 V170"/>
+            <path d="M180,170 V150 H230 V170"/>
+            <path d="M300,170 V150 H350 V170"/>
+            <path d="M85,140 V95 H205 V150"/>
+            <path d="M145,95 V60 H325 V150"/>
+          </g>
+          <line x1="40" y1="80" x2="400" y2="80" stroke="#f472b6" stroke-dasharray="5 4"/>
+          <text x="405" y="83" fill="#f472b6">cut</text>
+        </g>
+      </svg>
+      <figcaption>Cutting the dendrogram at a chosen height fixes the number of clusters.</figcaption>
+    </figure>
+  </section>
+
+  <!-- WORKED -->
+  <section class="section" id="worked">
+    <h2><span class="num">✎</span>Worked numericals (from the notes)</h2>
+
+    <div class="example">
+      <span class="tag">Example 1 · K-Medoids (PAM, Manhattan, k = 2)</span>
+      <p class="qtext">Points 0(5,4), 1(7,7), 2(1,3), 3(8,6), 4(4,9). Explore medoids and find the best 2-cluster solution.</p>
+      <div class="solution">
+        <p class="step"><strong>Try medoids (5,4) &amp; (7,7):</strong> C1 = {2}, C2 = {3,4}; total cost = 5 + (2 + 5) = 12.</p>
+        <p class="step"><strong>Try (7,7) &amp; (8,6):</strong> cost = 20 &gt; 12 → undo.</p>
+        <p class="answer">Best: medoids (5,4) &amp; (7,7); C1 = {2}, C2 = {3,4}; total cost = 12.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · Single-link clustering</span>
+      <p class="qtext">Six points p1–p6 with a Euclidean distance matrix (smallest entries: p3–p6 = 0.11, p2–p5 = 0.14).</p>
+      <div class="solution">
+        <p class="step"><strong>Merge the closest pair:</strong> p3–p6 at 0.11.</p>
+        <p class="step"><strong>Single link uses MIN:</strong> dist((p3,p6), p1) = min(0.22, 0.23) = 0.22.</p>
+        <p class="step"><strong>Next merges:</strong> p2–p5 at 0.14; then (p2,p5) with (p3,p6) at 0.15; then p4; finally p1 at 0.22.</p>
+        <p class="answer">Single linkage chains the nearest points first — read the merge order off the dendrogram heights.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 3 · Complete-link clustering</span>
+      <p class="qtext">Points A–F. Nearest pair C–D at distance 1, E–F at 2.</p>
+      <div class="solution">
+        <p class="step"><strong>Merge C–D (1)</strong>; complete link uses MAX: A→CD = max(25,24) = 25.</p>
+        <p class="step"><strong>Merge E–F (2), then A–B (4).</strong> AB→EF = max(9,5) = 9 → merge at 9.</p>
+        <p class="step"><strong>Finally</strong> CD joins ABEF at 25.</p>
+        <p class="answer">Dendrogram join heights: 1 (C–D), 2 (E–F), 4 (A–B), 9 (ABEF), 25 (final) — complete link keeps clusters tight.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 4 · Average-link clustering</span>
+      <p class="qtext">Five points; nearest pair 2–4 at 0.328.</p>
+      <div class="solution">
+        <p class="step"><strong>Merge {2,4}.</strong> Average distance 3→{2,4} = (0.483 + 0.603)/2 = 0.543.</p>
+        <p class="step"><strong>Merge 3 into {2,3,4} (0.543); merge {1,5} at 0.942.</strong></p>
+        <p class="step"><strong>Final:</strong> {1,5} joins {2,3,4} at (2.528 + 1.724)/2 = 2.126.</p>
+        <p class="answer">Average link merges on the mean pairwise distance — a compromise between single and complete.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="week9.html"><span class="dir">← Previous</span><div class="ttl">Week 9 · FP-Growth &amp; K-Means</div></a>
+    <a class="next" href="week11.html"><span class="dir">Next →</span><div class="ttl">Week 11 · Forecasting</div></a>
+  </nav>
+
+  <footer class="site">Data Mining · OLMDS508 · Week 10</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>

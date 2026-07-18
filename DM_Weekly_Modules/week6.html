@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 6 · KNN, Naïve Bayes, Logistic &amp; SVM — Data Mining</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Week 6 · Classifiers</div>
+    <h1>KNN, Naïve Bayes, Logistic Regression &amp; SVM</h1>
+    <p>Four workhorse classifiers, each worked end-to-end: distance-based KNN, probabilistic Naïve Bayes, the sigmoid of logistic regression, and the maximum-margin hyperplane of the Support Vector Machine.</p>
+  </header>
+
+  <nav class="toc">
+    <span class="box-title">On this page</span>
+    <ol>
+      <li><a href="#s1">K-Nearest Neighbors</a></li>
+      <li><a href="#s2">Naïve Bayes</a></li>
+      <li><a href="#s3">Logistic regression</a></li>
+      <li><a href="#s4">Support Vector Machine ⭐</a></li>
+      <li><a href="#worked">Worked numericals</a></li>
+    </ol>
+  </nav>
+
+  <!-- S1 -->
+  <section class="section" id="s1">
+    <h2><span class="num">1</span>K-Nearest Neighbors (KNN)</h2>
+    <p class="lead">KNN is a <strong>lazy</strong> (no training phase) and <strong>non-parametric</strong> classifier: to classify a new point, find its k nearest neighbours and take the majority vote (average for regression).</p>
+    <div class="box formula-box"><span class="box-title">Euclidean distance</span><div class="disp">\(d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\)</div></div>
+    <div class="box key">
+      <span class="box-title">Choosing k</span>
+      <p>k = 1 → assign to the single nearest point. <strong>Low k</strong> = low bias, high variance; <strong>high k</strong> = high bias, low variance and better with noisy data. Use an <strong>odd k</strong> to avoid ties.</p>
+    </div>
+    <p>Steps: (1) choose k; (2) compute distance to every point and sort ascending; (3) take the k nearest; (4) assign the majority class.</p>
+  </section>
+
+  <!-- S2 -->
+  <section class="section" id="s2">
+    <h2><span class="num">2</span>Naïve Bayes</h2>
+    <p>A probabilistic classifier from Bayes' theorem. Its "naïve" assumption: each feature contributes <strong>independently and equally</strong> to the outcome.</p>
+    <div class="box formula-box">
+      <span class="box-title">Bayes' theorem &amp; classification rule</span>
+      <div class="disp">\(P(A\mid B)=\dfrac{P(B\mid A)\,P(A)}{P(B)}\)</div>
+      <div class="disp">\(y=\arg\max_y\; P(y)\prod_{i=1}^{n}P(x_i\mid y)\)</div>
+    </div>
+    <p>Build a frequency table → likelihood table → apply the rule; the class with the highest posterior wins. Types: <strong>Multinomial</strong> (frequency features, e.g. documents), <strong>Bernoulli</strong> (binary features), <strong>Gaussian</strong> (continuous features assumed normal).</p>
+  </section>
+
+  <!-- S3 -->
+  <section class="section" id="s3">
+    <h2><span class="num">3</span>Logistic regression</h2>
+    <p>Logistic regression models a <strong>binary</strong> outcome as a probability using the sigmoid (logit) function, which squeezes any input into (0,1).</p>
+    <div class="box formula-box">
+      <span class="box-title">Sigmoid &amp; prediction</span>
+      <div class="disp">\(f(x)=\dfrac{1}{1+e^{-x}}\) &nbsp;·&nbsp; \(y=\dfrac{e^{\,b_0+b_1X}}{1+e^{\,b_0+b_1X}}\)</div>
+      <div class="disp">logit \(=\ln\dfrac{p}{1-p}\), &nbsp; odds \(=\dfrac{P(Y=1)}{P(Y=0)}\)</div>
+    </div>
+    <figure class="diagram">
+      <svg viewBox="0 0 420 170" role="img" aria-label="Sigmoid curve">
+        <g font-family="sans-serif">
+          <line x1="30" y1="140" x2="400" y2="140" stroke="#475569"/><line x1="215" y1="15" x2="215" y2="150" stroke="#475569"/>
+          <path d="M40,135 C150,133 180,120 215,80 C250,40 280,27 390,25" fill="none" stroke="#818cf8" stroke-width="2.5"/>
+          <line x1="30" y1="80" x2="400" y2="80" stroke="#f472b6" stroke-dasharray="4 4"/>
+          <text x="30" y="74" fill="#f472b6" font-size="10">0.5</text>
+          <text x="360" y="20" fill="#94a3b8" font-size="10">1</text>
+          <text x="210" y="163" fill="#94a3b8" font-size="10">0</text>
+        </g>
+      </svg>
+      <figcaption>The sigmoid maps the linear score to a probability; &lt;0.5 → class 0, ≥0.5 → class 1.</figcaption>
+    </figure>
+    <p>Types: <strong>binary</strong>, <strong>multinomial</strong> (several finite outcomes) and <strong>ordinal</strong> (ranked, e.g. poor/fair/good).</p>
+  </section>
+
+  <!-- S4 -->
+  <section class="section" id="s4">
+    <h2><span class="num">4</span>Support Vector Machine (SVM)<span class="week-badge">Exam ⭐</span></h2>
+    <p class="lead">SVM finds the <strong>hyperplane that maximizes the margin</strong> between two classes. The points that touch the margin are the <strong>support vectors</strong> — they alone define the boundary.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 460 220" role="img" aria-label="SVM maximum margin hyperplane">
+        <g font-family="sans-serif">
+          <line x1="60" y1="200" x2="420" y2="40" stroke="#c084fc" stroke-width="2.5"/>
+          <line x1="60" y1="160" x2="420" y2="0"  stroke="#818cf8" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="60" y1="240" x2="420" y2="80" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <g fill="#34d399"><circle cx="120" cy="60" r="6"/><circle cx="180" cy="40" r="6"/><circle cx="150" cy="95" r="7" stroke="#fff" stroke-width="1.5"/></g>
+          <g fill="#f472b6"><circle cx="300" cy="170" r="6"/><circle cx="360" cy="150" r="6"/><circle cx="300" cy="120" r="7" stroke="#fff" stroke-width="1.5"/></g>
+          <text x="250" y="60" fill="#c084fc" font-size="11">hyperplane</text>
+          <text x="200" y="180" fill="#818cf8" font-size="11">margin</text>
+          <text x="150" y="118" fill="#6ee7b7" font-size="10">support vec.</text>
+        </g>
+      </svg>
+      <figcaption>The optimal hyperplane is equidistant from the nearest points of each class; the margin is 2/‖w‖.</figcaption>
+    </figure>
+    <div class="box formula-box">
+      <span class="box-title">Margin &amp; objective</span>
+      <div class="disp">Maximize margin \(=\dfrac{2}{\lVert w\rVert}\) &nbsp;⇔&nbsp; minimize \(\tfrac12\lVert w\rVert^2\) s.t. \(y_i(w\!\cdot\!x_i+b)\ge 1\)</div>
+      <div class="disp">Soft margin: minimize \(\tfrac12\lVert w\rVert^2 + C\textstyle\sum_i\xi_i\) s.t. \(y_i(w\!\cdot\!x_i+b)\ge 1-\xi_i,\ \xi_i\ge0\)</div>
+    </div>
+    <div class="box def">
+      <span class="box-title">Slack &amp; the kernel trick</span>
+      <p>The <strong>slack variable</strong> ξᵢ lets some points fall inside the margin, penalised by C (which trades margin width against misclassification). The <strong>kernel trick</strong> maps data into a higher-dimensional space where a linear separator exists — solving non-linearly separable problems. SVM can be used for both classification <em>and</em> regression.</p>
+    </div>
+  </section>
+
+  <!-- WORKED -->
+  <section class="section" id="worked">
+    <h2><span class="num">✎</span>Worked numericals (from the notes)</h2>
+
+    <div class="example">
+      <span class="tag">Example 1 · KNN classification (k = 5)</span>
+      <p class="qtext">Training points (Brightness, Saturation, Class): (40,20,Red), (50,50,Blue), (60,90,Blue), (10,25,Red), (70,70,Blue), (60,10,Red), (25,80,Blue). Classify the new point (20, 35) with k = 5.</p>
+      <div class="solution">
+        <p class="step"><strong>Euclidean distances</strong> to (20,35): (40,20)→25, (10,25)→~14, (50,50)→33.5, (25,80)→45, (60,10)→47.2, (70,70)→61, (60,90)→68.</p>
+        <p class="step"><strong>Sort &amp; take k = 5 nearest:</strong> (10,25)Red, (40,20)Red, (50,50)Blue, (25,80)Blue, (60,10)Red.</p>
+        <p class="step"><strong>Vote:</strong> 3 Red vs 2 Blue.</p>
+        <p class="answer">New point (20, 35) is classified as <strong>Red</strong>.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · Naïve Bayes (car theft)</span>
+      <p class="qtext">From 10 cars with Color, Type, Origin → Stolen (Yes/No), classify X = (Red, SUV, Domestic). Likelihoods: P(Red|Yes)=3/5, P(SUV|Yes)=1/5, P(Domestic|Yes)=2/5; P(Red|No)=2/5, P(SUV|No)=3/5, P(Domestic|No)=3/5.</p>
+      <div class="solution">
+        <p class="step"><strong>P(Yes|X)</strong> ∝ 3/5 × 1/5 × 2/5 = 0.048.</p>
+        <p class="step"><strong>P(No|X)</strong> ∝ 2/5 × 3/5 × 3/5 = 0.144.</p>
+        <p class="answer">0.144 &gt; 0.048 → classified as <strong>"No" (not stolen)</strong>.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 3 · Logistic regression prediction</span>
+      <p class="qtext">Predict P(male) at height = 150 cm with b₀ = −100, b₁ = 0.6.</p>
+      <div class="solution">
+        <p class="step"><strong>Linear score:</strong> b₀ + b₁X = −100 + 0.6(150) = −10.</p>
+        <p class="step"><strong>Sigmoid:</strong> \(y=\frac{e^{-10}}{1+e^{-10}}\approx 0.0000454\).</p>
+        <p class="answer">p ≈ 0.0000454 &lt; 0.5 → class 0 (essentially "not male").</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 4 · SVM margin (derivation)</span>
+      <p class="qtext">The two margin boundaries satisfy w·x₂ + b = 1 and w·x₁ + b = −1. Show the margin width is 2/‖w‖.</p>
+      <div class="solution">
+        <p class="step"><strong>Subtract:</strong> w·(x₂ − x₁) = 2.</p>
+        <p class="step"><strong>Project onto the unit normal</strong> w/‖w‖: width = (w/‖w‖)·(x₂ − x₁) = 2/‖w‖.</p>
+        <p class="answer">Maximising 2/‖w‖ ⇔ minimising ½‖w‖² — the SVM objective.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="week5.html"><span class="dir">← Previous</span><div class="ttl">Week 5 · Classification</div></a>
+    <a class="next" href="week7.html"><span class="dir">Next →</span><div class="ttl">Week 7 · Classifiers in Code</div></a>
+  </nav>
+
+  <footer class="site">Data Mining · OLMDS508 · Week 6</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>

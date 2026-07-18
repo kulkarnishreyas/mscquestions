@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 2 · Data Preprocessing &amp; BI — Data Mining</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Week 2 · Preprocessing</div>
+    <h1>Data Preprocessing &amp; Business Intelligence</h1>
+    <p>The BI architecture and cycle, binning &amp; data smoothing, handling missing values, normalization, the chi-square test and covariance — the clean-up that makes mining possible.</p>
+  </header>
+
+  <nav class="toc">
+    <span class="box-title">On this page</span>
+    <ol>
+      <li><a href="#s1">BI architecture &amp; cycle</a></li>
+      <li><a href="#s2">Binning / discretization</a></li>
+      <li><a href="#s3">Data smoothing</a></li>
+      <li><a href="#s4">Missing values</a></li>
+      <li><a href="#s5">Normalization</a></li>
+      <li><a href="#s6">Chi-square test</a></li>
+      <li><a href="#s7">Covariance</a></li>
+      <li><a href="#worked">Worked numericals</a></li>
+      <li><a href="#quiz">Quiz 2 (MCQs)</a></li>
+    </ol>
+  </nav>
+
+  <!-- S1 -->
+  <section class="section" id="s1">
+    <h2><span class="num">1</span>BI architecture &amp; cycle</h2>
+    <p class="lead">A Business Intelligence system organises data through computer-based techniques for online visualisation, reporting and analysis. Its central repository is the <strong>data warehouse</strong>.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 820 90" role="img" aria-label="BI architecture flow">
+        <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#34d399"/></marker></defs>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11.5" font-weight="700">
+          <rect x="2"   y="28" width="118" height="40" rx="9" fill="#312e81" stroke="#818cf8"/><text x="61"  y="52" fill="#e2e8f0">Collect</text>
+          <rect x="140" y="28" width="118" height="40" rx="9" fill="#312e81" stroke="#a855f7"/><text x="199" y="52" fill="#e2e8f0">Integrate (ETL)</text>
+          <rect x="278" y="28" width="118" height="40" rx="9" fill="#312e81" stroke="#c084fc"/><text x="337" y="52" fill="#e2e8f0">Store (DWH)</text>
+          <rect x="416" y="28" width="118" height="40" rx="9" fill="#312e81" stroke="#22d3ee"/><text x="475" y="52" fill="#e2e8f0">Analyze</text>
+          <rect x="554" y="28" width="118" height="40" rx="9" fill="#312e81" stroke="#f472b6"/><text x="613" y="52" fill="#e2e8f0">Distribute</text>
+          <rect x="692" y="28" width="118" height="40" rx="9" fill="#064e3b" stroke="#34d399"/><text x="751" y="52" fill="#6ee7b7">React</text>
+          <line x1="120" y1="48" x2="138" y2="48" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+          <line x1="258" y1="48" x2="276" y2="48" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+          <line x1="396" y1="48" x2="414" y2="48" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+          <line x1="534" y1="48" x2="552" y2="48" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+          <line x1="672" y1="48" x2="690" y2="48" stroke="#34d399" stroke-width="2" marker-end="url(#a)"/>
+        </g>
+      </svg>
+      <figcaption>BI architecture: collect → integrate (ETL) → store → analyze → distribute → react.</figcaption>
+    </figure>
+
+    <div class="box def">
+      <span class="box-title">The BI cycle — four phases</span>
+      <p><strong>Analysis</strong> (define the problem precisely) → <strong>Insight</strong> (turn information into causal knowledge) → <strong>Decision</strong> (knowledge into action) → <strong>Evaluation</strong> (measure performance) → back to Analysis.</p>
+    </div>
+    <div class="box warn">
+      <span class="box-title">Development phases of a BI system</span>
+      <p>Planning, Analysis &amp; Design, Implementation &amp; Control. <strong>Deployment is NOT one of the development phases</strong> (a common exam trap).</p>
+    </div>
+  </section>
+
+  <!-- S2 -->
+  <section class="section" id="s2">
+    <h2><span class="num">2</span>Binning / discretization</h2>
+    <p>Binning transforms a numerical variable into a categorical one (e.g. Age → 20–39, 40–59, 60–79). It <strong>reduces noise</strong>, simplifies data, exposes outliers and can improve model performance.</p>
+    <div class="box formula-box">
+      <span class="box-title">Two binning methods</span>
+      <div class="disp">Equal-width: \(w = \dfrac{\max - \min}{N}\) &nbsp;·&nbsp; Equal-frequency: \(\text{freq} = \dfrac{\text{total data points}}{\text{number of bins}}\)</div>
+    </div>
+    <p>See <a href="#worked" style="color:var(--indigo)">Worked numericals</a> Examples 1–2 for both methods computed end to end.</p>
+  </section>
+
+  <!-- S3 -->
+  <section class="section" id="s3">
+    <h2><span class="num">3</span>Data smoothing</h2>
+    <p>Smoothing reduces noise <em>after</em> binning. Three techniques:</p>
+    <ul>
+      <li><strong>Smooth by bin mean</strong> — replace each value with its bin's mean.</li>
+      <li><strong>Smooth by bin median</strong> — replace with the bin median.</li>
+      <li><strong>Smooth by bin boundaries</strong> — replace with the nearer of the bin's min/max.</li>
+    </ul>
+    <div class="box warn"><span class="box-title">Not a real method</span><p>"Smooth by bin values" is <strong>not</strong> a valid smoothing step — the valid ones are mean, median and boundaries.</p></div>
+  </section>
+
+  <!-- S4 -->
+  <section class="section" id="s4">
+    <h2><span class="num">4</span>Handling missing values</h2>
+    <ol>
+      <li><strong>Ignore the row</strong> — when the class label is missing (poor if many rows are affected).</li>
+      <li><strong>Use a global constant</strong> — e.g. "unknown", "N/A".</li>
+      <li><strong>Use the attribute mean</strong> (or median if discrete).</li>
+      <li><strong>Use the attribute mean within the same class</strong> — restrict the average to the relevant class.</li>
+      <li><strong>Predict the value</strong> — regression, Bayesian, decision trees, clustering (K-means/median).</li>
+    </ol>
+  </section>
+
+  <!-- S5 -->
+  <section class="section" id="s5">
+    <h2><span class="num">5</span>Data normalization</h2>
+    <div class="box formula-box">
+      <span class="box-title">Three normalizations</span>
+      <div class="disp">Min–Max: \(v' = \dfrac{v-\min_F}{\max_F-\min_F}\,(\text{new}\max_F-\text{new}\min_F)+\text{new}\min_F\)</div>
+      <div class="disp">Z-score: \(v' = \dfrac{v-\bar F}{\sigma_F}\) &nbsp;·&nbsp; Decimal scaling: \(v' = \dfrac{v}{10^{\,j}}\)</div>
+    </div>
+    <p>Min–Max rescales into a chosen range (often [0,1]); Z-score centres on 0 with unit SD; decimal scaling divides by a power of 10 so all values sit in [0,1]. See Worked Examples 4–5.</p>
+  </section>
+
+  <!-- S6 -->
+  <section class="section" id="s6">
+    <h2><span class="num">6</span>Chi-square test</h2>
+    <p>The chi-square test decides whether the difference between observed and expected categorical data is due to chance or a real relationship.</p>
+    <div class="box formula-box">
+      <span class="box-title">Statistic, expected value &amp; df</span>
+      <div class="disp">\(\chi^2 = \sum \dfrac{(O_i - E_i)^2}{E_i}\) &nbsp;·&nbsp; \(E = \dfrac{\text{Row total}\times\text{Column total}}{\text{Grand total}}\) &nbsp;·&nbsp; \(df=(r-1)(c-1)\)</div>
+    </div>
+    <ul>
+      <li><strong>Test of independence</strong> — are two categorical variables related? (needs a large sample &amp; independent observations)</li>
+      <li><strong>Goodness-of-fit</strong> — does a variable follow a given distribution?</li>
+    </ul>
+    <div class="box key"><span class="box-title">Decision rule</span><p>If the calculated χ² <strong>&gt;</strong> critical χ² → <strong>reject the null hypothesis</strong>. For n items in k categories, goodness-of-fit df = k − 1 (4 categories → df = 3).</p></div>
+    <h3>Critical χ² values (upper tail)</h3>
+    <table>
+      <tr><th>df</th><th>0.05</th><th>0.01</th><th>0.001</th></tr>
+      <tr><td>1</td><td>3.841</td><td>6.635</td><td>10.828</td></tr>
+      <tr><td>2</td><td>5.991</td><td>9.210</td><td>13.816</td></tr>
+      <tr><td>3</td><td>7.815</td><td>11.345</td><td>16.266</td></tr>
+      <tr><td>4</td><td>9.488</td><td>13.277</td><td>18.467</td></tr>
+      <tr><td>5</td><td>11.070</td><td>15.086</td><td>20.515</td></tr>
+    </table>
+  </section>
+
+  <!-- S7 -->
+  <section class="section" id="s7">
+    <h2><span class="num">7</span>Covariance</h2>
+    <div class="box formula-box">
+      <span class="box-title">Covariance</span>
+      <div class="disp">\(\operatorname{Cov}(X,Y)=\dfrac{\sum (X_i-\mu_X)(Y_j-\mu_Y)}{N}\)</div>
+    </div>
+    <p><strong>Positive</strong> covariance → variables move the same way; <strong>negative</strong> → opposite directions. It is measured in the units of the two variables. See Worked Example 7.</p>
+  </section>
+
+  <!-- WORKED -->
+  <section class="section" id="worked">
+    <h2><span class="num">✎</span>Worked numericals (from the notes)</h2>
+
+    <div class="example">
+      <span class="tag">Example 1 · Equal-width binning</span>
+      <p class="qtext">Bin the data 10, 15, 18, 20, 31, 34, 41, 46, 51, 53, 54 into N = 4 equal-width bins.</p>
+      <div class="solution">
+        <p class="step"><strong>Width:</strong> \(w=\frac{\max-\min}{N}=\frac{54-10}{4}=11\).</p>
+        <p class="step"><strong>Bin ranges:</strong> [10,20], [21,31], [32,42], [43,54].</p>
+        <p class="answer">Bin 1: 10,15,18,20 · Bin 2: 31 · Bin 3: 34,41 · Bin 4: 46,51,53,54.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · Equal-frequency binning</span>
+      <p class="qtext">Bin 10, 15, 18, 20, 31, 34, 41, 46, 51, 53, 54, 60 into 3 equal-frequency bins.</p>
+      <div class="solution">
+        <p class="step"><strong>Frequency:</strong> total = 12, bins = 3 → 12/3 = 4 values per bin.</p>
+        <p class="answer">Bin 1: 10,15,18,20 · Bin 2: 31,34,41,46 · Bin 3: 51,53,54,60.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 3 · Smoothing (mean &amp; boundaries)</span>
+      <p class="qtext">Marks 4,7,13,16,20,24,27,29,31,33,38,42 — partition into equal-frequency bins of depth 4, then smooth by bin mean and by bin boundaries.</p>
+      <div class="solution">
+        <p class="step"><strong>Bins:</strong> Bin1 = 4,7,13,16 · Bin2 = 20,24,27,29 · Bin3 = 31,33,38,42.</p>
+        <p class="step"><strong>By bin mean:</strong> Bin1 → 10,10,10,10 (mean 10); Bin2 → 25,25,25,25; Bin3 → 36,36,36,36.</p>
+        <p class="step"><strong>By boundaries</strong> (replace with nearer of min/max): Bin1 → 4,4,16,16 (7→4, 13→16); Bin2 → 20,20,29,29.</p>
+        <p class="answer">Mean smoothing flattens each bin to its average; boundary smoothing snaps each value to the closer edge.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 4 · Min–Max normalization</span>
+      <p class="qtext">Feature F has min = $50,000, max = $100,000. Normalize v = $80,000 into [0,1].</p>
+      <div class="solution">
+        <p class="step"><strong>Apply:</strong> \(v'=\frac{80000-50000}{100000-50000}=\frac{30000}{50000}=\frac{3}{5}\).</p>
+        <p class="answer">v' = 0.6.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 5 · Z-score normalization</span>
+      <p class="qtext">Feature has mean = $65,000 and σ = $18,000. Normalize v = $85,800.</p>
+      <div class="solution">
+        <p class="step"><strong>Apply:</strong> \(v'=\frac{85800-65000}{18000}=\frac{20800}{18000}\).</p>
+        <p class="answer">v' ≈ 1.156.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 6 · Chi-square test of independence</span>
+      <p class="qtext">A poll of 440 voters cross-tabulates gender × party. Male: 100 R, 70 D, 30 I (200). Female: 140 R, 60 D, 20 I (220). Column totals: 240 R, 130 D, 50 I. Test at α = 0.05.</p>
+      <div class="solution">
+        <p class="step"><strong>Expected</strong> = (row×col)/440. e.g. Male-Republican = (240×200)/440 = 109; others: Male-D 59, Male-I 22.72; Female-R 120, Female-D 65, Female-I 25.</p>
+        <p class="step"><strong>(O−E)²/E per cell:</strong> Male → 0.743, 2.051, 2.333; Female → 3.333, 0.385, 1.000.</p>
+        <p class="step"><strong>Statistic:</strong> χ² = 0.743 + 2.051 + 2.333 + 3.333 + 0.385 + 1.000 = 9.837.</p>
+        <p class="step"><strong>df:</strong> (3−1)(2−1) = 2 → critical χ²(0.05, 2) = 5.991.</p>
+        <p class="answer">9.837 &gt; 5.991 → reject H₀: gender and party preference are related.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 7 · Covariance of two stocks</span>
+      <p class="qtext">Company X: 1245, 1415, 1312, 1427, 1510, 1590. Company Y: 100, 123, 129, 143, 150, 197 (2015–2020). Find Cov(X, Y).</p>
+      <div class="solution">
+        <p class="step"><strong>Means:</strong> \(\mu_X=1416.5\), \(\mu_Y=140.3\).</p>
+        <p class="step"><strong>Products (X−μ)(Y−μ):</strong> 6911.45, 25.95, 1180.85, 28.35, 906.95, 9837.45.</p>
+        <p class="step"><strong>Sum:</strong> 18,891, with N = 6.</p>
+        <p class="answer">Cov(X, Y) = 18,891 / 6 = 3148.5 (positive → the two stocks move together).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="section" id="quiz">
+    <h2><span class="num">?</span>Week 2 Quiz — MCQs</h2>
+    <p class="lead">Correct answers highlighted (from the graded quiz).</p>
+
+    <div class="mcq"><div class="q"><span class="qn">Q1.</span> The chi-square distribution parameter is</div><ul><li>Number of columns</li><li>Number of rows</li><li class="correct">Degrees of freedom</li><li>Number of cells</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q2.</span> Which schema is completely normalised?</div><ul><li>Star-Snow schema</li><li>Star schema</li><li>Fact table</li><li class="correct">Snowflake schema</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q3.</span> Smoothing noisy data, detecting/removing outliers and filling missing values is called</div><ul><li>Data discretization</li><li class="correct">Data cleaning</li><li>Data reduction</li><li>Data integration</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q4.</span> If the calculated chi value is greater than the critical chi value then</div><ul><li>Estimate again</li><li>Do not reject null hypothesis</li><li class="correct">Reject null hypothesis</li><li>Accept null hypothesis</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q5.</span> Which is NOT a phase of BI-system development?</div><ul><li>Implementation and Control</li><li>Analysis and Design</li><li class="correct">Deployment</li><li>Planning</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q6.</span> A sample of n = 100 is classified into four categories. For a goodness-of-fit chi-square test, the df is</div><ul><li class="correct">3</li><li>5</li><li>99</li><li>97</li></ul><div class="why"><strong>Why:</strong> df = k − 1 = 4 − 1 = 3.</div></div>
+    <div class="mcq"><div class="q"><span class="qn">Q7.</span> Business Intelligence includes ____</div><ul><li>Decision support</li><li class="correct">All of these</li><li>OLAP</li><li>Data mining</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q8.</span> A fact table stores ____</div><ul><li>Metadata</li><li class="correct">Transaction data</li><li>Customer &amp; product data</li><li>Sales data</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q9.</span> In binning we sort and partition into equal-frequency bins — which is NOT a valid step?</div><ul><li>Smooth by bin means</li><li class="correct">Smooth by bin values</li><li>Smooth by bin median</li><li>Smooth by bin boundaries</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q10.</span> ____ is a schema where dimension tables are normalized into multiple related tables.</div><ul><li class="correct">Snowflake schema</li><li>Constellation schema</li><li>Fact schema</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q11.</span> Which functionality categorizes data into predefined classes or labels?</div><ul><li>Association rule mining</li><li>Regression</li><li class="correct">Classification</li><li>Clustering</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q12.</span> Which technique is used to predict the demand for a certain product?</div><ul><li>Association rule mining</li><li>Classification</li><li>Clustering</li><li class="correct">Regression</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q13.</span> Support vector machines can be used for</div><ul><li class="correct">Both A and B</li><li>None of the above</li><li>Regression</li><li>Classification</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q14.</span> The main focus of clustering in unsupervised learning is</div><ul><li class="correct">Grouping similar data points</li><li>Predicting future values</li><li>Reducing computational complexity</li><li>Communicating with the user</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q15.</span> PCA is a technique used for</div><ul><li>Anomaly detection</li><li>Regression</li><li>Classification</li><li class="correct">Dimensionality reduction</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q16.</span> The primary use of decision trees in data mining is</div><ul><li class="correct">Classification</li><li>Regression</li><li>Clustering</li><li>Dimensionality reduction</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q17.</span> What does the GUI module do in data-mining systems?</div><ul><li>Cleans and integrates data</li><li>Retrieves relevant data</li><li class="correct">Communicates between the system and the user</li><li>Measures and evaluates patterns</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q18.</span> Which component is considered the root of the data-mining architecture?</div><ul><li>Data source</li><li class="correct">Data mining engine</li><li>Database server</li><li>GUI</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q19.</span> Anomaly detection is important for</div><ul><li>Predicting numerical values</li><li class="correct">Identifying unusual instances in data</li><li>Reducing the number of features</li><li>Market-basket analysis</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q20.</span> Anomaly detection is used to</div><ul><li class="correct">Identify unusual or rare instances in a dataset</li><li>Discover relationships between variables</li><li>Predict numerical values</li><li>Reduce the number of features</li></ul></div>
+  </section>
+
+  <nav class="pager">
+    <a href="week1.html"><span class="dir">← Previous</span><div class="ttl">Week 1 · Introduction</div></a>
+    <a class="next" href="week3.html"><span class="dir">Next →</span><div class="ttl">Week 3 · Data &amp; Distance</div></a>
+  </nav>
+
+  <footer class="site">Data Mining · OLMDS508 · Week 2</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 8 · Discriminant Analysis &amp; Apriori — Data Mining</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Week 8 · Association Rules</div>
+    <h1>Discriminant Analysis &amp; the Apriori Algorithm</h1>
+    <p>Linear Discriminant Analysis for supervised dimension reduction, prior probabilities and unequal misclassification costs, then association-rule mining — support, confidence, lift and the Apriori algorithm.</p>
+  </header>
+
+  <nav class="toc">
+    <span class="box-title">On this page</span>
+    <ol>
+      <li><a href="#s1">Linear Discriminant Analysis</a></li>
+      <li><a href="#s2">Priors &amp; unequal costs</a></li>
+      <li><a href="#s3">Association-rule basics ⭐</a></li>
+      <li><a href="#s4">The Apriori algorithm ⭐</a></li>
+      <li><a href="#worked">Worked numericals</a></li>
+    </ol>
+  </nav>
+
+  <!-- S1 -->
+  <section class="section" id="s1">
+    <h2><span class="num">1</span>Linear Discriminant Analysis (LDA)</h2>
+    <p class="lead">LDA is a <strong>supervised</strong> dimension-reduction technique. It projects features onto a new axis that <strong>maximizes the distance between class means</strong> while <strong>minimizing the variation within each class</strong> — maximising separability.</p>
+    <div class="box formula-box">
+      <span class="box-title">Scatter matrices</span>
+      <div class="disp">Within-class: \(S_W=\sum_i S_i\), \(S_i=\sum_{x\in D_i}(x-m_i)(x-m_i)^T\)</div>
+      <div class="disp">Between-class: \(S_B=\sum_i N_i(m_i-m)(m_i-m)^T\); solve eigenvectors of \(S_W^{-1}S_B\)</div>
+    </div>
+    <h3>LDA vs PCA</h3>
+    <table>
+      <tr><th>Feature</th><th>PCA</th><th>LDA</th></tr>
+      <tr><td>Learning</td><td>Unsupervised</td><td>Supervised</td></tr>
+      <tr><td>Focus</td><td>Direction of largest variance</td><td>Between-class / within-class variation ratio</td></tr>
+      <tr><td>Class structure</td><td>Ignores it</td><td>Directly separates classes</td></tr>
+      <tr><td>Computation</td><td>Fewer</td><td>More than PCA</td></tr>
+    </table>
+    <p>Steps: (1) class mean vectors; (2) within- and between-class scatter; (3) eigenvalues/eigenvectors of \(S_W^{-1}S_B\); (4) sort, take top k; (5) project data onto the new subspace.</p>
+  </section>
+
+  <!-- S2 -->
+  <section class="section" id="s2">
+    <h2><span class="num">2</span>Prior probabilities &amp; unequal costs</h2>
+    <p><strong>Prior probabilities</strong> default to the class frequencies in the training set. Set custom priors when the sample proportions differ from operational reality (e.g. a rare class over-sampled). Raising a class's prior raises its posterior and shifts the decision boundary — the effect is largest where the posterior is near 0.5.</p>
+    <div class="box warn">
+      <span class="box-title">Unequal classification costs</span>
+      <p>When a false negative is far costlier than a false positive (cancer, fraud, loan default), use a <strong>cost matrix</strong>. By convention the minority class = Positive = 1.</p>
+      <div class="disp">Total Cost \(= C(0,1)\cdot\text{FN} + C(1,0)\cdot\text{FP}\)</div>
+    </div>
+  </section>
+
+  <!-- S3 -->
+  <section class="section" id="s3">
+    <h2><span class="num">3</span>Association-rule basics<span class="week-badge">Exam ⭐</span></h2>
+    <p>Association-rule mining finds rules of the form <strong>X ⇒ Y</strong> (buying X predicts buying Y) — the engine of market-basket analysis. Co-occurrence is not causation.</p>
+    <div class="box formula-box">
+      <span class="box-title">Support · Confidence · Lift</span>
+      <div class="disp">Support = \(\dfrac{\text{freq(itemset)}}{\text{total transactions}}\) &nbsp;·&nbsp; Confidence(X⇒Y) = \(\dfrac{\text{freq}(X,Y)}{\text{freq}(X)}\)</div>
+      <div class="disp">Lift(X⇒Y) = \(\dfrac{\text{Confidence}(X\Rightarrow Y)}{\text{Support}(Y)}\)</div>
+    </div>
+    <div class="box key">
+      <span class="box-title">Reading lift</span>
+      <p>Lift = 1 → X and Y independent (rule not useful). Lift &gt; 1 → positively associated. Lift &lt; 1 → negatively associated. A high-support, high-confidence rule can still be <strong>misleading</strong> if lift &lt; 1 (see Worked Example 2).</p>
+    </div>
+    <p>Vocabulary: <em>itemset</em>, <em>k-itemset</em>, <em>support count</em>, <em>frequent itemset</em> (support ≥ min-support), <em>strong rule</em> (meets min-support and min-confidence).</p>
+  </section>
+
+  <!-- S4 -->
+  <section class="section" id="s4">
+    <h2><span class="num">4</span>The Apriori algorithm<span class="week-badge">Exam ⭐</span></h2>
+    <div class="box def">
+      <span class="box-title">The Apriori principle</span>
+      <p>If an itemset is frequent, <strong>all its subsets are frequent</strong>; equivalently, if a subset is infrequent, every superset is infrequent (anti-monotonicity). This lets us prune the search aggressively.</p>
+    </div>
+    <figure class="diagram">
+      <svg viewBox="0 0 560 130" role="img" aria-label="Apriori generate-and-prune loop">
+        <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#818cf8"/></marker></defs>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <rect x="10"  y="45" width="120" height="44" rx="9" fill="#312e81" stroke="#818cf8"/><text x="70"  y="63" fill="#e2e8f0" font-weight="700">Count Lₖ</text><text x="70" y="78" fill="#94a3b8" font-size="9">support count</text>
+          <rect x="170" y="45" width="120" height="44" rx="9" fill="#312e81" stroke="#f472b6"/><text x="230" y="63" fill="#e2e8f0" font-weight="700">Prune</text><text x="230" y="78" fill="#94a3b8" font-size="9">&lt; min_sup out</text>
+          <rect x="330" y="45" width="130" height="44" rx="9" fill="#312e81" stroke="#c084fc"/><text x="395" y="63" fill="#e2e8f0" font-weight="700">Join → C(k+1)</text><text x="395" y="78" fill="#94a3b8" font-size="9">candidates</text>
+          <line x1="130" y1="67" x2="168" y2="67" stroke="#818cf8" stroke-width="2" marker-end="url(#a)"/>
+          <line x1="290" y1="67" x2="328" y2="67" stroke="#818cf8" stroke-width="2" marker-end="url(#a)"/>
+          <path d="M395,89 C395,115 230,115 130,90" fill="none" stroke="#818cf8" stroke-width="2" marker-end="url(#a)"/>
+          <text x="260" y="112" fill="#94a3b8" font-size="9">repeat until no candidates</text>
+        </g>
+      </svg>
+      <figcaption>Apriori alternates counting, pruning below min-support, and joining survivors into larger candidates.</figcaption>
+    </figure>
+    <div class="box warn"><span class="box-title">Apriori's cost</span><p>Apriori needs <strong>candidate generation</strong> (huge if there are many items) and <strong>multiple database scans</strong> — its two big weaknesses, which FP-Growth (<a href="week9.html" style="color:var(--indigo)">Week 9</a>) removes.</p></div>
+  </section>
+
+  <!-- WORKED -->
+  <section class="section" id="worked">
+    <h2><span class="num">✎</span>Worked numericals (from the notes)</h2>
+
+    <div class="example">
+      <span class="tag">Example 1 · Support, confidence &amp; lift</span>
+      <p class="qtext">Five transactions. {Bread, Milk} appears in 3; Bread in 4; Milk in 4. Find the support of {Bread, Milk}, the confidence of Bread ⇒ Milk, and its lift.</p>
+      <div class="solution">
+        <p class="step"><strong>Support{Bread,Milk}</strong> = 3/5 = 60%.</p>
+        <p class="step"><strong>Confidence(Bread⇒Milk)</strong> = 3/4 = 75%.</p>
+        <p class="step"><strong>Lift</strong> = Confidence / Support(Milk) = 75% / (4/5 = 80%) = 93.75%.</p>
+        <p class="answer">Support 60%, confidence 75%, lift 0.9375 (&lt;1 → slight negative association).</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · A strong but misleading rule</span>
+      <p class="qtext">Of 10,000 transactions, 6000 include computer games, 7500 include videos, 4000 include both. Evaluate games ⇒ videos (min support 30%, min confidence 60%).</p>
+      <div class="solution">
+        <p class="step"><strong>Support:</strong> 4000/10000 = 40% (&gt; 30% ✓).</p>
+        <p class="step"><strong>Confidence:</strong> 4000/6000 = 66% (&gt; 60% ✓) → looks "strong".</p>
+        <p class="step"><strong>But</strong> P(videos) = 7500/10000 = 75% &gt; 66%.</p>
+        <p class="answer">Buying games actually <em>lowers</em> the chance of videos — the rule is misleading (negative association, lift &lt; 1).</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 3 · Apriori (min support 50% → count ≥ 3)</span>
+      <p class="qtext">6 transactions over items I1–I5: T1{I1,I2,I3}, T2{I2,I3,I4}, T3{I4,I5}, T4{I1,I2,I4}, T5{I1,I2,I3,I5}, T6{I1,I2,I3,I4}. Find all frequent itemsets.</p>
+      <div class="solution">
+        <p class="step"><strong>1-itemsets:</strong> I1=4, I2=5, I3=4, I4=4, I5=2 → prune I5 (2 &lt; 3).</p>
+        <p class="step"><strong>2-itemsets:</strong> {I1,I2}=4, {I1,I3}=3, {I2,I3}=4, {I2,I4}=3 are frequent; {I1,I4}=2, {I3,I4}=2 pruned.</p>
+        <p class="step"><strong>3-itemsets:</strong> candidate {I1,I2,I3} — all its subsets are frequent → keep (count 3). {I1,I2,I4} fails because {I1,I4} isn't frequent.</p>
+        <p class="answer">Frequent itemsets: I1, I2, I3, I4; {I1,I2}, {I1,I3}, {I2,I3}, {I2,I4}; {I1,I2,I3}.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="week7.html"><span class="dir">← Previous</span><div class="ttl">Week 7 · Classifiers in Code</div></a>
+    <a class="next" href="week9.html"><span class="dir">Next →</span><div class="ttl">Week 9 · FP-Growth &amp; K-Means</div></a>
+  </nav>
+
+  <footer class="site">Data Mining · OLMDS508 · Week 8</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>

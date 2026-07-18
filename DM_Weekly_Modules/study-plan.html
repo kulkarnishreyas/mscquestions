@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Plan · Data Mining</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap wide">
+  <header class="hero">
+    <div class="eyebrow">📅 Roadmap</div>
+    <h1>12-Week Study Plan</h1>
+    <p>A structured route through the whole course — how the topics connect, what to master each week, and how to prepare for the quizzes and the exam.</p>
+  </header>
+
+  <!-- CONCEPT MAP -->
+  <section class="section" id="map">
+    <h2><span class="num">🗺️</span>The big picture</h2>
+    <p class="lead">Data Mining has three arcs: <strong>get the data ready</strong> (Wk 1–4), <strong>predict &amp; describe</strong> with models (Wk 5–10), and <strong>forecast over time</strong> (Wk 11–12).</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 880 380" role="img" aria-label="Concept map of the whole course">
+        <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#94a3b8"/></marker></defs>
+        <g font-family="sans-serif" text-anchor="middle">
+          <rect x="340" y="10" width="200" height="46" rx="10" fill="#4338ca" stroke="#a5b4fc"/>
+          <text x="440" y="38" fill="#fff" font-size="15" font-weight="700">Data Mining</text>
+
+          <rect x="30"  y="95" width="230" height="42" rx="10" fill="#312e81" stroke="#818cf8"/>
+          <text x="145" y="121" fill="#e2e8f0" font-size="13" font-weight="700">Prepare (Wk 1–4)</text>
+          <rect x="325" y="95" width="230" height="42" rx="10" fill="#312e81" stroke="#f472b6"/>
+          <text x="440" y="121" fill="#e2e8f0" font-size="13" font-weight="700">Model (Wk 5–10)</text>
+          <rect x="620" y="95" width="230" height="42" rx="10" fill="#312e81" stroke="#34d399"/>
+          <text x="735" y="121" fill="#e2e8f0" font-size="13" font-weight="700">Forecast (Wk 11–12)</text>
+
+          <line x1="400" y1="56" x2="180" y2="93" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"/>
+          <line x1="440" y1="56" x2="440" y2="93" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"/>
+          <line x1="480" y1="56" x2="700" y2="93" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"/>
+
+          <text x="145" y="175" fill="#94a3b8" font-size="10.5">preprocessing · distance</text>
+          <text x="145" y="192" fill="#94a3b8" font-size="10.5">PCA · regression</text>
+
+          <rect x="300" y="160" width="130" height="36" rx="8" fill="#1e293b" stroke="#22d3ee"/>
+          <text x="365" y="183" fill="#cbd5e1" font-size="11">Classification</text>
+          <rect x="300" y="215" width="130" height="36" rx="8" fill="#1e293b" stroke="#f472b6"/>
+          <text x="365" y="238" fill="#cbd5e1" font-size="11">Association</text>
+          <rect x="300" y="270" width="130" height="36" rx="8" fill="#1e293b" stroke="#c084fc"/>
+          <text x="365" y="293" fill="#cbd5e1" font-size="11">Clustering</text>
+          <line x1="420" y1="137" x2="365" y2="158" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#a)"/>
+          <line x1="430" y1="196" x2="365" y2="213" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#a)"/>
+          <line x1="430" y1="251" x2="365" y2="268" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#a)"/>
+          <text x="500" y="182" fill="#94a3b8" font-size="10">DT · SVM · KNN · Bayes</text>
+          <text x="500" y="237" fill="#94a3b8" font-size="10">Apriori · FP-Growth</text>
+          <text x="500" y="292" fill="#94a3b8" font-size="10">K-Means · hierarchical</text>
+
+          <rect x="640" y="200" width="190" height="36" rx="8" fill="#1e293b" stroke="#34d399"/>
+          <text x="735" y="223" fill="#cbd5e1" font-size="11">Regression forecasting · ARIMA</text>
+          <line x1="735" y1="137" x2="735" y2="198" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#a)"/>
+          <text x="735" y="258" fill="#94a3b8" font-size="10">trend · seasonality · AR/MA</text>
+        </g>
+      </svg>
+      <figcaption>Prepare the data, build descriptive/predictive models, then forecast over time.</figcaption>
+    </figure>
+
+    <div class="box tip">
+      <span class="box-title">Choosing the right technique</span>
+      <p>Labelled target &amp; category → <strong>classification</strong>. Labelled numeric target → <strong>regression</strong>. No labels, group by similarity → <strong>clustering</strong>. "What is bought with what" → <strong>association rules</strong>. Too many features → <strong>PCA / feature selection</strong>. Time-ordered data → <strong>forecasting</strong>.</p>
+    </div>
+  </section>
+
+  <!-- WEEKLY SCHEDULE -->
+  <section class="section" id="schedule">
+    <h2><span class="num">📆</span>Week-by-week plan</h2>
+    <p class="lead">Suggested pace: one module per week. Read the concepts, redo every worked numerical by hand, then take the quiz.</p>
+    <table>
+      <tr><th>Wk</th><th>Focus</th><th>Master these</th><th>Do</th></tr>
+      <tr><td><a href="week1.html">1</a></td><td>Introduction</td><td>DM process; supervised vs unsupervised; KDD; OLAP; DW &amp; BI</td><td>Quiz 1</td></tr>
+      <tr><td><a href="week2.html">2</a></td><td>Preprocessing &amp; BI</td><td>Binning; smoothing; missing values; normalization; chi-square; covariance</td><td>Quiz 2</td></tr>
+      <tr><td><a href="week3.html">3</a></td><td>Data &amp; Distance ⭐</td><td>Attribute types; dispersion; Euclidean/Manhattan/Minkowski/cosine/Jaccard; correlation</td><td>Quiz 3</td></tr>
+      <tr><td><a href="week4.html">4</a></td><td>PCA &amp; Regression ⭐</td><td>Filter/embedded selection; PCA 6 steps; simple &amp; multiple linear regression</td><td>Practice</td></tr>
+      <tr><td><a href="week5.html">5</a></td><td>Classification</td><td>Confusion matrix; precision/recall/F1; ID3 (entropy); CART (Gini); Random Forest</td><td>Quiz 5</td></tr>
+      <tr><td><a href="week6.html">6</a></td><td>KNN · Bayes · SVM ⭐</td><td>KNN vote; Naïve Bayes rule; sigmoid; SVM margin &amp; kernel trick</td><td>Practice</td></tr>
+      <tr><td><a href="week7.html">7</a></td><td>Classifiers in Code</td><td>scikit-learn pipeline; metrics; rule-based coverage &amp; accuracy</td><td>Practice</td></tr>
+      <tr><td><a href="week8.html">8</a></td><td>LDA &amp; Apriori ⭐</td><td>LDA vs PCA; priors &amp; cost matrix; support/confidence/lift; Apriori</td><td>Practice</td></tr>
+      <tr><td><a href="week9.html">9</a></td><td>FP-Growth &amp; K-Means ⭐</td><td>FP-tree; conditional pattern base; Hamming/Jaccard; K-Means iterations</td><td>Quiz 9</td></tr>
+      <tr><td><a href="week10.html">10</a></td><td>Hierarchical ⭐</td><td>K-Medoids; agglomerative/divisive; single/complete/average linkage; dendrograms</td><td>Practice</td></tr>
+      <tr><td><a href="week11.html">11</a></td><td>Forecasting ⭐</td><td>Components; decomposition; regression forecasting; autocorrelation; stationarity</td><td>Quiz 11</td></tr>
+      <tr><td><a href="week12.html">12</a></td><td>ARIMA</td><td>Differencing; AR/MA; ARIMA(p,d,q); order selection; smoothing</td><td>Practice</td></tr>
+    </table>
+  </section>
+
+  <!-- IMPORTANT QUESTIONS -->
+  <section class="section" id="important">
+    <h2><span class="num">⭐</span>Professor's "Important Questions"</h2>
+    <p class="lead">The nine topics flagged as most exam-relevant, mapped to the week that develops them and to the full worked treatment on the <strong>Important Questions</strong> page. Drill these first.</p>
+    <div class="box warn">
+      <span class="box-title">High-yield — do these first</span>
+      <table style="margin-top:6px">
+        <tr><th>#</th><th>Important topic</th><th>Week</th><th>Full solution</th></tr>
+        <tr><td>1</td><td><strong>Apriori</strong> — frequent itemsets, support, confidence, lift</td><td><a href="week8.html">8</a></td><td><a href="important-questions.html#s1">Section 1</a></td></tr>
+        <tr><td>2</td><td><strong>FP-Growth</strong> — FP-tree, conditional pattern base</td><td><a href="week9.html">9</a></td><td><a href="important-questions.html#s2">Section 2</a></td></tr>
+        <tr><td>3</td><td><strong>K-Means</strong> — centroids, iteration, elbow method</td><td><a href="week9.html">9</a></td><td><a href="important-questions.html#s3">Section 3</a></td></tr>
+        <tr><td>4</td><td><strong>Distance metrics</strong> — Euclidean, Manhattan, Minkowski, cosine, Jaccard, Hamming</td><td><a href="week3.html">3</a></td><td><a href="important-questions.html#s4">Section 4</a></td></tr>
+        <tr><td>5</td><td><strong>Hierarchical clustering</strong> — linkage &amp; dendrograms</td><td><a href="week10.html">10</a></td><td><a href="important-questions.html#s5">Section 5</a></td></tr>
+        <tr><td>6</td><td><strong>Linear regression</strong> — least squares, prediction</td><td><a href="week4.html">4</a></td><td><a href="important-questions.html#s6">Section 6</a></td></tr>
+        <tr><td>7</td><td><strong>PCA</strong> — standardize → covariance → eigenvectors → project</td><td><a href="week4.html">4</a></td><td><a href="important-questions.html#s7">Section 7</a></td></tr>
+        <tr><td>8</td><td><strong>SVM</strong> — maximum-margin hyperplane, kernel trick</td><td><a href="week6.html">6</a></td><td><a href="important-questions.html#s8">Section 8</a></td></tr>
+        <tr><td>9</td><td><strong>Regression forecasting</strong> — trend, seasonality, error metrics</td><td><a href="week11.html">11</a></td><td><a href="important-questions.html#s9">Section 9</a></td></tr>
+      </table>
+    </div>
+    <div class="chips">
+      <span class="chip">⭐ Association &amp; clustering carry the most marks</span>
+      <span class="chip">⭐ Redo every worked numerical by hand</span>
+      <span class="chip">⭐ Learn the six distance formulas cold</span>
+    </div>
+  </section>
+
+  <!-- FORMULA CHEAT SHEET -->
+  <section class="section" id="formulas">
+    <h2><span class="num">🧮</span>Formula cheat-sheet</h2>
+
+    <h3>Distance &amp; similarity</h3>
+    <div class="box formula-box"><span class="box-title">Metrics</span>
+      <p>Euclidean \(\sqrt{\sum(x_i-y_i)^2}\) · Manhattan \(\sum|x_i-y_i|\) · Minkowski \((\sum|x_i-y_i|^p)^{1/p}\) (p=1 Manhattan, p=2 Euclidean)</p>
+      <p>Cosine \(\frac{\langle a,b\rangle}{\lVert a\rVert\lVert b\rVert}\) · Jaccard \(\frac{|A\cap B|}{|A\cup B|}\) · Hamming = # differing bits</p>
+    </div>
+
+    <h3>Association rules</h3>
+    <div class="box formula-box"><span class="box-title">Support · Confidence · Lift</span>
+      <p>Support(X) \(=\frac{\text{freq}(X)}{N}\) · Confidence(X⇒Y) \(=\frac{\text{freq}(X,Y)}{\text{freq}(X)}\) · Lift \(=\frac{\text{Confidence}}{\text{Support}(Y)}\)</p>
+    </div>
+
+    <h3>Classification</h3>
+    <div class="box formula-box"><span class="box-title">Metrics &amp; trees</span>
+      <p>Precision \(\frac{TP}{TP+FP}\) · Recall \(\frac{TP}{TP+FN}\) · F1 \(2\frac{P\cdot R}{P+R}\)</p>
+      <p>Entropy \(-\sum p\log_2 p\) · Info gain \(H(S)-\sum p(t)H(t)\) · Gini \(1-\sum p_i^2\)</p>
+    </div>
+
+    <h3>Regression &amp; PCA</h3>
+    <div class="box formula-box"><span class="box-title">Prediction</span>
+      <p>\(b=\frac{n\sum xy-\sum x\sum y}{n\sum x^2-(\sum x)^2}\), \(a=\bar y-b\bar x\) · Standardize \(x'=\frac{x-\mu}{\sigma}\); PCA solves \(\det(A-\lambda I)=0\)</p>
+      <p>MSE \(\frac1N\sum(y-\hat y)^2\) · RMSE \(\sqrt{\text{MSE}}\) · \(R^2=1-\frac{SSE}{SST}\)</p>
+    </div>
+
+    <h3>Forecasting</h3>
+    <div class="box formula-box"><span class="box-title">Time series</span>
+      <p>Additive \(y_t=T_t+C_t+S_t+I_t\) · Trend \(T_t=\beta_0+\beta_1\text{TIME}_t\) · Corrected MSE \(=\frac{SSR}{T-k}\)</p>
+      <p>Exp. smoothing \(s_t=\alpha x_t+(1-\alpha)s_{t-1}\) · ARIMA(p,d,q); random walk \(y_t=y_{t-1}+\varepsilon_t\)</p>
+    </div>
+  </section>
+
+  <!-- EXAM STRATEGY -->
+  <section class="section" id="exam">
+    <h2><span class="num">🎯</span>Exam &amp; quiz strategy</h2>
+    <ul>
+      <li><strong>The numericals are predictable.</strong> Apriori, FP-Growth, K-Means, distance calcs, ID3/CART trees, linear regression, and a trend/seasonal forecast all recur — redo the worked examples until they're automatic.</li>
+      <li><strong>Know your distance formulas cold</strong> — Euclidean, Manhattan, Minkowski (p=1/2), cosine, Jaccard and Hamming, and which is used where (Euclidean → K-Means; cosine → documents; Hamming → binary).</li>
+      <li><strong>Support vs confidence vs lift.</strong> Support = how often; confidence = conditional; lift = whether the rule beats chance (lift &lt; 1 = misleading rule).</li>
+      <li><strong>Apriori vs FP-Growth.</strong> Apriori generates candidates &amp; scans many times; FP-Growth builds an FP-tree, scans twice, no candidates.</li>
+      <li><strong>Definitions are graded.</strong> Closed vs maximal itemset, conditional pattern base, medoid vs centroid, stationarity, autocorrelation vs PACF, Type of attribute.</li>
+      <li><strong>Watch the source-marked quiz answers.</strong> A couple (Week 3 Q7 "skewness", Week 11 Q7/Q9) are academically debatable — the pages flag these so you answer as the graded key expects.</li>
+      <li><strong>Redo every worked example by hand</strong> before the quiz.</li>
+    </ul>
+    <div class="chips">
+      <span class="chip">Quiz 1 → Week 1</span>
+      <span class="chip">Quiz 2 → Week 2</span>
+      <span class="chip">Quiz 3 → Week 3</span>
+      <span class="chip">Quiz 5 → Week 5</span>
+      <span class="chip">Quiz 9 → Week 9</span>
+      <span class="chip">Quiz 11 → Week 11</span>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="index.html"><span class="dir">← Back</span><div class="ttl">All Weeks</div></a>
+    <a class="next" href="week1.html"><span class="dir">Start →</span><div class="ttl">Week 1 · Introduction</div></a>
+  </nav>
+
+  <footer class="site">Data Mining · OLMDS508 · Study Plan</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>

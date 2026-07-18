@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 3 · Data, Attributes &amp; Distance Metrics — Data Mining</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Week 3 · Data &amp; Similarity</div>
+    <h1>Data, Attributes &amp; Distance Metrics</h1>
+    <p>Attribute types, statistical descriptions and dispersion, the distance/similarity measures that drive clustering and KNN (Euclidean, Manhattan, Minkowski, cosine, Jaccard, Hamming), correlation, and categorical encoding.</p>
+  </header>
+
+  <nav class="toc">
+    <span class="box-title">On this page</span>
+    <ol>
+      <li><a href="#s1">Data objects &amp; attributes</a></li>
+      <li><a href="#s2">Attribute types</a></li>
+      <li><a href="#s3">Central tendency &amp; skew</a></li>
+      <li><a href="#s4">Measures of dispersion</a></li>
+      <li><a href="#s5">Distance metrics ⭐</a></li>
+      <li><a href="#s6">Similarity measures</a></li>
+      <li><a href="#s7">Correlation analysis</a></li>
+      <li><a href="#s8">Encoding &amp; feature selection</a></li>
+      <li><a href="#worked">Worked numericals</a></li>
+      <li><a href="#quiz">Quiz 3 (MCQs)</a></li>
+    </ol>
+  </nav>
+
+  <!-- S1 -->
+  <section class="section" id="s1">
+    <h2><span class="num">1</span>Data objects &amp; attributes</h2>
+    <p class="lead">A <strong>data set</strong> is made of <strong>data objects</strong> (rows = samples/instances/points) described by <strong>attributes</strong> (columns = features/dimensions/variables).</p>
+    <div class="box def">
+      <span class="box-title">Three characteristics of a data set</span>
+      <p><strong>Dimensionality</strong> — number of attributes (too many → "curse of dimensionality"). <strong>Sparsity</strong> — most attribute values are 0 (often &lt;1% non-zero). <strong>Resolution</strong> — the level of detail; too fine buries the pattern in noise, too coarse makes it disappear.</p>
+    </div>
+  </section>
+
+  <!-- S2 -->
+  <section class="section" id="s2">
+    <h2><span class="num">2</span>Attribute types</h2>
+    <table>
+      <tr><th>Type</th><th>Description (operations)</th><th>Examples</th></tr>
+      <tr><td><strong>Nominal</strong></td><td>Just different names; no order (=, ≠)</td><td>zip codes, eye colour, sex</td></tr>
+      <tr><td><strong>Ordinal</strong></td><td>Meaningful order, unknown magnitude (&lt;, &gt;)</td><td>grades, mineral hardness</td></tr>
+      <tr><td><strong>Interval</strong></td><td>Meaningful differences, no true zero (+, −)</td><td>°C/°F, calendar dates</td></tr>
+      <tr><td><strong>Ratio</strong></td><td>Differences <em>and</em> ratios meaningful, true zero (×, ÷)</td><td>Kelvin, age, mass, income</td></tr>
+    </table>
+    <ul>
+      <li><strong>Binary</strong> is nominal with two states. <strong>Symmetric</strong> (both equally valuable, e.g. gender) vs <strong>asymmetric</strong> (one state matters more, e.g. positive HIV test → coded 1).</li>
+      <li><strong>Qualitative</strong> = nominal + ordinal. <strong>Quantitative</strong> = <strong>discrete</strong> (countable, distinct values — number of cars) + <strong>continuous</strong> (measurable on a scale — age, height, time).</li>
+      <li>A <strong>feature vector</strong> is the set of attributes defining an object. "Decimal" is <em>not</em> an attribute type; ordinal is <em>not</em> quantitative.</li>
+    </ul>
+  </section>
+
+  <!-- S3 -->
+  <section class="section" id="s3">
+    <h2><span class="num">3</span>Central tendency &amp; skew</h2>
+    <div class="box formula-box"><span class="box-title">Mean</span><div class="disp">\(\text{Mean}=\dfrac{x_1+x_2+\dots+x_n}{n}\)</div></div>
+    <figure class="diagram">
+      <svg viewBox="0 0 640 160" role="img" aria-label="Skewness of distributions">
+        <g font-family="sans-serif">
+          <path d="M20,130 C70,130 90,40 130,40 C170,40 200,130 250,130" fill="none" stroke="#f472b6" stroke-width="2"/>
+          <text x="135" y="150" fill="#f472b6" font-size="11" text-anchor="middle">Right (positive) skew</text>
+          <text x="135" y="30" fill="#94a3b8" font-size="10" text-anchor="middle">Mean&gt;Median&gt;Mode</text>
+          <path d="M240,130 C290,130 320,40 400,40 C440,40 460,130 500,130" fill="none" stroke="#34d399" stroke-width="2" transform="translate(-20,0)"/>
+          <text x="365" y="150" fill="#34d399" font-size="11" text-anchor="middle">Normal</text>
+          <text x="365" y="30" fill="#94a3b8" font-size="10" text-anchor="middle">Mean=Median=Mode</text>
+          <path d="M470,130 C520,130 550,40 590,40 C630,40 650,130 700,130" fill="none" stroke="#60a5fa" stroke-width="2" transform="translate(-90,0)"/>
+          <text x="545" y="150" fill="#60a5fa" font-size="11" text-anchor="middle">Left (negative) skew</text>
+          <text x="545" y="30" fill="#94a3b8" font-size="10" text-anchor="middle">Mean&lt;Median&lt;Mode</text>
+        </g>
+      </svg>
+      <figcaption>Skew direction is named for the tail: right skew pulls the mean above the median.</figcaption>
+    </figure>
+    <p>The <strong>median</strong> is preferred over the mean when data has outliers — it is far less affected by extreme values.</p>
+  </section>
+
+  <!-- S4 -->
+  <section class="section" id="s4">
+    <h2><span class="num">4</span>Measures of dispersion</h2>
+    <div class="box formula-box">
+      <span class="box-title">Range, IQR, variance</span>
+      <div class="disp">Range = max − min &nbsp;·&nbsp; IQR = Q₃ − Q₁ &nbsp;·&nbsp; \(\sigma^2=\dfrac{\sum(x_i-\mu)^2}{n}\), \(s^2=\dfrac{\sum(x_i-\bar x)^2}{n-1}\)</div>
+    </div>
+    <p>The <strong>five-number summary</strong> is min, Q₁ (25th pct), Q₂ (median), Q₃ (75th pct), max. The <strong>IQR ignores 50%</strong> of the values (the extreme quarters). A <strong>box plot</strong> flags outliers beyond the whiskers at Q₁ − 1.5·IQR and Q₃ + 1.5·IQR.</p>
+  </section>
+
+  <!-- S5 -->
+  <section class="section" id="s5">
+    <h2><span class="num">5</span>Distance metrics<span class="week-badge">Exam ⭐</span></h2>
+    <p class="lead">Distance (dissimilarity) is small when objects are similar. These metrics power K-means, KNN and hierarchical clustering.</p>
+
+    <div class="box formula-box">
+      <span class="box-title">The core distances</span>
+      <div class="disp">Euclidean: \(d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\)</div>
+      <div class="disp">Manhattan (city-block): \(d=|x_1-y_1|+|x_2-y_2|\)</div>
+      <div class="disp">Minkowski: \(D(X,Y)=\Big(\sum_{i=1}^{n}|x_i-y_i|^p\Big)^{1/p}\)</div>
+    </div>
+
+    <div class="box key">
+      <span class="box-title">Minkowski generalizes both</span>
+      <p>Minkowski distance is the general form: <strong>p = 1 gives Manhattan</strong>, <strong>p = 2 gives Euclidean</strong>. Euclidean is the metric used in K-means.</p>
+    </div>
+
+    <div class="box def">
+      <span class="box-title">Three properties of a distance</span>
+      <p><strong>Positivity:</strong> d(x,y) ≥ 0, and = 0 only if x = y. <strong>Symmetry:</strong> d(x,y) = d(y,x). <strong>Triangle inequality:</strong> d(x,z) ≤ d(x,y) + d(y,z).</p>
+    </div>
+    <p><strong>Hamming distance</strong> counts the positions at which two equal-length binary vectors differ — the go-to distance for binary strings. Chi-squared distance is <em>not</em> a standard unsupervised distance metric.</p>
+  </section>
+
+  <!-- S6 -->
+  <section class="section" id="s6">
+    <h2><span class="num">6</span>Similarity measures</h2>
+    <p>For binary vectors, count matches: \(f_{11}\) (both 1), \(f_{00}\) (both 0), \(f_{01}, f_{10}\) (mismatches).</p>
+    <div class="box formula-box">
+      <span class="box-title">SMC · Jaccard · Cosine</span>
+      <div class="disp">SMC = \(\dfrac{f_{11}+f_{00}}{f_{01}+f_{10}+f_{11}+f_{00}}\) (symmetric) &nbsp;·&nbsp; Jaccard = \(\dfrac{f_{11}}{f_{01}+f_{10}+f_{11}}\) (ignores 0-0)</div>
+      <div class="disp">Cosine: \(\cos(d_1,d_2)=\dfrac{\langle d_1,d_2\rangle}{\lVert d_1\rVert\,\lVert d_2\rVert}\)</div>
+    </div>
+    <ul>
+      <li><strong>Cosine similarity</strong> measures the <em>angle</em> between two vectors — the best measure for ranking/comparing documents.</li>
+      <li><strong>Jaccard coefficient</strong> = |intersection| / |union|; it equals <strong>1</strong> when the two sets are identical.</li>
+    </ul>
+  </section>
+
+  <!-- S7 -->
+  <section class="section" id="s7">
+    <h2><span class="num">7</span>Correlation analysis</h2>
+    <div class="box formula-box">
+      <span class="box-title">Pearson · Spearman · Kendall</span>
+      <div class="disp">Pearson: \(r=\dfrac{n\sum xy-\sum x\sum y}{\sqrt{[n\sum x^2-(\sum x)^2][n\sum y^2-(\sum y)^2]}}\)</div>
+      <div class="disp">Spearman: \(r_s=1-\dfrac{6\sum D^2}{n(n^2-1)}\) &nbsp;·&nbsp; Kendall: \(\tau=\dfrac{n_c-n_d}{\tfrac12 n(n-1)}\)</div>
+    </div>
+    <p><strong>Pearson</strong> measures <em>linear</em> dependence (−1 to +1). <strong>Spearman</strong> works on ranks/ordinal data. <strong>Kendall</strong> is a non-parametric rank correlation using concordant/discordant pairs. +0.5 to +1 = strong positive; −0.5 to −1 = strong negative; 0 = none.</p>
+  </section>
+
+  <!-- S8 -->
+  <section class="section" id="s8">
+    <h2><span class="num">8</span>Encoding &amp; feature selection</h2>
+    <ul>
+      <li><strong>Find &amp; replace</strong> — map categories to integers manually (good for ordinal).</li>
+      <li><strong>Label encoding</strong> — replace with an integer 0…k−1 (alphabetical order).</li>
+      <li><strong>One-hot encoding</strong> — one binary dummy column per category (k categories → k dummies, k−1 suffice); risk = curse of dimensionality, so best for few unique values.</li>
+    </ul>
+    <p><strong>Feature subset selection</strong> (a data-reduction technique) via wrapper methods: <strong>forward selection</strong> (add until no gain), <strong>backward elimination</strong> (remove until no gain), <strong>exhaustive</strong> (all combinations), and <strong>recursive feature elimination</strong>.</p>
+  </section>
+
+  <!-- WORKED -->
+  <section class="section" id="worked">
+    <h2><span class="num">✎</span>Worked numericals (from the notes)</h2>
+
+    <div class="example">
+      <span class="tag">Example 1 · Manhattan &amp; Euclidean distance</span>
+      <p class="qtext">Two objects (13, 5) and (2, 0). Find the Manhattan and Euclidean distance.</p>
+      <div class="solution">
+        <p class="step"><strong>Manhattan:</strong> |13−2| + |5−0| = 11 + 5 = 16.</p>
+        <p class="step"><strong>Euclidean:</strong> \(\sqrt{(13-2)^2+(5-0)^2}=\sqrt{121+25}=\sqrt{146}\approx 12.08\).</p>
+        <p class="answer">Manhattan = 16, Euclidean ≈ 12 (the quiz option is "16, 12").</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · Hamming distance</span>
+      <p class="qtext">Find the Hamming distance between 11011011 and 01001101.</p>
+      <div class="solution">
+        <p class="step"><strong>Compare position by position:</strong> 1|0 ✗, 1|1 ✓, 0|0 ✓, 1|0 ✗, 1|1 ✓, 0|1 ✗, 1|0 ✗, 1|1 ✓.</p>
+        <p class="answer">Positions differing = 4 → Hamming distance = 4.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 3 · Cosine similarity</span>
+      <p class="qtext">d₁ = (3,2,0,5,0,0,0,2,0,0), d₂ = (1,0,0,0,0,0,0,1,0,2). Find cos(d₁, d₂).</p>
+      <div class="solution">
+        <p class="step"><strong>Dot product:</strong> 3·1 + 2·1 = 5.</p>
+        <p class="step"><strong>Norms:</strong> ‖d₁‖ = √42 ≈ 6.481, ‖d₂‖ = √6 ≈ 2.449.</p>
+        <p class="step"><strong>Cosine:</strong> 5 / (6.481 × 2.449) = 0.315.</p>
+        <p class="answer">cos(d₁, d₂) ≈ 0.315.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 4 · Pearson correlation</span>
+      <p class="qtext">Science x = 16,15,12,10,8 ; Geometry y = 11,18,10,20,17. Find r.</p>
+      <div class="solution">
+        <p class="step"><strong>Sums:</strong> Σx = 61, Σy = 76, Σx² = 789, Σy² = 1234, Σxy = 902, n = 5.</p>
+        <p class="step"><strong>Apply:</strong> \(r=\frac{5(902)-61(76)}{\sqrt{[5(789)-61^2][5(1234)-76^2]}}\).</p>
+        <p class="answer">r ≈ −0.424 (a weak negative linear relationship).</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 5 · Spearman's rank correlation</span>
+      <p class="qtext">Ten students ranked in English and Maths give Σd² = 54 (no ties), n = 10. Find rₛ.</p>
+      <div class="solution">
+        <p class="step"><strong>Apply:</strong> \(r_s=1-\frac{6(54)}{10(10^2-1)}=1-\frac{324}{990}=1-0.327\).</p>
+        <p class="answer">rₛ ≈ 0.67 → a strong positive rank association.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 6 · Kendall's tau</span>
+      <p class="qtext">Ranking 12 candidates gives 61 concordant and 5 discordant pairs. Find τ.</p>
+      <div class="solution">
+        <p class="step"><strong>Apply:</strong> τ = (C − D)/(C + D) = (61 − 5)/(61 + 5) = 56/66.</p>
+        <p class="answer">τ ≈ 0.85 → a strong relationship between the two rankings.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 7 · Median with a changed value</span>
+      <p class="qtext">Median of 10, 8, 2, 6, 4, 9, 4, 1 is k. Replace 10 by 1; new median is r. Find k − r.</p>
+      <div class="solution">
+        <p class="step"><strong>Sort:</strong> 1,2,4,4,6,8,9,10 → middle two 4 &amp; 6 → k = 5.</p>
+        <p class="step"><strong>Replace 10→1, sort:</strong> 1,1,2,4,4,6,8,9 → middle two 4 &amp; 4 → r = 4.</p>
+        <p class="answer">k − r = 5 − 4 = 1.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="section" id="quiz">
+    <h2><span class="num">?</span>Week 3 Quiz — MCQs</h2>
+    <p class="lead">Correct answers highlighted (from the graded quiz).</p>
+
+    <div class="mcq"><div class="q"><span class="qn">Q1.</span> The interquartile range ignores ____% of values.</div><ul><li class="correct">50</li><li>100</li><li>25</li><li>75</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q2.</span> Which measure is best to rank documents?</div><ul><li>Euclidean distance</li><li class="correct">Cosine similarity</li><li>N-gram overlap</li><li>Jaccard coefficient</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q3.</span> Which is NOT a distance metric used in unsupervised learning?</div><ul><li>Cosine distance</li><li>Manhattan distance</li><li class="correct">Chi-squared distance</li><li>Euclidean distance</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q4.</span> Median of 10,8,2,6,4,9,4,1 is k; replace 10 by 1 → median r. Then (k − r) =</div><ul><li>−1</li><li class="correct">1</li><li>2</li><li>0</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q5.</span> ____ is used for data reduction in data mining.</div><ul><li>Feature scaling</li><li>Attribute modification</li><li class="correct">Attribute subset selection</li><li>Attribute identification</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q6.</span> Objects (13, 5) and (2, 0): Manhattan and Euclidean distances are</div><ul><li>5, 10</li><li>11, 11</li><li>15, 9</li><li class="correct">16, 12</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q7.</span> The degree to which numerical data spread about an average value is called</div><ul><li class="correct">Skewness</li><li>Variation</li><li>Flatness</li><li>Constant</li></ul><div class="why"><strong>Note:</strong> conventionally this is "dispersion/variance"; the graded quiz marks <em>Skewness</em>.</div></div>
+    <div class="mcq"><div class="q"><span class="qn">Q8.</span> Spearman's correlation for x(3,5,5,7), y(11,10,11,9) is</div><ul><li>−0.525</li><li class="correct">−0.833</li><li>0.833</li><li>−0.638</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q9.</span> Which is NOT a type of attribute?</div><ul><li>Nominal</li><li>Interval</li><li>Ordinal</li><li class="correct">Decimal</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q10.</span> Which is NOT a quantitative attribute?</div><ul><li>Discrete</li><li class="correct">Ordinal</li><li>Numeric</li><li>Continuous</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q11.</span> A key advantage of the median over the mean is</div><ul><li>It uses all data points</li><li>It is easier to compute</li><li class="correct">It is less affected by outliers</li><li>It is always more accurate</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q12.</span> Which is an example of continuous data?</div><ul><li>Number of cars in a parking lot</li><li>Number of animals in a zoo</li><li>Number of computers in a lab</li><li class="correct">Age of a person</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q13.</span> Which distance property says distance is always non-negative?</div><ul><li class="correct">Positivity</li><li>Similarity</li><li>Symmetry</li><li>Triangle inequality</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q14.</span> The mean of a data set is</div><ul><li>The range of values</li><li>The middle value</li><li class="correct">The average value</li><li>The most frequent value</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q15.</span> Cosine similarity measures</div><ul><li class="correct">The angle between two vectors</li><li>The sum of coordinate differences</li><li>The difference in magnitudes</li><li>The distance between two points</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q16.</span> Which is an example of a symmetric attribute?</div><ul><li class="correct">Gender</li><li>Temperature</li><li>Age</li><li>Education level</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q17.</span> Minkowski distance is a generalization of</div><ul><li>Cosine similarity</li><li>Jaccard coefficient</li><li>Simple matching coefficient</li><li class="correct">Euclidean and Manhattan distance</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q18.</span> The level of resolution in a data set affects</div><ul><li class="correct">The visibility of patterns</li><li>The number of objects</li><li>The number of attributes</li><li>The size of the data set</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q19.</span> A "feature vector" is</div><ul><li>A single attribute</li><li>A data point</li><li>A type of data set</li><li class="correct">A set of attributes defining an object</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q20.</span> Discrete data is characterized by</div><ul><li>Continuous range of values</li><li>Values that can be subdivided</li><li>Values measured in fractions</li><li class="correct">Distinct or separate values</li></ul></div>
+  </section>
+
+  <nav class="pager">
+    <a href="week2.html"><span class="dir">← Previous</span><div class="ttl">Week 2 · Preprocessing</div></a>
+    <a class="next" href="week4.html"><span class="dir">Next →</span><div class="ttl">Week 4 · PCA &amp; Regression</div></a>
+  </nav>
+
+  <footer class="site">Data Mining · OLMDS508 · Week 3</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>

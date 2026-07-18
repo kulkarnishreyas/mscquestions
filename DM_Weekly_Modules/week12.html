@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 12 · ARIMA Models — Data Mining</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Week 12 · ARIMA</div>
+    <h1>ARIMA Models &amp; Smoothing</h1>
+    <p>Stationarity and differencing, autoregressive (AR) and moving-average (MA) models, the non-seasonal ARIMA(p,d,q), order selection via ACF/PACF and AICc, plus exponential-smoothing methods.</p>
+  </header>
+
+  <nav class="toc">
+    <span class="box-title">On this page</span>
+    <ol>
+      <li><a href="#s1">Stationarity &amp; differencing</a></li>
+      <li><a href="#s2">AR &amp; MA models</a></li>
+      <li><a href="#s3">ARIMA(p,d,q)</a></li>
+      <li><a href="#s4">Order selection</a></li>
+      <li><a href="#s5">Smoothing methods</a></li>
+      <li><a href="#worked">Worked numericals</a></li>
+    </ol>
+  </nav>
+
+  <!-- S1 -->
+  <section class="section" id="s1">
+    <h2><span class="num">1</span>Stationarity &amp; differencing</h2>
+    <p class="lead">A <strong>stationary</strong> series has properties that don't depend on time (no trend, no seasonality). ARIMA needs a stationary series, achieved by <strong>differencing</strong>.</p>
+    <div class="box formula-box">
+      <span class="box-title">Differences</span>
+      <div class="disp">First: \(y'_t = y_t - y_{t-1}=(1-B)y_t\) &nbsp;·&nbsp; Second: \(y''_t=y_t-2y_{t-1}+y_{t-2}=(1-B)^2 y_t\)</div>
+      <div class="disp">Seasonal: \(y'_t=y_t-y_{t-m}\) &nbsp;·&nbsp; Random walk: \(y_t=y_{t-1}+\varepsilon_t\)</div>
+    </div>
+    <p>The <strong>backshift operator</strong> B shifts data one period: \(By_t=y_{t-1}\). A <strong>random walk</strong> is a differenced series equal to white noise; add a constant for a random walk <em>with drift</em>. Logs stabilise variance; differencing stabilises the mean.</p>
+  </section>
+
+  <!-- S2 -->
+  <section class="section" id="s2">
+    <h2><span class="num">2</span>AR &amp; MA models</h2>
+    <div class="box formula-box">
+      <span class="box-title">Autoregressive &amp; moving-average</span>
+      <div class="disp">AR(p): \(y_t=c+\phi_1 y_{t-1}+\dots+\phi_p y_{t-p}+\varepsilon_t\)</div>
+      <div class="disp">MA(q): \(y_t=c+\varepsilon_t+\theta_1\varepsilon_{t-1}+\dots+\theta_q\varepsilon_{t-q}\)</div>
+    </div>
+    <ul>
+      <li><strong>AR(p)</strong> regresses the variable on its own past values.</li>
+      <li><strong>MA(q)</strong> regresses on past forecast <em>errors</em> (not the same as moving-average smoothing).</li>
+      <li>Any stationary AR(p) = MA(∞); any invertible MA(q) = AR(∞). AR(1) is stationary when −1 &lt; φ₁ &lt; 1.</li>
+    </ul>
+  </section>
+
+  <!-- S3 -->
+  <section class="section" id="s3">
+    <h2><span class="num">3</span>Non-seasonal ARIMA(p, d, q)</h2>
+    <div class="box def">
+      <span class="box-title">What p, d, q mean</span>
+      <p><strong>p</strong> = AR order · <strong>d</strong> = degree of differencing · <strong>q</strong> = MA order. ARIMA = AutoRegressive Integrated Moving Average.</p>
+    </div>
+    <table>
+      <tr><th>Special case</th><th>ARIMA form</th></tr>
+      <tr><td>White noise</td><td>(0, 0, 0)</td></tr>
+      <tr><td>Random walk</td><td>(0, 1, 0), no constant</td></tr>
+      <tr><td>Random walk with drift</td><td>(0, 1, 0), with constant</td></tr>
+      <tr><td>Autoregression</td><td>(p, 0, 0)</td></tr>
+      <tr><td>Moving average</td><td>(0, 0, q)</td></tr>
+    </table>
+  </section>
+
+  <!-- S4 -->
+  <section class="section" id="s4">
+    <h2><span class="num">4</span>Order selection</h2>
+    <div class="box key">
+      <span class="box-title">ACF / PACF rules</span>
+      <p><strong>ARIMA(p,d,0)</strong> if the ACF decays exponentially/sinusoidally and the PACF has a sharp cutoff after lag p. <strong>ARIMA(0,d,q)</strong> if the PACF decays and the ACF cuts off after lag q.</p>
+    </div>
+    <p>R estimates parameters by <strong>MLE</strong> (≈ minimising Σεₜ²) and selects orders by minimising <strong>AICc</strong> (preferred over AIC/BIC — but not for choosing d). The <strong>Hyndman–Khandakar</strong> algorithm (used by <code>auto.arima()</code>) combines KPSS unit-root tests, AICc and MLE.</p>
+    <div class="box formula-box">
+      <span class="box-title">Information criteria</span>
+      <div class="disp">AIC \(=-2\log L + 2(p+q+k+1)\), &nbsp; AICc adds \(\dfrac{2(p+q+k+1)(p+q+k+2)}{T-p-q-k-2}\)</div>
+    </div>
+    <p>Long-term forecast behaviour depends on c and d: c=0,d=0 → 0; c=0,d=1 → constant; c≠0,d=0 → data mean; c≠0,d=1 → straight line; c≠0,d=2 → quadratic.</p>
+    <div class="box tip">
+      <span class="box-title">Beyond ARIMA</span>
+      <p><strong>VAR</strong> (multivariate AR, one equation per variable), <strong>NNAR</strong> (neural-network autoregression), and <strong>bagging/bootstrapping</strong> (bagged ETS) extend forecasting to complex, multi-seasonal series.</p>
+    </div>
+  </section>
+
+  <!-- S5 -->
+  <section class="section" id="s5">
+    <h2><span class="num">5</span>Smoothing methods</h2>
+    <div class="box formula-box">
+      <span class="box-title">Moving average &amp; exponential smoothing</span>
+      <div class="disp">Exponential: \(s_t=\alpha x_t+(1-\alpha)s_{t-1}=s_{t-1}+\alpha(x_t-s_{t-1})\)</div>
+    </div>
+    <ul>
+      <li><strong>Moving average</strong> — trailing (forward) or centred (two-sided).</li>
+      <li><strong>Exponential smoothing</strong> — recent data weighted more, decaying exponentially (α = smoothing constant).</li>
+      <li><strong>Double exponential (Holt)</strong> — handles a linear trend.</li>
+      <li><strong>Triple exponential (Holt–Winters)</strong> — handles trend <em>and</em> seasonality.</li>
+    </ul>
+    <p>Simple MA and single exponential smoothing should <strong>not</strong> be used when data is seasonal.</p>
+  </section>
+
+  <!-- WORKED -->
+  <section class="section" id="worked">
+    <h2><span class="num">✎</span>Worked numericals (from the notes)</h2>
+
+    <div class="example">
+      <span class="tag">Example 1 · Moving average</span>
+      <p class="qtext">Closing prices 150, 155, 142, 133, 162 (N = 5). Find the 5-day MA, and the forward MA for the 6th day if the 6th price is 159.</p>
+      <div class="solution">
+        <p class="step"><strong>5-day MA:</strong> (150+155+142+133+162)/5 = 148.40.</p>
+        <p class="step"><strong>Forward MA (drop Day 1, add Day 6):</strong> (155+142+133+162+159)/5 = 150.20.</p>
+        <p class="answer">MA = 148.40; forward MA = 150.20.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · Single exponential smoothing (α = 0.1)</span>
+      <p class="qtext">Sales 650, 700, 810, 800, 900, 700 over years 1–6. Smooth with α = 0.1 (s₁ = 650) and forecast year 7.</p>
+      <div class="solution">
+        <p class="step"><strong>sₜ = 0.1·xₜ + 0.9·sₜ₋₁:</strong> s₃ = 0.1(700)+0.9(650) = 655; s₄ = 0.1(810)+0.9(655) = 670.5.</p>
+        <p class="step"><strong>Continue:</strong> s₅ = 683.45; s₆ = 705.105.</p>
+        <p class="step"><strong>Year 7 forecast:</strong> 0.1(700)+0.9(705.105) = 704.59.</p>
+        <p class="answer">Forecast for year 7 ≈ 704.59.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 3 · ARIMA order from PACF</span>
+      <p class="qtext">A differenced series' PACF shows 3 significant spikes then cuts off; the ACF decays. Which ARIMA order?</p>
+      <div class="solution">
+        <p class="step"><strong>PACF cutoff after lag 3 + decaying ACF</strong> → the AR order is 3, with one difference taken.</p>
+        <p class="answer">ARIMA(3, 1, 0) is the natural candidate (compare AICc against ARIMA(3,1,1), (4,1,0), (2,1,0)).</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="week11.html"><span class="dir">← Previous</span><div class="ttl">Week 11 · Forecasting</div></a>
+    <a class="next" href="important-questions.html"><span class="dir">Finish →</span><div class="ttl">⭐ Important Questions</div></a>
+  </nav>
+
+  <footer class="site">Data Mining · OLMDS508 · Week 12</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>

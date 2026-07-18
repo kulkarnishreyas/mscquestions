@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 7 · Classifiers in Code &amp; Rule-Based Classification — Data Mining</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Week 7 · Applied Classification</div>
+    <h1>Classifiers in Code &amp; Rule-Based Classification</h1>
+    <p>Building and evaluating the Week 5–6 classifiers in scikit-learn, reading their accuracy/precision/recall, plus IF-THEN rule-based classification with coverage and accuracy.</p>
+  </header>
+
+  <nav class="toc">
+    <span class="box-title">On this page</span>
+    <ol>
+      <li><a href="#s1">The classification pipeline</a></li>
+      <li><a href="#s2">Six classifiers &amp; their results</a></li>
+      <li><a href="#s3">Rule-based classification</a></li>
+      <li><a href="#worked">Worked numericals</a></li>
+    </ol>
+  </nav>
+
+  <!-- S1 -->
+  <section class="section" id="s1">
+    <h2><span class="num">1</span>The classification pipeline</h2>
+    <p class="lead">Every classifier follows the same scikit-learn flow: load data → split train/test → fit → predict → evaluate with accuracy, precision and recall.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 760 90" role="img" aria-label="Classification pipeline">
+        <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#818cf8"/></marker></defs>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11.5" font-weight="700">
+          <rect x="4"   y="28" width="120" height="40" rx="9" fill="#312e81" stroke="#818cf8"/><text x="64"  y="52" fill="#e2e8f0">Load data</text>
+          <rect x="150" y="28" width="130" height="40" rx="9" fill="#312e81" stroke="#a855f7"/><text x="215" y="52" fill="#e2e8f0">Train/test split</text>
+          <rect x="306" y="28" width="100" height="40" rx="9" fill="#312e81" stroke="#c084fc"/><text x="356" y="52" fill="#e2e8f0">Fit</text>
+          <rect x="432" y="28" width="110" height="40" rx="9" fill="#312e81" stroke="#22d3ee"/><text x="487" y="52" fill="#e2e8f0">Predict</text>
+          <rect x="568" y="28" width="150" height="40" rx="9" fill="#064e3b" stroke="#34d399"/><text x="643" y="52" fill="#6ee7b7">Evaluate metrics</text>
+          <line x1="124" y1="48" x2="148" y2="48" stroke="#818cf8" stroke-width="2" marker-end="url(#a)"/>
+          <line x1="280" y1="48" x2="304" y2="48" stroke="#818cf8" stroke-width="2" marker-end="url(#a)"/>
+          <line x1="406" y1="48" x2="430" y2="48" stroke="#818cf8" stroke-width="2" marker-end="url(#a)"/>
+          <line x1="542" y1="48" x2="566" y2="48" stroke="#818cf8" stroke-width="2" marker-end="url(#a)"/>
+        </g>
+      </svg>
+      <figcaption>Decision-tree generation selects the best attribute (via an Attribute Selection Measure) and recurses on subsets.</figcaption>
+    </figure>
+    <p>A tree node is <strong>pure</strong> when all its records share one class (a leaf). scikit-learn supports only <strong>pre-pruning</strong> (e.g. <code>max_depth</code>) to keep trees explainable.</p>
+  </section>
+
+  <!-- S2 -->
+  <section class="section" id="s2">
+    <h2><span class="num">2</span>Six classifiers &amp; their measured results</h2>
+    <p>The notes benchmark each classifier on a real dataset. Learn the pattern: tuning hyperparameters generally lifts accuracy.</p>
+    <table>
+      <tr><th>Classifier</th><th>Dataset</th><th>Headline result</th></tr>
+      <tr><td>Decision Tree (default)</td><td>Pima diabetes</td><td>Accuracy 67.5%</td></tr>
+      <tr><td>Decision Tree (entropy, max_depth 3)</td><td>Pima diabetes</td><td>Accuracy 77.1%</td></tr>
+      <tr><td>Random Forest (tuned)</td><td>Bank marketing</td><td>Accuracy 88.8% (best: max_depth 5, n_estimators 260)</td></tr>
+      <tr><td>Naïve Bayes (GaussianNB)</td><td>Loan data</td><td>Accuracy 82.1%, F1 0.869</td></tr>
+      <tr><td>SVM (linear kernel)</td><td>Breast cancer</td><td>Accuracy 96.5%, precision 0.98, recall 0.96</td></tr>
+      <tr><td>Logistic Regression</td><td>Pima diabetes</td><td>Accuracy 80%, AUC 0.88</td></tr>
+    </table>
+    <div class="box tip">
+      <span class="box-title">Reading a classification report</span>
+      <p>For logistic regression on Pima: confusion matrix [[115, 8],[30, 39]] → the "with diabetes" class has precision 0.83 but recall only 0.57 (it misses many positives). Accuracy 0.80. <strong>AUC of 0.88</strong> means a good classifier (1.0 = perfect, 0.5 = random).</p>
+    </div>
+  </section>
+
+  <!-- S3 -->
+  <section class="section" id="s3">
+    <h2><span class="num">3</span>Rule-based classification</h2>
+    <p>A rule-based classifier uses <strong>IF-THEN rules</strong>: <em>IF (antecedent) THEN (consequent)</em>, where the antecedent is a conjunction of attribute tests and the consequent is the predicted class.</p>
+    <div class="box formula-box">
+      <span class="box-title">Coverage &amp; accuracy of a rule R</span>
+      <div class="disp">Coverage(R) \(=\dfrac{n_1}{n}\) &nbsp;·&nbsp; Accuracy(R) \(=\dfrac{n_2}{n_1}\)</div>
+      <p style="margin-top:6px">\(n_1\) = records satisfying the antecedent; \(n_2\) = records satisfying antecedent <em>and</em> consequent; \(n\) = total records.</p>
+    </div>
+    <div class="box def">
+      <span class="box-title">Two properties &amp; their fixes</span>
+      <p>Rules may not be <strong>mutually exclusive</strong> (fix: an ordered decision list, or weighted voting) and may not be <strong>exhaustive</strong> (fix: a default class). Rules can be found <strong>directly</strong> (1R, Sequential Covering / Learn-One-Rule) or <strong>indirectly</strong> (extracted from a decision tree or neural network).</p>
+    </div>
+    <div class="example">
+      <span class="tag">Rule example</span>
+      <p class="qtext">R1: IF tutor = codingNinja AND student = yes THEN happyLearning = true.</p>
+    </div>
+  </section>
+
+  <!-- WORKED -->
+  <section class="section" id="worked">
+    <h2><span class="num">✎</span>Worked numericals (from the notes)</h2>
+    <div class="example">
+      <span class="tag">Example 1 · Decision-tree tuning</span>
+      <p class="qtext">On Pima diabetes (70/30 split), what accuracy does a default tree give versus one with criterion="entropy", max_depth=3?</p>
+      <div class="solution">
+        <p class="step"><strong>Default DecisionTreeClassifier():</strong> accuracy 0.6753 (67.53%).</p>
+        <p class="step"><strong>Entropy, depth 3:</strong> accuracy 0.7706 (77.05%) — the pruned tree's root is glucose ≤ 127.5.</p>
+        <p class="answer">Pre-pruning to depth 3 raised accuracy ~10 points and made the tree readable.</p>
+      </div>
+    </div>
+    <div class="example">
+      <span class="tag">Example 2 · Rule coverage &amp; accuracy</span>
+      <p class="qtext">A rule's antecedent is satisfied by 30 of 100 records; 24 of those also match the consequent. Find coverage and accuracy.</p>
+      <div class="solution">
+        <p class="step"><strong>Coverage:</strong> n₁/n = 30/100 = 30%.</p>
+        <p class="step"><strong>Accuracy:</strong> n₂/n₁ = 24/30 = 80%.</p>
+        <p class="answer">Coverage 30%, accuracy 80%.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="week6.html"><span class="dir">← Previous</span><div class="ttl">Week 6 · KNN, Bayes &amp; SVM</div></a>
+    <a class="next" href="week8.html"><span class="dir">Next →</span><div class="ttl">Week 8 · LDA &amp; Apriori</div></a>
+  </nav>
+
+  <footer class="site">Data Mining · OLMDS508 · Week 7</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>

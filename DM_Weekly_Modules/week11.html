@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 11 · Forecasting Time Series — Data Mining</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Week 11 · Time Series</div>
+    <h1>Forecasting Time Series</h1>
+    <p>Time-series components, qualitative vs quantitative forecasting, regression-based forecasting with trend and seasonality, autocorrelation, PACF and stationarity.</p>
+  </header>
+
+  <nav class="toc">
+    <span class="box-title">On this page</span>
+    <ol>
+      <li><a href="#s1">Time series &amp; its components</a></li>
+      <li><a href="#s2">Decomposition</a></li>
+      <li><a href="#s3">Forecasting methods</a></li>
+      <li><a href="#s4">Regression-based forecasting ⭐</a></li>
+      <li><a href="#s5">Autocorrelation &amp; stationarity</a></li>
+      <li><a href="#worked">Worked numericals</a></li>
+      <li><a href="#quiz">Quiz 11 (MCQs)</a></li>
+    </ol>
+  </nav>
+
+  <!-- S1 -->
+  <section class="section" id="s1">
+    <h2><span class="num">1</span>Time series &amp; its components</h2>
+    <p class="lead">A <strong>time series</strong> is a sequence of observations ordered in time — the order carries a dependence between observations. It has <strong>four components</strong>.</p>
+    <table>
+      <tr><th>Component</th><th>Meaning</th></tr>
+      <tr><td><strong>Trend</strong></td><td>Long-term increase/decrease (upward, downward, horizontal, damped)</td></tr>
+      <tr><td><strong>Seasonality</strong></td><td>Regular fluctuations of fixed period (daily, weekly, annual)</td></tr>
+      <tr><td><strong>Cyclicity</strong></td><td>Up-and-down movements at <em>irregular</em> intervals (period ≥ a year)</td></tr>
+      <tr><td><strong>Irregular / noise</strong></td><td>Random, unpredictable short-term fluctuation</td></tr>
+    </table>
+    <p>Regular vs irregular; deterministic (analytic, no randomness) vs non-deterministic (has a random aspect). A one-off event like a factory fire delaying production is an <strong>irregular</strong> variation.</p>
+  </section>
+
+  <!-- S2 -->
+  <section class="section" id="s2">
+    <h2><span class="num">2</span>Decomposition</h2>
+    <div class="box formula-box">
+      <span class="box-title">Additive vs multiplicative</span>
+      <div class="disp">Additive: \(y_t = T_t + C_t + S_t + I_t\) &nbsp;·&nbsp; Multiplicative: \(y_t = T_t \times C_t \times S_t \times I_t\)</div>
+      <div class="disp">Wold: \(Y_t = \sum_{j=0}^{\infty} b_j\,\varepsilon_{t-j} + \eta_t\)</div>
+    </div>
+    <p>Use <strong>additive</strong> when the fluctuation size is independent of the level; <strong>multiplicative</strong> when it grows with the level. <strong>Wold's theorem</strong>: every covariance-stationary series = a deterministic part + a stochastic part.</p>
+  </section>
+
+  <!-- S3 -->
+  <section class="section" id="s3">
+    <h2><span class="num">3</span>Forecasting methods</h2>
+    <div class="box def">
+      <span class="box-title">Qualitative vs quantitative</span>
+      <p><strong>Qualitative</strong> — expert judgement/opinion (market research, the <strong>Delphi method</strong>); short-term. <strong>Quantitative</strong> — data-driven (indicator, econometric, and time-series methods, e.g. AR, MA, ARIMA, SES). Time-series analysis is a <em>quantitative</em> method.</p>
+    </div>
+    <p>The <strong>first step</strong> of any time-series analysis is to <strong>plot the data on a graph</strong>. The <strong>Delphi method</strong> gathers expert opinions through iterative questionnaires to reach a consensus forecast.</p>
+  </section>
+
+  <!-- S4 -->
+  <section class="section" id="s4">
+    <h2><span class="num">4</span>Regression-based forecasting<span class="week-badge">Exam ⭐</span></h2>
+    <p>Fit the deterministic components with regression, then forecast forward.</p>
+    <div class="box formula-box">
+      <span class="box-title">Trend &amp; seasonal models</span>
+      <div class="disp">Linear trend: \(T_t = \beta_0 + \beta_1\,\text{TIME}_t\) &nbsp;·&nbsp; Quadratic: \(T_t=\beta_0+\beta_1\text{TIME}_t+\beta_2\text{TIME}_t^2\)</div>
+      <div class="disp">Seasonal dummies: \(y_t=\beta_1\text{TIME}_t+\sum_{i=1}^{s}\gamma_i D_{it}+\varepsilon_t\)</div>
+      <div class="disp">Forecast: \(\hat y_{T+h}=\hat\beta_0+\hat\beta_1\text{TIME}_{T+h}\), 95% interval \(\pm 1.96\hat\sigma\)</div>
+    </div>
+    <div class="box key">
+      <span class="box-title">Fit quality</span>
+      <p>The best trend line minimises the sum of squared residuals (least squares). \(\text{MSE}=\text{SSR}/T\); the <strong>corrected MSE</strong> = SSR/(T − k); SER = √(SSR/(T−k)). Least squares fits a trend that is linear <em>or</em> parabolic.</p>
+    </div>
+  </section>
+
+  <!-- S5 -->
+  <section class="section" id="s5">
+    <h2><span class="num">5</span>Autocorrelation &amp; stationarity</h2>
+    <ul>
+      <li><strong>Autocorrelation (ACF)</strong> — correlation between a series and a <em>lagged</em> version of itself; a <strong>lag</strong> is the gap between an observation and a previous one.</li>
+      <li><strong>PACF</strong> — the correlation at a lag after removing the effect of all shorter lags; best for identifying AR order.</li>
+      <li><strong>Stationarity</strong> — no trend, constant variance, constant autocorrelation, no seasonality. Non-stationary ACF decays slowly; stationary ACF drops quickly.</li>
+      <li><strong>White noise</strong> — a series with no autocorrelation (bounds ±2/√T).</li>
+    </ul>
+    <div class="box def">
+      <span class="box-title">Durbin–Watson statistic</span>
+      <p>Ranges 0–4. ≈2 → no autocorrelation; near 0 → positive autocorrelation; near 4 → negative autocorrelation. A value of <strong>3 indicates negative correlation</strong>.</p>
+    </div>
+  </section>
+
+  <!-- WORKED -->
+  <section class="section" id="worked">
+    <h2><span class="num">✎</span>Worked numericals (from the notes)</h2>
+
+    <div class="example">
+      <span class="tag">Example 1 · Trend model error metrics</span>
+      <p class="qtext">A trend model has T = 60 observations, k = 6 parameters, and SSR = 785. Find MSE, corrected MSE and SER.</p>
+      <div class="solution">
+        <p class="step"><strong>MSE</strong> = SSR/T = 785/60 = 13.08.</p>
+        <p class="step"><strong>Corrected MSE</strong> = SSR/(T−k) = 785/54 = 14.54.</p>
+        <p class="step"><strong>SER</strong> = √14.54 = 3.81.</p>
+        <p class="answer">MSE 13.08, corrected MSE 14.54, SER 3.81. (For 80 obs, 10 params, SSR 650: corrected MSE = 650/70 = 9.28.)</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · Seasonal + trend forecast (housing starts)</span>
+      <p class="qtext">Model yₜ = 0.2·TIMEₜ + 15.5 + 4.0·D2ₜ + 6.4·D3ₜ + 0.5·D4ₜ (thousands of starts), beginning April 2019. Predict March 2020.</p>
+      <div class="solution">
+        <p class="step"><strong>Index:</strong> March 2020 is period T+11; March is in Spring → D2 = 1, D3 = D4 = 0.</p>
+        <p class="step"><strong>Compute:</strong> y = 0.20(11) + 15.5 + 4.0(1) = 2.2 + 15.5 + 4.0 = 21.7.</p>
+        <p class="answer">≈ 21,700 housing starts in March 2020.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="section" id="quiz">
+    <h2><span class="num">?</span>Week 11 Quiz — MCQs</h2>
+    <p class="lead">Correct answers highlighted (from the graded quiz).</p>
+
+    <div class="mcq"><div class="q"><span class="qn">Q1.</span> A sequence of observations over a period is a ____.</div><ul><li>Scikit</li><li>Tensor</li><li>Theano</li><li class="correct">Time series</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q2.</span> Which represents the cyclic behaviour of a time series?</div><ul><li>Level</li><li>Trend</li><li>Noise</li><li class="correct">Seasonality</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q3.</span> Time-series data have how many components?</div><ul><li>5</li><li class="correct">4</li><li>6</li><li>3</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q4.</span> The best-fitted trend line has a sum of squared residuals that is</div><ul><li>Maximum</li><li>Positive</li><li class="correct">Minimum</li><li>Negative</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q5.</span> A delay in production for weeks due to a fire is a</div><ul><li class="correct">Irregular trend</li><li>Secular trend</li><li>Cyclical trend</li><li>Seasonal trend</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q6.</span> Time-series analysis helps ____.</div><ul><li>Know the behaviour of business</li><li>Make predictions</li><li class="correct">All of these</li><li>Compare two or more series</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q7.</span> The method of least squares fits a trend only if the trend is ____.</div><ul><li>Both linear and parabolic</li><li>Neither linear nor parabolic</li><li>Linear</li><li class="correct">Parabolic</li></ul><div class="why"><strong>Note:</strong> the graded quiz marks "Parabolic" (least squares in fact fits linear <em>and</em> parabolic trends).</div></div>
+    <div class="mcq"><div class="q"><span class="qn">Q8.</span> A sequence following an irregular/random pattern is called</div><ul><li>Trend</li><li>Signals</li><li>Model</li><li class="correct">Noise</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q9.</span> Which is NOT a qualitative forecasting technique?</div><ul><li>Surveys of consumer expenditure plans</li><li>Consumer-intention polling</li><li class="correct">Perspectives of foreign advisory councils</li><li>Time-series analysis</li></ul><div class="why"><strong>Note:</strong> time-series analysis is quantitative; the graded quiz marks the "advisory councils" option.</div></div>
+    <div class="mcq"><div class="q"><span class="qn">Q10.</span> The first step in time-series analysis is to</div><ul><li>Perform preliminary regression</li><li class="correct">Plot the data on a graph</li><li>Calculate a moving average</li><li>Identify correlated variables</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q11.</span> An up-and-down repetitive movement within a trend, occurring periodically, is</div><ul><li>Noisy pattern</li><li>Trend</li><li>Cyclic</li><li class="correct">Seasonal pattern</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q12.</span> ____ use management judgment, expertise and opinion to make forecasts.</div><ul><li>Regression</li><li>Quantitative methods</li><li>Time series</li><li class="correct">Qualitative methods</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q13.</span> ____ acquires informed judgments via iterative questionnaires for a consensus forecast.</div><ul><li>Regression</li><li>Quantitative method</li><li class="correct">Delphi method</li><li>Time series</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q14.</span> Econometric models are most often used in ____ to evaluate economic policies.</div><ul><li>IT field</li><li>Manufacturing</li><li>Healthcare field</li><li class="correct">Academic fields</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q15.</span> Autocorrelation is</div><ul><li>Correlation between a series and its trend component</li><li>Correlation between a series and a shifted version of itself</li><li>Correlation between a series and its seasonality</li><li class="correct">Correlation between a series and a lagged version of itself</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q16.</span> A "lag" is</div><ul><li>The difference between consecutive observations</li><li>The difference between predicted and actual values</li><li class="correct">The period between an observation and a previous observation</li><li>The difference between max and min values</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q17.</span> The purpose of the PACF is to</div><ul><li class="correct">Measure autocorrelation with lagged values after removing shorter-lag effects</li><li>Measure trend strength</li><li>Measure seasonal strength</li><li>Measure autocorrelation with lagged values</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q18.</span> ____ means no trend, constant variance, constant autocorrelation and no seasonality.</div><ul><li>Partial correlation</li><li>Non stationarity</li><li>Correlation</li><li class="correct">Stationarity</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q19.</span> A Durbin–Watson statistic of 3 represents</div><ul><li class="correct">Negative correlation</li><li>Positive correlation</li><li>No correlation</li><li>Error</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q20.</span> A trend model with 80 observations, 10 parameters and SSR 650 has corrected MSE</div><ul><li class="correct">9.28</li><li>8.85</li><li>6.54</li><li>9.50</li></ul><div class="why"><strong>Why:</strong> SSR/(T−k) = 650/(80−10) = 650/70 = 9.28.</div></div>
+  </section>
+
+  <nav class="pager">
+    <a href="week10.html"><span class="dir">← Previous</span><div class="ttl">Week 10 · Hierarchical Clustering</div></a>
+    <a class="next" href="week12.html"><span class="dir">Next →</span><div class="ttl">Week 12 · ARIMA</div></a>
+  </nav>
+
+  <footer class="site">Data Mining · OLMDS508 · Week 11</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>

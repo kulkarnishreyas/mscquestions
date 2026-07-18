@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DM Important Questions — Exam Focus · Data Mining</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Exam Focus · OLMDS508</div>
+    <h1>DM Important Questions</h1>
+    <p>A single revision sheet gathering the nine topics the professor flagged as most exam-relevant — <strong>Apriori, FP-Growth, K-Means, distance metrics, hierarchical clustering, linear regression, PCA, SVM and regression forecasting</strong> — each explained from first principles with fully worked numericals where <em>no step is skipped</em>. Questions tagged <strong style="color:var(--amber)">★ Model Paper / Practice Q</strong> are lifted straight from the model question papers and practice sets — solve these to gauge the depth expected in the exam.</p>
+  </header>
+
+  <nav class="toc">
+    <span class="box-title">On this page</span>
+    <ol>
+      <li><a href="#s1">Apriori Algorithm <span class="toc-week">· Week 8</span></a></li>
+      <li><a href="#s2">FP-Growth Algorithm <span class="toc-week">· Week 9</span></a></li>
+      <li><a href="#s3">K-Means Clustering <span class="toc-week">· Week 9</span></a></li>
+      <li><a href="#s4">Distance Metrics <span class="toc-week">· Week 3</span></a></li>
+      <li><a href="#s5">Hierarchical Clustering <span class="toc-week">· Week 10</span></a></li>
+      <li><a href="#s6">Linear Regression <span class="toc-week">· Week 4</span></a></li>
+      <li><a href="#s7">Principal Component Analysis <span class="toc-week">· Week 4</span></a></li>
+      <li><a href="#s8">Support Vector Machine <span class="toc-week">· Week 6</span></a></li>
+      <li><a href="#s9">Regression Forecasting <span class="toc-week">· Week 11</span></a></li>
+      <li><a href="#s10">Binning &amp; Data Smoothing <span class="toc-week">· Week 2</span></a></li>
+      <li><a href="#s11">Chi-Square Test <span class="toc-week">· Week 2</span></a></li>
+    </ol>
+  </nav>
+
+  <div class="box warn" style="margin-bottom:26px">
+    <span class="box-title">Exam format — straight from the professor</span>
+    <ul style="margin-top:6px">
+      <li><strong>It's a computer-based test — you type the answer, nothing is drawn.</strong> So <em>diagram / schema-design</em> questions (e.g. star / snowflake schema, drawing a data-warehouse) are <strong>not</strong> asked.</li>
+      <li><strong>Numericals you can expect</strong> (solvable and typeable): binning, chi-square, similarity / distance measures, dimensionality reduction, Apriori &amp; FP-Growth (generate the frequent itemsets <em>and</em> the rules), and clustering iterations.</li>
+      <li><strong>Lengthy problems come as theory.</strong> PCA is long, so expect only a <em>portion</em> of it — or PCA / SVM / decision trees asked as 5-mark <strong>theory</strong> where you type the steps of how to execute/implement them.</li>
+      <li><strong>Clustering:</strong> if the distance matrix is given, show only the iterations; if not, first show how the <strong>proximity matrix is calculated</strong>, then the iterations.</li>
+      <li><strong>No programming questions at all</strong> — Week 7 (classification in scikit-learn) can be ignored. A pure "execute the algorithm" numerical only turns up as a 2-mark quiz item.</li>
+    </ul>
+  </div>
+
+  <!-- ===== SECTION 1 · APRIORI ===== -->
+  <section class="section" id="s1">
+    <h2><span class="num">1</span>Apriori Algorithm<span class="week-badge">Week 8</span></h2>
+    <p class="lead">Apriori mines <strong>frequent itemsets</strong> and then <strong>association rules</strong> from transaction data. Its principle: if an itemset is frequent, all its subsets are frequent — so any itemset with an infrequent subset can be pruned.</p>
+
+    <div class="box formula-box">
+      <span class="box-title">The three measures</span>
+      <div class="disp">Support(X) = \(\dfrac{\text{transactions containing }X}{\text{total transactions}}\) &nbsp;·&nbsp; Confidence(X⇒Y) = \(\dfrac{\text{support}(X\cup Y)}{\text{support}(X)}\)</div>
+      <div class="disp">Lift(X⇒Y) = \(\dfrac{\text{Confidence}(X\Rightarrow Y)}{\text{Support}(Y)}\)</div>
+    </div>
+
+    <div class="box key">
+      <span class="box-title">The algorithm</span>
+      <p>1. Set a min-support count. 2. Count 1-itemsets (C₁) → keep frequent ones (L₁). 3. <strong>Join</strong> Lₖ with itself to form (k+1)-candidates. 4. <strong>Prune</strong> candidates with any infrequent subset, then count support and drop those below min-support. 5. Repeat until no more frequent itemsets. 6. Generate rules from the frequent itemsets and keep those above min-confidence.</p>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 1 · Full Apriori run (min support 50% → count ≥ 3)</span>
+      <p class="qtext">6 transactions: T1{I1,I2,I3}, T2{I2,I3,I4}, T3{I4,I5}, T4{I1,I2,I4}, T5{I1,I2,I3,I5}, T6{I1,I2,I3,I4}. Find all frequent itemsets.</p>
+      <div class="solution">
+        <p class="step"><strong>Min support:</strong> 50% of 6 = 3.</p>
+        <p class="step"><strong>1-itemsets (counts):</strong> I1 = 4, I2 = 5, I3 = 4, I4 = 4, I5 = 2 → prune I5 (2 &lt; 3).</p>
+        <p class="step"><strong>2-itemsets:</strong> {I1,I2} = 4, {I1,I3} = 3, {I1,I4} = 2, {I2,I3} = 4, {I2,I4} = 3, {I3,I4} = 2. Keep those ≥ 3 → {I1,I2}, {I1,I3}, {I2,I3}, {I2,I4}.</p>
+        <p class="step"><strong>3-itemsets:</strong> candidate {I1,I2,I3} — subsets {I1,I2},{I1,I3},{I2,I3} all frequent → count = 3 ✓. {I1,I2,I4} fails since {I1,I4} is not frequent.</p>
+        <p class="answer">Frequent itemsets: {I1},{I2},{I3},{I4}; {I1,I2},{I1,I3},{I2,I3},{I2,I4}; {I1,I2,I3}.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · Support, confidence &amp; lift</span>
+      <p class="qtext">In 5 transactions {Bread,Milk} appears 3 times, Bread 4 times, Milk 4 times. Evaluate the rule Bread ⇒ Milk.</p>
+      <div class="solution">
+        <p class="step"><strong>Support{Bread,Milk}</strong> = 3/5 = 60%.</p>
+        <p class="step"><strong>Confidence(Bread⇒Milk)</strong> = support{Bread,Milk}/support{Bread} = 3/4 = 75%.</p>
+        <p class="step"><strong>Lift</strong> = 75% / (support Milk = 4/5 = 80%) = 0.9375.</p>
+        <p class="answer">Support 60%, confidence 75%, lift 0.9375 — lift &lt; 1, so slightly negatively associated.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag model">Model Paper · Apriori (min sup 50%, min conf 70%)</span>
+      <p class="qtext">Transactions — T1{A,B,C}, T2{A,C}, T3{B,C,D}, T4{A,B,D}, T5{B,C}. Generate the frequent itemsets and all strong association rules.</p>
+      <div class="solution">
+        <p class="step"><strong>Min support count:</strong> 50% of 5 = 2.5 → need count ≥ 3.</p>
+        <p class="step"><strong>1-itemsets:</strong> A = 3, B = 4, C = 4, D = 2 → prune D.</p>
+        <p class="step"><strong>2-itemsets:</strong> AB = 2, AC = 2, BC = 3 → only {B,C} survives.</p>
+        <p class="step"><strong>3-itemsets:</strong> ABC = 1 → none. Frequent: {A},{B},{C},{B,C}.</p>
+        <p class="step"><strong>Strong rules from {B,C}</strong> (conf ≥ 70%): B⇒C = 3/4 = 75% ✓; C⇒B = 3/4 = 75% ✓.</p>
+        <p class="answer">Frequent itemsets {A},{B},{C},{B,C}; strong rules B⇒C and C⇒B, both at 75% confidence.</p>
+      </div>
+    </div>
+
+    <details class="practice">
+      <summary><span class="pill">P1</span> 500,000 transactions: 20,000 have bread, 30,000 have jam, 10,000 have both. Support of {bread, jam}?</summary>
+      <div class="sol-body">Support = 10,000 / 500,000 = 0.02 = <strong>2%</strong>.</div>
+    </details>
+    <details class="practice">
+      <summary><span class="pill">P2</span> Why can a rule with 66% confidence still be a bad rule?</summary>
+      <div class="sol-body">If the consequent's own support (e.g. 75%) exceeds the confidence (66%), the antecedent actually <strong>lowers</strong> the chance of the consequent → lift &lt; 1, a misleading rule.</div>
+    </details>
+  </section>
+
+  <!-- ===== SECTION 2 · FP-GROWTH ===== -->
+  <section class="section" id="s2">
+    <h2><span class="num">2</span>FP-Growth Algorithm<span class="week-badge">Week 9</span></h2>
+    <p class="lead">FP-Growth finds frequent patterns <strong>without candidate generation</strong>. It compresses the database into a <strong>frequent-pattern tree (FP-tree)</strong> and scans the data only <strong>twice</strong> — solving Apriori's two weaknesses (candidate blow-up and repeated scans).</p>
+
+    <div class="box key">
+      <span class="box-title">The algorithm</span>
+      <p>1. Scan DB → count each item. 2. Drop items below min-support; sort the rest <strong>descending</strong> by count. 3. Build the FP-tree: root = null; insert each transaction's items in that sorted order, sharing common prefixes and incrementing node counts. 4. Mine bottom-up — for each item form its <strong>conditional pattern base</strong> (its prefix paths), build a <strong>conditional FP-tree</strong>, and emit the frequent patterns.</p>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 1 · FP-Growth (min support 3)</span>
+      <p class="qtext">Same 6 transactions as Apriori: T1{I1,I2,I3}, T2{I2,I3,I4}, T3{I4,I5}, T4{I1,I2,I4}, T5{I1,I2,I3,I5}, T6{I1,I2,I3,I4}.</p>
+      <div class="solution">
+        <p class="step"><strong>Step 1 — item counts:</strong> I2 = 5, I1 = 4, I3 = 4, I4 = 4, I5 = 2.</p>
+        <p class="step"><strong>Step 2 — drop I5, order descending:</strong> I2 &gt; I1 &gt; I3 &gt; I4.</p>
+        <p class="step"><strong>Step 3 — build FP-tree:</strong> insert each transaction in that order off the null root, sharing the I2→I1→I3 prefix (I2 ends at count 5, I1 at 4, I3 at 3).</p>
+        <p class="step"><strong>Step 4 — mine:</strong></p>
+        <table>
+          <tr><th>Item</th><th>Conditional pattern base</th><th>Conditional FP-tree</th><th>Frequent patterns</th></tr>
+          <tr><td>I4</td><td>{I2,I1,I3:1}, {I2,I3:1}</td><td>{I2:2, I3:2}</td><td>{I2,I4:2}, {I3,I4:2}, {I2,I3,I4:2}</td></tr>
+          <tr><td>I3</td><td>{I2,I1:3}, {I2:1}</td><td>{I2:4, I1:3}</td><td>{I2,I3:4}, {I1,I3:3}, {I2,I1,I3:3}</td></tr>
+          <tr><td>I1</td><td>{I2:4}</td><td>{I2:4}</td><td>{I2,I1:4}</td></tr>
+        </table>
+        <p class="answer">All frequent patterns are found through conditional pattern bases — no candidate generation, just two DB scans.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag model">Model Paper · Build FP-tree &amp; conditional pattern base</span>
+      <p class="qtext">Transactions T1{A,B,C}, T2{A,C}, T3{B,C,D}, T4{A,B}, T5{A,B,C}, min support count = 2. Count frequencies, order items, build the FP-tree, and give the conditional pattern base for C.</p>
+      <div class="solution">
+        <p class="step"><strong>Frequencies:</strong> A = 4, B = 4, C = 4, D = 1 → drop D. Order (ties alphabetical): A, B, C.</p>
+        <p class="step"><strong>Ordered transactions:</strong> A,B,C · A,C · B,C · A,B · A,B,C.</p>
+        <p class="step"><strong>FP-tree:</strong> Root→A(4); A→B(3)→C(2); A→C(1); Root→B(1)→C(1). (Total C = 2+1+1 = 4 ✓.)</p>
+        <p class="step"><strong>Conditional pattern base for C:</strong> {A,B}:2, {A}:1, {B}:1.</p>
+        <p class="answer">C's conditional pattern base = {{A,B}:2, {A}:1, {B}:1} → conditional patterns {A,C}:3, {B,C}:3, {A,B,C}:2.</p>
+      </div>
+    </div>
+
+    <details class="practice">
+      <summary><span class="pill">P1</span> I5 has support 2; conditional pattern base {I2,I1:1}, {I2,I1,I3:1}, min support 2. Conditional FP-tree for I5?</summary>
+      <div class="sol-body">Keep only items meeting min support along the paths: I2 appears twice, I1 appears twice, I3 only once (dropped). Conditional FP-tree = <strong>{I2:2, I1:2}</strong>.</div>
+    </details>
+    <details class="practice">
+      <summary><span class="pill">P2</span> State two advantages of FP-Growth over Apriori.</summary>
+      <div class="sol-body">(1) No candidate generation. (2) Only two database scans (vs many for Apriori). Also a compact in-memory representation.</div>
+    </details>
+  </section>
+
+  <!-- ===== SECTION 3 · K-MEANS ===== -->
+  <section class="section" id="s3">
+    <h2><span class="num">3</span>K-Means Clustering<span class="week-badge">Week 9</span></h2>
+    <p class="lead">K-Means partitions data into <strong>K clusters</strong> (K fixed in advance) by repeatedly assigning each point to its nearest centroid and recomputing centroids as cluster means, until nothing changes.</p>
+
+    <div class="box key">
+      <span class="box-title">The algorithm</span>
+      <p>1. Choose K and K initial centroids. 2. Assign each point to the nearest centroid (using a distance metric). 3. Recompute each centroid = mean of its points. 4. Repeat 2–3 until assignments/centroids stop changing. Choose K with the <strong>elbow method</strong>; all attributes must be numeric.</p>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 1 · K-Means, K = 3, Manhattan distance</span>
+      <p class="qtext">Points A1(2,10), A2(2,5), A3(8,4), A4(5,8), A5(7,5), A6(6,4), A7(1,2), A8(4,9). Initial centres C1=A1(2,10), C2=A4(5,8), C3=A7(1,2). Run two iterations.</p>
+      <div class="solution">
+        <p class="step"><strong>Distance</strong> P(a,b) = |x₂−x₁| + |y₂−y₁|. e.g. A2→C1 = |2−2|+|5−10| = 5; A2→C3 = |2−1|+|5−2| = 4 → A2 joins C3.</p>
+        <p class="step"><strong>Iteration 1 clusters:</strong> C1 = {A1}; C2 = {A3, A4, A5, A6, A8}; C3 = {A2, A7}.</p>
+        <p class="step"><strong>New centres:</strong> C1 = (2,10); C2 = ((8+5+7+6+4)/5, (4+8+5+4+9)/5) = (6, 6); C3 = ((2+1)/2, (5+2)/2) = (1.5, 3.5).</p>
+        <p class="step"><strong>Iteration 2 clusters</strong> (reassign to new centres): C1 = {A1, A8}; C2 = {A3, A4, A5, A6}; C3 = {A2, A7}.</p>
+        <p class="step"><strong>New centres:</strong> C1 = (3, 9.5); C2 = ((8+5+7+6)/4, (4+8+5+4)/4) = (6.5, 5.25); C3 = (1.5, 3.5).</p>
+        <p class="answer">After 2 iterations: C1(3, 9.5), C2(6.5, 5.25), C3(1.5, 3.5). Iterate until the centres stop moving.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag model">Model Paper · K-Means customer segmentation (k = 2)</span>
+      <p class="qtext">Customers (Annual spend, Visits): A(50,10), B(60,12), C(15,3), D(20,4), E(55,11). Segment into high- and low-value clusters with k = 2, and suggest a marketing use.</p>
+      <div class="solution">
+        <p class="step"><strong>Initial centres:</strong> C1 = A(50,10), C2 = C(15,3).</p>
+        <p class="step"><strong>Assign (Euclidean):</strong> B→C1 (10.2 vs 45.9), D→C2 (30.6 vs 5.1), E→C1 (5.1 vs 40.8) → C1 = {A,B,E}, C2 = {C,D}.</p>
+        <p class="step"><strong>New centres:</strong> C1 = (55, 11), C2 = (17.5, 3.5). Reassigning gives the same clusters → converged.</p>
+        <p class="answer">High-value = {A, B, E}; low-value = {C, D}. Target high-value with loyalty/VIP offers, low-value with discounts and re-engagement campaigns.</p>
+      </div>
+    </div>
+
+    <details class="practice">
+      <summary><span class="pill">P1</span> What termination conditions can K-Means use?</summary>
+      <div class="sol-body">Any of: (1) a fixed number of iterations, (2) cluster assignments stop changing, (3) centroids stop changing between iterations.</div>
+    </details>
+    <details class="practice">
+      <summary><span class="pill">P2</span> How does K-Medoids differ from K-Means?</summary>
+      <div class="sol-body">K-Medoids uses an actual data point (the <strong>medoid</strong>, minimum total distance to others) as the reference, making it more robust to outliers; K-Means uses the mean (centroid).</div>
+    </details>
+  </section>
+
+  <!-- ===== SECTION 4 · DISTANCE METRICS ===== -->
+  <section class="section" id="s4">
+    <h2><span class="num">4</span>Distance Metrics<span class="week-badge">Week 3</span></h2>
+    <p class="lead">Distance (dissimilarity) is small when objects are alike. These metrics power KNN, K-Means and hierarchical clustering.</p>
+
+    <div class="box formula-box">
+      <span class="box-title">The six measures</span>
+      <div class="disp">Euclidean \(\sqrt{\sum(x_i-y_i)^2}\) · Manhattan \(\sum|x_i-y_i|\) · Minkowski \((\sum|x_i-y_i|^p)^{1/p}\)</div>
+      <div class="disp">Cosine \(\dfrac{\langle a,b\rangle}{\lVert a\rVert\lVert b\rVert}\) · Jaccard \(\dfrac{|A\cap B|}{|A\cup B|}\) · Hamming = # differing positions</div>
+    </div>
+    <div class="box def"><span class="box-title">Key facts</span><p>Minkowski generalises the others: <strong>p = 1 → Manhattan, p = 2 → Euclidean</strong>. Euclidean is used in K-Means; cosine ranks documents; Hamming compares binary vectors. Distance properties: positivity, symmetry, triangle inequality.</p></div>
+
+    <div class="example">
+      <span class="tag">Example 1 · Manhattan &amp; Euclidean</span>
+      <p class="qtext">Objects (13, 5) and (2, 0). Find both distances.</p>
+      <div class="solution">
+        <p class="step"><strong>Manhattan:</strong> |13−2| + |5−0| = 11 + 5 = 16.</p>
+        <p class="step"><strong>Euclidean:</strong> √(11² + 5²) = √146 ≈ 12.</p>
+        <p class="answer">Manhattan = 16, Euclidean ≈ 12.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · Cosine similarity</span>
+      <p class="qtext">d₁ = (3,2,0,5,0,0,0,2,0,0), d₂ = (1,0,0,0,0,0,0,1,0,2). Find cos(d₁, d₂).</p>
+      <div class="solution">
+        <p class="step"><strong>Dot product:</strong> 3·1 + 2·1 = 5.</p>
+        <p class="step"><strong>Norms:</strong> ‖d₁‖ = √42 = 6.481, ‖d₂‖ = √6 = 2.449.</p>
+        <p class="step"><strong>Cosine:</strong> 5 / (6.481 × 2.449) = 0.315.</p>
+        <p class="answer">cos(d₁, d₂) ≈ 0.315.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 3 · Hamming &amp; Jaccard</span>
+      <p class="qtext">(a) Hamming of 11011011 and 01001101. (b) Jaccard of A = {0,1,2,5,6,8,9}, B = {0,2,3,4,5,7,9}.</p>
+      <div class="solution">
+        <p class="step"><strong>(a)</strong> Positions differ at 1st, 4th, 6th, 7th → Hamming = 4.</p>
+        <p class="step"><strong>(b)</strong> Intersection {0,2,5,9} = 4; union = 10 → Jaccard = 4/10 = 0.4.</p>
+        <p class="answer">Hamming = 4; Jaccard similarity = 0.4 (Jaccard distance = 0.6).</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag model">Model Paper · Euclidean, Manhattan &amp; cosine (3-D)</span>
+      <p class="qtext">A = (2, 4, 6), B = (3, 7, 9). Compute the Euclidean distance, Manhattan distance and cosine similarity.</p>
+      <div class="solution">
+        <p class="step"><strong>Euclidean:</strong> √[(2−3)²+(4−7)²+(6−9)²] = √(1+9+9) = √19 ≈ 4.36.</p>
+        <p class="step"><strong>Manhattan:</strong> 1 + 3 + 3 = 7.</p>
+        <p class="step"><strong>Cosine:</strong> A·B = 6+28+54 = 88; ‖A‖ = √56 = 7.483, ‖B‖ = √139 = 11.790; 88/(7.483×11.790) ≈ 0.997.</p>
+        <p class="answer">Euclidean ≈ 4.36, Manhattan = 7, cosine ≈ 0.997 (near-parallel vectors → very similar).</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag model">Practice Q · SMC vs Jaccard (binary)</span>
+      <p class="qtext">Objects over 4 binary attributes: A = (1,0,1,1), B = (1,0,0,1). Compute the Simple Matching Coefficient and the Jaccard similarity.</p>
+      <div class="solution">
+        <p class="step"><strong>Counts:</strong> f₁₁ = 2 (attrs 1,4), f₁₀ = 1 (attr 3), f₀₁ = 0, f₀₀ = 1 (attr 2).</p>
+        <p class="step"><strong>SMC</strong> = (f₁₁+f₀₀)/total = (2+1)/4 = 0.75.</p>
+        <p class="step"><strong>Jaccard</strong> = f₁₁/(f₁₁+f₁₀+f₀₁) = 2/3 ≈ 0.67.</p>
+        <p class="answer">SMC = 0.75, Jaccard ≈ 0.67 — SMC counts the 0-0 agreement, Jaccard ignores it.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag model">Practice Q · Cosine similarity of ratings</span>
+      <p class="qtext">User A = [5,0,3,0,2], User B = [4,0,1,0,3]. Compute the cosine similarity.</p>
+      <div class="solution">
+        <p class="step"><strong>Dot product:</strong> 20 + 0 + 3 + 0 + 6 = 29.</p>
+        <p class="step"><strong>Norms:</strong> ‖A‖ = √38 = 6.164, ‖B‖ = √26 = 5.099.</p>
+        <p class="step"><strong>Cosine:</strong> 29/(6.164×5.099) ≈ 0.923.</p>
+        <p class="answer">≈ 0.923 → the two users' preferences are highly similar.</p>
+      </div>
+    </div>
+
+    <details class="practice">
+      <summary><span class="pill">P1</span> Spearman's rank correlation with Σd² = 54, n = 10?</summary>
+      <div class="sol-body">rₛ = 1 − 6(54)/(10·99) = 1 − 324/990 = <strong>0.67</strong> (strong positive).</div>
+    </details>
+  </section>
+
+  <!-- ===== SECTION 5 · HIERARCHICAL ===== -->
+  <section class="section" id="s5">
+    <h2><span class="num">5</span>Hierarchical Clustering<span class="week-badge">Week 10</span></h2>
+    <p class="lead">Builds a tree (<strong>dendrogram</strong>) of nested clusters — <strong>agglomerative</strong> (bottom-up, merge) or <strong>divisive</strong> (top-down, split). The linkage rule decides the distance between clusters.</p>
+
+    <div class="box formula-box">
+      <span class="box-title">Linkage rules</span>
+      <div class="disp">Single (MIN) \(\min D(x_1,x_2)\) · Complete (MAX) \(\max D(x_1,x_2)\) · Average \(\frac{1}{|c_1||c_2|}\sum\sum D\)</div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 1 · Single-link merge order</span>
+      <p class="qtext">Distance matrix on p1–p6 with closest pairs p3–p6 = 0.11, p2–p5 = 0.14. Give the first merges.</p>
+      <div class="solution">
+        <p class="step"><strong>Merge p3–p6</strong> at 0.11 (smallest). Single link: dist((p3,p6),p1) = min(0.22, 0.23) = 0.22.</p>
+        <p class="step"><strong>Merge p2–p5</strong> at 0.14, then (p2,p5)+(p3,p6) at 0.15, then p4, finally p1 at 0.22.</p>
+        <p class="answer">Single linkage keeps merging the closest pair of points across clusters.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · Complete-link</span>
+      <p class="qtext">Points A–F. Closest pairs C–D = 1, E–F = 2. Trace the merges.</p>
+      <div class="solution">
+        <p class="step"><strong>Merge C–D (1).</strong> Complete link: A→CD = max(25,24) = 25.</p>
+        <p class="step"><strong>Merge E–F (2), then A–B (4).</strong> AB→EF = max(9,5) = 9 → merge at 9.</p>
+        <p class="step"><strong>Finally</strong> CD joins ABEF at 25.</p>
+        <p class="answer">Join heights: 1, 2, 4, 9, 25 — complete link yields tight, compact clusters.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Proximity matrix → iterations</span>
+      <p class="qtext">Given six points p1(0.40,0.53), p2(0.22,0.38), p3(0.35,0.32), p4(0.26,0.19), p5(0.08,0.41), p6(0.45,0.30), compute the proximity matrix (Euclidean) and cluster by single link.</p>
+      <div class="solution">
+        <p class="step"><strong>Compute each pairwise distance,</strong> e.g. d(p1,p2) = √[(0.40−0.22)²+(0.53−0.38)²] = √(0.0324+0.0225) = √0.0549 = 0.234. Filling all 15 pairs gives the proximity matrix; the smallest entries are p3–p6 = 0.11 and p2–p5 = 0.14.</p>
+        <p class="step"><strong>Iteration 1:</strong> merge the closest pair p3–p6 (0.11). Single link (MIN): d((p3,p6),p1) = min(0.22, 0.23) = 0.22.</p>
+        <p class="step"><strong>Later iterations:</strong> merge p2–p5 (0.14); then (p2,p5)+(p3,p6) at 0.15; then p4; finally p1 at 0.22.</p>
+        <p class="answer">Two-part answer: <em>first</em> compute the proximity matrix from coordinates, <em>then</em> merge the closest clusters step by step — exactly the split the professor described.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag model">Model Paper · Theory — agglomerative vs divisive</span>
+      <p class="qtext">Explain the difference between agglomerative and divisive hierarchical clustering.</p>
+      <div class="solution">
+        <p class="step"><strong>Agglomerative (bottom-up):</strong> start with each point as its own cluster; repeatedly merge the two closest clusters (single/complete/average linkage) until one remains. Most common, computationally cheaper.</p>
+        <p class="step"><strong>Divisive (top-down):</strong> start with all points in one cluster; recursively split until each point is alone. Less common, more expensive (choosing what to split is hard).</p>
+        <p class="answer">Agglomerative keeps <em>merging</em>; divisive keeps <em>splitting</em> — both build a dendrogram you cut at a chosen height for k clusters.</p>
+      </div>
+    </div>
+
+    <details class="practice">
+      <summary><span class="pill">P1</span> Which linkage forms the tightest clusters, and why?</summary>
+      <div class="sol-body"><strong>Complete (MAX) linkage</strong> — it merges based on the farthest pair, so clusters only join when <em>every</em> member is close, keeping them compact.</div>
+    </details>
+  </section>
+
+  <!-- ===== SECTION 6 · LINEAR REGRESSION ===== -->
+  <section class="section" id="s6">
+    <h2><span class="num">6</span>Linear Regression<span class="week-badge">Week 4</span></h2>
+    <p class="lead">Fits the line y = a + bx that minimises the sum of squared residuals (least squares). The line passes through \((\bar x, \bar y)\).</p>
+
+    <div class="box formula-box">
+      <span class="box-title">Least-squares coefficients</span>
+      <div class="disp">\(b=\dfrac{n\sum xy-\sum x\sum y}{n\sum x^2-(\sum x)^2}\), &nbsp; \(a=\bar y-b\bar x\)</div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 1 · Fit a line</span>
+      <p class="qtext">x = 2, 4, 6, 8 and y = 3, 7, 5, 10. Find y = a + bx.</p>
+      <div class="solution">
+        <p class="step"><strong>Sums (n = 4):</strong> Σx = 20, Σy = 25, Σx² = 120, Σxy = 144.</p>
+        <p class="step"><strong>Slope:</strong> b = (4·144 − 20·25)/(4·120 − 400) = 76/80 = 0.95.</p>
+        <p class="step"><strong>Intercept:</strong> a = (25·120 − 20·144)/(4·120 − 400) = 120/80 = 1.5.</p>
+        <p class="answer">y = 1.5 + 0.95x.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · Multiple linear regression</span>
+      <p class="qtext">With Σx₁² = 263.875, Σx₂² = 194.875, Σx₁y = 1162.5, Σx₂y = −953.5, Σx₁x₂ = −200.375, and means ȳ = 181.5, X̄₁ = 69.375, X̄₂ = 18.125.</p>
+      <div class="solution">
+        <p class="step"><strong>b₁</strong> = [(194.875)(1162.5) − (−200.375)(−953.5)] / [(263.875)(194.875) − (−200.375)²] = 3.148.</p>
+        <p class="step"><strong>b₂</strong> = −1.656; &nbsp; <strong>b₀</strong> = 181.5 − 3.148(69.375) − (−1.656)(18.125) = −6.867.</p>
+        <p class="answer">ŷ = −6.867 + 3.148·x₁ − 1.656·x₂.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag model">Model Paper · Simple regression + prediction</span>
+      <p class="qtext">Hours studied X = 2, 4, 5, 6, 8 and marks Y = 50, 65, 70, 75, 85. Find the regression line and predict the marks for 7 hours.</p>
+      <div class="solution">
+        <p class="step"><strong>Means:</strong> X̄ = 5, Ȳ = 69. Σ(X−X̄)(Y−Ȳ) = 115, Σ(X−X̄)² = 20.</p>
+        <p class="step"><strong>Slope:</strong> b = 115/20 = 5.75. <strong>Intercept:</strong> a = 69 − 5.75(5) = 40.25.</p>
+        <p class="step"><strong>Line:</strong> Y = 40.25 + 5.75X. At X = 7: 40.25 + 40.25 = 80.5.</p>
+        <p class="answer">Y = 40.25 + 5.75X; predicted marks at 7 hours = 80.5.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag model">Practice Q · Multiple regression (normal equations)</span>
+      <p class="qtext">X₁ (hours) 2,3,4,5,6; X₂ (sleep) 8,6,8,5,6; Y (score) 70,65,75,60,68. Estimate the coefficients.</p>
+      <div class="solution">
+        <p class="step"><strong>Means:</strong> X̄₁ = 4, X̄₂ = 6.6, Ȳ = 67.6. Centred sums: S₁₁ = 10, S₂₂ = 7.2, S₁₂ = −5, S₁ᵧ = −9, S₂ᵧ = 27.2.</p>
+        <p class="step"><strong>Normal equations:</strong> 10b₁ − 5b₂ = −9 and −5b₁ + 7.2b₂ = 27.2 → b₂ = 4.830, b₁ = 1.515.</p>
+        <p class="step"><strong>Intercept:</strong> b₀ = 67.6 − 1.515(4) − 4.830(6.6) = 29.66.</p>
+        <p class="answer">Y = 29.66 + 1.515·X₁ + 4.830·X₂ (each extra sleep hour adds ≈ 4.83 points).</p>
+      </div>
+    </div>
+
+    <details class="practice">
+      <summary><span class="pill">P1</span> Using y = 40 + 5x, predict y at x = 5.</summary>
+      <div class="sol-body">ŷ = 40 + 5(5) = <strong>65</strong>.</div>
+    </details>
+  </section>
+
+  <!-- ===== SECTION 7 · PCA ===== -->
+  <section class="section" id="s7">
+    <h2><span class="num">7</span>Principal Component Analysis<span class="week-badge">Week 4</span></h2>
+    <p class="lead">PCA reduces dimensionality by finding new axes (principal components) that capture the most variance, letting you drop the least-informative dimensions. Most useful when features are highly correlated.</p>
+
+    <div class="box key">
+      <span class="box-title">The six steps</span>
+      <p>1. <strong>Standardize</strong> \(x'=\frac{x-\mu}{\sigma}\). 2. <strong>Covariance matrix</strong>. 3. <strong>Eigenvalues &amp; eigenvectors</strong> via \(\det(A-\lambda I)=0\). 4. <strong>Sort</strong> eigenvalues (largest first). 5. <strong>Pick</strong> top-k eigenvectors. 6. <strong>Transform</strong>: standardized data × top-k eigenvectors.</p>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 1 · PCA (4 features → 2 components)</span>
+      <p class="qtext">Dataset (5 rows, f1–f4): (1,2,3,4), (5,5,6,7), (1,4,2,3), (5,3,2,1), (8,1,2,2). Reduce to 2 components.</p>
+      <div class="solution">
+        <p class="step"><strong>Standardize:</strong> means (4, 3, 3, 3.4), σ (3, 1.581, 1.732, 2.302).</p>
+        <p class="step"><strong>Covariance matrix</strong> of the standardized data (diagonal ≈ 0.8; cov(f1,f2) = −0.253, cov(f3,f4) = 0.752).</p>
+        <p class="step"><strong>Eigenvalues:</strong> 2.516, 1.065, 0.394, 0.025 (already sorted).</p>
+        <p class="step"><strong>Take the top 2 eigenvectors</strong> and project: standardized (5×4) × eigenvectors (4×2) = transformed (5×2).</p>
+        <p class="answer">The 4-D data becomes 2-D with minimal information loss — the top two eigenvalues dominate the total variance.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag model">Model Paper · PCA — covariance &amp; eigenvalues</span>
+      <p class="qtext">Data (X, Y): (2,3), (4,7), (6,5). Compute the mean-centred values, the covariance matrix, and its eigenvalues/eigenvectors.</p>
+      <div class="solution">
+        <p class="step"><strong>Means:</strong> X̄ = 4, Ȳ = 5. Centred X: (−2, 0, 2); Y: (−2, 2, 0).</p>
+        <p class="step"><strong>Covariance (÷ n−1 = 2):</strong> Var(X) = 4, Var(Y) = 4, Cov(X,Y) = 2 → [[4, 2],[2, 4]].</p>
+        <p class="step"><strong>Eigenvalues:</strong> (4−λ)² − 4 = 0 → λ = 6, 2. Eigenvectors: (1,1)/√2 for λ = 6; (1,−1)/√2 for λ = 2.</p>
+        <p class="answer">PC1 = (X+Y)/√2 captures 6/8 = 75% of the variance; PC2 = (X−Y)/√2 the rest — and the two PCs are uncorrelated.</p>
+      </div>
+    </div>
+
+    <details class="practice">
+      <summary><span class="pill">P1</span> How does PCA differ from LDA?</summary>
+      <div class="sol-body">PCA is <strong>unsupervised</strong> and maximises overall variance, ignoring classes; LDA is <strong>supervised</strong> and maximises the between-class / within-class variance ratio for separability.</div>
+    </details>
+  </section>
+
+  <!-- ===== SECTION 8 · SVM ===== -->
+  <section class="section" id="s8">
+    <h2><span class="num">8</span>Support Vector Machine<span class="week-badge">Week 6</span></h2>
+    <p class="lead">SVM classifies by finding the <strong>hyperplane that maximises the margin</strong> between two classes. The nearest points — the <strong>support vectors</strong> — alone define the boundary.</p>
+
+    <div class="box formula-box">
+      <span class="box-title">Margin &amp; objective</span>
+      <div class="disp">Maximise margin \(=\dfrac{2}{\lVert w\rVert}\) ⇔ minimise \(\tfrac12\lVert w\rVert^2\) s.t. \(y_i(w\!\cdot\!x_i+b)\ge 1\)</div>
+      <div class="disp">Soft margin: minimise \(\tfrac12\lVert w\rVert^2+C\sum_i\xi_i\) s.t. \(y_i(w\!\cdot\!x_i+b)\ge 1-\xi_i\)</div>
+    </div>
+
+    <div class="box def">
+      <span class="box-title">Slack &amp; kernel trick</span>
+      <p>The <strong>slack variable</strong> ξᵢ lets some points violate the margin, penalised by C. The <strong>kernel trick</strong> maps data into a higher-dimensional space where a linear separator exists — handling non-linearly separable data. SVM is memory-efficient (uses only support vectors) and works when features &gt; samples.</p>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 1 · Margin width</span>
+      <p class="qtext">The margin boundaries satisfy w·x₂ + b = 1 and w·x₁ + b = −1. Show the margin is 2/‖w‖.</p>
+      <div class="solution">
+        <p class="step"><strong>Subtract:</strong> w·(x₂ − x₁) = 2.</p>
+        <p class="step"><strong>Project onto the unit normal</strong> w/‖w‖: width = 2/‖w‖.</p>
+        <p class="answer">Maximising 2/‖w‖ ⇔ minimising ½‖w‖² — the SVM objective.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag model">Model Paper · Theory — SVM in high dimensions</span>
+      <p class="qtext">Explain how an SVM works in high-dimensional data, and why it is suitable for text classification.</p>
+      <div class="solution">
+        <p class="step"><strong>Working:</strong> each feature is a dimension; the SVM finds the hyperplane that maximises the margin, defined only by the support vectors. Non-linearly-separable data is mapped to a higher dimension via the kernel trick where a linear separator exists (C trades margin against misclassification).</p>
+        <p class="step"><strong>Why text:</strong> text vectors (TF-IDF / bag-of-words) are very high-dimensional and sparse; SVM handles this efficiently, depends only on support vectors, and resists overfitting when features ≫ samples — a linear kernel usually suffices.</p>
+        <p class="answer">SVM scales to thousands of sparse features and generalises well, which is exactly the shape of text-classification data.</p>
+      </div>
+    </div>
+
+    <details class="practice">
+      <summary><span class="pill">P1</span> What is a "hyperplane" in SVM?</summary>
+      <div class="sol-body">The decision surface that separates the two classes; SVM picks the one with the maximum margin (the Maximum Marginal Hyperplane).</div>
+    </details>
+  </section>
+
+  <!-- ===== SECTION 9 · REGRESSION FORECASTING ===== -->
+  <section class="section" id="s9">
+    <h2><span class="num">9</span>Regression Forecasting<span class="week-badge">Week 11</span></h2>
+    <p class="lead">Fit the deterministic time-series components (trend + seasonality) with regression, then project forward. A time series has four components: trend, seasonality, cyclicity and irregular/noise.</p>
+
+    <div class="box formula-box">
+      <span class="box-title">Models &amp; error</span>
+      <div class="disp">Linear trend: \(T_t=\beta_0+\beta_1\text{TIME}_t\) · Seasonal: \(y_t=\beta_1\text{TIME}_t+\sum_i\gamma_i D_{it}+\varepsilon_t\)</div>
+      <div class="disp">MSE \(=\dfrac{SSR}{T}\) · Corrected MSE \(=\dfrac{SSR}{T-k}\) · SER \(=\sqrt{SSR/(T-k)}\)</div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 1 · Seasonal + trend forecast</span>
+      <p class="qtext">Model yₜ = 0.2·TIMEₜ + 15.5 + 4.0·D2ₜ + 6.4·D3ₜ + 0.5·D4ₜ (thousands of housing starts), starting April 2019. Predict March 2020.</p>
+      <div class="solution">
+        <p class="step"><strong>Index:</strong> March 2020 is period T+11; March is Spring → D2 = 1, D3 = D4 = 0.</p>
+        <p class="step"><strong>Compute:</strong> y = 0.20(11) + 15.5 + 4.0 = 2.2 + 15.5 + 4.0 = 21.7.</p>
+        <p class="answer">≈ 21,700 housing starts.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · Error metrics</span>
+      <p class="qtext">A trend model has T = 80 observations, k = 10 parameters, SSR = 650. Find the corrected MSE.</p>
+      <div class="solution">
+        <p class="step"><strong>Corrected MSE:</strong> SSR/(T − k) = 650/(80 − 10) = 650/70 = 9.28.</p>
+        <p class="answer">Corrected MSE = 9.28.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag model">Model Paper · Theory — the ARIMA model</span>
+      <p class="qtext">Explain the ARIMA model. What do the terms AR, I and MA represent?</p>
+      <div class="solution">
+        <p class="step"><strong>ARIMA(p, d, q)</strong> = AutoRegressive Integrated Moving Average.</p>
+        <p class="step"><strong>AR (p):</strong> uses p past values of the series. <strong>I (d):</strong> differences the series d times to make it stationary (removes trend). <strong>MA (q):</strong> uses q past forecast errors.</p>
+        <p class="answer">ARIMA models trend (via differencing) but not seasonality; SARIMA(p,d,q)(P,D,Q)ₛ adds seasonal terms.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag model">Model Paper · Simple moving average</span>
+      <p class="qtext">Monthly sales — Jan 100, Feb 120, Mar 130, Apr 150. Compute the 3-month simple moving average for March and April.</p>
+      <div class="solution">
+        <p class="step"><strong>SMA(Mar):</strong> (100 + 120 + 130)/3 = 116.67.</p>
+        <p class="step"><strong>SMA(Apr):</strong> (120 + 130 + 150)/3 = 133.33.</p>
+        <p class="answer">SMA(Mar) = 116.67, SMA(Apr) = 133.33 — the window "moves" one step, dropping the oldest value.</p>
+      </div>
+    </div>
+
+    <details class="practice">
+      <summary><span class="pill">P1</span> What does a Durbin–Watson statistic of 3 indicate?</summary>
+      <div class="sol-body">Values range 0–4; ≈2 = no autocorrelation, near 4 = negative. A value of <strong>3 → negative correlation</strong>.</div>
+    </details>
+    <details class="practice">
+      <summary><span class="pill">P2</span> Autocorrelation vs PACF?</summary>
+      <div class="sol-body"><strong>Autocorrelation</strong> = correlation between a series and a lagged version of itself; <strong>PACF</strong> = that correlation after removing the effects of all shorter lags (best for AR order).</div>
+    </details>
+  </section>
+
+  <!-- ===== SECTION 10 · BINNING ===== -->
+  <section class="section" id="s10">
+    <h2><span class="num">10</span>Binning &amp; Data Smoothing<span class="week-badge">Week 2</span></h2>
+    <p class="lead">The professor named binning as a classic "solve it on paper and type it" numerical. Sort the data, form the bins, then smooth.</p>
+    <div class="box formula-box"><span class="box-title">Bin sizing</span><div class="disp">Equal-width \(w=\dfrac{\max-\min}{N}\) &nbsp;·&nbsp; Equal-frequency = \(\dfrac{\text{total points}}{\text{number of bins}}\)</div></div>
+
+    <div class="example">
+      <span class="tag">Example 1 · Equal-width vs equal-frequency</span>
+      <p class="qtext">(a) Make 4 equal-width bins of 10, 15, 18, 20, 31, 34, 41, 46, 51, 53, 54. (b) Make 3 equal-frequency bins of 10, 15, 18, 20, 31, 34, 41, 46, 51, 53, 54, 60.</p>
+      <div class="solution">
+        <p class="step"><strong>(a) Equal-width:</strong> w = (54−10)/4 = 11 → ranges [10,20], [21,31], [32,42], [43,54]. Bins: {10,15,18,20}, {31}, {34,41}, {46,51,53,54}.</p>
+        <p class="step"><strong>(b) Equal-frequency:</strong> 12 points / 3 = 4 per bin → {10,15,18,20}, {31,34,41,46}, {51,53,54,60}.</p>
+        <p class="answer">Equal-width fixes the value range per bin; equal-frequency fixes the count per bin.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · Smoothing by bin mean &amp; boundaries</span>
+      <p class="qtext">Marks 4, 7, 13, 16, 20, 24, 27, 29, 31, 33, 38, 42 in equal-frequency bins of depth 4. Smooth by bin mean and by bin boundaries.</p>
+      <div class="solution">
+        <p class="step"><strong>Bins:</strong> {4,7,13,16}, {20,24,27,29}, {31,33,38,42}.</p>
+        <p class="step"><strong>By bin mean:</strong> {10,10,10,10}, {25,25,25,25}, {36,36,36,36}.</p>
+        <p class="step"><strong>By bin boundaries</strong> (snap each value to the nearer of the bin's min/max): {4,4,16,16}, {20,20,29,29}, {31,31,42,42}.</p>
+        <p class="answer">Mean smoothing flattens each bin to its average; boundary smoothing snaps each value to the closer edge.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 11 · CHI-SQUARE ===== -->
+  <section class="section" id="s11">
+    <h2><span class="num">11</span>Chi-Square Test<span class="week-badge">Week 2</span></h2>
+    <p class="lead">The other numerical he singled out. Compute the expected counts, sum (O−E)²/E, and compare with the critical value.</p>
+    <div class="box formula-box"><span class="box-title">Statistic · expected · df</span><div class="disp">\(\chi^2=\sum\dfrac{(O-E)^2}{E}\) &nbsp;·&nbsp; \(E=\dfrac{\text{row}\times\text{col}}{\text{grand total}}\) &nbsp;·&nbsp; df = (r−1)(c−1)</div></div>
+
+    <div class="example">
+      <span class="tag">Example 1 · Test of independence (gender × party)</span>
+      <p class="qtext">440 voters. Male: 100 R, 70 D, 30 I (total 200). Female: 140 R, 60 D, 20 I (total 220). Column totals: 240 R, 130 D, 50 I. Test at α = 0.05.</p>
+      <div class="solution">
+        <p class="step"><strong>Expected</strong> = row × col / 440: Male-R = 240×200/440 = 109, Male-D = 59, Male-I = 22.7; Female-R = 120, Female-D = 65, Female-I = 25.</p>
+        <p class="step"><strong>(O−E)²/E per cell:</strong> 0.743, 2.051, 2.333, 3.333, 0.385, 1.000.</p>
+        <p class="step"><strong>χ² = 9.837</strong>; df = (3−1)(2−1) = 2 → critical χ²(0.05, 2) = 5.991.</p>
+        <p class="answer">9.837 &gt; 5.991 → reject H₀: gender and party preference are related.</p>
+      </div>
+    </div>
+    <details class="practice">
+      <summary><span class="pill">P1</span> A sample of 100 split into 4 categories, goodness-of-fit test — what is df?</summary>
+      <div class="sol-body">df = k − 1 = 4 − 1 = <strong>3</strong>.</div>
+    </details>
+  </section>
+
+  <div class="box tip" style="margin-top:8px">
+    <span class="box-title">Also review (secondary)</span>
+    <p>Decision trees — <strong>ID3</strong> (entropy &amp; information gain) and <strong>CART</strong> (Gini) — may be asked as a 5-mark <strong>theory</strong> question (type the algorithm steps), just like PCA and SVM. Full worked trees plus the <strong>confusion-matrix metrics</strong> (precision, recall, F1) are on the <a href="week5.html" style="color:var(--indigo)">Week 5</a> page, and <strong>Naïve Bayes</strong> on <a href="week6.html" style="color:var(--indigo)">Week 6</a>. These recur in every quiz.</p>
+  </div>
+
+  <nav class="pager">
+    <a href="study-plan.html"><span class="dir">← Back</span><div class="ttl">Study Plan</div></a>
+    <a class="next" href="index.html"><span class="dir">Home →</span><div class="ttl">All Weeks</div></a>
+  </nav>
+
+  <footer class="site">Data Mining · OLMDS508 · Important Questions</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>

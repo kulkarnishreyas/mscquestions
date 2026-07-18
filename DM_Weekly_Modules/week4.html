@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 4 · PCA &amp; Regression — Data Mining</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Week 4 · Dimension Reduction &amp; Prediction</div>
+    <h1>Feature Selection, PCA &amp; Regression</h1>
+    <p>Filter and embedded feature selection, Principal Component Analysis end-to-end, and the statistical models behind prediction — simple and multiple linear regression with their evaluation metrics.</p>
+  </header>
+
+  <nav class="toc">
+    <span class="box-title">On this page</span>
+    <ol>
+      <li><a href="#s1">Feature selection: filter &amp; embedded</a></li>
+      <li><a href="#s2">PCA ⭐</a></li>
+      <li><a href="#s3">Linear regression ⭐</a></li>
+      <li><a href="#s4">Multiple linear regression</a></li>
+      <li><a href="#s5">Regression metrics</a></li>
+      <li><a href="#worked">Worked numericals</a></li>
+    </ol>
+  </nav>
+
+  <!-- S1 -->
+  <section class="section" id="s1">
+    <h2><span class="num">1</span>Feature selection: filter &amp; embedded</h2>
+    <p class="lead">Feature selection keeps a subset of the original features. Week 3 covered <em>wrapper</em> methods; here are the other two families.</p>
+    <ul>
+      <li><strong>Filter methods</strong> — rank features by a statistical measure, independent of the learning algorithm (a pre-processing step). Fast, no overfitting. Techniques: <strong>Information Gain</strong>, <strong>Chi-square test</strong>, <strong>Fisher's score</strong>, <strong>Missing-value ratio</strong>.</li>
+      <li><strong>Embedded methods</strong> — selection happens <em>during</em> model training; combine filter speed with wrapper accuracy. Techniques: <strong>Regularization</strong> (L1/Lasso shrinks weak coefficients to zero) and <strong>Random-forest importance</strong> (rank by Gini-impurity decrease).</li>
+    </ul>
+    <div class="box formula-box"><span class="box-title">Missing-value ratio</span><div class="disp">\(\text{MVR}=\dfrac{\text{missing values}\times100}{\text{total observations}}\)</div></div>
+    <div class="box tip">
+      <span class="box-title">Choosing a filter by variable type</span>
+      <p>Numeric→Numeric: Pearson (linear) / Spearman (non-linear). Numeric↔Categorical: ANOVA / Kendall. Categorical→Categorical: Chi-square / Mutual Information.</p>
+    </div>
+    <p><strong>Reducing categories:</strong> categories occurring &lt;1% of the time can be dropped (replace with NULL, then treat as missing).</p>
+  </section>
+
+  <!-- S2 -->
+  <section class="section" id="s2">
+    <h2><span class="num">2</span>Principal Component Analysis (PCA)<span class="week-badge">Exam ⭐</span></h2>
+    <p class="lead">PCA is a dimensionality-reduction method that finds new axes (principal components) capturing the most variance, letting you drop less-important dimensions while preserving information.</p>
+    <div class="box def">
+      <span class="box-title">The geometric idea</span>
+      <p>PCA finds lines/planes/hyperplanes in K-dimensional space that approximate the data in the least-squares sense: the best-fit direction <strong>maximizes the variance</strong> of the projected scores and <strong>minimizes the residual variance</strong>. Most useful when features are highly correlated.</p>
+    </div>
+    <div class="box key">
+      <span class="box-title">PCA — the 6 steps</span>
+      <p>1. <strong>Standardize</strong> the dataset \(x'=\frac{x-\mu}{\sigma}\). &nbsp;2. Compute the <strong>covariance matrix</strong>. &nbsp;3. Find <strong>eigenvalues &amp; eigenvectors</strong> via \(\det(A-\lambda I)=0\). &nbsp;4. <strong>Sort</strong> eigenvalues (largest first). &nbsp;5. <strong>Pick</strong> the top-k eigenvectors. &nbsp;6. <strong>Transform</strong>: standardized matrix × top-k eigenvectors.</p>
+    </div>
+    <figure class="diagram">
+      <svg viewBox="0 0 460 200" role="img" aria-label="PCA best-fit direction">
+        <g font-family="sans-serif">
+          <line x1="40" y1="170" x2="420" y2="170" stroke="#475569"/><line x1="40" y1="170" x2="40" y2="20" stroke="#475569"/>
+          <g fill="#818cf8"><circle cx="90" cy="150" r="4"/><circle cx="130" cy="135" r="4"/><circle cx="170" cy="120" r="4"/><circle cx="210" cy="100" r="4"/><circle cx="250" cy="95" r="4"/><circle cx="290" cy="75" r="4"/><circle cx="330" cy="60" r="4"/><circle cx="360" cy="45" r="4"/></g>
+          <line x1="70" y1="160" x2="380" y2="35" stroke="#34d399" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <text x="300" y="130" fill="#34d399" font-size="11">PC1: max variance</text>
+          <text x="90" y="60" fill="#f472b6" font-size="11">residual ↓ (least squares)</text>
+        </g>
+      </svg>
+      <figcaption>The first principal component is the direction of greatest variance; projecting onto it loses the least information.</figcaption>
+    </figure>
+    <p>See Worked Example 1 for the full 4-feature → 2-component computation.</p>
+  </section>
+
+  <!-- S3 -->
+  <section class="section" id="s3">
+    <h2><span class="num">3</span>Simple linear regression<span class="week-badge">Exam ⭐</span></h2>
+    <p>Linear regression fits a straight line between the target y and one predictor x, using the <strong>least-squares method</strong> (minimising the sum of squared residuals — squaring stops negatives cancelling).</p>
+    <div class="box formula-box">
+      <span class="box-title">Model &amp; coefficients</span>
+      <div class="disp">\(Y=a+bX+e\)</div>
+      <div class="disp">\(a=\dfrac{(\sum Y)(\sum X^2)-(\sum X)(\sum XY)}{n\sum X^2-(\sum X)^2}\), &nbsp; \(b=\dfrac{n\sum XY-(\sum X)(\sum Y)}{n\sum X^2-(\sum X)^2}\)</div>
+    </div>
+    <p>The intercept <strong>a</strong> is the value of Y at X = 0; the slope <strong>b</strong> is the average change in Y for a one-unit change in X. The regression line always passes through \((\bar X,\bar Y)\).</p>
+  </section>
+
+  <!-- S4 -->
+  <section class="section" id="s4">
+    <h2><span class="num">4</span>Multiple linear regression</h2>
+    <div class="box formula-box">
+      <span class="box-title">Model</span>
+      <div class="disp">\(y_i=\beta_0+\beta_1 x_{i1}+\beta_2 x_{i2}+\dots+\beta_p x_{ip}+\varepsilon\)</div>
+      <div class="disp">\(b_1=\dfrac{(\sum x_2^2)(\sum x_1 y)-(\sum x_1 x_2)(\sum x_2 y)}{(\sum x_1^2)(\sum x_2^2)-(\sum x_1 x_2)^2}\), &nbsp; \(b_0=\bar y-b_1\bar X_1-b_2\bar X_2\)</div>
+    </div>
+    <div class="box warn">
+      <span class="box-title">Five assumptions</span>
+      <p>1. Linear relationship. 2. Predictors not highly correlated (no multicollinearity). 3. Constant residual variance. 4. Independent observations. 5. Multivariate normality.</p>
+    </div>
+  </section>
+
+  <!-- S5 -->
+  <section class="section" id="s5">
+    <h2><span class="num">5</span>Regression evaluation metrics</h2>
+    <p>Residual = actual − predicted.</p>
+    <div class="box formula-box">
+      <span class="box-title">MAE · MSE · RMSE · R²</span>
+      <div class="disp">\(\text{MAE}=\frac1N\sum|y_i-\hat y_i|\) &nbsp;·&nbsp; \(\text{MSE}=\frac1N\sum(y_i-\hat y_i)^2\) &nbsp;·&nbsp; \(\text{RMSE}=\sqrt{\text{MSE}}\)</div>
+      <div class="disp">\(R^2=1-\dfrac{\text{SSE}}{\text{SST}}\), &nbsp; SSE = \(\sum(y_i-\hat y_i)^2\), &nbsp; SST = \(\sum(y_i-\bar y)^2\)</div>
+    </div>
+  </section>
+
+  <!-- WORKED -->
+  <section class="section" id="worked">
+    <h2><span class="num">✎</span>Worked numericals (from the notes)</h2>
+
+    <div class="example">
+      <span class="tag">Example 1 · PCA (4 features → 2 components)</span>
+      <p class="qtext">Dataset (5 rows, features f1–f4): (1,2,3,4), (5,5,6,7), (1,4,2,3), (5,3,2,1), (8,1,2,2). Reduce to 2 dimensions.</p>
+      <div class="solution">
+        <p class="step"><strong>Step 1 — standardize.</strong> Means μ = (4, 3, 3, 3.4); σ = (3, 1.581, 1.732, 2.302). Apply \(x'=(x-\mu)/\sigma\).</p>
+        <p class="step"><strong>Step 2 — covariance matrix</strong> (standardized data): diagonal ≈ 0.8; e.g. cov(f1,f2) = −0.253, cov(f3,f4) = 0.752.</p>
+        <p class="step"><strong>Step 3 — eigenvalues:</strong> λ = 2.516, 1.065, 0.394, 0.025 (already sorted).</p>
+        <p class="step"><strong>Step 5 — pick top 2 eigenvectors</strong> (columns e1, e2).</p>
+        <p class="step"><strong>Step 6 — transform:</strong> standardized (5×4) × eigenvectors (4×2) = transformed (5×2), e.g. rows (0.014, 0.756), (−2.557, −0.780), …</p>
+        <p class="answer">The 4-dimensional data is projected onto 2 principal components with minimal information loss (the top 2 λ's dominate).</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · Simple linear regression</span>
+      <p class="qtext">Fit y = a + bx to x = 2, 4, 6, 8 and y = 3, 7, 5, 10.</p>
+      <div class="solution">
+        <p class="step"><strong>Sums (n = 4):</strong> Σx = 20, Σy = 25, Σx² = 120, Σxy = 144.</p>
+        <p class="step"><strong>Intercept:</strong> \(a=\frac{25(120)-20(144)}{4(120)-400}=\frac{120}{80}=1.5\).</p>
+        <p class="step"><strong>Slope:</strong> \(b=\frac{4(144)-20(25)}{4(120)-400}=\frac{76}{80}=0.95\).</p>
+        <p class="answer">Least-squares line: y = 1.5 + 0.95x.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 3 · Multiple linear regression</span>
+      <p class="qtext">Fit ŷ = b₀ + b₁x₁ + b₂x₂ to 8 rows of (y, X1, X2). Means: ȳ = 181.5, X̄₁ = 69.375, X̄₂ = 18.125.</p>
+      <div class="solution">
+        <p class="step"><strong>Regression sums:</strong> Σx₁² = 263.875, Σx₂² = 194.875, Σx₁y = 1162.5, Σx₂y = −953.5, Σx₁x₂ = −200.375.</p>
+        <p class="step"><strong>Coefficients:</strong> b₁ = 3.148, b₂ = −1.656, b₀ = 181.5 − 3.148(69.375) − (−1.656)(18.125) = −6.867.</p>
+        <p class="answer">ŷ = −6.867 + 3.148·x₁ − 1.656·x₂. (b₁: +1 in x₁ raises y by 3.148, x₂ held fixed; b₂: +1 in x₂ lowers y by 1.656.)</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="box tip">
+    <span class="box-title">Note on the Week 4 quiz</span>
+    <p>The Week 4 quiz PDF contains only its cover page (no questions were recorded). Its learning outcome is "understand the statistical models behind the prediction process" — i.e. the regression material on this page. Drill the regression numericals and the classification metrics on the <a href="week5.html" style="color:var(--indigo)">Week 5</a> page.</p>
+  </div>
+
+  <nav class="pager">
+    <a href="week3.html"><span class="dir">← Previous</span><div class="ttl">Week 3 · Distance Metrics</div></a>
+    <a class="next" href="week5.html"><span class="dir">Next →</span><div class="ttl">Week 5 · Classification</div></a>
+  </nav>
+
+  <footer class="site">Data Mining · OLMDS508 · Week 4</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>

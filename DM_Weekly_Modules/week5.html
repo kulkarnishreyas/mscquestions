@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 5 · Classification &amp; Decision Trees — Data Mining</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Week 5 · Classification</div>
+    <h1>Classification &amp; Decision Trees</h1>
+    <p>Evaluating classifiers with the confusion matrix (precision, recall, F1, ROC/AUC), decision-tree induction with ID3 (entropy &amp; information gain) and CART (Gini index), plus Random Forest and ensemble methods.</p>
+  </header>
+
+  <nav class="toc">
+    <span class="box-title">On this page</span>
+    <ol>
+      <li><a href="#s1">Classification &amp; its algorithms</a></li>
+      <li><a href="#s2">Confusion matrix &amp; metrics ⭐</a></li>
+      <li><a href="#s3">Decision trees</a></li>
+      <li><a href="#s4">ID3 — entropy &amp; info gain ⭐</a></li>
+      <li><a href="#s5">CART — Gini index</a></li>
+      <li><a href="#s6">Random Forest &amp; ensembles</a></li>
+      <li><a href="#worked">Worked numericals</a></li>
+      <li><a href="#quiz">Quiz 5 (MCQs)</a></li>
+    </ol>
+  </nav>
+
+  <!-- S1 -->
+  <section class="section" id="s1">
+    <h2><span class="num">1</span>Classification &amp; its algorithms</h2>
+    <p class="lead">Classification separates data points into predefined categories. It is a two-step process: <strong>learning</strong> (build a model from labelled training data) then <strong>classification</strong> (apply it to test data).</p>
+    <table>
+      <tr><th>Algorithm</th><th>Idea</th></tr>
+      <tr><td>Logistic regression</td><td>Predicts a binary outcome as a probability in [0,1]</td></tr>
+      <tr><td>Naïve Bayes</td><td>Probability a point belongs to a class (Bayes' theorem)</td></tr>
+      <tr><td>K-Nearest Neighbors</td><td>Assign to the majority class of the k nearest points</td></tr>
+      <tr><td>Decision trees</td><td>Flow-chart of attribute tests → leaf class labels</td></tr>
+      <tr><td>Random Forest</td><td>Many trees vote (bagging)</td></tr>
+      <tr><td>Support Vector Machine</td><td>Separating hyperplane with maximum margin</td></tr>
+    </table>
+    <p>(KNN, Naïve Bayes, logistic regression and SVM are worked in detail in <a href="week6.html" style="color:var(--indigo)">Week 6</a>.)</p>
+  </section>
+
+  <!-- S2 -->
+  <section class="section" id="s2">
+    <h2><span class="num">2</span>Confusion matrix &amp; metrics<span class="week-badge">Exam ⭐</span></h2>
+    <p>Accuracy alone is misleading on imbalanced data (a 90%-positive dataset → an always-positive model scores 90% but is useless). The confusion matrix fixes this.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 380 200" role="img" aria-label="Confusion matrix">
+        <g font-family="sans-serif" font-size="13" text-anchor="middle">
+          <text x="200" y="20" fill="#94a3b8" font-size="11">Predicted →</text>
+          <rect x="120" y="30" width="120" height="40" fill="#1e293b" stroke="#475569"/><text x="180" y="55" fill="#cbd5e1">Positive</text>
+          <rect x="240" y="30" width="120" height="40" fill="#1e293b" stroke="#475569"/><text x="300" y="55" fill="#cbd5e1">Negative</text>
+          <rect x="0"   y="70" width="120" height="55" fill="#1e293b" stroke="#475569"/><text x="60" y="102" fill="#cbd5e1">Real Positive</text>
+          <rect x="0"   y="125" width="120" height="55" fill="#1e293b" stroke="#475569"/><text x="60" y="157" fill="#cbd5e1">Real Negative</text>
+          <rect x="120" y="70" width="120" height="55" fill="#064e3b" stroke="#34d399"/><text x="180" y="102" fill="#6ee7b7" font-weight="700">TP</text>
+          <rect x="240" y="70" width="120" height="55" fill="#3f1d2e" stroke="#f472b6"/><text x="300" y="102" fill="#f9a8d4" font-weight="700">FN</text>
+          <rect x="120" y="125" width="120" height="55" fill="#3f1d2e" stroke="#f472b6"/><text x="180" y="157" fill="#f9a8d4" font-weight="700">FP</text>
+          <rect x="240" y="125" width="120" height="55" fill="#064e3b" stroke="#34d399"/><text x="300" y="157" fill="#6ee7b7" font-weight="700">TN</text>
+        </g>
+      </svg>
+      <figcaption>Rows = actual class, columns = predicted class. The diagonal (TP, TN) is correct; off-diagonal (FP, FN) is error.</figcaption>
+    </figure>
+    <div class="box formula-box">
+      <span class="box-title">The metrics</span>
+      <div class="disp">Accuracy = \(\dfrac{TP+TN}{\text{all}}\) &nbsp;·&nbsp; Precision = \(\dfrac{TP}{TP+FP}\) &nbsp;·&nbsp; Recall = \(\dfrac{TP}{TP+FN}\)</div>
+      <div class="disp">Specificity = \(\dfrac{TN}{TN+FP}\) &nbsp;·&nbsp; F1 = \(2\cdot\dfrac{\text{Precision}\cdot\text{Recall}}{\text{Precision}+\text{Recall}}\)</div>
+    </div>
+    <div class="box key">
+      <span class="box-title">Which metric when?</span>
+      <p><strong>Precision</strong> — cost of false positives is high. <strong>Recall</strong> — cost of false negatives is high (medical diagnosis). <strong>F1</strong> — the balance of precision &amp; recall; best on imbalanced data. <strong>ROC</strong> plots TPR (y) vs FPR (x); <strong>AUC</strong> is the area under it.</p>
+    </div>
+  </section>
+
+  <!-- S3 -->
+  <section class="section" id="s3">
+    <h2><span class="num">3</span>Decision trees</h2>
+    <p>A decision tree has a <strong>root node</strong>, <strong>internal nodes</strong> (attribute tests), <strong>branches</strong> and <strong>leaf nodes</strong> (class labels). It grows top-down with a greedy approach; <strong>pruning</strong> removes noise/outliers.</p>
+    <table>
+      <tr><th>Algorithm</th><th>Splitting criterion</th></tr>
+      <tr><td><strong>ID3</strong></td><td>Information Gain (max) / Entropy (min)</td></tr>
+      <tr><td><strong>C4.5</strong></td><td>Gain ratio; handles continuous + discrete; has pruning</td></tr>
+      <tr><td><strong>CART</strong></td><td>Gini index; binary splits; classification &amp; regression</td></tr>
+      <tr><td><strong>CHAID</strong></td><td>Chi-square (classification) / F-test (regression)</td></tr>
+    </table>
+  </section>
+
+  <!-- S4 -->
+  <section class="section" id="s4">
+    <h2><span class="num">4</span>ID3 — entropy &amp; information gain<span class="week-badge">Exam ⭐</span></h2>
+    <div class="box formula-box">
+      <span class="box-title">Entropy &amp; information gain</span>
+      <div class="disp">\(H(S)=\sum_{c}-p(c)\log_2 p(c)\) &nbsp;·&nbsp; \(IG(A,S)=H(S)-\sum_{t}p(t)\,H(t)\)</div>
+    </div>
+    <p>Entropy measures impurity/uncertainty; entropy = 0 means a pure class. ID3 picks the attribute with the <strong>maximum information gain</strong> at each node. See Worked Example 1 for the full Play-Tennis tree.</p>
+  </section>
+
+  <!-- S5 -->
+  <section class="section" id="s5">
+    <h2><span class="num">5</span>CART — Gini index</h2>
+    <div class="box formula-box">
+      <span class="box-title">Gini index</span>
+      <div class="disp">\(\text{Gini}=1-\sum_i (P_i)^2\)</div>
+    </div>
+    <p>CART chooses the split with the <strong>lowest weighted Gini</strong> (most pure). A Gini of 0 means a perfectly pure node. On the Play-Tennis data, CART selects the same root (Outlook) and produces the identical tree as ID3 (Worked Example 2).</p>
+  </section>
+
+  <!-- S6 -->
+  <section class="section" id="s6">
+    <h2><span class="num">6</span>Random Forest &amp; ensemble methods</h2>
+    <p><strong>Random Forest</strong> builds many decision trees on random data subsets; classification uses <strong>majority vote</strong>, regression uses <strong>averaging</strong>. It reduces variance and resists overfitting.</p>
+    <ul>
+      <li><strong>Bagging</strong> (bootstrap aggregating) — parallel trees on bootstrap samples; reduces variance.</li>
+      <li><strong>Boosting</strong> — sequential; each learner fixes the previous one's mistakes (AdaBoost, Gradient Boosting, XGBoost).</li>
+      <li><strong>Stacking</strong> — a meta-model combines several base models' predictions.</li>
+    </ul>
+    <p>Key hyperparameters: <em>n_estimators</em> (number of trees), <em>max_depth</em>, <em>max_features</em>, <em>bootstrap</em>, <em>max_samples</em>.</p>
+  </section>
+
+  <!-- WORKED -->
+  <section class="section" id="worked">
+    <h2><span class="num">✎</span>Worked numericals (from the notes)</h2>
+
+    <div class="example">
+      <span class="tag">Example 1 · ID3 decision tree (Play Tennis, 14 rows)</span>
+      <p class="qtext">14 days with Outlook, Temperature, Humidity, Wind and Play Tennis (9 Yes, 5 No). Build the tree with ID3.</p>
+      <div class="solution">
+        <p class="step"><strong>Root entropy:</strong> \(H(S)=-\frac{9}{14}\log_2\frac{9}{14}-\frac{5}{14}\log_2\frac{5}{14}=0.94\).</p>
+        <p class="step"><strong>Info gain per attribute:</strong> Outlook 0.247, Humidity 0.153, Wind 0.048, Temperature 0.029.</p>
+        <p class="step"><strong>Root = Outlook</strong> (max IG). Overcast → pure "Yes".</p>
+        <p class="step"><strong>Sunny branch</strong> (H = 0.971): Humidity IG = 0.971 (wins) → High = No, Normal = Yes.</p>
+        <p class="step"><strong>Rain branch</strong> (H = 0.971): Wind IG = 0.971 (wins) → Weak = Yes, Strong = No.</p>
+        <p class="answer">Tree: Outlook → {Sunny→Humidity(High=No/Normal=Yes); Overcast→Yes; Rain→Wind(Weak=Yes/Strong=No)}.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · CART Gini (same dataset)</span>
+      <p class="qtext">Choose the CART root using the Gini index.</p>
+      <div class="solution">
+        <p class="step"><strong>Gini(Outlook):</strong> Sunny 0.48, Overcast 0, Rain 0.48 → weighted = (5/14)0.48 + (4/14)0 + (5/14)0.48 = 0.342.</p>
+        <p class="step"><strong>Others:</strong> Humidity 0.367, Wind 0.428, Temperature 0.439.</p>
+        <p class="step"><strong>Lowest Gini = Outlook (0.342)</strong> → root. Sunny → Humidity (Gini 0); Rain → Wind (Gini 0).</p>
+        <p class="answer">CART reproduces the exact same tree as ID3 — a nice check that the two criteria agree here.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 3 · Precision &amp; recall</span>
+      <p class="qtext">A search retrieves 10 documents, 5 relevant, from a library with 50 relevant documents total. Find precision &amp; recall. Also: FN = 10, TP = 30 → recall?</p>
+      <div class="solution">
+        <p class="step"><strong>Precision</strong> = relevant retrieved / retrieved = 5/10 = 50%.</p>
+        <p class="step"><strong>Recall</strong> = relevant retrieved / all relevant = 5/50 = 10%.</p>
+        <p class="step"><strong>Second part:</strong> Recall = TP/(TP+FN) = 30/(30+10) = 30/40 = 0.75.</p>
+        <p class="answer">Precision 50%, recall 10%; the second case gives recall = 0.75.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="section" id="quiz">
+    <h2><span class="num">?</span>Week 5 Quiz — MCQs</h2>
+    <p class="lead">Correct answers highlighted (from the graded quiz).</p>
+
+    <div class="mcq"><div class="q"><span class="qn">Q1.</span> FN = 10 and TP = 30. What is recall?</div><ul><li>0.25</li><li class="correct">0.75</li><li>0.65</li><li>0.35</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q2.</span> Which attribute-selection measure is used in ID3?</div><ul><li>Gini index</li><li>Chi-square</li><li class="correct">Information gain</li><li>Entropy</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q3.</span> A confusion matrix helps us compute</div><ul><li>Precision</li><li class="correct">All of these</li><li>Recall</li><li>Accuracy</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q4.</span> ____ is the measure of balance between precision and recall.</div><ul><li>Accuracy</li><li>Precision</li><li>Recall</li><li class="correct">F1 score</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q5.</span> ____ characterizes the impurity of an arbitrary collection of examples.</div><ul><li class="correct">Entropy</li><li>Gini index</li><li>Information gain</li><li>Accuracy</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q6.</span> 50 of 200 documents are data-mining related; a search returns 10, of which 5 are relevant. Precision &amp; recall?</div><ul><li class="correct">50% and 10%</li><li>45% and 5%</li><li>60% and 40%</li><li>50% and 20%</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q7.</span> The axes of an ROC curve are</div><ul><li>y: % false positives; x: % true negatives</li><li class="correct">y: % true positives; x: % false positives</li><li>y: % false negatives; x: % false positives</li><li>y: % true negatives; x: % false negatives</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q8.</span> Which decision-tree algorithm uses binary splitting?</div><ul><li>ID3</li><li>Random Forest</li><li class="correct">CART</li><li>C4.5</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q9.</span> Logistic regression is a ____ regression that models data with a ____ outcome.</div><ul><li>Nonlinear, numeric</li><li>Linear, numeric</li><li>Linear, binary</li><li class="correct">Nonlinear, binary</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q10.</span> A Gini index value of ____ signifies elements randomly distributed across classes.</div><ul><li>0</li><li class="correct">1</li><li>0.5</li><li>2</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q11.</span> The first step in ID3 is</div><ul><li class="correct">Calculate entropy for the dataset</li><li>Prune the tree</li><li>Identify the root node</li><li>Calculate the Gini index</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q12.</span> A confusion matrix is used to</div><ul><li>Store the training data</li><li class="correct">Compare predicted and actual classes</li><li>Visualize decision trees</li><li>Identify outliers</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q13.</span> A "hyperplane" in SVM is</div><ul><li class="correct">A division line separating two categories</li><li>A data point in the middle of the dataset</li><li>A type of decision-tree node</li><li>A method for reducing noise</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q14.</span> The key advantage of ensemble methods like Random Forest is</div><ul><li>They improve recall</li><li class="correct">They reduce variance by averaging multiple models</li><li>They reduce training data needed</li><li>They increase model complexity</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q15.</span> Which metric evaluates a model on imbalanced datasets?</div><ul><li>Accuracy</li><li>Specificity</li><li>Precision</li><li class="correct">F1 score</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q16.</span> "Entropy" in ID3 represents</div><ul><li>The number of true positives</li><li>The accuracy of the model</li><li>The proportion of data points in each class</li><li class="correct">The amount of uncertainty in the dataset</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q17.</span> "Precision" represents</div><ul><li>False positives / total predictions</li><li>True negatives / false positives</li><li class="correct">True positives / (true + false positives)</li><li>Total false negatives</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q18.</span> When is high recall preferable over high precision?</div><ul><li>Spam email filtering</li><li>Financial market predictions</li><li>Weather patterns</li><li class="correct">High-risk scenarios like medical diagnosis</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q19.</span> The primary function of Random Forest is</div><ul><li>To increase model complexity</li><li class="correct">To average data points from multiple trees</li><li>To reduce accuracy</li><li>To create a single decision tree</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q20.</span> What does K in K-Nearest Neighbors represent?</div><ul><li class="correct">Number of nearest neighbors</li><li>Number of data points</li><li>Number of attributes</li><li>Number of classes</li></ul></div>
+  </section>
+
+  <nav class="pager">
+    <a href="week4.html"><span class="dir">← Previous</span><div class="ttl">Week 4 · PCA &amp; Regression</div></a>
+    <a class="next" href="week6.html"><span class="dir">Next →</span><div class="ttl">Week 6 · KNN, Bayes &amp; SVM</div></a>
+  </nav>
+
+  <footer class="site">Data Mining · OLMDS508 · Week 5</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>

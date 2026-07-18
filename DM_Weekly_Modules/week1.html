@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 1 · Introduction to Data Mining — Data Mining</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Week 1 · Introduction</div>
+    <h1>Introduction to Data Mining</h1>
+    <p>What data mining is, how the process works, supervised vs unsupervised learning, the data-mining architecture and KDD steps, plus data warehousing, ETL, OLAP and Business Intelligence.</p>
+  </header>
+
+  <nav class="toc">
+    <span class="box-title">On this page</span>
+    <ol>
+      <li><a href="#s1">What is data mining?</a></li>
+      <li><a href="#s2">The data-mining process</a></li>
+      <li><a href="#s3">Supervised vs unsupervised learning</a></li>
+      <li><a href="#s4">Data-mining functionalities</a></li>
+      <li><a href="#s5">Data-mining architecture</a></li>
+      <li><a href="#s6">KDD — Knowledge Discovery in Databases</a></li>
+      <li><a href="#s7">Data warehousing, ETL &amp; OLAP</a></li>
+      <li><a href="#s8">Business Intelligence</a></li>
+      <li><a href="#quiz">Quiz 1 (MCQs)</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============ SECTION 1 ============ -->
+  <section class="section" id="s1">
+    <h2><span class="num">1</span>What is data mining?</h2>
+    <p class="lead">Data mining is the process of <strong>discovering patterns and insights from large datasets</strong>, using statistical and machine-learning techniques to extract meaningful information that informs business decisions.</p>
+
+    <div class="box def">
+      <span class="box-title">Definition &amp; roots</span>
+      <p>Data mining draws on <strong>statistics, artificial intelligence, machine learning and database systems</strong>. The term was coined in the <strong>1990s</strong> — the 1960s–70s gave us regression and cluster analysis, the 1980s added machine-learning algorithms, and the 1990s brought data warehousing and the name "data mining".</p>
+    </div>
+
+    <p>Typical uses: <strong>credit-risk management, fraud detection, spam filtering, market research</strong> (sentiment/opinion mining), churn analysis and supply-chain optimisation.</p>
+
+    <div class="box tip">
+      <span class="box-title">Benefits</span>
+      <p>Data mining is most effective when it serves a defined business goal. It supports accurate <strong>predictions</strong>, recognises <strong>patterns and outliers</strong>, enables <strong>forecasting</strong>, and exposes gaps and errors (supply-chain bottlenecks, improper data entry).</p>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 ============ -->
+  <section class="section" id="s2">
+    <h2><span class="num">2</span>The data-mining process</h2>
+    <p>Every data-mining project moves through five connected steps. The first step is always <strong>data collection</strong>.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 820 120" role="img" aria-label="Five steps of the data-mining process">
+        <defs><marker id="arw" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#818cf8"/></marker></defs>
+        <g font-family="sans-serif" text-anchor="middle">
+          <rect x="6"   y="38" width="140" height="48" rx="11" fill="#312e81" stroke="#818cf8"/><text x="76"  y="67" fill="#e2e8f0" font-size="13" font-weight="700">Collection</text>
+          <rect x="166" y="38" width="140" height="48" rx="11" fill="#312e81" stroke="#a855f7"/><text x="236" y="67" fill="#e2e8f0" font-size="13" font-weight="700">Understanding</text>
+          <rect x="326" y="38" width="140" height="48" rx="11" fill="#312e81" stroke="#c084fc"/><text x="396" y="67" fill="#e2e8f0" font-size="13" font-weight="700">Preparation</text>
+          <rect x="486" y="38" width="140" height="48" rx="11" fill="#312e81" stroke="#f472b6"/><text x="556" y="67" fill="#e2e8f0" font-size="13" font-weight="700">Modeling</text>
+          <rect x="646" y="38" width="140" height="48" rx="11" fill="#312e81" stroke="#34d399"/><text x="716" y="67" fill="#e2e8f0" font-size="13" font-weight="700">Evaluation</text>
+          <line x1="146" y1="62" x2="164" y2="62" stroke="#818cf8" stroke-width="2" marker-end="url(#arw)"/>
+          <line x1="306" y1="62" x2="324" y2="62" stroke="#818cf8" stroke-width="2" marker-end="url(#arw)"/>
+          <line x1="466" y1="62" x2="484" y2="62" stroke="#818cf8" stroke-width="2" marker-end="url(#arw)"/>
+          <line x1="626" y1="62" x2="644" y2="62" stroke="#818cf8" stroke-width="2" marker-end="url(#arw)"/>
+        </g>
+      </svg>
+      <figcaption>The five-step data-mining process — collection feeds understanding, preparation, modeling and evaluation.</figcaption>
+    </figure>
+
+    <ol>
+      <li><strong>Collection</strong> — data is collected, organised and loaded into a data warehouse (on-site servers or cloud).</li>
+      <li><strong>Understanding</strong> — analysts examine surface properties, then dig deeper from a problem-statement view (querying, reporting, visualisation).</li>
+      <li><strong>Preparation</strong> — confirmed sources are cleaned, constructed and formatted into the desired form.</li>
+      <li><strong>Modeling</strong> — modelling techniques are chosen for the prepared dataset. A <em>data model</em> is a diagram describing relationships between information types (a sale → customer, seller, item, payment method).</li>
+      <li><strong>Evaluation</strong> — results are judged against the business objective; new requirements may emerge.</li>
+    </ol>
+
+    <div class="box key">
+      <span class="box-title">Use cases</span>
+      <p><strong>Banking</strong> (loan approval, card-fraud detection) · <strong>Retail</strong> (targeted advertising) · <strong>Insurance</strong> (disaster cost/probability) · <strong>Grocery</strong> (market-basket analysis) · <strong>Manufacturing</strong> (just-in-time, equipment-failure prediction) · <strong>CRM</strong> (churn characteristics) · <strong>Security</strong> (intrusion/anomaly detection).</p>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 ============ -->
+  <section class="section" id="s3">
+    <h2><span class="num">3</span>Supervised vs unsupervised learning</h2>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 620 210" role="img" aria-label="Learning splits into supervised and unsupervised">
+        <defs><marker id="arw2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#94a3b8"/></marker></defs>
+        <g font-family="sans-serif" text-anchor="middle">
+          <rect x="220" y="12" width="180" height="44" rx="10" fill="#4338ca" stroke="#a5b4fc"/><text x="310" y="39" fill="#fff" font-size="14" font-weight="700">Machine Learning</text>
+          <rect x="60"  y="108" width="200" height="44" rx="10" fill="#312e81" stroke="#818cf8"/><text x="160" y="135" fill="#e2e8f0" font-size="13" font-weight="700">Supervised (labelled)</text>
+          <rect x="360" y="108" width="200" height="44" rx="10" fill="#312e81" stroke="#f472b6"/><text x="460" y="135" fill="#e2e8f0" font-size="13" font-weight="700">Unsupervised (unlabelled)</text>
+          <line x1="270" y1="56" x2="180" y2="106" stroke="#94a3b8" stroke-width="2" marker-end="url(#arw2)"/>
+          <line x1="350" y1="56" x2="440" y2="106" stroke="#94a3b8" stroke-width="2" marker-end="url(#arw2)"/>
+          <text x="160" y="182" fill="#94a3b8" font-size="11">Regression · Classification</text>
+          <text x="460" y="176" fill="#94a3b8" font-size="11">Clustering · Association</text>
+          <text x="460" y="192" fill="#94a3b8" font-size="11">Dimensionality reduction</text>
+        </g>
+      </svg>
+      <figcaption>Supervised learning maps inputs to a known target; unsupervised learning finds hidden structure in unlabelled data.</figcaption>
+    </figure>
+
+    <p><strong>Supervised learning</strong> discovers the relationship between input attributes (independent variables) and a target attribute (dependent variable). Two model families:</p>
+    <ul>
+      <li><strong>Regression models</strong> — map the input space to a real value (predict product demand).</li>
+      <li><strong>Classification models (classifiers)</strong> — map inputs to pre-defined classes (good vs bad borrower). Representations: SVMs, decision trees, probabilistic summaries, algebraic functions.</li>
+    </ul>
+
+    <p><strong>Unsupervised learning</strong> works on unlabelled data and finds hidden patterns without supervision. Three types: <strong>clustering</strong> (group by similarity), <strong>association</strong> (rules linking variables), and <strong>dimensionality reduction</strong> (when features are too many).</p>
+
+    <h3>Supervised vs unsupervised — comparison</h3>
+    <table>
+      <tr><th>Aspect</th><th>Supervised</th><th>Unsupervised</th></tr>
+      <tr><td>Input data</td><td>Known &amp; labelled</td><td>Unknown / unlabelled</td></tr>
+      <tr><td>Computational complexity</td><td>Very complex</td><td>Less complex</td></tr>
+      <tr><td>Real time</td><td>Off-line analysis</td><td>Real-time analysis</td></tr>
+      <tr><td>Number of classes</td><td>Known</td><td>Not known</td></tr>
+      <tr><td>Accuracy of results</td><td>Accurate &amp; reliable</td><td>Moderately reliable</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ SECTION 4 ============ -->
+  <section class="section" id="s4">
+    <h2><span class="num">4</span>Data-mining functionalities</h2>
+    <table>
+      <tr><th>Functionality</th><th>What it does</th><th>Typical algorithms</th></tr>
+      <tr><td><strong>Classification</strong></td><td>Categorise data into predefined classes (supervised)</td><td>Decision trees, SVM, neural nets</td></tr>
+      <tr><td><strong>Regression</strong></td><td>Predict numerical values</td><td>Linear, logistic, polynomial</td></tr>
+      <tr><td><strong>Clustering</strong></td><td>Group similar data points</td><td>K-means, hierarchical, DBSCAN</td></tr>
+      <tr><td><strong>Association rule mining</strong></td><td>Relationships between variables (market basket)</td><td>Apriori, Eclat</td></tr>
+      <tr><td><strong>Anomaly detection</strong></td><td>Identify unusual / rare instances</td><td>Statistical, ML, deep learning</td></tr>
+      <tr><td><strong>Feature selection</strong></td><td>Keep the most relevant features</td><td>Filter, wrapper, embedded</td></tr>
+      <tr><td><strong>Dimensionality reduction</strong></td><td>Reduce number of features</td><td>PCA, t-SNE</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ SECTION 5 ============ -->
+  <section class="section" id="s5">
+    <h2><span class="num">5</span>Data-mining architecture</h2>
+    <p>The <strong>data-mining engine</strong> is the core component; the <strong>data source</strong> is the root of the system.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 620 300" role="img" aria-label="Data mining architecture stack">
+        <defs><marker id="arw5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#94a3b8"/></marker></defs>
+        <g font-family="sans-serif" text-anchor="middle">
+          <rect x="180" y="10"  width="260" height="40" rx="9" fill="#312e81" stroke="#f472b6"/><text x="310" y="35"  fill="#e2e8f0" font-size="13" font-weight="700">Graphical User Interface</text>
+          <rect x="180" y="70"  width="260" height="40" rx="9" fill="#312e81" stroke="#c084fc"/><text x="310" y="95"  fill="#e2e8f0" font-size="13" font-weight="700">Pattern Evaluation</text>
+          <rect x="180" y="130" width="260" height="40" rx="9" fill="#4338ca" stroke="#a5b4fc"/><text x="310" y="155" fill="#fff" font-size="13" font-weight="700">Data Mining Engine</text>
+          <rect x="180" y="190" width="260" height="40" rx="9" fill="#312e81" stroke="#60a5fa"/><text x="310" y="215" fill="#e2e8f0" font-size="12" font-weight="700">Database / Data Warehouse Server</text>
+          <rect x="150" y="250" width="320" height="40" rx="9" fill="#1e293b" stroke="#818cf8"/><text x="310" y="269" fill="#cbd5e1" font-size="11">Data Sources: WWW · DB · DW · files</text><text x="310" y="284" fill="#94a3b8" font-size="10">(after Cleaning, Integration &amp; Selection)</text>
+          <rect x="20" y="130" width="120" height="40" rx="9" fill="#064e3b" stroke="#34d399"/><text x="80" y="155" fill="#6ee7b7" font-size="12" font-weight="700">Knowledge Base</text>
+          <line x1="310" y1="250" x2="310" y2="232" stroke="#94a3b8" stroke-width="2" marker-end="url(#arw5)"/>
+          <line x1="310" y1="190" x2="310" y2="172" stroke="#94a3b8" stroke-width="2" marker-end="url(#arw5)"/>
+          <line x1="310" y1="130" x2="310" y2="112" stroke="#94a3b8" stroke-width="2" marker-end="url(#arw5)"/>
+          <line x1="310" y1="70"  x2="310" y2="52"  stroke="#94a3b8" stroke-width="2" marker-end="url(#arw5)"/>
+          <line x1="140" y1="150" x2="178" y2="150" stroke="#34d399" stroke-width="2" marker-end="url(#arw5)"/>
+        </g>
+      </svg>
+      <figcaption>Bottom-up: data sources → DB/DW server → mining engine → pattern evaluation → GUI, with the knowledge base guiding the engine.</figcaption>
+    </figure>
+
+    <ul>
+      <li><strong>Data source</strong> — database, data warehouse, WWW, text files/documents (the root).</li>
+      <li><strong>Database / DW server</strong> — holds original data, ready to process (after cleaning, integration, selection).</li>
+      <li><strong>Data-mining engine</strong> — the major component: association, characterisation, classification, clustering, prediction, time-series modules.</li>
+      <li><strong>Pattern-evaluation module</strong> — measures/investigates patterns using a threshold value.</li>
+      <li><strong>Graphical user interface</strong> — communicates between the system and the user.</li>
+      <li><strong>Knowledge base</strong> — guides the search and evaluates result patterns.</li>
+    </ul>
+  </section>
+
+  <!-- ============ SECTION 6 ============ -->
+  <section class="section" id="s6">
+    <h2><span class="num">6</span>KDD — Knowledge Discovery in Databases</h2>
+    <p>Data mining is one step inside the wider KDD pipeline.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 780 130" role="img" aria-label="KDD steps">
+        <defs><marker id="arw6" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#34d399"/></marker></defs>
+        <g font-family="sans-serif" text-anchor="middle" font-size="11">
+          <rect x="4"   y="45" width="118" height="46" rx="9" fill="#1e293b" stroke="#818cf8"/><text x="63"  y="66" fill="#cbd5e1">Selection</text>
+          <rect x="134" y="45" width="118" height="46" rx="9" fill="#1e293b" stroke="#a855f7"/><text x="193" y="66" fill="#cbd5e1">Pre-processing</text><text x="193" y="80" fill="#94a3b8" font-size="9">clean · outliers</text>
+          <rect x="264" y="45" width="118" height="46" rx="9" fill="#1e293b" stroke="#c084fc"/><text x="323" y="66" fill="#cbd5e1">Transformation</text><text x="323" y="80" fill="#94a3b8" font-size="9">reduce · normalise</text>
+          <rect x="394" y="45" width="118" height="46" rx="9" fill="#4338ca" stroke="#a5b4fc"/><text x="453" y="70" fill="#fff" font-weight="700">Data Mining</text>
+          <rect x="524" y="45" width="118" height="46" rx="9" fill="#1e293b" stroke="#f472b6"/><text x="583" y="66" fill="#cbd5e1">Pattern eval.</text>
+          <rect x="654" y="45" width="118" height="46" rx="9" fill="#064e3b" stroke="#34d399"/><text x="713" y="70" fill="#6ee7b7" font-weight="700">Knowledge</text>
+          <line x1="122" y1="68" x2="132" y2="68" stroke="#34d399" stroke-width="2" marker-end="url(#arw6)"/>
+          <line x1="252" y1="68" x2="262" y2="68" stroke="#34d399" stroke-width="2" marker-end="url(#arw6)"/>
+          <line x1="382" y1="68" x2="392" y2="68" stroke="#34d399" stroke-width="2" marker-end="url(#arw6)"/>
+          <line x1="512" y1="68" x2="522" y2="68" stroke="#34d399" stroke-width="2" marker-end="url(#arw6)"/>
+          <line x1="642" y1="68" x2="652" y2="68" stroke="#34d399" stroke-width="2" marker-end="url(#arw6)"/>
+        </g>
+      </svg>
+      <figcaption>KDD: Selection → Pre-processing → Transformation → Data Mining → Pattern Evaluation → Knowledge (representation &amp; deployment).</figcaption>
+    </figure>
+    <p><strong>Pre-processing</strong> removes outliers, missing/inconsistent/irrelevant data. <strong>Transformation</strong> reduces dimensionality, aggregates, normalises and discretises. Then <strong>data mining</strong> (clustering, classification, association, anomaly detection), <strong>pattern evaluation</strong>, and <strong>knowledge representation</strong> (visualisations, reports) and deployment.</p>
+  </section>
+
+  <!-- ============ SECTION 7 ============ -->
+  <section class="section" id="s7">
+    <h2><span class="num">7</span>Data warehousing, ETL &amp; OLAP</h2>
+    <div class="box def">
+      <span class="box-title">Four properties of a data warehouse</span>
+      <p><strong>Subject-oriented</strong> (organised around a topic) · <strong>Time-variant</strong> (time-stamped keys) · <strong>Integrated</strong> (combines many sources) · <strong>Non-volatile</strong> (historical data is preserved, never deleted).</p>
+    </div>
+
+    <h3>ETL — Extract, Transform, Load</h3>
+    <ul>
+      <li><strong>Extract</strong> — raw data copied from sources (SQL/NoSQL, CRM, ERP, flat files, email, web) to a staging area.</li>
+      <li><strong>Transform</strong> — in staging: filter, cleanse, de-duplicate, validate, compute/convert, audit, encrypt regulated data, and format to the target schema.</li>
+      <li><strong>Load</strong> — move transformed data into the warehouse (initial full load, then incremental loads); usually automated, batch-driven, off-hours.</li>
+    </ul>
+
+    <h3>Three-tier data-warehouse architecture</h3>
+    <ol>
+      <li><strong>Bottom tier</strong> — the warehouse database (cleansed, transformed data).</li>
+      <li><strong>Middle tier</strong> — OLAP server (ROLAP or MOLAP), an abstracted view.</li>
+      <li><strong>Top tier</strong> — front-end client (reporting, query, analysis, mining tools).</li>
+    </ol>
+    <p><strong>Types of warehouse:</strong> Enterprise Data Warehouse (centralised), Operational Data Store (real-time, routine reporting), and Data Mart (subset for one line of business). <strong>Note:</strong> the DW architecture uses <strong>3 OLAP servers</strong>.</p>
+
+    <h3>OLAP operations (on a multidimensional cube)</h3>
+    <p>Consider a cube of annual sales: 4 quarters × 4 clothing items × 4 cities.</p>
+    <table>
+      <tr><th>Operation</th><th>What it does</th></tr>
+      <tr><td><strong>Drill down</strong></td><td>Go to finer detail — Q1 → January, February, March.</td></tr>
+      <tr><td><strong>Roll up</strong></td><td>Aggregate / reduce a dimension — cities → countries (India, USA).</td></tr>
+      <tr><td><strong>Dice</strong></td><td>Select two+ dimensions to make a sub-cube — Q1 and Q2.</td></tr>
+      <tr><td><strong>Slice</strong></td><td>Select one dimension — sales during Q1 only.</td></tr>
+      <tr><td><strong>Pivot</strong></td><td>Rotate the cube's orientation (swap rows/columns).</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ SECTION 8 ============ -->
+  <section class="section" id="s8">
+    <h2><span class="num">8</span>Business Intelligence</h2>
+    <p><strong>Business Intelligence (BI)</strong> is software that ingests business data and presents it in user-friendly views — reports, dashboards, charts, graphs. It relies on data warehouses for its baseline information.</p>
+    <div class="box key">
+      <span class="box-title">BI affects the business</span>
+      <p>BI is a broad category of application programs including <strong>decision support, OLAP and data mining</strong>. A key area it affects is <strong>CRM</strong> (customer relationship management). Benefits of a data warehouse include enhanced BI, time savings, better data quality, high ROI, competitive advantage and confident forecasting.</p>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="section" id="quiz">
+    <h2><span class="num">?</span>Week 1 Quiz — MCQs</h2>
+    <p class="lead">Correct answers highlighted (from the graded quiz). Test yourself before peeking.</p>
+
+    <div class="mcq"><div class="q"><span class="qn">Q1.</span> Which of the following is an example of a supervised learning problem?</div><ul><li>Fraud detection</li><li>Social network analysis</li><li>Market segmentation</li><li class="correct">Image file type detection</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q2.</span> The primary objective of the data-cleaning process in KDD is</div><ul><li>Transformations of data</li><li class="correct">All of these</li><li>Removing noisy data</li><li>Fixing data inconsistencies</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q3.</span> Issues of efficiency of data-mining algorithms fall under</div><ul><li>Methodology issue</li><li>Dataset issue</li><li class="correct">Performance issue</li><li>Interaction issue</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q4.</span> A data-mining tool allows users to find ____.</div><ul><li class="correct">Uncover hidden patterns &amp; relationships in data</li><li>Visible relationships in data</li><li>Relationships in data</li><li>Uncover hidden patterns</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q5.</span> Which OLAP model is an extended RDBMS that maps multidimensional operations to standard relational operations?</div><ul><li>OLAP</li><li>HOLAP</li><li>MOLAP</li><li class="correct">ROLAP</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q6.</span> Which area is affected by Business Intelligence?</div><ul><li>CPM</li><li class="correct">CRM</li><li>Revenue</li><li>Sales</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q7.</span> Which of the following is NOT a component of the BI analysis cycle?</div><ul><li class="correct">Design</li><li>Analysis</li><li>Insight</li><li>Decision</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q8.</span> Which does NOT belong to the data-preprocessing methods?</div><ul><li>Data cleaning</li><li>Data discretization</li><li>Data reduction</li><li class="correct">Data visualization</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q9.</span> Which is NOT a data-mining task?</div><ul><li>Linear regression</li><li>Classification</li><li class="correct">Linear programming</li><li>Clustering</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q10.</span> The number of OLAP servers in the data-warehouse architecture is</div><ul><li>2</li><li class="correct">3</li><li>4</li><li>1</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q11.</span> The main focus of clustering in unsupervised learning is</div><ul><li>Communicating with the user</li><li>Predicting future values</li><li>Reducing computational complexity</li><li class="correct">Grouping similar data points</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q12.</span> Which technique aims to identify the most relevant features in a dataset?</div><ul><li>Dimensionality reduction</li><li class="correct">Feature selection</li><li>Association rule mining</li><li>Clustering</li></ul><div class="why"><strong>Why:</strong> feature <em>selection</em> keeps a subset of existing features; dimensionality reduction creates new combined features.</div></div>
+    <div class="mcq"><div class="q"><span class="qn">Q13.</span> Which component of the data-mining architecture is considered the root of the system?</div><ul><li>Data source</li><li>Database server</li><li>GUI</li><li class="correct">Data mining engine</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q14.</span> Which technique is used to predict the demand for a certain product?</div><ul><li class="correct">Regression</li><li>Association rule mining</li><li>Clustering</li><li>Classification</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q15.</span> The main goal of classification in data mining is</div><ul><li>To predict numerical values</li><li class="correct">To categorize data into predefined classes</li><li>To discover relationships between variables</li><li>To group similar data points</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q16.</span> Which technique is commonly used in market-basket analysis?</div><ul><li>Anomaly detection</li><li>Classification</li><li>Clustering</li><li class="correct">Association rule mining</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q17.</span> The first step in the data-mining process is</div><ul><li class="correct">Data collection</li><li>Data selection</li><li>Data integration</li><li>Data cleaning</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q18.</span> The main purpose of a regression model in supervised learning is</div><ul><li>To reduce the number of features</li><li class="correct">To predict numerical values</li><li>To classify data into predefined classes</li><li>To discover hidden patterns</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q19.</span> Dimensionality-reduction techniques aim to</div><ul><li>Categorize data into predefined classes</li><li>Identify unusual or rare instances</li><li>Increase the number of features</li><li class="correct">Preserve essential structure while reducing features</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q20.</span> Which functionality categorizes data into predefined classes or labels?</div><ul><li class="correct">Classification</li><li>Clustering</li><li>Regression</li><li>Association rule mining</li></ul></div>
+  </section>
+
+  <nav class="pager">
+    <a href="index.html"><span class="dir">← Back</span><div class="ttl">All Weeks</div></a>
+    <a class="next" href="week2.html"><span class="dir">Next →</span><div class="ttl">Week 2 · Preprocessing &amp; BI</div></a>
+  </nav>
+
+  <footer class="site">Data Mining · OLMDS508 · Week 1</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>

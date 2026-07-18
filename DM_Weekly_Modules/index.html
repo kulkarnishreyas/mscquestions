@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Mining · Weekly Modules</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  a.chip { text-decoration: none; cursor: pointer; transition: border-color .2s, color .2s, transform .2s; }
+  a.chip:hover { border-color: var(--indigo); color: var(--heading); transform: translateY(-2px); }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap wide">
+  <header class="hero">
+    <div class="eyebrow">OLMDS508 · S2</div>
+    <h1>Data Mining</h1>
+    <p>Twelve weeks from data pre-processing to time-series forecasting — each module packs concept notes, hand-drawn diagrams, fully worked numericals and the graded MCQ quizzes.</p>
+  </header>
+
+  <div class="section" style="text-align:center;">
+    <div class="chips" style="justify-content:center;">
+      <span class="chip">📊 12 weekly modules</span>
+      <span class="chip">✎ 40+ worked numericals</span>
+      <span class="chip">? 7 graded quizzes</span>
+      <span class="chip">📈 30+ SVG diagrams</span>
+    </div>
+    <p style="margin-top:10px;color:var(--muted)">New here? Start with the <a href="study-plan.html" style="color:var(--indigo);font-weight:700;text-decoration:none;">📅 12-week Study Plan &amp; Concept Map →</a> &nbsp;·&nbsp; Prepping for the exam? Jump to the <a href="important-questions.html" style="color:var(--pink,#f472b6);font-weight:700;text-decoration:none;">⭐ Important Questions →</a></p>
+  </div>
+
+  <div class="grid">
+    <a class="wcard" href="week1.html"  style="--accent:linear-gradient(135deg,#6366f1,#818cf8);--glow:rgba(99,102,241,.5)"><span class="wk">Week 1</span><h3>Introduction to Data Mining</h3><p>DM process, supervised vs unsupervised, architecture, KDD, data warehousing, OLAP &amp; BI.</p><div class="meta"><span>Foundations</span><span class="qz">Quiz 1</span></div></a>
+    <a class="wcard" href="week2.html"  style="--accent:linear-gradient(135deg,#6366f1,#818cf8);--glow:rgba(99,102,241,.5)"><span class="wk">Week 2</span><h3>Data Preprocessing &amp; BI</h3><p>Binning, smoothing, missing values, normalization, chi-square &amp; covariance.</p><div class="meta"><span>Preprocessing</span><span class="qz">Quiz 2</span></div></a>
+    <a class="wcard" href="week3.html"  style="--accent:linear-gradient(135deg,#7c3aed,#a855f7);--glow:rgba(124,58,237,.5)"><span class="wk">Week 3</span><h3>Data, Attributes &amp; Distance Metrics</h3><p>Attribute types, dispersion, Euclidean/Manhattan/Minkowski/cosine/Jaccard, correlation.</p><div class="meta"><span>Similarity ⭐</span><span class="qz">Quiz 3</span></div></a>
+    <a class="wcard" href="week4.html"  style="--accent:linear-gradient(135deg,#7c3aed,#a855f7);--glow:rgba(124,58,237,.5)"><span class="wk">Week 4</span><h3>Feature Selection, PCA &amp; Regression</h3><p>Filter/embedded selection, PCA end-to-end, simple &amp; multiple linear regression.</p><div class="meta"><span>PCA ⭐</span><span>Regression ⭐</span></div></a>
+    <a class="wcard" href="week5.html"  style="--accent:linear-gradient(135deg,#0891b2,#22d3ee);--glow:rgba(8,145,178,.5)"><span class="wk">Week 5</span><h3>Classification &amp; Decision Trees</h3><p>Confusion matrix, precision/recall/F1, ID3 (entropy), CART (Gini), Random Forest.</p><div class="meta"><span>Classification</span><span class="qz">Quiz 5</span></div></a>
+    <a class="wcard" href="week6.html"  style="--accent:linear-gradient(135deg,#0891b2,#22d3ee);--glow:rgba(8,145,178,.5)"><span class="wk">Week 6</span><h3>KNN, Naïve Bayes, Logistic &amp; SVM</h3><p>Four classifiers worked end-to-end, including the SVM maximum-margin hyperplane.</p><div class="meta"><span>SVM ⭐</span></div></a>
+    <a class="wcard" href="week7.html"  style="--accent:linear-gradient(135deg,#0891b2,#22d3ee);--glow:rgba(8,145,178,.5)"><span class="wk">Week 7</span><h3>Classifiers in Code &amp; Rule-Based</h3><p>scikit-learn results for six classifiers, plus IF-THEN rule-based classification.</p><div class="meta"><span>Applied</span></div></a>
+    <a class="wcard" href="week8.html"  style="--accent:linear-gradient(135deg,#db2777,#f472b6);--glow:rgba(219,39,119,.5)"><span class="wk">Week 8</span><h3>Discriminant Analysis &amp; Apriori</h3><p>LDA, priors &amp; cost matrices, support/confidence/lift, and the Apriori algorithm.</p><div class="meta"><span>Apriori ⭐</span></div></a>
+    <a class="wcard" href="week9.html"  style="--accent:linear-gradient(135deg,#db2777,#f472b6);--glow:rgba(219,39,119,.5)"><span class="wk">Week 9</span><h3>FP-Growth &amp; K-Means</h3><p>FP-Growth, ECLAT, clustering methods, Hamming/Jaccard, and K-Means iterations.</p><div class="meta"><span>FP-Growth ⭐</span><span class="qz">Quiz 9</span></div></a>
+    <a class="wcard" href="week10.html" style="--accent:linear-gradient(135deg,#db2777,#f472b6);--glow:rgba(219,39,119,.5)"><span class="wk">Week 10</span><h3>Hierarchical Clustering</h3><p>K-Medoids (PAM), agglomerative/divisive, single/complete/average linkage, dendrograms.</p><div class="meta"><span>Hierarchical ⭐</span></div></a>
+    <a class="wcard" href="week11.html" style="--accent:linear-gradient(135deg,#059669,#34d399);--glow:rgba(5,150,105,.5)"><span class="wk">Week 11</span><h3>Forecasting Time Series</h3><p>Components, decomposition, regression-based forecasting, autocorrelation &amp; stationarity.</p><div class="meta"><span>Forecasting ⭐</span><span class="qz">Quiz 11</span></div></a>
+    <a class="wcard" href="week12.html" style="--accent:linear-gradient(135deg,#059669,#34d399);--glow:rgba(5,150,105,.5)"><span class="wk">Week 12</span><h3>ARIMA Models</h3><p>Stationarity, differencing, AR/MA, ARIMA(p,d,q), order selection &amp; smoothing.</p><div class="meta"><span>ARIMA</span></div></a>
+  </div>
+
+  <section class="section" id="exam" style="margin-top:40px;">
+    <h2 style="font-size:1.5rem;font-weight:750;color:var(--heading);margin-bottom:6px;">⭐ Professor's important topics</h2>
+    <p style="color:var(--muted);margin-bottom:16px;">The nine topics flagged as most exam-relevant — each explained from first principles with fully worked numericals on the <a href="important-questions.html" style="color:var(--pink,#f472b6);font-weight:700;text-decoration:none;">Important Questions page</a>.</p>
+    <div class="chips">
+      <a class="chip" href="important-questions.html#s1">Apriori · Wk 8</a>
+      <a class="chip" href="important-questions.html#s2">FP-Growth · Wk 9</a>
+      <a class="chip" href="important-questions.html#s3">K-Means · Wk 9</a>
+      <a class="chip" href="important-questions.html#s4">Distance Metrics · Wk 3</a>
+      <a class="chip" href="important-questions.html#s5">Hierarchical Clustering · Wk 10</a>
+      <a class="chip" href="important-questions.html#s6">Linear Regression · Wk 4</a>
+      <a class="chip" href="important-questions.html#s7">PCA · Wk 4</a>
+      <a class="chip" href="important-questions.html#s8">SVM · Wk 6</a>
+      <a class="chip" href="important-questions.html#s9">Regression Forecasting · Wk 11</a>
+    </div>
+  </section>
+
+  <footer class="site">Data Mining · OLMDS508 · 12 weekly modules · 7 graded quizzes</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>

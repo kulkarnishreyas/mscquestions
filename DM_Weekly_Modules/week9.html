@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 9 · FP-Growth &amp; K-Means Clustering — Data Mining</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <a class="brand" href="index.html">⛏️ <span>Data Mining</span></a>
+  <a href="index.html">All Weeks</a>
+  <a href="study-plan.html">Study Plan</a>
+  <a href="important-questions.html">Important Q's</a>
+  <a href="../index.html">Study Hub</a>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Week 9 · FP-Growth &amp; Clustering</div>
+    <h1>FP-Growth, ECLAT &amp; K-Means Clustering</h1>
+    <p>Mining frequent patterns without candidate generation (FP-Growth &amp; ECLAT), clustering methods and their distance measures (Hamming, Jaccard), and the K-Means algorithm worked through two full iterations.</p>
+  </header>
+
+  <nav class="toc">
+    <span class="box-title">On this page</span>
+    <ol>
+      <li><a href="#s1">Generating rules &amp; itemset types</a></li>
+      <li><a href="#s2">FP-Growth ⭐</a></li>
+      <li><a href="#s3">ECLAT</a></li>
+      <li><a href="#s4">Clustering methods</a></li>
+      <li><a href="#s5">Distance measures</a></li>
+      <li><a href="#s6">K-Means ⭐</a></li>
+      <li><a href="#worked">Worked numericals</a></li>
+      <li><a href="#quiz">Quiz 9 (MCQs)</a></li>
+    </ol>
+  </nav>
+
+  <!-- S1 -->
+  <section class="section" id="s1">
+    <h2><span class="num">1</span>Generating rules &amp; itemset types</h2>
+    <p>From a frequent itemset, list candidate rules and keep those with confidence ≥ threshold (confidence = sup(A∧B)/sup(A)).</p>
+    <div class="box def">
+      <span class="box-title">Closed vs maximal frequent itemsets</span>
+      <p>A <strong>closed</strong> frequent itemset has no superset with the <em>same</em> support. A <strong>maximal</strong> frequent itemset has no <em>frequent</em> superset at all. Maximal ⊆ Closed ⊆ Frequent.</p>
+    </div>
+    <p><strong>Improving Apriori:</strong> hash-based counting, transaction reduction, partitioning (2 scans), sampling, dynamic itemset counting.</p>
+  </section>
+
+  <!-- S2 -->
+  <section class="section" id="s2">
+    <h2><span class="num">2</span>FP-Growth<span class="week-badge">Exam ⭐</span></h2>
+    <p class="lead">FP-Growth mines frequent patterns <strong>without candidate generation</strong>. It compresses the database into an <strong>FP-tree</strong> and scans the data only <strong>twice</strong>.</p>
+    <div class="box key">
+      <span class="box-title">The algorithm</span>
+      <p>1. Scan DB → count 1-itemsets. &nbsp;2. Drop items below min-support; sort the rest descending by count. &nbsp;3. Build the <strong>FP-tree</strong> (root = null; insert each transaction's items in sorted order, sharing common prefixes and incrementing counts). &nbsp;4. Mine bottom-up: for each item build its <strong>conditional pattern base</strong> (prefix paths), then a <strong>conditional FP-tree</strong>, and read off frequent patterns.</p>
+    </div>
+    <div class="box def">
+      <span class="box-title">Key terms</span>
+      <p>A <strong>conditional pattern base</strong> is the sub-database of prefix paths co-occurring with a given (lowest) node. Advantages: only 2 scans, no candidate pairing, compact. Disadvantages: the FP-tree can be costly to build and may not fit in memory for a huge DB.</p>
+    </div>
+  </section>
+
+  <!-- S3 -->
+  <section class="section" id="s3">
+    <h2><span class="num">3</span>ECLAT</h2>
+    <p><strong>ECLAT</strong> (Equivalence Class Transformation) mines frequent itemsets in a <strong>vertical data format</strong> — each item maps to the set of transactions containing it. Support = size of that set; larger itemsets are formed by <strong>intersecting</strong> transaction sets (depth-first). Benefit: no repeated DB scans; bottleneck: memory/time to intersect large sets.</p>
+  </section>
+
+  <!-- S4 -->
+  <section class="section" id="s4">
+    <h2><span class="num">4</span>Clustering methods</h2>
+    <p>Clustering is unsupervised — it groups similar objects with no labels.</p>
+    <table>
+      <tr><th>Method</th><th>Idea</th></tr>
+      <tr><td><strong>Partitioning</strong></td><td>m partitions, iterative relocation (K-means, K-medoids)</td></tr>
+      <tr><td><strong>Hierarchical</strong></td><td>Tree of merges/splits (agglomerative / divisive) — <a href="week10.html" style="color:var(--indigo)">Week 10</a></td></tr>
+      <tr><td><strong>Density-based</strong></td><td>Grow clusters where density is high (DBSCAN)</td></tr>
+      <tr><td><strong>Grid-based</strong></td><td>Quantize space into cells for fast processing</td></tr>
+      <tr><td><strong>Model-based</strong></td><td>Fit a model/density per cluster</td></tr>
+      <tr><td><strong>Constraint-based</strong></td><td>Respect user/application constraints</td></tr>
+    </table>
+  </section>
+
+  <!-- S5 -->
+  <section class="section" id="s5">
+    <h2><span class="num">5</span>Distance measures for clustering</h2>
+    <div class="box formula-box">
+      <span class="box-title">Hamming &amp; Jaccard</span>
+      <div class="disp">Hamming: XOR the two equal-length binary strings, count the 1s.</div>
+      <div class="disp">Jaccard similarity \(J(A,B)=\dfrac{|A\cap B|}{|A\cup B|}\); Jaccard distance = 1 − J.</div>
+    </div>
+    <p>Jaccard = 1 when the sets are identical, 0 when disjoint. Hamming is the distance between binary vectors.</p>
+  </section>
+
+  <!-- S6 -->
+  <section class="section" id="s6">
+    <h2><span class="num">6</span>K-Means<span class="week-badge">Exam ⭐</span></h2>
+    <p class="lead">K-Means partitions data into <strong>K clusters (K fixed in advance)</strong>, assigning each point to the nearest centroid and iterating until the centroids stop moving.</p>
+    <div class="box key">
+      <span class="box-title">The algorithm</span>
+      <p>1. Pick K and initial centroids. &nbsp;2. Assign each point to its nearest centroid (a distance metric). &nbsp;3. Recompute each centroid as the mean of its points. &nbsp;4. Repeat 2–3 until assignments/centroids stop changing. It <strong>terminates when the means are identical to the previous iteration</strong>. All attributes must be numeric. Choose K with the <strong>elbow method</strong>. No dendrogram is involved (that's hierarchical clustering).</p>
+    </div>
+  </section>
+
+  <!-- WORKED -->
+  <section class="section" id="worked">
+    <h2><span class="num">✎</span>Worked numericals (from the notes)</h2>
+
+    <div class="example">
+      <span class="tag">Example 1 · FP-Growth (min support 3)</span>
+      <p class="qtext">6 transactions: T1{I1,I2,I3}, T2{I2,I3,I4}, T3{I4,I5}, T4{I1,I2,I4}, T5{I1,I2,I3,I5}, T6{I1,I2,I3,I4}. Mine frequent patterns.</p>
+      <div class="solution">
+        <p class="step"><strong>Counts:</strong> I2=5, I1=4, I3=4, I4=4, I5=2 → drop I5; order I2 &gt; I1 &gt; I3 &gt; I4.</p>
+        <p class="step"><strong>Build FP-tree</strong> inserting each transaction in that order (root = null), sharing the I2→I1→I3 prefix.</p>
+        <p class="step"><strong>Mine:</strong> I4 → base {I2,I1,I3:1},{I2,I3:1} → cond. tree {I2:2,I3:2} → {I2,I4:2},{I3,I4:2},{I2,I3,I4:2}.</p>
+        <p class="step">I3 → base {I2,I1:3},{I2:1} → tree {I2:4,I1:3} → {I2,I3:4},{I1,I3:3},{I2,I1,I3:3}. &nbsp; I1 → {I2:4} → {I2,I1:4}.</p>
+        <p class="answer">Frequent patterns via conditional pattern bases — no candidate generation, just two DB scans.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 2 · Hamming &amp; Jaccard</span>
+      <p class="qtext">(a) Hamming distance of 11011001 and 10011101. (b) Jaccard similarity of A = {0,1,2,5,6,8,9} and B = {0,2,3,4,5,7,9}.</p>
+      <div class="solution">
+        <p class="step"><strong>(a)</strong> XOR = 01000100 → two 1s → Hamming distance = 2.</p>
+        <p class="step"><strong>(b)</strong> Intersection {0,2,5,9} = 4; union = 10 → J = 4/10 = 0.4.</p>
+        <p class="answer">Hamming = 2; Jaccard similarity = 0.4.</p>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="tag">Example 3 · K-Means (8 points, K = 3, Manhattan)</span>
+      <p class="qtext">Points A1(2,10), A2(2,5), A3(8,4), A4(5,8), A5(7,5), A6(6,4), A7(1,2), A8(4,9). Initial centres C1=A1(2,10), C2=A4(5,8), C3=A7(1,2). Run two iterations.</p>
+      <div class="solution">
+        <p class="step"><strong>Iteration 1</strong> (assign to nearest of C1, C2, C3): C1={A1}; C2={A3,A4,A5,A6,A8}; C3={A2,A7}.</p>
+        <p class="step"><strong>New centres:</strong> C1=(2,10); C2=((8+5+7+6+4)/5,(4+8+5+4+9)/5)=(6,6); C3=((2+1)/2,(5+2)/2)=(1.5,3.5).</p>
+        <p class="step"><strong>Iteration 2</strong> (reassign): C1={A1,A8}; C2={A3,A4,A5,A6}; C3={A2,A7}.</p>
+        <p class="step"><strong>New centres:</strong> C1=(3,9.5); C2=(6.5,5.25); C3=(1.5,3.5).</p>
+        <p class="answer">After 2 iterations: C1(3, 9.5), C2(6.5, 5.25), C3(1.5, 3.5). Iterate until centres stop changing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="section" id="quiz">
+    <h2><span class="num">?</span>Week 9 Quiz — MCQs</h2>
+    <p class="lead">Correct answers highlighted (from the graded quiz — a perfect 20/20 paper).</p>
+
+    <div class="mcq"><div class="q"><span class="qn">Q1.</span> The algorithm that requires few scans of data is</div><ul><li>Apriori</li><li>Naïve Bayes</li><li>Decision trees</li><li class="correct">FP Growth</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q2.</span> Which is NOT a frequent-pattern mining algorithm?</div><ul><li>ECLAT</li><li class="correct">Decision trees</li><li>Apriori</li><li>FP growth</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q3.</span> Which statement is true about K-Means?</div><ul><li class="correct">All attributes must be numeric</li><li>All attribute values must be categorical</li><li>Values may be categorical or numeric</li><li>The output attribute must be categorical</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q4.</span> With support 0.6, the frequent itemsets of the given transactions are</div><ul><li>&lt;I1&gt;,&lt;I4&gt;,&lt;I5&gt;,&lt;I6&gt;</li><li class="correct">&lt;I1&gt;,&lt;I2&gt;,&lt;I4&gt;,&lt;I5&gt;,&lt;I6&gt;,&lt;I1,I4&gt;,&lt;I2,I4&gt;,&lt;I2,I5&gt;,&lt;I4,I5&gt;,&lt;I4,I6&gt;,&lt;I2,I4,I5&gt;</li><li>&lt;I2&gt;,&lt;I4&gt;,&lt;I5&gt;,&lt;I2,I4&gt;,&lt;I2,I5&gt;,&lt;I4,I5&gt;,&lt;I2,I4,I5&gt;</li><li>&lt;I11&gt;,&lt;I4&gt;,&lt;I5&gt;,&lt;I6&gt;,…</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q5.</span> 500,000 transactions: 20,000 have bread, 30,000 have jam, 10,000 have both. Support of {bread, jam} =</div><ul><li class="correct">2%</li><li>3%</li><li>20%</li><li>30%</li></ul><div class="why"><strong>Why:</strong> 10,000 / 500,000 = 0.02 = 2%.</div></div>
+    <div class="mcq"><div class="q"><span class="qn">Q6.</span> With minimum support 50%, how many frequent 3-itemsets exist (given table)?</div><ul><li>2</li><li>3</li><li>1</li><li class="correct">0</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q7.</span> I5 has support count 2; conditional pattern base {I2,I1:1},{I2,I1,I3:1}, min support 2. The conditional FP-tree for I5 is</div><ul><li>{I3:2,I2:2}</li><li>{I2:3,I5:2}</li><li>{I2:2}</li><li class="correct">{I2:2,I1:2}</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q8.</span> Which is NOT true about FP-Growth?</div><ul><li class="correct">It extends the original database to build the FP tree</li><li>FP tree is very expensive to build</li><li>It mines frequent itemsets without candidate generation</li><li>The FP tree may not fit in memory</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q9.</span> Which algorithm terminates when the mean values equal those of the previous iteration?</div><ul><li>Conceptual clustering</li><li>Agglomerative clustering</li><li>Expectation maximization</li><li class="correct">K-Means clustering</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q10.</span> If itemset 'XYZ' is frequent, then all its subsets are</div><ul><li>Not frequent</li><li class="correct">Frequent</li><li>Ignored</li><li>Undefined</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q11.</span> Which step is NOT required for K-means?</div><ul><li>A distance metric</li><li>Initial number of clusters</li><li class="correct">Dendrogram formation</li><li>Initial guess of cluster centroids</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q12.</span> Which uses a merging approach?</div><ul><li class="correct">Hierarchical clustering</li><li>Partitional clustering</li><li>Density-based clustering</li><li>All of these</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q13.</span> Possible termination conditions for K-Means (1 fixed iterations; 2 assignments unchanged; 3 centroids unchanged) are</div><ul><li class="correct">1, 2, 3</li><li>3, 2</li><li>1, 2</li><li>1, 3</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q14.</span> Which clustering algorithm requires the number of clusters to be pre-specified?</div><ul><li>DBSCAN</li><li class="correct">K-means clustering</li><li>Markov clustering</li><li>Hierarchical clustering</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q15.</span> The Jaccard index when two sets are identical is</div><ul><li>3</li><li>0</li><li class="correct">1</li><li>2</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q16.</span> The ratio of intersection to union of two sets is the</div><ul><li>Tango tree</li><li>MinHash coefficient</li><li class="correct">Jaccard coefficient / index</li><li>Rope tree</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q17.</span> The Hamming distance between 11011011 and 01001101 is</div><ul><li class="correct">4</li><li>3</li><li>5</li><li>2</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q18.</span> Which distance measure calculates the distance between two binary vectors?</div><ul><li>Euclidean distance</li><li class="correct">Hamming distance</li><li>Minkowski distance</li><li>Manhattan distance</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q19.</span> A ____ is a frequent itemset for which none of its immediate supersets are frequent.</div><ul><li>Closed frequent itemset</li><li class="correct">Maximal frequent itemset</li><li>None of the options</li><li>Both maximal and closed</li></ul></div>
+    <div class="mcq"><div class="q"><span class="qn">Q20.</span> A ____ is a sub-database of prefix paths in the FP tree occurring with the lowest node.</div><ul><li>Closed frequent itemset</li><li>Maximal frequent itemset</li><li class="correct">Conditional pattern base</li><li>Conditional frequent pattern tree</li></ul></div>
+  </section>
+
+  <nav class="pager">
+    <a href="week8.html"><span class="dir">← Previous</span><div class="ttl">Week 8 · LDA &amp; Apriori</div></a>
+    <a class="next" href="week10.html"><span class="dir">Next →</span><div class="ttl">Week 10 · Hierarchical Clustering</div></a>
+  </nav>
+
+  <footer class="site">Data Mining · OLMDS508 · Week 9</footer>
+</div>
+<script src="claude-tutor.js?v=20260710e"></script>
+</body>
+</html>
