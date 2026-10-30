@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QB Module 5 – Supply Chain Network Design Analytics | Supply Chain Analytics</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .cogtbl input{width:70px}
+  .wsvg{width:100%;max-width:640px;display:block;margin:10px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+  .wsvg text{fill:var(--ink)}
+  .legend-mini{font-size:.85em;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="toc"></aside>
+  <main>
+    <header class="hero">
+      <div class="kicker">Module 5 · Question Bank · Supply Chain Analytics (OLMDS609)</div>
+      <h1>Module 5 – Supply Chain Network Design Analytics · Question Bank, fully answered</h1>
+      <p>Where should the factories and warehouses be, how big should they be, and which customers should each one serve? This page teaches every syllabus topic of Module 5 from scratch (there is no instructor deck for this module, so the primer follows the standard textbook <i>Supply Chain Network Design</i> by Watson, Lewis, Cacioppi &amp; Jayaraman, plus the Week 10 study material and the warehouse-location slides of the Module 3 deck), then answers all <b>50 MCQs</b>, <b>10 numericals</b> and <b>5 descriptive questions</b> of the question bank.</p>
+      <div class="chips">
+        <span>Value of Supply Chain Network Modeling</span><span>Intuition Building with Center of Gravity Models</span><span>Locating Facilities Using a Distance-Based Approach</span><span>Alternative Service Levels and Sensitivity Analysis</span><span>Adding Capacity to the Model</span><span>Adding Outbound Transportation to the Model</span><span>Introducing Facility Fixed and Variable Costs</span><span>Baseline and Optimal Baselines</span><span>Three Echelon Supply Chain Modeling</span><span>Adding Multiple Products and Multi-Site Production Sourcing</span><span>Multi-Objective Optimization</span><span>The Art of Modeling</span><span>Data Aggregation in Network Design</span>
+      </div>
+    </header>
+
+    <section id="how">
+      <h2><span class="num">🧭</span> How to use this page</h2>
+      <ol>
+        <li><b>Learn first:</b> read the <a href="#primer">Concept primer</a>. Each topic follows the textbook’s step-by-step story: start with a simple centre-of-gravity model, then add candidate sites, service levels, capacity, transport costs, fixed and variable costs, more echelons, more products and more objectives. Play with the calculators. The Part B numericals use exactly these formulas.</li>
+        <li><b>Try before you reveal:</b> in Part A and Part B, click an option. The page marks it right or wrong and shows the explanation and the full working. For Part C, write your own answer first, then press <i>Show model answer</i> and self-mark it.</li>
+        <li><b>Shuffle</b> to change the question order. <b>Retry wrong only</b> repeats just the ones you missed. <b>Reveal all</b> is for last-minute revision.</li>
+        <li><b>Check the <a href="#errata">Errata</a>:</b> in this module several printed keys in Part B are wrong or were corrected by the QB itself. Learn the reasoning, not just the letter.</li>
+        <li>Use <b>🖨️</b> in the top bar to print. Part C also has a printable view.</li>
+      </ol>
+      <div class="callout tip"><span class="ct">Week pages that cover this module</span>
+        <p><a href="week10.html">Week 10 – Network Planning &amp; Design</a> (network planning process, centralised, decentralised, hub-and-spoke and multi-echelon structures, location-allocation, multi-objective optimisation, software tools) ·
+        <a href="week09.html">Week 9 – Warehousing &amp; LP/MIP</a> (mixed-integer facility-location formulation, binary open/close variables) ·
+        <a href="week03.html">Week 3 – Optimization &amp; Procurement</a> (objective, decision variables, constraints, LP solving, sensitivity).</p></div>
+      <div class="tbl-wrap"><table>
+        <tr><th>Part</th><th>Type</th><th>Count in QB</th><th>On this page</th></tr>
+        <tr><td>A</td><td>MCQ (1 mark)</td><td>50</td><td>50</td></tr>
+        <tr><td>B</td><td>Numerical MCQ (2 marks)</td><td>10</td><td>10</td></tr>
+        <tr><td>C</td><td>Descriptive (5 marks)</td><td>5</td><td>5</td></tr>
+      </table></div>
+    </section>
+
+    <section id="primer">
+      <h2><span class="num">📘</span> Concept primer</h2>
+      <p class="lead">Read this once from top to bottom. The topics come in the same order as the syllabus line, and that is also the order in which the textbook builds its network model, one layer at a time.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+          <rect class="box" x="290" y="10" width="180" height="40" rx="10"/><text x="380" y="35" text-anchor="middle" font-weight="700">Network Design Model</text>
+          <g>
+            <rect class="box2" x="20" y="80" width="150" height="34" rx="8"/><text x="95" y="101" text-anchor="middle">1 Value of modeling</text>
+            <rect class="box2" x="20" y="124" width="150" height="34" rx="8"/><text x="95" y="145" text-anchor="middle">2 Centre of gravity</text>
+            <rect class="box2" x="20" y="168" width="150" height="34" rx="8"/><text x="95" y="189" text-anchor="middle">3 Distance-based (p-median)</text>
+            <rect class="box2" x="20" y="212" width="150" height="34" rx="8"/><text x="95" y="233" text-anchor="middle">4 Service &amp; sensitivity</text>
+            <rect class="box3" x="210" y="80" width="150" height="34" rx="8"/><text x="285" y="101" text-anchor="middle">5 + Capacity</text>
+            <rect class="box3" x="210" y="124" width="150" height="34" rx="8"/><text x="285" y="145" text-anchor="middle">6 + Outbound ₹ transport</text>
+            <rect class="box3" x="210" y="168" width="150" height="34" rx="8"/><text x="285" y="189" text-anchor="middle">7 + Fixed &amp; variable cost</text>
+            <rect class="box3" x="210" y="212" width="150" height="34" rx="8"/><text x="285" y="233" text-anchor="middle">8 Baseline vs optimal</text>
+            <rect class="box4" x="400" y="80" width="160" height="34" rx="8"/><text x="480" y="101" text-anchor="middle">9 Three echelons</text>
+            <rect class="box4" x="400" y="124" width="160" height="34" rx="8"/><text x="480" y="145" text-anchor="middle">10 Multi-product, multi-site</text>
+            <rect class="box4" x="400" y="168" width="160" height="34" rx="8"/><text x="480" y="189" text-anchor="middle">11 Multi-objective</text>
+            <rect class="box5" x="600" y="80" width="140" height="34" rx="8"/><text x="670" y="101" text-anchor="middle">12 Art of modeling</text>
+            <rect class="box5" x="600" y="124" width="140" height="34" rx="8"/><text x="670" y="145" text-anchor="middle">13 Data aggregation</text>
+          </g>
+          <path class="flow" d="M95,250 L95,290 L670,290 L670,160" fill="none"/>
+          <path class="line" d="M380,50 L95,78 M380,50 L285,78 M380,50 L480,78 M380,50 L670,78" fill="none" marker-end="url(#ar)"/>
+          <text x="95" y="275" class="muted" text-anchor="middle">Intuition</text>
+          <text x="285" y="275" class="muted" text-anchor="middle">Realism (₹ costs)</text>
+          <text x="480" y="275" class="muted" text-anchor="middle">Scale (tiers, products, goals)</text>
+          <text x="670" y="320" class="muted" text-anchor="middle">Judgement</text>
+          <circle r="6" fill="var(--accent)"><animateMotion dur="6s" repeatCount="indefinite" path="M95,250 L95,290 L670,290 L670,160"/></circle>
+        </svg>
+        <figcaption>Module 5 roadmap. The model is built up in layers. Green = intuition-building models, orange = adding real ₹ costs, violet = scaling up, red = the modeler’s judgement that holds it all together.</figcaption>
+      </figure>
+
+      <h3 id="p0">0 · What is supply chain network design?</h3>
+      <p><span class="term" data-def="The strategic process of deciding the number, location, size and role of plants, warehouses and DCs, and the flows of products between them and customers, to minimise total cost while meeting service targets.">Supply chain network design (SCND)</span> answers these big, long-term questions:</p>
+      <div class="grid">
+        <div class="card"><div class="ico">📍</div><h4>Where?</h4><p>The locations of plants, warehouses and <span class="term" data-def="Distribution centre — a warehouse whose main job is to receive goods in bulk and ship them quickly to stores or customers, not to store them for long.">distribution centres (DCs)</span>.</p></div>
+        <div class="card"><div class="ico">🔢</div><h4>How many?</h4><p>One national DC, 5 regional DCs, or 40 local dark stores?</p></div>
+        <div class="card"><div class="ico">📏</div><h4>How big?</h4><p>Capacity of each site (space, lines, labour).</p></div>
+        <div class="card"><div class="ico">🔀</div><h4>Who serves whom?</h4><p>Which DC serves which customer zone, and which plant supplies which DC with which product (<span class="term" data-def="Deciding which plant makes which product for which DC or market.">production sourcing</span>).</p></div>
+        <div class="card"><div class="ico">🚚</div><h4>How to move?</h4><p>The transport mode and lane for each flow (truck <span class="term" data-def="Full Truck Load — one shipper fills an entire truck; cheapest per unit for big volumes.">FTL</span>/<span class="term" data-def="Less-than-Truck-Load — several shippers share one truck; costlier per unit but suits small volumes.">LTL</span>, rail, parcel).</p></div>
+        <div class="card"><div class="ico">⚖️</div><h4>What trade-off?</h4><p>Cost vs service vs risk vs CO₂.</p></div>
+      </div>
+      <p>The goal (QB Q1) is to <span class="highlight">minimise total supply chain cost while meeting the required service level</span>. Total cost is the <span class="term" data-def="The full cost of getting a product to the customer: production + inbound freight + warehousing (fixed and variable) + outbound freight + inventory carrying cost.">total landed cost</span>: production, inbound freight, warehouse fixed and variable cost, outbound freight and inventory carrying cost. These decisions are <b>strategic</b>. A DC lease runs 10–15 years and a plant 20+ years, so a bad choice keeps costing money for a decade.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <line class="line" x1="60" y1="250" x2="610" y2="250"/><line class="line" x1="60" y1="20" x2="60" y2="250"/>
+          <text x="330" y="285" text-anchor="middle" class="muted">Number of warehouses / DCs →</text>
+          <text x="20" y="140" class="muted" transform="rotate(-90 20 140)" text-anchor="middle">Annual cost (₹) →</text>
+          <path class="draw" d="M70,60 C150,150 250,200 600,225" fill="none" stroke="var(--brand)" stroke-width="2.5"/>
+          <text x="470" y="215" fill="var(--brand)">Outbound transport</text>
+          <path class="draw" d="M70,235 L600,90" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+          <text x="500" y="100" fill="var(--accent)">Fixed + inventory</text>
+          <path class="draw" d="M70,40 C170,130 240,140 300,140 C380,140 480,110 600,60" fill="none" stroke="var(--danger)" stroke-width="3"/>
+          <text x="560" y="50" fill="var(--danger)" font-weight="700">Total</text>
+          <circle class="pulse" cx="300" cy="140" r="7" fill="var(--ok)"/>
+          <text x="300" y="125" text-anchor="middle" fill="var(--ok)" font-weight="700">Optimal number</text>
+        </svg>
+        <figcaption>The core trade-off behind every network design. More DCs bring warehouses closer to customers, so outbound freight falls. But fixed cost and safety-stock inventory rise. Total cost is U-shaped, and the model finds the bottom of the U.</figcaption>
+      </figure>
+
+      <div class="callout ppt"><span class="ct">Class deck (Module 3 · 3.9–3.10 Warehouse location planning)</span>
+        <p><b>Factors affecting warehouse location:</b> (1) customer proximity, (2) transportation cost, (3) warehouse operating cost, (4) warehouse capacity, (5) supplier proximity, (6) infrastructure (road, rail, port), (7) availability of labour, (8) taxes &amp; regulations. Location affects transport cost, delivery time, inventory cost and service.</p>
+        <p><b>Warehouse location optimisation model</b>: i = customer, j = potential warehouse, Dᵢ = demand of customer i, Cᵢⱼ = transport cost from warehouse j to customer i, Fⱼ = fixed cost of warehouse j, xᵢⱼ = quantity shipped, yⱼ = 1 if warehouse j is selected (else 0).<br>
+        Minimise Z = Σᵢ Σⱼ Cᵢⱼ xᵢⱼ + Σⱼ Fⱼ yⱼ (transportation + fixed warehouse cost)<br>
+        s.t. Σⱼ xᵢⱼ ≥ Dᵢ (meet demand) · Σᵢ xᵢⱼ ≤ Capⱼ yⱼ (only an open warehouse ships, up to capacity) · yⱼ ∈ {0,1}.<br>
+        Case study in the deck: 4 candidate warehouses and 5 customer zones, minimising fixed + transport + operating cost (solved with Excel Solver). The deck also covers sensitivity analysis: “if a small change in transportation cost causes a major change in warehouse location, the solution is considered <i>sensitive</i> to that cost”.</p></div>
+      <p>This is a <span class="term" data-def="Mixed-Integer Linear Program: an optimisation model with a linear objective and constraints where some variables must be whole numbers (often 0/1 open/close decisions).">mixed-integer linear program (MILP)</span>. The <span class="term" data-def="A 0/1 decision variable, e.g. y=1 if a warehouse is opened, 0 if not.">binary variable</span> yⱼ makes it “mixed-integer”. The whole of Module 5 is this one model, made richer step by step.</p>
+
+      <h3 id="p1">1 · Value of supply chain network modeling</h3>
+      <p>Why build a model instead of letting experienced managers decide? The textbook gives several reasons:</p>
+      <ul>
+        <li><b>The size of the problem.</b> With just 20 candidate DC sites there are 2²⁰ ≈ 10.5 lakh open/close combinations, before you even decide which customer goes where. No human can compare them all, but an <span class="term" data-def="Software (CPLEX, Gurobi, CBC, Excel Solver) that finds the best values of decision variables for an optimisation model.">optimisation solver</span> searches them systematically.</li>
+        <li><b>Hidden trade-offs.</b> Cheaper rent in one town may be wiped out by longer delivery distances. The model puts every cost in the same ₹ terms.</li>
+        <li><b>Strategic, data-driven decisions</b> (QB Q2). Decisions rest on facts, not on the loudest voice in the meeting.</li>
+        <li><b>Testing ideas cheaply.</b> “What if we promise next-day delivery?” or “What if diesel goes up 20%?” can be tried on the model in minutes, not on the real network for a year.</li>
+        <li><b>Typical benefit.</b> Practitioners and the textbook report savings of roughly <b>5–15% of logistics/supply-chain cost</b> from network-design studies, often with better service at the same time.</li>
+        <li><b>Periodic, not one-off.</b> Demand shifts, mergers, new channels (e-commerce) and new taxes such as GST make an old network sub-optimal, so firms repeat the study every few years.</li>
+      </ul>
+      <p>Modeling is <b>most valuable when strategic trade-offs need evaluation</b> (QB Q21) and when network changes are costly. Its final output is the facility locations, capacities and flow routes (QB Q50).</p>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Deciding where your family should keep things before Diwali: the big stock of sweets and crackers in the store-room (a central DC), a small tray in the living room (a forward location), and a few boxes at grandma’s house (a regional DC). Too many places means confusion and waste. Too few means running up and down the stairs all evening. A little planning (a model) beats guessing.</p></div>
+      <div class="callout example"><span class="ct">Real-world examples (Week 10 study material)</span><p><b>Lidl</b> moved warehouses closer to cities and cut transport cost by about 15%. <b>Decathlon</b>’s warehouse network delivers 90% of online orders within 48 hours. <b>Amazon</b> places fulfilment centres near big cities, so one-day or same-day Prime delivery reaches about 72% of the US population. <b>Walmart</b> runs more than 210 US DCs with cross-docking. In India, <b>Flipkart</b> and <b>Reliance Retail</b> repeatedly redesign their networks of mother hubs and dark stores as quick-commerce grows.</p></div>
+      <div class="callout exam"><span class="ct">Exam tip</span><p>For a “value of modeling” question, write three points: the problem is combinatorial and too big for intuition, the model quantifies trade-offs (draw the U-curve), and it allows what-if and sensitivity analysis. Then give one example with numbers.</p></div>
+
+      <h3 id="p2">2 · Intuition building with centre-of-gravity models</h3>
+      <p>The <span class="term" data-def="A location method that places a facility at the demand-weighted average of customer coordinates, X* = Σwx/Σw, Y* = Σwy/Σw.">centre-of-gravity (COG) model</span> is the first and simplest model. Imagine a flat map of India on a board. Put a weight on each city in proportion to its demand. The point where the board balances on one finger is the centre of gravity. A warehouse there keeps the volume × distance travelled low.</p>
+      <div class="formula-box">X* = Σ wᵢ·xᵢ / Σ wᵢ  ,  Y* = Σ wᵢ·yᵢ / Σ wᵢ</div>
+      <p>Here xᵢ, yᵢ are the coordinates of customer i (grid units, or longitude/latitude). wᵢ is the <b>weight</b>: usually the annual volume dᵢ, or volume × transport rate (dᵢ·rᵢ) if some lanes cost more per km. X*, Y* is the recommended location. It is a <span class="term" data-def="An average where each value counts in proportion to its importance (weight), e.g. demand.">demand-weighted average</span> (QB Q18).</p>
+      <p><b>Assumptions</b> (QB Q31, Q46):</p>
+      <ul>
+        <li>Transport cost is <b>linear</b>, i.e. proportional to volume × distance, with the same rate in every direction.</li>
+        <li>Distance is straight-line (<span class="term" data-def="Straight-line (as the crow flies) distance: √((x₁−x₂)² + (y₁−y₂)²).">Euclidean</span>). On a globe, the <span class="term" data-def="Shortest distance between two points on the earth’s surface, computed from latitude/longitude (haversine formula).">great-circle distance</span> is used, and road distance ≈ straight-line × a <span class="term" data-def="Ratio of road distance to straight-line distance; typically about 1.2 (roads are ~20% longer than the crow-fly line).">circuity factor</span> of about 1.2.</li>
+        <li>Demand is a single static number per customer.</li>
+        <li>Fixed costs, capacity, labour, taxes and land availability are ignored. The location can be anywhere, even in the sea.</li>
+      </ul>
+      <p><b>Fine print.</b> The weighted average is quick and gives good intuition, but it does not exactly minimise Σ wᵢ·distanceᵢ. That exact problem is the <span class="term" data-def="Finding the single point that minimises the sum of weighted straight-line distances to given points; solved iteratively by Weiszfeld’s algorithm.">Weber problem</span>, solved by the <span class="term" data-def="An iterative method: start at the COG, then repeatedly recompute X = Σ(wᵢxᵢ/dᵢ)/Σ(wᵢ/dᵢ) (and same for Y), where dᵢ is the current distance to customer i, until it stops moving.">Weiszfeld iteration</span>. For several warehouses, cluster the customers (a k-means style approach) and take one COG per cluster. The calculator below shows both the COG (★) and the Weiszfeld point (◆).</p>
+
+      <div class="widget" id="cogW"><div class="wt">Centre-of-gravity calculator (weighted by volume)</div>
+        <div class="tbl-wrap"><table class="cogtbl"><tr><th>Customer</th><th>x</th><th>y</th><th>Demand w</th></tr>
+          <tr><td>A</td><td><input type="number" data-k="x1" value="10"></td><td><input type="number" data-k="y1" value="20"></td><td><input type="number" data-k="w1" value="100"></td></tr>
+          <tr><td>B</td><td><input type="number" data-k="x2" value="20"></td><td><input type="number" data-k="y2" value="30"></td><td><input type="number" data-k="w2" value="200"></td></tr>
+          <tr><td>C</td><td><input type="number" data-k="x3" value="30"></td><td><input type="number" data-k="y3" value="10"></td><td><input type="number" data-k="w3" value="300"></td></tr>
+          <tr><td>D</td><td><input type="number" data-k="x4" value="5"></td><td><input type="number" data-k="y4" value="40"></td><td><input type="number" data-k="w4" value="0"></td></tr>
+          <tr><td>E</td><td><input type="number" data-k="x5" value="40"></td><td><input type="number" data-k="y5" value="38"></td><td><input type="number" data-k="w5" value="0"></td></tr>
+        </table></div>
+        <p class="legend-mini">Default values are QB Part B Q1 (D and E have zero weight). Give D or E a demand and watch the ★ move toward it. Coordinates are 0–50.</p>
+        <div class="out"></div>
+        <svg id="cogSvg" class="wsvg" viewBox="0 0 420 420"></svg>
+      </div>
+
+      <div class="stepper" data-speed="2600">
+        <div class="step"><b>Step 1 · List the data.</b> A(10,20) w=100 · B(20,30) w=200 · C(30,10) w=300. Σw = 600.</div>
+        <div class="step"><b>Step 2 · Weighted x.</b> 10×100 + 20×200 + 30×300 = 1,000 + 4,000 + 9,000 = 14,000.</div>
+        <div class="step"><b>Step 3 · X*</b> = 14,000 / 600 = <b>23.33</b> (the QB rounds this to option 24).</div>
+        <div class="step"><b>Step 4 · Weighted y.</b> 20×100 + 30×200 + 10×300 = 2,000 + 6,000 + 3,000 = 11,000 → Y* = 11,000/600 = <b>18.33</b>.</div>
+        <div class="step"><b>Step 5 · Interpret.</b> The warehouse at (23.33, 18.33) sits nearest to C, which has half of all demand. Now look for a real site with highway access near that point.</div>
+      </div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Three friends in Thane, Andheri and Dadar want one café to meet at every week. The friend who comes 3 times a week “weighs” more. Averaging their home locations, weighted by visits, gives the COG. It may land in the Mahim creek, so you then pick the nearest real café.</p></div>
+      <div class="callout warn"><span class="ct">Limitations to write in exams</span><p>(1) Straight-line distance ignores roads, rivers and hills. (2) It assumes one transport rate everywhere. (3) It ignores fixed cost, capacity, labour and taxes. (4) It gives one point, not a choice among real sites. (5) It is static, using one demand snapshot. So COG is for <b>intuition and shortlisting</b>, not the final answer.</p></div>
+
+      <h3 id="p3">3 · Locating facilities using a distance-based approach</h3>
+      <p>The next step uses a list of <span class="term" data-def="A real, feasible location (town/industrial park) that could host a facility and is offered to the model as an option.">candidate sites</span> (real towns with land and highways) and <b>road distances</b>, and lets an optimisation model choose the best P sites. This is the classic <span class="term" data-def="Location model that opens exactly P facilities and assigns every customer to one of them to minimise total demand-weighted distance.">p-median model</span> (QB Q4):</p>
+      <div class="formula-box">Minimise Σᵢ Σⱼ dᵢ · distᵢⱼ · Yᵢⱼ</div>
+      <p>Subject to: Σⱼ Yᵢⱼ = 1 for every customer i (each customer is served by exactly one site) · Yᵢⱼ ≤ Xⱼ (assign only to an open site) · Σⱼ Xⱼ = P (open exactly P sites) · Xⱼ, Yᵢⱼ ∈ {0,1}.<br>
+      Symbols: dᵢ = demand of customer i; distᵢⱼ = road distance from site j to customer i; Xⱼ = 1 if site j is open; Yᵢⱼ = 1 if customer i is served by site j; P = number of facilities to open.</p>
+      <p>The key output is the <span class="term" data-def="Σ(demand × distance)/Σdemand — the average distance a unit of demand travels.">demand-weighted average distance</span> = Σ dᵢ·distᵢ / Σ dᵢ. For example (QB Part B Q3): (100×10 + 200×20)/300 = 5,000/300 = <b>16.67 km</b>. The simple average of 15 km is wrong because the bigger customer counts more.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <line class="line" x1="60" y1="230" x2="610" y2="230"/><line class="line" x1="60" y1="20" x2="60" y2="230"/>
+          <text x="330" y="265" text-anchor="middle" class="muted">Number of facilities P →</text>
+          <text x="20" y="125" class="muted" transform="rotate(-90 20 125)" text-anchor="middle">Avg weighted distance (km)</text>
+          <path class="draw" d="M80,35 L140,110 L200,150 L260,172 L320,186 L380,195 L440,201 L500,205 L560,208" fill="none" stroke="var(--brand)" stroke-width="3"/>
+          <g fill="var(--brand)"><circle cx="80" cy="35" r="4"/><circle cx="140" cy="110" r="4"/><circle cx="200" cy="150" r="4"/><circle cx="260" cy="172" r="4"/><circle cx="320" cy="186" r="4"/><circle cx="380" cy="195" r="4"/><circle cx="440" cy="201" r="4"/><circle cx="500" cy="205" r="4"/><circle cx="560" cy="208" r="4"/></g>
+          <text x="80" y="248" text-anchor="middle" class="muted">1</text><text x="140" y="248" text-anchor="middle" class="muted">2</text><text x="200" y="248" text-anchor="middle" class="muted">3</text><text x="260" y="248" text-anchor="middle" class="muted">4</text><text x="320" y="248" text-anchor="middle" class="muted">5</text><text x="380" y="248" text-anchor="middle" class="muted">6</text><text x="440" y="248" text-anchor="middle" class="muted">7</text><text x="500" y="248" text-anchor="middle" class="muted">8</text><text x="560" y="248" text-anchor="middle" class="muted">9</text>
+          <text x="210" y="70" fill="var(--accent)">Big gain from 1 → 3 sites</text>
+          <text x="400" y="170" fill="var(--danger)">Diminishing returns</text>
+        </svg>
+        <figcaption>As the distance-based model opens more sites, the average distance falls quickly at first, then flattens. Each extra DC buys less improvement. This curve is what managers use to choose P.</figcaption>
+      </figure>
+      <div class="compare"><div><h4>Centre of gravity</h4><ul><li>Any point on the map</li><li>Straight-line distance</li><li>One point (or one per cluster)</li><li>No candidate list, no service measure</li><li>Use it for intuition and shortlisting a region</li></ul></div>
+        <div><h4>Distance-based optimisation</h4><ul><li>Best P sites from a real candidate list</li><li>Road distances or drive-times</li><li>Chooses sites and customer assignments together</li><li>Reports average distance and % of demand within X km</li><li>Use it for the final siting decision and scenarios</li></ul></div></div>
+      <div class="callout key"><span class="ct">Related location models (Week 10 · 5.1 Location–allocation)</span><p>Week 10 names three model families: <b>P-median</b> (minimise average distance), <span class="term" data-def="Location model that opens P facilities to maximise the demand covered within a given service distance/time.">maximal covering</span> (maximise demand covered within a range) and <b>cost-minimisation</b> models (minimise total cost while meeting demand). The six solving steps are: define objectives and constraints → collect data → select the model → formulate it → compute a solution (LP, heuristics, GIS, Pyomo, CPLEX, Gurobi) → evaluate and refine. These models depend on data quality and may need heavy computing power.</p></div>
+
+      <h3 id="p4">4 · Alternative service levels and sensitivity analysis</h3>
+      <p>Cost is not the only goal. In network design, <span class="term" data-def="In network design: the share of customer demand within a target distance or delivery time of a facility (e.g. 90% of demand within 1-day truck). In inventory: fill rate or orders without stock-out.">service level</span> usually means <b>the percentage of demand within a given distance or delivery time</b> of a DC. For example, “90% of demand within 500 km”, or within one day of trucking. The model gets a <b>service-level constraint</b> (QB Q33):</p>
+      <div class="formula-box">Σ over (i, j) with distᵢⱼ ≤ R of dᵢ·Yᵢⱼ  ≥  α · Σᵢ dᵢ</div>
+      <p>Here R is the service radius (e.g. 500 km) and α is the required share (e.g. 0.90). Running the model for several <b>alternative service levels</b> (80%, 90%, 95%, 99%) shows the <b>cost of service</b>. The last few percent are usually very expensive, because each extra far-away customer may need a whole new DC.</p>
+      <p>In inventory terms, service level is measured as orders filled without a stock-out. QB Part B Q6: (200 − 10)/200 = 190/200 = <b>95%</b>.</p>
+
+      <div class="widget" id="covW"><div class="wt">Distance-based coverage / service-level explorer</div>
+        <div class="inputs">
+          <label>Delhi DC <select data-k="o0"><option value="1" selected>Open</option><option value="0">Closed</option></select></label>
+          <label>Mumbai DC <select data-k="o1"><option value="1" selected>Open</option><option value="0">Closed</option></select></label>
+          <label>Kolkata DC <select data-k="o2"><option value="1">Open</option><option value="0" selected>Closed</option></select></label>
+          <label>Nagpur DC <select data-k="o3"><option value="1">Open</option><option value="0" selected>Closed</option></select></label>
+          <label>Bengaluru DC <select data-k="o4"><option value="1" selected>Open</option><option value="0">Closed</option></select></label>
+          <label>Hyderabad DC <select data-k="o5"><option value="1">Open</option><option value="0" selected>Closed</option></select></label>
+          <label>Service radius R (km) <input type="range" min="200" max="1500" step="50" data-k="R" value="500"> <span data-show="R"></span></label>
+          <label>Fixed cost per DC (₹ lakh/yr) <input type="number" data-k="F" value="300"></label>
+        </div>
+        <div class="out"></div>
+        <svg id="covSvg" class="wsvg" viewBox="0 0 440 470"></svg>
+        <p class="legend-mini">Schematic map (approximate straight-line km). Circle size = demand. Green = within R of the nearest open DC; red = outside. Try reaching 90% coverage with as few DCs as possible.</p>
+      </div>
+
+      <p><span class="term" data-def="Re-running a model while changing one input parameter to see how much the output (cost, optimal design) changes.">Sensitivity analysis</span> (QB Q5, Q19, Q29, Q39) changes one input at a time and re-solves the model. Typical inputs to vary are demand growth, fuel/transport rate, rent, labour cost, service radius and capacity. The question is: <i>does the recommended network change?</i></p>
+      <ul>
+        <li>If the same design stays optimal across a wide range, the decision is <span class="term" data-def="A solution that performs well across many possible future conditions, not just one forecast.">robust</span>. That is a safe bet.</li>
+        <li>If a small change flips the answer, the solution is <b>sensitive</b> to that parameter (Module 3 deck). Get better data, sign a long-term contract or hedge.</li>
+        <li><span class="term" data-def="Building a few consistent future stories (optimistic/normal/pessimistic) with combinations of demand, supply and cost, and evaluating the network in each.">Scenario analysis</span> changes several inputs together. The Module 3 deck uses optimistic (high demand, stable supply, low transport cost), normal, and pessimistic (low demand, disrupted supply, high transport cost) scenarios.</li>
+      </ul>
+      <div class="formula-box">Sensitivity ratio (elasticity) = % change in output ÷ % change in input</div>
+      <div class="widget" id="sensW"><div class="wt">Sensitivity-ratio calculator (QB Part B Q7)</div>
+        <div class="inputs">
+          <label>Base input (₹/km) <input type="number" data-k="p0" value="10"></label>
+          <label>New input <input type="number" data-k="p1" value="12"></label>
+          <label>Base output (total cost ₹) <input type="number" data-k="c0" value="200000"></label>
+          <label>New output <input type="number" data-k="c1" value="220000"></label>
+        </div><div class="out"></div></div>
+      <div class="callout example"><span class="ct">Company examples (Week 10 · 4.3)</span><p><b>Samsung</b> might use sensitivity analysis to see how swings in smartphone demand or supply-chain cost affect operations. <b>Zalando</b> prepares best-, worst- and base-case scenarios for peak season. <b>Pfizer</b> uses robust optimisation so its network copes with changes in raw-material prices and regulations.</p></div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Before booking a Goa trip you check: “If the flight fare rises ₹2,000, is it still worth it? If it rains for two days?” If your plan survives all these what-ifs, it is robust.</p></div>
+
+      <h3 id="p5">5 · Adding capacity to the model</h3>
+      <p>So far every site could serve unlimited demand. Real DCs have limits on floor space, dock doors, labour and machine hours. A <span class="term" data-def="A model rule that the volume handled by a facility cannot exceed its maximum throughput: Σ dᵢYᵢⱼ ≤ Capⱼ·Xⱼ.">capacity constraint</span> represents these <b>resource limitations</b> (QB Q22, Q47):</p>
+      <div class="formula-box">Σᵢ dᵢ · Yᵢⱼ ≤ Capⱼ · Xⱼ   for every site j</div>
+      <p>The constraint uses Capⱼ = maximum throughput of site j. Multiplying by Xⱼ also enforces “a closed site handles zero”. Consequences:</p>
+      <ul>
+        <li>Some customers <b>cannot be served by their nearest DC</b>, so average distance and cost go up compared with the uncapacitated model. In exchange, the plan is feasible.</li>
+        <li>The model may need to <b>open another site</b> or <b>choose a larger capacity option</b> (e.g. S/M/L sizes, each with its own fixed cost). This is how we plan capacity to meet future demand efficiently (QB Q6).</li>
+        <li><span class="term" data-def="Load ÷ capacity × 100. Shows how full a facility is.">Capacity utilisation</span> = load / capacity. In QB Part B Q4, 450/500 = <b>90%</b>. Planners usually keep a 10–15% buffer for peaks such as the Diwali rush.</li>
+        <li><span class="term" data-def="Each customer is served by exactly one facility (Yᵢⱼ binary).">Single sourcing</span> (each customer gets everything from one DC) is easier to run. <span class="term" data-def="A customer’s (or product’s) demand may be split among several facilities.">Split/multi-sourcing</span> lets the model divide demand and uses capacity better.</li>
+      </ul>
+      <div class="widget" id="capW"><div class="wt">Capacity-constrained assignment toy (exact search over all 729 single-source assignments)</div>
+        <div class="inputs">
+          <label>Capacity DC-North <input type="range" min="0" max="600" step="10" data-k="k0" value="400"> <span data-show="k0"></span></label>
+          <label>Capacity DC-West <input type="range" min="0" max="600" step="10" data-k="k1" value="200"> <span data-show="k1"></span></label>
+          <label>Capacity DC-South <input type="range" min="0" max="600" step="10" data-k="k2" value="300"> <span data-show="k2"></span></label>
+        </div>
+        <div class="out"></div>
+        <svg id="capSvg" class="wsvg" viewBox="0 0 440 360"></svg>
+        <p class="legend-mini">6 customers with total demand 780. Solid lines = optimal assignment with capacity limits. Dashed lines = customers that had to move away from their nearest DC. Shrink a capacity and watch customers get pushed to a farther DC.</p>
+      </div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>The college canteen nearest your hostel is full at lunch, so some students walk to the farther canteen. Total walking goes up, but everyone gets fed. That is exactly what a capacity constraint does.</p></div>
+
+      <h3 id="p6">6 · Adding outbound transportation to the model</h3>
+      <p><span class="term" data-def="Movement of finished goods from plants/DCs to customers or stores.">Outbound transportation</span> means moving finished goods from DCs (or plants) to customers (QB Q7). <span class="term" data-def="Movement of goods into a facility — from suppliers to plants or from plants to DCs.">Inbound transportation</span> means moving goods into a facility, e.g. plant → DC. So far we used distance as a proxy for cost. Now we replace it with real ₹ costs:</p>
+      <div class="formula-box">Outbound cost = Σᵢ Σⱼ rateᵢⱼ (₹ per unit-km) × distᵢⱼ × volumeᵢⱼ</div>
+      <p>QB Part B Q5: ₹5/unit-km × 300 km × 400 units = <b>₹6,00,000</b>. Outbound cost depends mainly on <b>volume and distance</b> (QB Q23), and also on:</p>
+      <ul>
+        <li><b>Mode:</b> FTL is cheapest per unit-km, LTL and parcel/courier cost more, rail suits long hauls of heavy goods, and air suits urgent high-value goods (Apple uses air for launches and sea for bulk).</li>
+        <li><b>Lane:</b> a <span class="term" data-def="A specific origin–destination pair (e.g. Nagpur DC → Raipur) with its own freight rate.">lane</span> is an origin–destination pair, and each lane has its own rate. Hilly or north-east lanes, or lanes with no return load, cost more. So the <b>cheapest DC is not always the nearest one</b>.</li>
+        <li><b>Shipment size:</b> bigger, consolidated loads cost less per unit. This is why more DCs mean smaller, costlier outbound loads but shorter distances.</li>
+      </ul>
+      <p>Adding transport costs makes the model <b>more realistic and more complex</b> (QB Q34): you need a rate table for every lane and mode.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" font-size="13">
+          <rect class="box" x="20" y="85" width="110" height="60" rx="10"/><text x="75" y="112" text-anchor="middle">🏭 Plant</text><text x="75" y="132" text-anchor="middle" class="muted" font-size="11">inbound FTL</text>
+          <rect class="box2" x="260" y="85" width="110" height="60" rx="10"/><text x="315" y="112" text-anchor="middle">🏬 DC</text><text x="315" y="132" text-anchor="middle" class="muted" font-size="11">fixed + variable</text>
+          <path class="flow" d="M130,115 L260,115" fill="none"/>
+          <path class="flow orange" d="M370,105 L560,35" fill="none"/><path class="flow orange" d="M370,115 L560,115" fill="none"/><path class="flow orange" d="M370,125 L560,195" fill="none"/>
+          <text x="590" y="40" text-anchor="middle">🛒</text><text x="590" y="120" text-anchor="middle">🛒</text><text x="590" y="200" text-anchor="middle">🛒</text>
+          <text x="195" y="100" text-anchor="middle" class="muted" font-size="11">Inbound</text><text x="470" y="60" class="muted" font-size="11">Outbound (LTL / parcel)</text>
+          <text font-size="18"><animateMotion dur="3s" repeatCount="indefinite" path="M135,110 L240,110"/>🚚</text>
+          <text font-size="16"><animateMotion dur="3.5s" repeatCount="indefinite" path="M375,110 L540,40"/>🚚</text>
+          <text font-size="16"><animateMotion dur="2.8s" repeatCount="indefinite" path="M375,120 L540,120"/>🚚</text>
+          <text font-size="16"><animateMotion dur="4s" repeatCount="indefinite" path="M375,130 L540,200"/>🚚</text>
+        </svg>
+        <figcaption>Inbound (plant → DC, usually cheap full truckloads) vs outbound (DC → customers, smaller, costlier loads). Network design trades the two off against each other.</figcaption>
+      </figure>
+      <div class="widget" id="trW"><div class="wt">Outbound transport cost calculator (QB Part B Q5)</div>
+        <div class="inputs">
+          <label>Rate (₹ per unit-km) <input type="number" step="0.1" data-k="r" value="5"></label>
+          <label>Distance (km) <input type="number" data-k="d" value="300"></label>
+          <label>Quantity (units) <input type="number" data-k="q" value="400"></label>
+        </div><div class="out"></div></div>
+
+      <h3 id="p7">7 · Introducing facility fixed and variable costs</h3>
+      <div class="compare"><div><h4><span class="term" data-def="Cost incurred just because a facility is open, regardless of volume: lease/rent or depreciation, base staff, security, IT, insurance.">Fixed cost</span> (F)</h4><p>You pay it just because the site is <b>open</b>: building or leasing it (QB Q8), base staff, security, IT, insurance. It is the same whether 10 or 10,000 units pass through. Fixed costs push the model toward <b>fewer, bigger</b> sites, because of <span class="term" data-def="Cost per unit falls as volume rises because fixed costs are spread over more units.">economies of scale</span>.</p></div>
+        <div><h4><span class="term" data-def="Cost that rises with the volume handled: picking, packing, labour hours, consumables, production cost per unit.">Variable cost</span> (v per unit)</h4><p>It rises with the <b>volume handled</b> (QB Q9): picking, packing, labour hours, power and consumables. It differs by site (labour in Chennai vs Guwahati). It decides which open site <b>should take more volume</b>.</p></div></div>
+      <div class="formula-box">Total cost = Σⱼ Fⱼ·Xⱼ + Σⱼ vⱼ·(throughput)ⱼ + Σ transport cost</div>
+      <p>QB Part B Q2: TC = 1,00,000 + 50 × 3,000 = <b>₹2,50,000</b>. Comparing two sites gives a <span class="term" data-def="The volume at which two alternatives have equal total cost: Q* = (F₁ − F₂)/(v₂ − v₁).">break-even volume</span>: Q* = (F₁ − F₂)/(v₂ − v₁). Below Q* the low-fixed-cost site wins, and above it the low-variable-cost site wins. Including both cost types gives a <b>realistic total-cost structure</b> (QB Q24, Q40).</p>
+      <div class="widget" id="fvW"><div class="wt">Facility fixed + variable cost comparison</div>
+        <div class="inputs">
+          <label>Site P fixed (₹ lakh) <input type="number" data-k="F1" value="10"></label><label>Site P variable (₹/unit) <input type="number" data-k="v1" value="40"></label>
+          <label>Site Q fixed (₹ lakh) <input type="number" data-k="F2" value="4"></label><label>Site Q variable (₹/unit) <input type="number" data-k="v2" value="70"></label>
+          <label>Site R fixed (₹ lakh) <input type="number" data-k="F3" value="7"></label><label>Site R variable (₹/unit) <input type="number" data-k="v3" value="52"></label>
+          <label>Annual volume Q (units) <input type="range" min="0" max="50000" step="1000" data-k="Q" value="15000"> <span data-show="Q"></span></label>
+        </div><div class="out"></div>
+        <svg id="fvChart"></svg>
+      </div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>A Swiggy cloud kitchen deciding whether to rent a big kitchen with an automated tandoor (high rent, low cost per naan) or a small one with manual cooking (low rent, high cost per naan). The answer depends on how many orders a day you expect. That is the break-even volume.</p></div>
+      <div class="callout exam"><span class="ct">Exam tip</span><p>Part C Q3 asks for a “simple numerical illustration”. Use two sites with different F and v, compute the total cost at two volumes, and show the break-even Q*. Write one sentence saying which site wins at which volume.</p></div>
+
+      <h3 id="p8">8 · Baseline and optimal baselines</h3>
+      <p>Before redesigning anything, the textbook insists on two reference models:</p>
+      <div class="stepper" data-speed="3000">
+        <div class="step"><b>1 · <span class="term" data-def="A model of the existing network with its actual facilities, customer assignments and flows, validated against actual costs.">Baseline</span> (as-is).</b> Model today’s network exactly as it runs: current sites, current customer-to-DC assignments, current flows and rates (QB Q10). Then <span class="term" data-def="Checking that the baseline model reproduces actual accounting costs and volumes (typically within a few percent) so it can be trusted.">validate</span> it: the modeled cost should match the accounting figures within a few percent. If it does not, the data or costs are wrong. Fix them before going further.</div>
+        <div class="step"><b>2 · <span class="term" data-def="The existing facilities kept fixed, but flows and customer assignments re-optimised by the model; the fair benchmark for scenarios.">Optimal baseline</span>.</b> Keep the <b>same facilities</b> and constraints, but let the optimiser choose the best flows and assignments (QB Q11). The gap baseline − optimal baseline = savings available <b>without any new building</b>, e.g. by moving customers to a better DC or rebalancing plant sourcing.</div>
+        <div class="step"><b>3 · Scenarios.</b> Now open, close, relocate or resize sites. Compare every scenario with the <b>optimal baseline</b>, not with the raw baseline. Otherwise the redesign gets credit for savings that simple re-routing would have achieved anyway.</div>
+        <div class="step"><b>4 · Report.</b> Present the improvement opportunities (QB Q25, Q41): quick wins (baseline → optimal baseline) and structural wins (optimal baseline → best scenario).</div>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <line class="line" x1="60" y1="220" x2="610" y2="220"/>
+          <rect class="bar-anim" x="100" y="40" width="110" height="180" fill="var(--danger)" rx="4"/><text x="155" y="32" text-anchor="middle" font-weight="700">₹10,00,000</text><text x="155" y="240" text-anchor="middle">Baseline (as-is)</text>
+          <rect class="bar-anim" x="270" y="67" width="110" height="153" fill="var(--accent)" rx="4"/><text x="325" y="59" text-anchor="middle" font-weight="700">₹8,50,000</text><text x="325" y="240" text-anchor="middle">Optimal baseline</text>
+          <rect class="bar-anim" x="440" y="74" width="110" height="146" fill="var(--ok)" rx="4"/><text x="495" y="66" text-anchor="middle" font-weight="700">₹8,10,000</text><text x="495" y="240" text-anchor="middle">Best new scenario</text>
+          <path class="line" d="M215,48 L265,72" fill="none"/><text x="240" y="100" text-anchor="middle" fill="var(--accent)">−15% quick win</text>
+          <path class="line" d="M385,70 L435,76" fill="none"/><text x="410" y="110" text-anchor="middle" fill="var(--ok)">−4.7% structural</text>
+        </svg>
+        <figcaption>QB Part B Q10 extended. A 15% saving gives an optimal baseline of 10,00,000 × 0.85 = ₹8,50,000. A redesign scenario that costs ₹8,10,000 is really worth ₹40,000 (4.7%), not ₹1,90,000.</figcaption>
+      </figure>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Your monthly kirana bill is ₹10,000 (baseline). Buying the same items from the same shops, but in smarter pack sizes, brings it to ₹8,500 (optimal baseline). Switching to a new wholesale store gets it to ₹8,100. The new store really saves you only ₹400, not ₹1,900.</p></div>
+
+      <h3 id="p9">9 · Three-echelon supply chain modeling</h3>
+      <p>An <span class="term" data-def="A tier or stage of the supply chain (e.g. plants, DCs, customers).">echelon</span> is a tier of the supply chain. The models so far had two echelons: DCs → customers. The textbook’s <span class="term" data-def="A network model with three tiers — typically plants → warehouses/DCs → customers (the QB key words it as supplier–manufacturer–customer).">three-echelon model</span> adds the <b>plants</b> (or suppliers) that feed the DCs, i.e. <b>Plant → DC → Customer</b> (QB Q48: another intermediary layer). The QB key words a three-echelon chain as Supplier → Manufacturer → Customer (QB Q12). Either way it is three tiers.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <text x="80" y="20" text-anchor="middle" font-weight="700">Echelon 1</text><text x="330" y="20" text-anchor="middle" font-weight="700">Echelon 2</text><text x="590" y="20" text-anchor="middle" font-weight="700">Echelon 3</text>
+          <rect class="box" x="30" y="60" width="100" height="44" rx="8"/><text x="80" y="87" text-anchor="middle">🏭 Plant Pune</text>
+          <rect class="box" x="30" y="170" width="100" height="44" rx="8"/><text x="80" y="197" text-anchor="middle">🏭 Plant Haridwar</text>
+          <rect class="box2" x="280" y="40" width="100" height="40" rx="8"/><text x="330" y="65" text-anchor="middle">🏬 DC West</text>
+          <rect class="box2" x="280" y="115" width="100" height="40" rx="8"/><text x="330" y="140" text-anchor="middle">🏬 DC North</text>
+          <rect class="box2" x="280" y="190" width="100" height="40" rx="8"/><text x="330" y="215" text-anchor="middle">🏬 DC South</text>
+          <g><text x="590" y="50" text-anchor="middle">🛒 Mumbai</text><text x="590" y="95" text-anchor="middle">🛒 Ahmedabad</text><text x="590" y="140" text-anchor="middle">🛒 Delhi</text><text x="590" y="185" text-anchor="middle">🛒 Chennai</text><text x="590" y="230" text-anchor="middle">🛒 Bengaluru</text></g>
+          <path class="flow" d="M130,82 L280,60" fill="none"/><path class="flow" d="M130,82 L280,210" fill="none"/><path class="flow" d="M130,192 L280,135" fill="none"/><path class="flow" d="M130,192 L280,60" fill="none"/>
+          <path class="flow orange" d="M380,60 L540,46" fill="none"/><path class="flow orange" d="M380,60 L530,91" fill="none"/><path class="flow orange" d="M380,135 L555,136" fill="none"/><path class="flow orange" d="M380,210 L545,181" fill="none"/><path class="flow orange" d="M380,210 L540,226" fill="none"/>
+          <text x="205" y="255" text-anchor="middle" class="muted">Inbound: plant capacity, production cost, FTL rate</text>
+          <text x="470" y="255" text-anchor="middle" class="muted">Outbound: distance, service level</text>
+        </svg>
+        <figcaption>Three-echelon model. Plants send bulk loads to DCs, and DCs serve customers. Flow balance at each DC: what goes in = what goes out.</figcaption>
+      </figure>
+      <p>New elements in the model:</p>
+      <ul>
+        <li><b>Inbound flow variables</b> Zₚⱼ (plant p → DC j) with their own rates (usually cheap FTL).</li>
+        <li><b>Plant capacity</b> Σⱼ Zₚⱼ ≤ PlantCapₚ, and possibly plant production cost per unit.</li>
+        <li><span class="term" data-def="At every intermediate node, total inflow = total outflow (for each product), so nothing is created or lost.">Flow balance (conservation)</span> at each DC: Σₚ Zₚⱼ = Σᵢ dᵢ·Yᵢⱼ.</li>
+        <li>A <b>total-cost view</b> that adds inbound cost: a DC that is close to customers but far from all plants may lose out.</li>
+      </ul>
+      <p>Benefits: <b>end-to-end visibility</b> and flow optimisation across tiers (QB Q42), and analysis of several levels of material flow (QB Q13). An intermediate DC tier close to customers <b>reduces delivery time</b> (QB Q26), while the plants still ship efficiently in bulk.</p>
+      <div class="callout example"><span class="ct">Examples (Week 10 · 3.5 Multi-echelon networks)</span><p><b>Apple</b>: suppliers → Foxconn assembly → regional DCs → retailers/customers. <b>Ford</b> and <b>Toyota</b>: raw-material providers → assembly plants → dealerships. <b>Walmart</b> holds stock across warehouses, DCs and stores. Week 10 lists the optimisation strategies as demand forecasting at each echelon, lead-time reduction, cross-functional collaboration, real-time inventory tracking and risk management.</p></div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Indian Railways’ catering: base kitchens (plants) cook in bulk, pantry cars on each train (DCs) hold and heat, and passengers in each coach (customers) are served. Plan only the pantry cars and you may pick a kitchen that is nowhere near the route.</p></div>
+
+      <h3 id="p10">10 · Adding multiple products and multi-site production sourcing</h3>
+      <p>Real firms sell many products made at several plants. The model adds a <b>product index k</b> to every flow, demand and capacity term (QB Q14, Q35):</p>
+      <ul>
+        <li><b>Demand by product:</b> dᵢₖ for each customer i and product k.</li>
+        <li><b>Plant capability:</b> some plants cannot make some products (no food-grade line, no licence). The flow is set to 0 for those plant–product pairs.</li>
+        <li><b>Shared capacity:</b> products compete for the same lines, hours, warehouse space and trucks. Capacity is often in machine-hours or pallets: Σₖ (hoursₖ × productionₚₖ) ≤ Hoursₚ.</li>
+        <li><b>Product-specific costs:</b> production cost per unit and freight rate (by weight or cube) differ by product.</li>
+        <li><b>Flow balance per product</b> at each DC.</li>
+        <li><span class="term" data-def="The decision of which plant produces which product (and for which markets); multi-site means the same product may be made at more than one plant.">Multi-site production sourcing</span>: the model decides which plant makes which product for which DC. Making a product at 2+ sites gives <b>risk diversification and cost balance</b> (QB Q27) and <b>resilience</b> (QB Q43). It removes the single point of failure.</li>
+      </ul>
+      <div class="formula-box">Weighted average production cost = Σ (Qₛ × cₛ) / Σ Qₛ</div>
+      <p>QB Part B Q8: (300×20 + 500×25)/800 = 18,500/800 = <b>₹23.1</b>. If site 1 had spare capacity, the model would shift volume to it and pull the average toward ₹20, but only if the extra freight from site 1 does not cancel out the saving.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <rect class="box" x="30" y="30" width="140" height="60" rx="8"/><text x="100" y="55" text-anchor="middle">🏭 Plant 1 (₹20/unit)</text><text x="100" y="75" text-anchor="middle" class="muted">makes 🧴 + 🧼</text>
+          <rect class="box" x="30" y="130" width="140" height="60" rx="8"/><text x="100" y="155" text-anchor="middle">🏭 Plant 2 (₹25/unit)</text><text x="100" y="175" text-anchor="middle" class="muted">makes 🧴 + 🥫</text>
+          <rect class="box2" x="300" y="30" width="110" height="44" rx="8"/><text x="355" y="57" text-anchor="middle">🏬 DC North</text>
+          <rect class="box2" x="300" y="140" width="110" height="44" rx="8"/><text x="355" y="167" text-anchor="middle">🏬 DC South</text>
+          <path class="flow" d="M170,55 L300,50" fill="none"/><path class="flow orange" d="M170,165 L300,160" fill="none"/><path class="flow" d="M170,70 L300,155" fill="none"/><path class="flow orange" d="M170,150 L300,65" fill="none"/>
+          <text x="470" y="50">🧴 multi-sourced (both plants)</text><text x="470" y="80">🧼 single-sourced (Plant 1)</text><text x="470" y="110">🥫 single-sourced (Plant 2)</text>
+          <text x="470" y="150" class="muted">Shared line hours,</text><text x="470" y="168" class="muted">shared trucks,</text><text x="470" y="186" class="muted">flow balance per product</text>
+        </svg>
+        <figcaption>Multi-product, multi-site sourcing. Each plant can make only some products. Shampoo 🧴 is made at both plants (resilience and cost balance), while soap and canned food each have a single source.</figcaption>
+      </figure>
+      <div class="callout example"><span class="ct">Real-world examples</span><p><b>Asian Paints</b> runs several plants (e.g. Khandala, Mysuru, Visakhapatnam) and must decide which plant makes which paint range for which region. <b>Tata Consumer</b> sources tea blends from several packing centres. <b>H&amp;M</b>’s dual sourcing between Asia and Europe lets it shift production during disruptions (Week 10).</p></div>
+      <div class="callout warn"><span class="ct">Challenges (Part C Q4)</span><p>The model grows huge (products × plants × DCs × customers), plant capability rules apply, capacity is shared, costs are product-specific, the firm must choose between single and multi-sourcing, SKUs must be aggregated into families, and inventory has to be balanced across many items.</p></div>
+
+      <h3 id="p11">11 · Multi-objective optimisation</h3>
+      <p>Management rarely has one goal. Cost, service, CO₂ emissions and resilience/flexibility <b>conflict</b> (QB Q15, Q36, Q44). <span class="term" data-def="Optimising two or more conflicting objectives at once, producing trade-off (Pareto-optimal) solutions.">Multi-objective optimisation (MOO)</span> handles them together. The main techniques (QB Q28, Q49) are:</p>
+      <div class="tabs">
+        <div class="tab" data-title="Weighted sum"><p><span class="term" data-def="Combine several normalised objectives into one score with weights that reflect priorities, then optimise that score.">Weighted sum</span>: minimise w₁·f₁′ + w₂·f₂′, where f′ are <span class="term" data-def="Rescaling objectives to a common, unit-free scale (e.g. divide by best value, or min–max to 0–1) before adding them.">normalised</span> objectives (each rescaled to a unit-free scale) and Σw = 1. Changing the weights traces out different trade-off points. <b>You must normalise</b>: adding ₹ to tonnes of CO₂ is meaningless (see QB Part B Q9 and the Errata).</p></div>
+        <div class="tab" data-title="ε-constraint"><p><span class="term" data-def="Optimise one objective while turning the others into constraints with limits ε; vary ε to trace the frontier.">ε-constraint</span>: minimise cost subject to service ≥ ε. Re-solve with ε = 80%, 85%, 90%, 95%, 98%. Each run gives one point on the cost-vs-service curve. This is exactly the “alternative service levels” exercise from topic 4.</p></div>
+        <div class="tab" data-title="Goal programming"><p><span class="term" data-def="Set a target for each goal and minimise the (weighted) deviations from those targets.">Goal programming</span>: set targets, e.g. cost ≤ ₹180 cr, CO₂ ≤ 9,000 t, service ≥ 95%. Then minimise the weighted shortfall from the targets. Pre-emptive (lexicographic) goal programming meets the most important goal first.</p></div>
+        <div class="tab" data-title="Pareto frontier"><p>A design is <span class="term" data-def="A solution for which no other solution is at least as good on every objective and strictly better on one.">Pareto-optimal</span> (non-dominated) if no other design is at least as good on every objective and better on one. The set of such designs is the <span class="term" data-def="The curve/set of all Pareto-optimal solutions showing the best achievable trade-offs.">Pareto frontier</span>. Managers choose a point on it, often the <span class="term" data-def="Point on the Pareto frontier after which improving one objective becomes very expensive in the other.">knee</span>, where extra service starts to cost a lot.</p></div>
+      </div>
+      <div class="widget" id="parW"><div class="wt">Pareto front: cost vs service (pick a design by weight)</div>
+        <div class="inputs">
+          <label>Weight on cost w (service weight = 1 − w) <input type="range" min="0" max="1" step="0.05" data-k="w" value="0.6"> <span data-show="w"></span></label>
+          <label>Show dominated designs <select data-k="dom"><option value="1" selected>Yes</option><option value="0">No</option></select></label>
+        </div>
+        <div class="out"></div>
+        <svg id="parSvg" class="wsvg" viewBox="0 0 460 330"></svg>
+        <p class="legend-mini">Each dot is a network design (number of DCs shown). Blue dots joined by a line are the Pareto frontier. Grey dots are dominated: another design is cheaper <i>and</i> serves better. The scores use min–max normalisation, and the orange ring is the design with the best weighted score.</p>
+      </div>
+      <div class="widget" id="mooW"><div class="wt">Two-option weighted score with different normalisations (QB Part B Q9)</div>
+        <div class="inputs">
+          <label>Option A cost ₹ <input type="number" data-k="ca" value="100000"></label><label>Option A emission t <input type="number" data-k="ea" value="50"></label>
+          <label>Option B cost ₹ <input type="number" data-k="cb" value="90000"></label><label>Option B emission t <input type="number" data-k="eb" value="80"></label>
+          <label>Cost weight <input type="number" step="0.05" data-k="wc" value="0.6"></label>
+        </div><div class="out"></div></div>
+      <div class="callout key"><span class="ct">Week 10 · 5.2 Challenges of MOO</span><p>(1) Balancing conflicting objectives, (2) assigning weights is subjective, (3) computational complexity, (4) objectives depend on each other, (5) choosing from many Pareto-optimal solutions is hard without clear criteria. Solutions: the Pareto front, advanced algorithms and high-performance computing.</p></div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Picking a cricket XI. More batsmen means fewer bowlers, so no team is best at everything. The selectors pick a balanced XI from the “efficient” options. Any XI that is weaker in both batting and bowling than another one (dominated) is never picked.</p></div>
+
+      <h3 id="p12">12 · The art of modeling</h3>
+      <p>The maths is the science. Deciding <b>what to put into the model</b> is the art (QB Q16, Q37). The textbook’s guidance:</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🎯</div><h4>Start from the question</h4><p>Be clear what decision is being made (e.g. “how many DCs in South India?”) and model only what affects it.</p></div>
+        <div class="card"><div class="ico">🪜</div><h4>Start simple, add layers</h4><p>COG → distance → service → capacity → costs → echelons → products. This is the order of this module. Check the results at each step.</p></div>
+        <div class="card"><div class="ico">✂️</div><h4>Right level of simplification</h4><p>Use reasonable assumptions and aggregation. Leave out details that do not change the decision. <i>“All models are wrong, but some are useful”</i> (George Box).</p></div>
+        <div class="card"><div class="ico">✅</div><h4>Validate</h4><p>Build the baseline and match it to actual costs. Run sanity checks: does the closest DC serve most customers? Are the costs plausible?</p></div>
+        <div class="card"><div class="ico">🔍</div><h4>Interpret, don’t obey</h4><p>The model’s answer is an input to management judgement. Qualitative factors (labour, politics, land) still matter.</p></div>
+        <div class="card"><div class="ico">🗣️</div><h4>Tell the story</h4><p>Use maps, cost waterfalls and trade-off curves so that executives understand <i>why</i> the answer is right.</p></div>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <g class="spin" style="transform-origin:280px 130px"><circle cx="280" cy="130" r="95" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/></g>
+          <rect class="box" x="220" y="10" width="120" height="34" rx="8"/><text x="280" y="32" text-anchor="middle">1 Define question</text>
+          <rect class="box2" x="390" y="80" width="140" height="34" rx="8"/><text x="460" y="102" text-anchor="middle">2 Simplify / aggregate</text>
+          <rect class="box3" x="370" y="190" width="130" height="34" rx="8"/><text x="435" y="212" text-anchor="middle">3 Build &amp; solve</text>
+          <rect class="box4" x="60" y="190" width="130" height="34" rx="8"/><text x="125" y="212" text-anchor="middle">4 Validate (baseline)</text>
+          <rect class="box5" x="30" y="80" width="140" height="34" rx="8"/><text x="100" y="102" text-anchor="middle">5 Sensitivity &amp; story</text>
+          <text x="280" y="135" text-anchor="middle" font-weight="700">Iterate</text>
+        </svg>
+        <figcaption>The modeling cycle. Good modelers loop through these steps several times, adding detail only where it changes the decision.</figcaption>
+      </figure>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>A Google Maps route for a road trip does not show every pothole or tea stall, yet it is exactly detailed enough to decide the route. A map at 1:1 scale would be perfectly accurate and completely useless.</p></div>
+
+      <h3 id="p13">13 · Data aggregation in network design</h3>
+      <p><span class="term" data-def="Grouping detailed data (customers, products, time periods) into fewer representative groups to make a strategic model tractable without losing much accuracy.">Data aggregation</span> reduces data volume while keeping the analysis accurate (QB Q17, Q45). There are three kinds:</p>
+      <ul>
+        <li><b><span class="term" data-def="Grouping many customer locations into representative demand points, e.g. by 3-digit PIN code, district or city cluster.">Customer aggregation</span></b>: lakhs of ship-to addresses become a few hundred <span class="term" data-def="An aggregated demand point representing all customers in an area (e.g. a 3-digit PIN prefix), located at their weighted centre.">demand zones</span>, e.g. by 3-digit PIN code, district or city cluster. Each zone sits at the weighted centre of its customers. Research reported by Simchi-Levi et al. finds that about 150–200 well-chosen zones give <b>less than 1% error</b> in transport-cost estimates. Keep very large customers as separate points.</li>
+        <li><b><span class="term" data-def="Grouping SKUs into product families with similar sourcing, weight/cube and flow patterns.">Product aggregation</span></b>: thousands of SKUs become a few product families with similar sourcing plants, weight/cube, handling and distribution pattern. For example, all 1-litre shampoo variants form one family.</li>
+        <li><b>Time aggregation</b>: annual (or peak-season) volumes instead of daily orders, because strategic design looks years ahead.</li>
+      </ul>
+      <p><b>Why aggregate?</b> The model gets small enough to solve quickly, aggregate demand is more stable and better forecast, scenarios run faster and results are easier to explain. <b>Caution:</b> group only items that behave alike, and choose the level according to the <b>purpose and scope</b> of the study (QB Q30). A national DC study can use PIN-prefix zones, but a city last-mile study needs street-level detail.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <text x="150" y="20" text-anchor="middle" font-weight="700">Before: 60 customer points</text>
+          <g fill="var(--brand)" opacity=".8">
+            <circle cx="60" cy="60" r="3"/><circle cx="72" cy="52" r="3"/><circle cx="80" cy="70" r="3"/><circle cx="66" cy="80" r="3"/><circle cx="90" cy="58" r="3"/><circle cx="55" cy="68" r="3"/><circle cx="84" cy="84" r="3"/><circle cx="75" cy="62" r="3"/>
+            <circle cx="200" cy="60" r="3"/><circle cx="212" cy="72" r="3"/><circle cx="222" cy="55" r="3"/><circle cx="196" cy="80" r="3"/><circle cx="230" cy="78" r="3"/><circle cx="208" cy="90" r="3"/><circle cx="218" cy="64" r="3"/>
+            <circle cx="120" cy="160" r="3"/><circle cx="132" cy="150" r="3"/><circle cx="110" cy="172" r="3"/><circle cx="140" cy="170" r="3"/><circle cx="128" cy="185" r="3"/><circle cx="150" cy="158" r="3"/><circle cx="118" cy="145" r="3"/><circle cx="142" cy="190" r="3"/><circle cx="104" cy="158" r="3"/>
+            <circle cx="240" cy="170" r="3"/><circle cx="250" cy="160" r="3"/><circle cx="232" cy="185" r="3"/><circle cx="258" cy="180" r="3"/><circle cx="245" cy="195" r="3"/>
+          </g>
+          <path class="flow" d="M290,120 L350,120" fill="none"/><text x="320" y="110" text-anchor="middle" class="muted">aggregate</text>
+          <text x="490" y="20" text-anchor="middle" font-weight="700">After: 4 demand zones</text>
+          <circle class="pulse" cx="430" cy="68" r="20" fill="var(--brand)" opacity=".75"/><text x="430" y="72" text-anchor="middle" fill="#fff">8</text>
+          <circle class="pulse" cx="560" cy="72" r="18" fill="var(--brand)" opacity=".75"/><text x="560" y="76" text-anchor="middle" fill="#fff">7</text>
+          <circle class="pulse" cx="470" cy="165" r="22" fill="var(--brand)" opacity=".75"/><text x="470" y="169" text-anchor="middle" fill="#fff">9</text>
+          <circle class="pulse" cx="590" cy="178" r="15" fill="var(--brand)" opacity=".75"/><text x="590" y="182" text-anchor="middle" fill="#fff">5</text>
+        </svg>
+        <figcaption>Customer aggregation. Nearby customers are merged into one demand zone placed at their weighted centre (circle size = volume). The model shrinks, and the cost error stays tiny.</figcaption>
+      </figure>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Mom’s monthly grocery plan says “5 kg dal, 10 kg atta, 2 L oil”, not “Tuesday: 180 g toor dal”. That is the right level of detail for the shopping decision. Daily detail is for the cook, not for the planner.</p></div>
+
+      <h3 id="p14">14 · Connecting to Week 10: network structures, uncertainty and tools</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>Structure</th><th>Benefits</th><th>Challenges</th><th>Example</th></tr>
+        <tr><td><span class="term" data-def="Operations consolidated in a few large facilities.">Centralised</span></td><td>Economies of scale, simpler inventory, consistency</td><td>Longer delivery, higher last-mile cost, single-point disruption risk</td><td>Amazon’s early large warehouses</td></tr>
+        <tr><td><span class="term" data-def="Many smaller facilities close to customers.">Decentralised</span></td><td>Faster delivery, lower last-mile cost, flexibility to regional demand</td><td>Higher overhead, complex inventory, inconsistencies</td><td>Factory → regional → local warehouses</td></tr>
+        <tr><td><span class="term" data-def="Goods consolidated at a central hub and sent out along spokes to regional points.">Hub-and-spoke</span></td><td>Consolidation, simple operations, resource utilisation, scalability</td><td>Hub dependence, longer delivery to distant spokes, congestion</td><td>FedEx Memphis hub</td></tr>
+        <tr><td>Multi-echelon</td><td>Stock positioned at several layers, end-to-end flow</td><td>Balancing stock and replenishment across layers</td><td>Apple, Walmart, Toyota</td></tr>
+      </table></div>
+      <p><b>Uncertainty (Week 10 · 4):</b> demand volatility, supply disruptions, market changes, geopolitics and natural disasters. These are managed with <span class="term" data-def="Optimisation that seeks solutions that remain good across a range of uncertain parameter values.">robust optimisation</span>, scenario planning and sensitivity analysis. Robust networks rely on flexibility (Nestlé), redundancy (Apple’s regional DCs) and risk mitigation (Amazon). <b>Software:</b> <span class="term" data-def="Commercial network-design (supply chain modeling) software, formerly Llamasoft Supply Chain Guru, now Coupa.">Llamasoft / Coupa</span> (Unilever), Blue Yonder (JDA) Supply Chain Strategist (PepsiCo), SAP IBP (Siemens), Infor (Walmart) and AnyLogic simulation (Amazon). Emerging technologies include AI/ML, blockchain, IoT and <span class="term" data-def="A live virtual replica of the physical supply chain used to simulate scenarios before acting.">digital twins</span>.</p>
+
+      <h3 id="p15">15 · Quick calculators for the Part B formulas</h3>
+      <div class="tabs">
+        <div class="tab" data-title="Weighted distance">
+          <div class="widget" id="wdW"><div class="wt">Demand-weighted average distance (QB B3)</div>
+            <div class="inputs">
+              <label>Distance 1 (km) <input type="number" data-k="d1" value="10"></label><label>Demand 1 <input type="number" data-k="q1" value="100"></label>
+              <label>Distance 2 (km) <input type="number" data-k="d2" value="20"></label><label>Demand 2 <input type="number" data-k="q2" value="200"></label>
+              <label>Distance 3 (km) <input type="number" data-k="d3" value="0"></label><label>Demand 3 <input type="number" data-k="q3" value="0"></label>
+            </div><div class="out"></div></div></div>
+        <div class="tab" data-title="Utilisation">
+          <div class="widget" id="utW"><div class="wt">Capacity utilisation (QB B4)</div>
+            <div class="inputs"><label>Demand / load <input type="number" data-k="L" value="450"></label><label>Capacity <input type="number" data-k="C" value="500"></label></div><div class="out"></div></div></div>
+        <div class="tab" data-title="Service level">
+          <div class="widget" id="slW"><div class="wt">Order service level (QB B6)</div>
+            <div class="inputs"><label>Total orders <input type="number" data-k="N" value="200"></label><label>Stock-outs <input type="number" data-k="S" value="10"></label><label>Target % <input type="number" data-k="T" value="95"></label></div><div class="out"></div></div></div>
+        <div class="tab" data-title="Weighted avg cost">
+          <div class="widget" id="wacW"><div class="wt">Weighted average production cost (QB B8)</div>
+            <div class="inputs"><label>Site 1 units <input type="number" data-k="q1" value="300"></label><label>Site 1 ₹/unit <input type="number" data-k="c1" value="20"></label><label>Site 2 units <input type="number" data-k="q2" value="500"></label><label>Site 2 ₹/unit <input type="number" data-k="c2" value="25"></label></div><div class="out"></div></div></div>
+        <div class="tab" data-title="Baseline saving">
+          <div class="widget" id="bsW"><div class="wt">Baseline → optimal cost (QB B10)</div>
+            <div class="inputs"><label>Baseline cost ₹ <input type="number" data-k="B" value="1000000"></label><label>Saving % <input type="range" min="0" max="40" step="1" data-k="p" value="15"> <span data-show="p"></span></label></div><div class="out"></div></div></div>
+      </div>
+
+      <h3 id="p16">16 · Formula sheet</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>Concept</th><th>Formula</th><th>QB use</th></tr>
+        <tr><td>Centre of gravity</td><td>X* = Σwᵢxᵢ/Σwᵢ ; Y* = Σwᵢyᵢ/Σwᵢ (w = volume or volume × rate)</td><td>B1 → X* = 14,000/600 = 23.33</td></tr>
+        <tr><td>Euclidean distance</td><td>d = √((x₁−x₂)² + (y₁−y₂)²); road ≈ 1.2 × straight-line</td><td>COG, coverage</td></tr>
+        <tr><td>Weiszfeld update</td><td>X = Σ(wᵢxᵢ/dᵢ)/Σ(wᵢ/dᵢ), Y likewise; repeat</td><td>Exact 1-facility minimiser</td></tr>
+        <tr><td>Weighted average distance</td><td>Σ dᵢ·distᵢ / Σ dᵢ</td><td>B3 → 5,000/300 = 16.67 km</td></tr>
+        <tr><td>p-median objective</td><td>min Σᵢ Σⱼ dᵢ·distᵢⱼ·Yᵢⱼ ; ΣⱼYᵢⱼ = 1 ; Yᵢⱼ ≤ Xⱼ ; ΣXⱼ = P</td><td>Distance-based approach</td></tr>
+        <tr><td>Service constraint</td><td>Demand within R ≥ α × total demand</td><td>Alternative service levels</td></tr>
+        <tr><td>Order service level</td><td>(Orders − stock-outs)/Orders</td><td>B6 → 190/200 = 95%</td></tr>
+        <tr><td>Sensitivity ratio</td><td>%Δ output / %Δ input</td><td>B7 → 10%/20% = 0.5</td></tr>
+        <tr><td>Capacity constraint</td><td>Σᵢ dᵢYᵢⱼ ≤ Capⱼ·Xⱼ</td><td>Adding capacity</td></tr>
+        <tr><td>Utilisation</td><td>Load / Capacity × 100</td><td>B4 → 450/500 = 90%</td></tr>
+        <tr><td>Transport cost</td><td>rate (₹/unit-km) × distance × quantity</td><td>B5 → 5×300×400 = ₹6,00,000</td></tr>
+        <tr><td>Facility total cost</td><td>TC = F + v·Q</td><td>B2 → 1,00,000 + 50×3,000 = ₹2,50,000</td></tr>
+        <tr><td>Break-even volume</td><td>Q* = (F₁ − F₂)/(v₂ − v₁)</td><td>Site comparison</td></tr>
+        <tr><td>Full network objective</td><td>min ΣFⱼXⱼ + Σvⱼ·throughputⱼ + Σ inbound + Σ outbound (+ production)</td><td>Fixed + variable + transport</td></tr>
+        <tr><td>Flow balance at DC</td><td>Σₚ Zₚⱼₖ = Σᵢ dᵢₖYᵢⱼₖ (per product k)</td><td>Three-echelon, multi-product</td></tr>
+        <tr><td>Weighted average cost</td><td>Σ Qₛcₛ / Σ Qₛ</td><td>B8 → 18,500/800 = ₹23.1</td></tr>
+        <tr><td>Weighted-sum MOO</td><td>min Σ wₖ·fₖ′ (fₖ′ normalised, Σw = 1)</td><td>B9</td></tr>
+        <tr><td>Optimal cost</td><td>Baseline × (1 − saving%)</td><td>B10 → ₹8,50,000</td></tr>
+      </table></div>
+    </section>
+
+    <section id="partA">
+      <h2><span class="num">A</span> Part A · MCQs (50)</h2>
+      <p>All 50 MCQs exactly as printed, with the printed key. Each explanation also says why the other options are wrong. A ⚠ marks keys that are debatable (see <a href="#errata">Errata</a>).</p>
+      <div class="quiz" data-set="partA" data-marks="1"></div>
+    </section>
+
+    <section id="partB">
+      <h2><span class="num">B</span> Part B · Numerical / applied (10)</h2>
+      <p>Every number has been recomputed. Where the QB prints a wrong first answer and then a “✅ Correct Answer”, the page uses the QB’s corrected answer as the key. Part B Q3 is the one printed key that is simply wrong: the page keeps the printed answer and explains the correct one.</p>
+      <div class="quiz" data-set="partB" data-marks="2"></div>
+    </section>
+
+    <section id="partC">
+      <h2><span class="num">C</span> Part C · Descriptive (5)</h2>
+      <p>Instructor-style 5-mark answers (about 450 words each). Each one has an introduction, structured points, a table, a worked numerical or example, an analogy and a conclusion.</p>
+      <div class="quiz" data-set="partC" data-marks="5"></div>
+      <details class="acc"><summary>Printable view of all Part C answers</summary><div class="body">
+<h4>1. Explain the importance of supply chain network modeling. How does modeling help in reducing costs and improving service levels in a multi-echelon supply chain? Provide one example.</h4><h5>Introduction</h5>
+<p><b>Supply chain network modeling</b> is the use of a mathematical (usually mixed-integer linear programming) model of the whole network — suppliers, plants, warehouses/DCs and customers — to decide <b>how many facilities to have, where, how large, what each makes or stocks, and which customers each serves</b>, so that total landed cost is minimised while a required service level is met. Because these decisions lock in 70–80 % of logistics cost for 5–20 years, they are among the most valuable decisions an analytics team supports.</p>
+<h5>Why modeling is important</h5>
+<ul>
+<li><b>Too many combinations for intuition:</b> with 20 candidate DC sites there are 2²⁰ ≈ 10 lakh open/close combinations, before even assigning customers. An optimiser searches them systematically.</li>
+<li><b>Quantifies trade-offs:</b> more DCs → lower outbound transport and faster delivery but higher fixed, inventory and inbound costs. The model finds the bottom of this U-shaped total-cost curve.</li>
+<li><b>Fact-based baseline:</b> a validated baseline of today’s network exposes where money is lost; the optimal baseline shows quick wins without new buildings.</li>
+<li><b>What-if and sensitivity analysis:</b> fuel price, demand growth, new GST rules, service promises can be tested before committing capital.</li>
+<li><b>Communication:</b> maps and cost tables give management a shared, defensible story.</li>
+</ul>
+<h5>How it cuts cost and raises service in a multi-echelon chain</h5>
+<div class="tbl-wrap"><table><tr><th>Lever in the model</th><th>Cost effect</th><th>Service effect</th></tr>
+<tr><td>Optimal number & location of DCs (tier 2)</td><td>Balances fixed cost vs outbound freight</td><td>DCs nearer customers → shorter lead time</td></tr>
+<tr><td>Plant-to-DC sourcing (tier 1→2)</td><td>Bulk FTL inbound, cheapest plant per product</td><td>Avoids stock-outs from overloaded plants</td></tr>
+<tr><td>Capacity constraints</td><td>Prevents costly overtime/outsourcing</td><td>Realistic, executable plan</td></tr>
+<tr><td>Service-level constraint (e.g. 95 % of demand within 1 day)</td><td>Shows the price of each extra % of service</td><td>Guarantees the promise</td></tr>
+<tr><td>Inventory positioning across echelons</td><td>Pools safety stock centrally</td><td>Keeps fast movers forward</td></tr></table></div>
+<p>Modeling all echelons together prevents <b>sub-optimisation</b> — e.g. a plant minimising its own freight by shipping only full trucks to one DC while that DC then pays expensive long-haul last-mile deliveries.</p>
+<h5>Example</h5>
+<p>A FMCG company (think Hindustan Unilever-style) has 2 plants (Haridwar, Pune), 6 DCs and 400 distributor zones. The baseline model reproduces actual cost of ₹200 crore/yr. The <b>optimal baseline</b> (same sites, re-assigned flows) costs ₹188 crore — a 6 % saving from simply re-routing. A redesign scenario closing 2 small DCs and opening 1 in Nagpur costs ₹176 crore and raises next-day coverage from 82 % to 93 %. Real cases echo this: <b>Lidl</b> cut transport cost about 15 % by relocating warehouses nearer cities; <b>Amazon</b> places fulfilment centres near metros to offer one-day delivery.</p>
+<h5>Analogy</h5>
+<p>Planning where to keep snack stocks at home, the hostel room and a friend’s place before a Diwali party: a little arithmetic on who eats what, where, beats guessing — and avoids running to the shop five times.</p>
+<h5>Conclusion</h5>
+<p>Network modeling turns a high-stakes, long-lived decision into a quantified, testable plan: it finds the least-cost configuration, shows the cost of every service promise, and tests robustness — typically delivering 5–15 % savings in logistics cost together with better service.</p><div class="callout exam"><span class="ct">Key points</span><ul><li>Definition: model of facilities, flows, costs to decide number/location/size/sourcing</li><li>Strategic, long-lived, capital-intensive decision — intuition fails due to combinatorial size</li><li>Trade-off: fixed + inventory cost vs transport cost & service (U-shaped curve)</li><li>Baseline → optimal baseline → scenarios; what-if & sensitivity</li><li>Multi-echelon: joint optimisation avoids sub-optimisation; inventory pooling; service constraint</li><li>Worked example with ₹ numbers (baseline vs optimised) and a real company (Lidl/Amazon)</li><li>Conclusion: cost reduction + service improvement + robustness</li></ul></div><hr><h4>2. Describe how the center of gravity method can be used to determine optimal facility locations. Explain how a distance-based approach complements this method in facility siting decisions.</h4><h5>Introduction</h5>
+<p>The <b>centre-of-gravity (COG) method</b> is the simplest quantitative facility-location tool. It treats each customer as a weight placed on a map and finds the balance point — the location that keeps the volume-weighted distance to customers low. It builds intuition and gives a first-cut location.</p>
+<h5>Steps of the COG method</h5>
+<ol>
+<li>Place all demand points on a grid or use latitude/longitude (xᵢ, yᵢ).</li>
+<li>Assign each a weight wᵢ = annual volume (or volume × transport rate if rates differ).</li>
+<li>Compute <b>X* = Σwᵢxᵢ / Σwᵢ</b> and <b>Y* = Σwᵢyᵢ / Σwᵢ</b>.</li>
+<li>Find the nearest practical site (highway, land, labour) to (X*, Y*).</li>
+<li>(Optional) Refine with the Weiszfeld iteration to truly minimise Σwᵢ·dᵢ, or use k-means-style clustering to find several COGs for several DCs.</li>
+</ol>
+<h5>Worked example</h5>
+<p>Cities A(10,20, 100 units), B(20,30, 200), C(30,10, 300): X* = (1,000+4,000+9,000)/600 = <b>23.33</b>; Y* = (2,000+6,000+3,000)/600 = <b>18.33</b>. The warehouse is pulled toward C, which holds half the demand.</p>
+<h5>Limitations of COG</h5>
+<ul><li>Uses straight-line distance — ignores roads, rivers, mountains (the point may fall in a lake or the Western Ghats).</li>
+<li>Assumes transport cost is linear in distance and the same rate everywhere.</li>
+<li>Ignores fixed facility costs, capacities, labour, taxes and service constraints.</li>
+<li>Gives one (or k) points, not a choice among real candidate sites.</li></ul>
+<h5>How the distance-based approach complements it</h5>
+<p>The <b>distance-based approach</b> (p-median model) starts from a list of <b>real candidate sites</b> and uses actual road distances. A MILP chooses exactly P sites and assigns each customer to one open site to minimise Σᵢ Σⱼ dᵢ·distᵢⱼ·Yᵢⱼ, subject to: each customer assigned once (ΣⱼYᵢⱼ = 1), assignment only to open sites (Yᵢⱼ ≤ Xⱼ) and ΣXⱼ = P.</p>
+<div class="tbl-wrap"><table><tr><th>Aspect</th><th>Centre of gravity</th><th>Distance-based (p-median)</th></tr>
+<tr><td>Output</td><td>Any point on the map</td><td>Best sites from a candidate list</td></tr>
+<tr><td>Distance</td><td>Straight-line</td><td>Road distance/drive time</td></tr>
+<tr><td>Facilities</td><td>One (or clusters)</td><td>P chosen together, with assignments</td></tr>
+<tr><td>Service view</td><td>None</td><td>% demand within X km, average distance</td></tr>
+<tr><td>Use</td><td>Intuition, shortlist area</td><td>Final siting, scenario runs</td></tr></table></div>
+<p>Used together: COG shortlists the region (e.g. “around Nagpur”); candidate sites in that region (Nagpur, Wardha, Butibori) are fed into the distance-based model, which also reports how average distance falls as P rises (diminishing returns) and what % of demand lies within a service radius.</p>
+<h5>Analogy</h5>
+<p>Friends from Thane, Andheri and Dadar choosing a café: averaging home locations gives a point in the sea (COG); then you pick the actual café, among real ones, with least total travel (distance-based).</p>
+<h5>Conclusion</h5>
+<p>COG is fast and intuitive but approximate; the distance-based optimisation adds real geography, candidate sites, multiple facilities and service metrics. Together they move a team from intuition to a defensible siting decision.</p><div class="callout exam"><span class="ct">Key points</span><ul><li>COG definition: demand-weighted average of coordinates</li><li>Formulae X* = Σwx/Σw, Y* = Σwy/Σw with a worked numeric example</li><li>Assumptions/limitations: straight-line, linear cost, no fixed cost/capacity, may land in infeasible place</li><li>Distance-based = p-median MILP over candidate sites with real road distances</li><li>Constraints: assign once, assign to open site, P facilities</li><li>Complementarity: COG to shortlist → distance model to choose; diminishing returns of more sites</li><li>Conclusion with analogy</li></ul></div><hr><h4>3. Discuss how adding capacity and outbound transportation affects supply chain network performance. Explain the impact of facility fixed and variable costs on decision-making with a simple numerical illustration.</h4><h5>Introduction</h5>
+<p>The basic distance model assumes every facility can serve unlimited demand and that cost equals distance. Real networks have <b>capacity limits</b>, transport is charged in <b>₹ per unit-km by lane and mode</b>, and facilities incur <b>fixed and variable costs</b>. Adding these makes the model realistic and often changes the answer.</p>
+<h5>Effect of adding capacity</h5>
+<ul>
+<li>Constraint Σᵢ dᵢYᵢⱼ ≤ Capⱼ·Xⱼ — a site can handle only what its space/labour allows.</li>
+<li>Some customers are no longer served by their nearest site → average distance and cost <b>rise</b> compared with the uncapacitated model, but the plan becomes executable.</li>
+<li>Capacity may force opening an extra facility or expanding one (capacity options S/M/L each with its own fixed cost).</li>
+<li>Utilisation = load/capacity (450/500 = 90 %) flags bottlenecks; planners keep a buffer (~85–90 %).</li>
+</ul>
+<h5>Effect of adding outbound transportation</h5>
+<ul>
+<li>Cost = rate × distance × volume (₹5 × 300 km × 400 units = ₹6,00,000).</li>
+<li>Rates differ: FTL is cheaper per unit-km than LTL/parcel; hilly or north-east lanes cost more; so the cheapest site is not always the nearest.</li>
+<li>Makes the trade-off visible: more DCs reduce outbound ₹ but raise inbound and fixed costs.</li>
+<li>Adds realism and complexity (more data: lanes, modes, rates).</li>
+</ul>
+<h5>Fixed vs variable facility costs</h5>
+<p><b>Fixed cost (F)</b> — rent/lease or depreciation, base staff, security, IT — paid if the site is open. <b>Variable cost (v)</b> — handling/production cost per unit. Total = Σ F·X + Σ v·throughput + transport. Fixed costs favour <b>fewer, larger</b> sites (economies of scale); low variable cost favours sending volume to efficient sites; transport favours <b>more, closer</b> sites.</p>
+<h5>Numerical illustration</h5>
+<div class="tbl-wrap"><table><tr><th></th><th>Site P (big, far)</th><th>Site Q (small, near)</th></tr>
+<tr><td>Fixed cost F</td><td>₹10,00,000</td><td>₹4,00,000</td></tr>
+<tr><td>Variable cost v (incl. outbound) per unit</td><td>₹40</td><td>₹70</td></tr>
+<tr><td>Cost at 15,000 units</td><td>10,00,000+6,00,000 = ₹16,00,000</td><td>4,00,000+10,50,000 = ₹14,50,000</td></tr>
+<tr><td>Cost at 30,000 units</td><td>10,00,000+12,00,000 = ₹22,00,000</td><td>4,00,000+21,00,000 = ₹25,00,000</td></tr></table></div>
+<p><b>Break-even:</b> 10,00,000 + 40Q = 4,00,000 + 70Q → Q = 6,00,000/30 = <b>20,000 units</b>. Below 20,000 units the low-fixed-cost site Q is cheaper; above it the high-fixed, low-variable site P wins. So fixed/variable structure, together with forecast volume, decides the choice. Also: plant cost ₹1,00,000 + ₹50×3,000 = ₹2,50,000 shows fixed cost’s share falling as volume grows.</p>
+<h5>Analogy</h5>
+<p>A college canteen deciding between buying a big oven (high fixed, cheap per batch) or renting a small one (low fixed, costly per batch): the right choice depends on how many samosas are sold per day.</p>
+<h5>Conclusion</h5>
+<p>Capacity makes solutions feasible, outbound transport makes them cost-accurate, and fixed + variable costs reveal the scale-vs-proximity trade-off. Together they convert a distance model into a true total-cost network design.</p><div class="callout exam"><span class="ct">Key points</span><ul><li>Capacity constraint formula; nearest-site assignment broken; may need extra/expanded site; utilisation</li><li>Outbound cost = rate × distance × volume; mode/lane rates; cheapest ≠ nearest</li><li>Adds realism and complexity; transport vs fixed-cost trade-off</li><li>Fixed cost definition & examples; variable cost definition & examples</li><li>Total-cost objective ΣF·X + Σv·Q + transport</li><li>Numerical break-even example (Q* = ΔF/Δv) with interpretation</li><li>Conclusion: feasibility + accuracy + scale-vs-proximity trade-off</li></ul></div><hr><h4>4. Explain the challenges in designing a supply chain network for multiple products across multiple sites. How does multi-objective optimization help in balancing cost, service, and other conflicting objectives?</h4><h5>Introduction</h5>
+<p>Most firms make many products in several plants and ship them through shared DCs. A <b>multi-product, multi-site</b> network model decides which plant produces which product for which DC/customer (<b>production sourcing</b>) and where to stock it — while management cares about several goals at once: cost, service, sustainability and resilience.</p>
+<h5>Challenges of multi-product, multi-site design</h5>
+<ul>
+<li><b>Model size:</b> variables multiply by products × plants × DCs × customers — e.g. 50 product families × 5 plants × 10 DCs × 300 zones = 7.5 lakh flow variables.</li>
+<li><b>Plant capability:</b> not every plant can make every product (technology, licences, food-grade lines).</li>
+<li><b>Shared capacity:</b> products compete for the same lines and warehouse space; capacity is in hours or pallets, not units.</li>
+<li><b>Different cost structures:</b> production cost, freight rate (weight/cube) and handling differ by product and site.</li>
+<li><b>Single vs multi-sourcing:</b> single sourcing is simple; multi-sourcing balances cost and risk but complicates planning.</li>
+<li><b>Flow balance at every DC for every product</b>; inventory and demand variability per product.</li>
+<li><b>Data aggregation:</b> thousands of SKUs must be grouped into families without losing accuracy.</li>
+<li><b>Conflicting goals</b> across products (e.g. premium items need speed, bulk items need low cost).</li>
+</ul>
+<h5>How multi-objective optimisation (MOO) helps</h5>
+<p>Cost, service, CO₂ and resilience conflict — no single design is best on all. MOO makes the trade-off explicit:</p>
+<ul>
+<li><b>Weighted sum:</b> minimise w₁·(normalised cost) + w₂·(normalised CO₂) − w₃·(service). Weights reflect management priority.</li>
+<li><b>ε-constraint:</b> minimise cost subject to service ≥ 95 % (then 90 %, 98 %…) — each run gives one trade-off point.</li>
+<li><b>Goal programming:</b> set targets (cost ≤ ₹180 cr, CO₂ ≤ 9,000 t) and minimise deviations.</li>
+<li><b>Pareto frontier:</b> the set of non-dominated designs; managers choose the “knee” where extra service becomes very expensive.</li>
+</ul>
+<div class="tbl-wrap"><table><tr><th>Design</th><th>Cost (₹ cr)</th><th>% demand next-day</th><th>CO₂ (kt)</th></tr>
+<tr><td>3 DCs</td><td>160</td><td>72</td><td>11</td></tr><tr><td>5 DCs</td><td>168</td><td>88</td><td>9.5</td></tr>
+<tr><td>8 DCs</td><td>185</td><td>96</td><td>9.0</td></tr><tr><td>12 DCs</td><td>215</td><td>98</td><td>9.2</td></tr></table></div>
+<p>Going 3→5 DCs buys +16 points of service for ₹8 cr; 8→12 buys only +2 points for ₹30 cr — the knee is around 5–8 DCs. Example: Multi-site sourcing at 300 units @ ₹20 and 500 @ ₹25 gives a weighted average ₹23.1/unit; the model could shift volume to the cheaper site if capacity allows, trading off freight and risk.</p>
+<h5>Analogy</h5>
+<p>Choosing a cricket XI: you want batting depth, bowling options and fielding — more of one means less of another; selectors pick a balanced team, not the 11 best batsmen.</p>
+<h5>Conclusion</h5>
+<p>Multi-product, multi-site design is large, constrained and full of interactions; MOO tools (weighted sum, ε-constraint, goal programming, Pareto analysis) turn conflicting goals into a menu of efficient choices so management can pick a transparent, balanced network.</p><div class="callout exam"><span class="ct">Key points</span><ul><li>Definition of multi-product multi-site model & production sourcing</li><li>Challenges: size, plant capability, shared capacity, product-specific costs, flow balance, single vs multi-sourcing, aggregation</li><li>Conflicting objectives: cost, service, CO₂, resilience</li><li>MOO methods: weighted sum (with normalisation), ε-constraint, goal programming</li><li>Pareto frontier, dominated vs non-dominated, knee point</li><li>Numerical/tabular illustration</li><li>Conclusion</li></ul></div><hr><h4>5. Discuss the role of data aggregation in network design. How can sensitivity analysis and baseline vs. optimal baseline comparisons aid managers in making robust supply chain decisions?</h4><h5>Introduction</h5>
+<p>Network design is strategic: it needs the right big-picture data, a trustworthy reference point and confidence that the answer will hold if the world changes. <b>Data aggregation</b>, <b>baseline/optimal-baseline comparison</b> and <b>sensitivity analysis</b> deliver these three things.</p>
+<h5>Role of data aggregation</h5>
+<ul>
+<li><b>Customer aggregation:</b> lakhs of ship-to addresses grouped into a few hundred demand zones (3-digit PIN codes, districts, city clusters). Studies (Simchi-Levi et al.) show ~200 well-chosen zones cause &lt; 1 % error in transport cost.</li>
+<li><b>Product aggregation:</b> thousands of SKUs grouped into families with similar sourcing, weight/cube and flow patterns.</li>
+<li><b>Time aggregation:</b> annual (or peak-season) volumes rather than daily orders.</li>
+<li><b>Benefits:</b> solvable model size, less noise (aggregate forecasts are more accurate), faster scenario runs, easier explanation.</li>
+<li><b>Cautions:</b> aggregate only items/customers that behave alike; level depends on the purpose and scope of the study; keep large customers separate.</li>
+</ul>
+<h5>Baseline vs optimal baseline</h5>
+<ol>
+<li><b>Baseline</b> — model of the current network with actual flows; validated so modeled cost ≈ actual accounts (within a few %). This builds trust in data and costs.</li>
+<li><b>Optimal baseline</b> — same facilities and constraints, but the optimiser chooses flows/assignments. Gap = savings from operational fixes (no capital needed).</li>
+<li><b>Scenarios</b> (open/close/relocate) are compared with the optimal baseline, so savings from redesign are not inflated by savings that re-routing alone would have achieved.</li>
+</ol>
+<p><i>Illustration:</i> Baseline ₹10,00,000; optimal baseline 15 % lower = ₹8,50,000; new 4-DC scenario ₹8,10,000. True benefit of the redesign = ₹40,000 (≈ 4.7 %), not ₹1,90,000.</p>
+<h5>Sensitivity analysis</h5>
+<ul>
+<li>Change one input at a time (fuel ±20 %, demand growth 0–15 %, rent ±10 %, service radius 300/500 km) and re-solve.</li>
+<li><b>Sensitivity ratio</b> = %Δ output / %Δ input — e.g. transport rate +20 % → total cost +10 % → ratio 0.5.</li>
+<li>If the recommended footprint stays the same across the range, the decision is <b>robust</b>; if it flips, managers know which assumptions need better data, contracts or hedges.</li>
+<li>Scenario analysis extends this: optimistic/normal/pessimistic combinations of demand, supply and cost.</li>
+</ul>
+<h5>How these aid robust decisions</h5>
+<div class="tbl-wrap"><table><tr><th>Tool</th><th>Manager’s question answered</th></tr>
+<tr><td>Aggregation</td><td>Can we model the whole country quickly and accurately?</td></tr>
+<tr><td>Baseline</td><td>Does the model reproduce reality — can we trust it?</td></tr>
+<tr><td>Optimal baseline</td><td>How much can we save without new buildings?</td></tr>
+<tr><td>Sensitivity</td><td>Will the answer still be right if costs/demand change?</td></tr></table></div>
+<h5>Analogy</h5>
+<p>Planning a monthly kirana budget: you group items into categories (aggregation), check last month’s actual bill (baseline), see what you’d have paid buying smarter at the same shops (optimal baseline), and ask “what if onion prices double?” (sensitivity).</p>
+<h5>Conclusion</h5>
+<p>Aggregation makes the model tractable, the baseline makes it credible, the optimal baseline makes comparisons fair, and sensitivity analysis makes the decision robust — together they give managers confidence to commit to long-term network investments.</p><div class="callout exam"><span class="ct">Key points</span><ul><li>Aggregation types: customer (zones), product (families), time</li><li>Benefits: tractability, less noise, speed; <1 % error evidence; level depends on purpose</li><li>Baseline definition & validation against actual costs</li><li>Optimal baseline: same sites, optimised flows; fair comparison for scenarios</li><li>Numerical illustration of baseline → optimal → scenario</li><li>Sensitivity analysis: one-at-a-time changes, ratio formula, robustness</li><li>Conclusion linking all three to robust decisions</li></ul></div><hr>
+      </div></details>
+    </section>
+
+    <section id="errata">
+      <h2><span class="num">⚠</span> Errata &amp; ambiguous keys</h2>
+      <p>This module’s Part B has several printed answers that are wrong or that the QB corrects itself. Learn the reasoning so that you can justify your answer in the exam.</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Q</th><th>Printed</th><th>Key used on this page</th><th>Reasoning</th></tr>
+        <tr><td>B1</td><td>C (24)</td><td>C (24)</td><td>The exact COG x-coordinate is 14,000/600 = <b>23.33</b>, which is not an option. 24 is the nearest option (0.67 away vs 1.33 for 22). Write 23.33 ≈ 24.</td></tr>
+        <tr><td>B3</td><td>C (15 km)</td><td>C (printed), but <b>D is better</b></td><td><span class="pill red">Wrong key</span> Weighted distance = 5,000/300 = <b>16.67 km</b>. The QB’s own working shows 16.67 and then writes “≈ 15”. 15 km is the <i>unweighted</i> average. The nearest option is <b>D (16 km)</b>.</td></tr>
+        <tr><td>B5</td><td>“Answer: A” then “✅ C”</td><td>C (₹6,00,000)</td><td>5 × 300 × 400 = ₹6,00,000. The first printed key (A, ₹4,00,000) is wrong, and the QB corrects it.</td></tr>
+        <tr><td>B6</td><td>“Answer: B” then “✅ C”</td><td>C (95%)</td><td>(200 − 10)/200 = 95%. 93% has no basis. The QB corrects it.</td></tr>
+        <tr><td>B7</td><td>“Answer: C”, working gives 50%, then “adjusted → C”</td><td>C (10%)</td><td><span class="pill orange">Ambiguous</span> % change in cost = 10%, % change in rate = 20%, so the sensitivity ratio (elasticity) = 0.5 = 50%, which is not among the options. The QB settles on 10%, reading “sensitivity” as the % change in total cost. Show both in the exam.</td></tr>
+        <tr><td>B9</td><td>“Answer: A” then “✅ B”</td><td>B</td><td><span class="pill orange">Ambiguous</span> The QB adds raw ₹ and tonnes: A = 60,020, B = 54,032, so B. That is unit-inconsistent. With ratio normalisation (divide by best or by worst) <b>A wins</b> (1.067 vs 1.240; 0.85 vs 0.94). With min–max scaling, B wins (0.6 vs 0.4). Both options are Pareto-optimal. Quote the QB answer (B) and add the normalisation caveat.</td></tr>
+        <tr><td>B10</td><td>“Answer: C” then “✅ B”</td><td>B (₹8,50,000)</td><td>10,00,000 × 0.85 = ₹8,50,000. C (₹8,75,000) would be a 12.5% cut. The QB corrects it.</td></tr>
+        <tr><td>A12</td><td>A</td><td>A</td><td><span class="pill orange">Ambiguous</span> The textbook’s three-echelon model is <b>Plant → Warehouse/DC → Customer</b> (option C). Option A is also a three-tier chain. Follow the key, but C is the more “network-design” answer.</td></tr>
+        <tr><td>A20</td><td>A</td><td>A</td><td>Strictly, facility location is a <b>mixed-integer</b> linear program (binary open/close variables), not a pure LP. A is still the best of the options given.</td></tr>
+        <tr><td>A21</td><td>D</td><td>D</td><td>Option A (“network changes are costly”) is also a valid reason why modeling has value. The key prefers trade-off evaluation (D).</td></tr>
+        <tr><td>A26</td><td>B</td><td>B</td><td>A generalisation: an extra echelon adds handling steps. Delivery time falls only because the intermediate DCs sit close to customers.</td></tr>
+        <tr><td>A31</td><td>A</td><td>A</td><td>COG also ignores fixed costs, so option C is partly true. Linear transport cost (A) is the defining assumption.</td></tr>
+        <tr><td>A47</td><td>B</td><td>B</td><td>“Maximum throughput” (A) and “resource limitations” (B) describe the same thing. Capacity is a resource limit expressed as maximum throughput.</td></tr>
+      </table></div>
+      <p>No problems were found in Part C. The questions are clear and are answered in full above.</p>
+    </section>
+
+    <section id="glossary">
+      <h2><span class="num">📖</span> Glossary</h2>
+      <dl class="glossary">
+        <div><dt>Supply chain network design (SCND)</dt><dd>Strategic choice of the number, location, size and role of facilities and the flows between them, to minimise total cost subject to service. <span class="eg">Amazon choosing fulfilment-centre cities.</span></dd></div>
+        <div><dt>Network modeling</dt><dd>Building a mathematical model (usually a MILP) of the network to evaluate and optimise design options.</dd></div>
+        <div><dt>Facility location</dt><dd>Deciding where to place plants, warehouses or DCs.</dd></div>
+        <div><dt>Distribution centre (DC)</dt><dd>A warehouse focused on fast flow-through to customers or stores. <span class="eg">Flipkart mother hub.</span></dd></div>
+        <div><dt>Total landed cost</dt><dd>Production + inbound + warehousing + outbound + inventory cost of getting goods to the customer.</dd></div>
+        <div><dt>Echelon</dt><dd>A tier or stage of the supply chain (plants, DCs, stores, customers).</dd></div>
+        <div><dt>Multi-echelon network</dt><dd>A network with several tiers that goods pass through. <span class="eg">Apple: suppliers → Foxconn → DCs → retailers.</span></dd></div>
+        <div><dt>Three-echelon model</dt><dd>Plant (or supplier) → DC/warehouse → customer. The QB key words it as supplier → manufacturer → customer.</dd></div>
+        <div><dt>Centre of gravity (COG)</dt><dd>Demand-weighted average of customer coordinates: X* = Σwx/Σw, Y* = Σwy/Σw.</dd></div>
+        <div><dt>Weighted average</dt><dd>An average where each value counts in proportion to its weight (e.g. demand).</dd></div>
+        <div><dt>Euclidean distance</dt><dd>Straight-line distance √(Δx² + Δy²).</dd></div>
+        <div><dt>Great-circle distance</dt><dd>Shortest distance over the earth’s surface between two latitude/longitude points.</dd></div>
+        <div><dt>Circuity factor</dt><dd>Road distance ÷ straight-line distance, about 1.2.</dd></div>
+        <div><dt>Weber problem</dt><dd>Finding the single point that minimises the sum of weighted straight-line distances.</dd></div>
+        <div><dt>Weiszfeld algorithm</dt><dd>An iterative method that solves the Weber problem, starting from the COG.</dd></div>
+        <div><dt>Candidate site</dt><dd>A real, feasible location offered to the model as an option.</dd></div>
+        <div><dt>p-median model</dt><dd>Open exactly P facilities and assign each customer to one, minimising demand-weighted distance.</dd></div>
+        <div><dt>Maximal covering model</dt><dd>Open P facilities to maximise the demand within a service distance.</dd></div>
+        <div><dt>Location–allocation model</dt><dd>Jointly decides facility locations and the allocation of demand to them.</dd></div>
+        <div><dt>Demand-weighted distance</dt><dd>Σ(demand × distance)/Σdemand.</dd></div>
+        <div><dt>Service level (network)</dt><dd>% of demand within a target distance or time of a facility. <span class="eg">90% within 1-day truck.</span></dd></div>
+        <div><dt>Service level (inventory)</dt><dd>% of orders filled without a stock-out. <span class="eg">190/200 = 95%.</span></dd></div>
+        <div><dt>Service-level constraint</dt><dd>A model rule that forces coverage to be at least a threshold α.</dd></div>
+        <div><dt>Coverage radius</dt><dd>The distance R within which a customer counts as “served”.</dd></div>
+        <div><dt>Sensitivity analysis</dt><dd>Changing one input at a time to see how the optimal solution and cost respond.</dd></div>
+        <div><dt>Sensitivity ratio / elasticity</dt><dd>%Δ output ÷ %Δ input. <span class="eg">10%/20% = 0.5.</span></dd></div>
+        <div><dt>Scenario analysis</dt><dd>Evaluating the network under consistent combinations of future conditions (optimistic, normal, pessimistic).</dd></div>
+        <div><dt>Robust decision</dt><dd>A decision that performs well across many possible futures.</dd></div>
+        <div><dt>Robust optimisation</dt><dd>Optimisation designed to stay good under parameter uncertainty.</dd></div>
+        <div><dt>Capacity</dt><dd>The maximum throughput a facility can handle.</dd></div>
+        <div><dt>Capacity constraint</dt><dd>Σ dᵢYᵢⱼ ≤ Capⱼ·Xⱼ: volume handled cannot exceed capacity, and a closed site handles nothing.</dd></div>
+        <div><dt>Capacity utilisation</dt><dd>Load ÷ capacity × 100. <span class="eg">450/500 = 90%.</span></dd></div>
+        <div><dt>Single sourcing</dt><dd>Each customer is served by exactly one facility.</dd></div>
+        <div><dt>Multi-sourcing / split sourcing</dt><dd>Demand may be split among several facilities or plants.</dd></div>
+        <div><dt>Outbound transportation</dt><dd>Movement of finished goods from plants/DCs to customers.</dd></div>
+        <div><dt>Inbound transportation</dt><dd>Movement into a facility, e.g. plant → DC or supplier → plant.</dd></div>
+        <div><dt>Lane</dt><dd>An origin–destination pair with its own freight rate.</dd></div>
+        <div><dt>FTL</dt><dd>Full truckload: one shipper uses the whole truck; cheapest per unit.</dd></div>
+        <div><dt>LTL</dt><dd>Less-than-truckload: a shared truck; costlier per unit.</dd></div>
+        <div><dt>Freight rate</dt><dd>Cost per unit-km (or per kg, per trip) for a lane and mode.</dd></div>
+        <div><dt>Fixed cost</dt><dd>Cost incurred because a facility is open, regardless of volume (lease, base staff).</dd></div>
+        <div><dt>Variable cost</dt><dd>Cost that rises with volume handled (picking, labour hours).</dd></div>
+        <div><dt>Break-even volume</dt><dd>The volume at which two alternatives cost the same: (F₁ − F₂)/(v₂ − v₁).</dd></div>
+        <div><dt>Economies of scale</dt><dd>Falling cost per unit as volume spreads fixed cost.</dd></div>
+        <div><dt>Linear programming (LP)</dt><dd>Optimising a linear objective subject to linear constraints with continuous variables.</dd></div>
+        <div><dt>Mixed-integer linear program (MILP)</dt><dd>An LP in which some variables must be integers or binary; the standard facility-location model.</dd></div>
+        <div><dt>Binary variable</dt><dd>A 0/1 decision, e.g. open (1) or closed (0).</dd></div>
+        <div><dt>Objective function</dt><dd>The quantity to minimise or maximise (total cost, distance).</dd></div>
+        <div><dt>Decision variable</dt><dd>The unknown the model chooses (Xⱼ, Yᵢⱼ, flows).</dd></div>
+        <div><dt>Constraint</dt><dd>A rule the solution must obey (demand met, capacity, service).</dd></div>
+        <div><dt>Solver</dt><dd>Software that finds optimal values (CPLEX, Gurobi, CBC, Excel Solver).</dd></div>
+        <div><dt>Flow balance (conservation)</dt><dd>At an intermediate node, inflow = outflow for each product.</dd></div>
+        <div><dt>Baseline</dt><dd>A model of the current network with actual flows, validated against actual costs.</dd></div>
+        <div><dt>Model validation</dt><dd>Confirming the baseline reproduces actual costs and volumes within a few percent.</dd></div>
+        <div><dt>Optimal baseline</dt><dd>Existing facilities kept, flows re-optimised; the fair benchmark for scenarios.</dd></div>
+        <div><dt>Scenario (what-if)</dt><dd>A modified version of the model (open, close, move sites, new demand) compared with the optimal baseline.</dd></div>
+        <div><dt>Production sourcing</dt><dd>Deciding which plant makes which product for which market.</dd></div>
+        <div><dt>Multi-site production</dt><dd>Making the same product at more than one plant, for cost balance and resilience.</dd></div>
+        <div><dt>Plant capability</dt><dd>The set of products a plant is able to make.</dd></div>
+        <div><dt>Product family</dt><dd>A group of SKUs with similar sourcing, size and flow, modeled as one item.</dd></div>
+        <div><dt>SKU</dt><dd>Stock-keeping unit: one distinct item (size, variant).</dd></div>
+        <div><dt>Resilience</dt><dd>The ability of a network to absorb and recover from disruptions.</dd></div>
+        <div><dt>Multi-objective optimisation (MOO)</dt><dd>Optimising several conflicting objectives together.</dd></div>
+        <div><dt>Weighted-sum method</dt><dd>Combine normalised objectives with weights into one score.</dd></div>
+        <div><dt>Normalisation</dt><dd>Rescaling objectives to a common unit-free scale before combining them.</dd></div>
+        <div><dt>ε-constraint method</dt><dd>Optimise one objective with the others bounded by limits ε.</dd></div>
+        <div><dt>Goal programming</dt><dd>Minimise deviations from targets set for each goal.</dd></div>
+        <div><dt>Pareto-optimal (non-dominated)</dt><dd>No other solution is at least as good on all objectives and better on one.</dd></div>
+        <div><dt>Dominated solution</dt><dd>A solution that is beaten on every objective by some other solution.</dd></div>
+        <div><dt>Pareto frontier</dt><dd>The set of all Pareto-optimal solutions, i.e. the trade-off curve.</dd></div>
+        <div><dt>Knee point</dt><dd>The point on the frontier beyond which gains in one objective become very costly in the other.</dd></div>
+        <div><dt>Art of modeling</dt><dd>The judgement of choosing scope, assumptions, aggregation and level of detail.</dd></div>
+        <div><dt>Abstraction / simplification</dt><dd>Leaving out detail that does not affect the decision.</dd></div>
+        <div><dt>Data aggregation</dt><dd>Grouping customers, products or time periods to shrink the model with little loss of accuracy.</dd></div>
+        <div><dt>Customer aggregation / demand zone</dt><dd>Many customers merged into one point, e.g. a 3-digit PIN zone.</dd></div>
+        <div><dt>Product aggregation</dt><dd>SKUs grouped into families.</dd></div>
+        <div><dt>Centralised network</dt><dd>Few large facilities; economies of scale but longer delivery.</dd></div>
+        <div><dt>Decentralised network</dt><dd>Many small facilities near customers; fast delivery but higher overhead.</dd></div>
+        <div><dt>Hub-and-spoke</dt><dd>Consolidation at a central hub with spokes to regions. <span class="eg">FedEx Memphis.</span></dd></div>
+        <div><dt>GIS</dt><dd>Geographic information system: maps, distances and spatial analysis for location studies.</dd></div>
+        <div><dt>Digital twin</dt><dd>A virtual replica of the supply chain used to simulate scenarios.</dd></div>
+        <div><dt>Llamasoft / Coupa Supply Chain Guru</dt><dd>Commercial network-design software. <span class="eg">Used by Unilever.</span></dd></div>
+      </dl>
+    </section>
+  </main>
+</div>
+<div class="footer">Supply Chain Analytics · Module 5 Question Bank · built from the OLMDS609 question bank, VIT Week 10 study material and the Module 3 class deck (warehouse location)</div>
+<script src="data/qb-m5.js"></script>
+<script src="assets/app.js"></script>
+<script>
+window.onSCAReady = (function(prev){ return function(){ prev && prev();
+  var F = SCA.fmt;
+  var T = function(x,y,s,extra){ return '<text x="'+x+'" y="'+y+'" fill="var(--ink)" '+(extra||'')+'>'+s+'</text>'; };
+
+  /* ---------- 1. Centre of gravity ---------- */
+  SCA.widget('cogW', function(v){
+    var pts = [], i;
+    for (i = 1; i <= 5; i++) {
+      var x = v['x'+i], y = v['y'+i], w = v['w'+i];
+      if (!isFinite(x) || !isFinite(y) || !isFinite(w)) return 'Please fill every x, y and demand (use 0 for unused rows).';
+      if (w < 0) return 'Demand cannot be negative.';
+      pts.push({n:'ABCDE'[i-1], x:x, y:y, w:w});
+    }
+    var W = 0, SX = 0, SY = 0;
+    pts.forEach(function(p){ W += p.w; SX += p.w*p.x; SY += p.w*p.y; });
+    if (W <= 0) return 'Give at least one customer a positive demand.';
+    var cx = SX/W, cy = SY/W;
+    var wd = function(X,Y){ var s = 0; pts.forEach(function(p){ s += p.w*Math.hypot(p.x-X, p.y-Y); }); return s; };
+    var gx = cx, gy = cy;
+    for (var it = 0; it < 200; it++) {
+      var nx = 0, ny = 0, dn = 0, hit = false;
+      pts.forEach(function(p){ if (p.w <= 0) return; var d = Math.hypot(p.x-gx, p.y-gy); if (d < 1e-9) { hit = true; return; } nx += p.w*p.x/d; ny += p.w*p.y/d; dn += p.w/d; });
+      if (hit || dn === 0) break;
+      var ox = gx, oy = gy; gx = nx/dn; gy = ny/dn;
+      if (Math.hypot(gx-ox, gy-oy) < 1e-7) break;
+    }
+    // draw
+    var all = pts.concat([{x:cx,y:cy},{x:gx,y:gy}]);
+    var M = Math.max(50, Math.ceil(Math.max.apply(null, all.map(function(p){return Math.max(p.x,p.y);}))/10)*10);
+    var m0 = Math.min(0, Math.floor(Math.min.apply(null, all.map(function(p){return Math.min(p.x,p.y);}))/10)*10);
+    var sc = 360/(M-m0), X = function(x){ return 40 + (x-m0)*sc; }, Y = function(y){ return 390 - (y-m0)*sc; };
+    var g = '';
+    for (var k = m0; k <= M; k += 10) {
+      g += '<line x1="'+X(k)+'" y1="'+Y(m0)+'" x2="'+X(k)+'" y2="'+Y(M)+'" stroke="var(--line)"/>' + '<line x1="'+X(m0)+'" y1="'+Y(k)+'" x2="'+X(M)+'" y2="'+Y(k)+'" stroke="var(--line)"/>';
+      g += '<text x="'+X(k)+'" y="408" font-size="10" text-anchor="middle" class="muted" fill="var(--muted)">'+k+'</text><text x="30" y="'+(Y(k)+3)+'" font-size="10" text-anchor="end" class="muted" fill="var(--muted)">'+k+'</text>';
+    }
+    var maxw = Math.max.apply(null, pts.map(function(p){return p.w;})) || 1;
+    pts.forEach(function(p){
+      if (p.w > 0) g += '<line x1="'+X(p.x)+'" y1="'+Y(p.y)+'" x2="'+X(cx)+'" y2="'+Y(cy)+'" stroke="var(--muted)" stroke-dasharray="4 4"/>';
+      var r = p.w > 0 ? 5 + 18*Math.sqrt(p.w/maxw) : 4;
+      g += '<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="'+r+'" fill="var(--brand)" opacity="'+(p.w>0?0.55:0.15)+'"/>' + T(X(p.x)+r+3, Y(p.y)-3, p.n+' ('+p.w+')', 'font-size="11"');
+    });
+    g += '<text x="'+X(gx)+'" y="'+(Y(gy)+6)+'" font-size="18" text-anchor="middle" fill="var(--violet)">◆</text>';
+    g += '<text x="'+X(cx)+'" y="'+(Y(cy)+7)+'" font-size="22" text-anchor="middle" fill="var(--accent)">★</text>';
+    g += T(X(cx)+12, Y(cy)+20, 'COG ('+F(cx,2)+', '+F(cy,2)+')', 'font-size="11" font-weight="700"');
+    document.getElementById('cogSvg').innerHTML = g;
+    return 'X* = Σwx/Σw = '+F(SX,0)+' / '+F(W,0)+' = <span class="big">'+F(cx,2)+'</span> &nbsp; Y* = '+F(SY,0)+' / '+F(W,0)+' = <span class="big">'+F(cy,2)+'</span><br>' +
+      'Σ w·distance at COG ★ = <b>'+F(wd(cx,cy),1)+'</b> · at Weiszfeld point ◆ ('+F(gx,2)+', '+F(gy,2)+') = <b>'+F(wd(gx,gy),1)+'</b> — the true minimiser is never worse than the COG.';
+  });
+
+  /* ---------- 2. Coverage / service level ---------- */
+  var cities = [
+    ['Delhi',36.8,32.9,300],['Jaipur',31.2,40.4,80],['Lucknow',51.6,40.8,120],['Kolkata',81.6,59.5,200],['Guwahati',94.8,44,50],
+    ['Ahmedabad',18.4,57.7,120],['Mumbai',19.6,75,280],['Pune',23.6,77.7,110],['Nagpur',44.4,66.2,60],['Hyderabad',42,82.6,150],
+    ['Bengaluru',38.4,102,220],['Chennai',49.2,101.7,180],['Kochi',33.2,115,70]];
+  var cand = [0,6,3,8,10,9]; // Delhi, Mumbai, Kolkata, Nagpur, Bengaluru, Hyderabad
+  SCA.widget('covW', function(v){
+    var R = v.R, Fx = v.F;
+    if (!isFinite(R) || R <= 0) return 'Set a positive service radius.';
+    var open = cand.filter(function(c, j){ return Number(v['o'+j]) === 1; });
+    var sc = 3.6, X = function(x){ return 20 + x*sc; }, Y = function(y){ return 15 + y*sc; };
+    var g = '';
+    open.forEach(function(c){ var p = cities[c]; g += '<circle cx="'+X(p[1])+'" cy="'+Y(p[2])+'" r="'+(R/25*sc)+'" fill="var(--soft-green)" stroke="var(--ok)" stroke-dasharray="4 3" opacity="0.6"/>'; });
+    var tot = 0, cov = 0, wd = 0;
+    cities.forEach(function(p){
+      tot += p[3];
+      var best = Infinity, bj = -1;
+      open.forEach(function(c){ var q = cities[c]; var d = Math.hypot(p[1]-q[1], p[2]-q[2])*25; if (d < best) { best = d; bj = c; } });
+      var ok = best <= R; if (ok) cov += p[3]; if (isFinite(best)) wd += p[3]*best;
+      if (bj >= 0 && best > 0) g += '<line x1="'+X(p[1])+'" y1="'+Y(p[2])+'" x2="'+X(cities[bj][1])+'" y2="'+Y(cities[bj][2])+'" stroke="'+(ok?'var(--ok)':'var(--danger)')+'" stroke-width="1" opacity="0.5"/>';
+      p._ok = ok;
+    });
+    cities.forEach(function(p, idx){
+      var isDC = open.indexOf(idx) >= 0;
+      g += '<circle cx="'+X(p[1])+'" cy="'+Y(p[2])+'" r="'+(3+Math.sqrt(p[3])/2)+'" fill="'+(p._ok?'var(--ok)':'var(--danger)')+'" opacity="0.75"/>';
+      if (isDC) g += '<text x="'+X(p[1])+'" y="'+(Y(p[2])+5)+'" font-size="14" text-anchor="middle">🏬</text>';
+      g += T(X(p[1])+9, Y(p[2])-6, p[0], 'font-size="10"');
+    });
+    document.getElementById('covSvg').innerHTML = g;
+    if (!open.length) return 'Open at least one DC to see coverage.';
+    var pct = cov/tot*100;
+    return 'Open DCs: <b>'+open.length+'</b> · Demand within '+R+' km: <span class="big">'+F(pct,1)+'%</span> ('+F(cov,0)+' of '+F(tot,0)+' thousand units)<br>' +
+      'Demand-weighted average distance to nearest DC: <b>'+F(wd/tot,0)+' km</b> · Fixed cost of open DCs: <b>₹'+F(open.length*Fx,0)+' lakh/yr</b><br>' +
+      (pct >= 90 ? '<span class="pill green">Meets a 90% service target</span>' : '<span class="pill red">Below a 90% service target — open another DC or relax R</span>');
+  });
+
+  /* ---------- 3. Sensitivity ratio ---------- */
+  SCA.widget('sensW', function(v){
+    if (!v.p0 || !v.c0) return 'Base input and base output must be non-zero.';
+    var di = (v.p1 - v.p0)/v.p0*100, dout = (v.c1 - v.c0)/v.c0*100;
+    if (di === 0) return '% change in input is 0 — change the new input value.';
+    var r = dout/di;
+    return '% change in output = ('+F(v.c1,0)+' − '+F(v.c0,0)+') / '+F(v.c0,0)+' = <b>'+F(dout,2)+'%</b><br>% change in input = ('+v.p1+' − '+v.p0+') / '+v.p0+' = <b>'+F(di,2)+'%</b><br>' +
+      'Sensitivity ratio = '+F(dout,2)+' / '+F(di,2)+' = <span class="big">'+F(r,3)+'</span> ('+F(r*100,1)+'%) → ' + (Math.abs(r) < 1 ? 'output is <b>inelastic</b> (less than proportional) to this input.' : 'output is <b>elastic</b> (at least proportional) to this input.');
+  });
+
+  /* ---------- 4. Capacity-constrained assignment ---------- */
+  var dcs = [['DC-North',200,60],['DC-West',90,220],['DC-South',300,280]];
+  var cus = [['C1',120,80,150],['C2',270,120,120],['C3',50,140,130],['C4',180,190,140],['C5',360,200,110],['C6',230,320,130]];
+  var KM = 2; // km per px
+  var dist = cus.map(function(c){ return dcs.map(function(d){ return Math.hypot(c[1]-d[1], c[2]-d[2])*KM; }); });
+  var nearest = dist.map(function(r){ return r.indexOf(Math.min.apply(null, r)); });
+  SCA.widget('capW', function(v){
+    var cap = [v.k0, v.k1, v.k2], totD = 0, totC = cap[0]+cap[1]+cap[2];
+    cus.forEach(function(c){ totD += c[3]; });
+    var cost = function(a){ var s = 0; a.forEach(function(j, i){ s += cus[i][3]*dist[i][j]; }); return s; };
+    var best = null, bestC = Infinity, a = [0,0,0,0,0,0];
+    for (var n = 0; n < 729; n++) {
+      var t = n; for (var i = 0; i < 6; i++) { a[i] = t % 3; t = Math.floor(t/3); }
+      var load = [0,0,0]; a.forEach(function(j, i){ load[j] += cus[i][3]; });
+      if (load[0] > cap[0] || load[1] > cap[1] || load[2] > cap[2]) continue;
+      var c = cost(a); if (c < bestC) { bestC = c; best = a.slice(); }
+    }
+    var g = '';
+    var nc = cost(nearest);
+    if (best) best.forEach(function(j, i){ var moved = j !== nearest[i];
+      g += '<line x1="'+cus[i][1]+'" y1="'+cus[i][2]+'" x2="'+dcs[j][1]+'" y2="'+dcs[j][2]+'" stroke="'+(moved?'var(--accent)':'var(--brand)')+'" stroke-width="2.5" '+(moved?'stroke-dasharray="7 5"':'')+'/>'; });
+    dcs.forEach(function(d, j){ g += '<rect x="'+(d[1]-34)+'" y="'+(d[2]-14)+'" width="68" height="28" rx="6" fill="var(--soft-green)" stroke="var(--ok)"/>' + T(d[1], d[2]+4, d[0], 'font-size="11" text-anchor="middle" font-weight="700"'); });
+    cus.forEach(function(c){ g += '<circle cx="'+c[1]+'" cy="'+c[2]+'" r="'+(6+c[3]/25)+'" fill="var(--brand)" opacity="0.6"/>' + T(c[1]+12, c[2]-8, c[0]+' ('+c[3]+')', 'font-size="10"'); });
+    document.getElementById('capSvg').innerHTML = g;
+    if (totC < totD) return '<span class="pill red">Infeasible</span> Total capacity '+totC+' &lt; total demand '+totD+'. Add capacity (or open a new DC).';
+    if (!best) return '<span class="pill red">Infeasible with single sourcing</span> Total capacity ('+totC+') is enough, but no whole-customer assignment fits. Split sourcing or more capacity is needed.';
+    var load = [0,0,0]; best.forEach(function(j, i){ load[j] += cus[i][3]; });
+    var moved = best.filter(function(j, i){ return j !== nearest[i]; }).length;
+    return 'Optimal Σ demand × km = <span class="big">'+F(bestC,0)+'</span> vs uncapacitated (all to nearest) '+F(nc,0)+' → cost of capacity limits: <b>+'+F((bestC/nc-1)*100,1)+'%</b><br>' +
+      'Avg weighted distance: <b>'+F(bestC/totD,1)+' km</b> · Customers moved off their nearest DC: <b>'+moved+'</b><br>' +
+      dcs.map(function(d, j){ return d[0]+': '+load[j]+' / '+cap[j]+(cap[j] ? ' ('+F(load[j]/cap[j]*100,0)+'% utilised)' : ' (closed)'); }).join(' · ');
+  });
+
+  /* ---------- 5. Outbound transport cost ---------- */
+  SCA.widget('trW', function(v){
+    if (!isFinite(v.r) || !isFinite(v.d) || !isFinite(v.q)) return 'Fill all three inputs.';
+    var c = v.r*v.d*v.q;
+    return 'Cost = '+v.r+' × '+F(v.d,0)+' km × '+F(v.q,0)+' units = <span class="big">₹'+F(c,0)+'</span>' + (v.q ? ' · per unit ₹'+F(c/v.q,2) : '');
+  });
+
+  /* ---------- 6. Fixed + variable comparison ---------- */
+  SCA.widget('fvW', function(v){
+    var S = [['P',v.F1*1e5,v.v1],['Q',v.F2*1e5,v.v2],['R',v.F3*1e5,v.v3]];
+    if (S.some(function(s){ return !isFinite(s[1]) || !isFinite(s[2]); })) return 'Fill every fixed and variable cost.';
+    var Q = v.Q, tc = S.map(function(s){ return s[1] + s[2]*Q; });
+    var bi = tc.indexOf(Math.min.apply(null, tc));
+    var be = [];
+    for (var i = 0; i < 3; i++) for (var j = i+1; j < 3; j++) {
+      var dv = S[j][2] - S[i][2];
+      if (dv !== 0) { var q = (S[i][1] - S[j][1])/dv; if (q > 0) be.push(S[i][0]+' = '+S[j][0]+' at '+F(q,0)+' units'); }
+    }
+    var labels = [], series = S.map(function(s){ return {name:'Site '+s[0], data:[]}; });
+    for (var k = 0; k <= 10; k++) { var qq = k*5000; labels.push((qq/1000)+'k'); S.forEach(function(s, m){ series[m].data.push(Math.round((s[1]+s[2]*qq)/1e5*100)/100); }); }
+    SCA.chart('fvChart', {labels:labels, series:series, yLabel:'Total cost (₹ lakh)'});
+    return S.map(function(s, m){ return 'Site '+s[0]+': '+F(s[1],0)+' + '+s[2]+' × '+F(Q,0)+' = <b>₹'+F(tc[m],0)+'</b>'; }).join('<br>') +
+      '<br>Cheapest at '+F(Q,0)+' units: <span class="big">Site '+S[bi][0]+'</span> (avg ₹'+(Q ? F(tc[bi]/Q,2) : '—')+'/unit)<br>Break-even volumes: '+(be.length ? be.join(' · ') : 'none in the positive range');
+  });
+
+  /* ---------- 7. Pareto front ---------- */
+  var designs = [
+    {n:1,c:140,s:55},{n:2,c:146,s:68},{n:3,c:152,s:77},{n:4,c:158,s:84},{n:5,c:165,s:89},{n:6,c:173,s:92},{n:7,c:182,s:94.5},{n:8,c:192,s:96},{n:10,c:215,s:97.5},{n:12,c:240,s:98.5},
+    {n:3,c:160,s:70},{n:4,c:170,s:80},{n:5,c:180,s:86},{n:6,c:195,s:90},{n:7,c:205,s:93},{n:8,c:225,s:95}];
+  designs.forEach(function(p){ p.dom = designs.some(function(q){ return q !== p && q.c <= p.c && q.s >= p.s && (q.c < p.c || q.s > p.s); }); });
+  SCA.widget('parW', function(v){
+    var w = v.w, show = Number(v.dom) === 1;
+    var cmin = 140, cmax = 240, smin = 55, smax = 98.5;
+    var best = null, bs = Infinity;
+    designs.forEach(function(p){ p.score = w*(p.c-cmin)/(cmax-cmin) + (1-w)*(smax-p.s)/(smax-smin); if (p.score < bs) { bs = p.score; best = p; } });
+    var X = function(c){ return 50 + (c-130)/(250-130)*390; }, Y = function(s){ return 290 - (s-50)/(100-50)*270; };
+    var g = '<line x1="50" y1="290" x2="445" y2="290" stroke="var(--muted)"/><line x1="50" y1="15" x2="50" y2="290" stroke="var(--muted)"/>';
+    for (var c = 140; c <= 240; c += 20) g += '<text x="'+X(c)+'" y="305" font-size="10" text-anchor="middle" fill="var(--muted)">'+c+'</text>';
+    for (var s = 50; s <= 100; s += 10) g += '<text x="44" y="'+(Y(s)+3)+'" font-size="10" text-anchor="end" fill="var(--muted)">'+s+'%</text><line x1="50" x2="445" y1="'+Y(s)+'" y2="'+Y(s)+'" stroke="var(--line)"/>';
+    g += T(250, 324, 'Annual cost (₹ crore) →', 'font-size="11" text-anchor="middle"') + T(56, 12, '% demand next-day ↑', 'font-size="11"');
+    var front = designs.filter(function(p){ return !p.dom; }).sort(function(a, b){ return a.c - b.c; });
+    g += '<path d="'+front.map(function(p, i){ return (i?'L':'M')+X(p.c)+','+Y(p.s); }).join('')+'" fill="none" stroke="var(--brand)" stroke-width="2"/>';
+    designs.forEach(function(p){
+      if (p.dom && !show) return;
+      g += '<circle cx="'+X(p.c)+'" cy="'+Y(p.s)+'" r="6" fill="'+(p.dom?'var(--muted)':'var(--brand)')+'" opacity="'+(p.dom?0.5:0.9)+'"/>' + T(X(p.c)+7, Y(p.s)+12, p.n, 'font-size="10"');
+    });
+    g += '<circle cx="'+X(best.c)+'" cy="'+Y(best.s)+'" r="12" fill="none" stroke="var(--accent)" stroke-width="3"/>';
+    document.getElementById('parSvg').innerHTML = g;
+    var nd = designs.filter(function(p){ return p.dom; }).length;
+    return 'Weights: cost '+F(w,2)+', service '+F(1-w,2)+' → best design: <span class="big">'+best.n+' DCs</span> (₹'+best.c+' cr, '+best.s+'% next-day, score '+F(bs,3)+')<br>' +
+      front.length+' Pareto-optimal designs, '+nd+' dominated. Moving from 8 to 12 DCs costs ₹48 cr for only +2.5 points of service, so the knee is around 5–7 DCs.';
+  });
+
+  /* ---------- 8. Two-option MOO normalisations ---------- */
+  SCA.widget('mooW', function(v){
+    var wc = v.wc, we = 1 - wc;
+    if (!(wc >= 0 && wc <= 1)) return 'Cost weight must be between 0 and 1.';
+    if (!(v.ca > 0 && v.cb > 0 && v.ea > 0 && v.eb > 0)) return 'Enter positive costs and emissions.';
+    var pick = function(a, b){ return a < b ? 'A' : (b < a ? 'B' : 'tie'); };
+    var rawA = wc*v.ca + we*v.ea, rawB = wc*v.cb + we*v.eb;
+    var cb = Math.min(v.ca, v.cb), eb = Math.min(v.ea, v.eb), cw = Math.max(v.ca, v.cb), ew = Math.max(v.ea, v.eb);
+    var bA = wc*v.ca/cb + we*v.ea/eb, bB = wc*v.cb/cb + we*v.eb/eb;
+    var xA = wc*v.ca/cw + we*v.ea/ew, xB = wc*v.cb/cw + we*v.eb/ew;
+    var mm = function(x, lo, hi){ return hi === lo ? 0 : (x-lo)/(hi-lo); };
+    var mA = wc*mm(v.ca,cb,cw) + we*mm(v.ea,eb,ew), mB = wc*mm(v.cb,cb,cw) + we*mm(v.eb,eb,ew);
+    var row = function(name, a, b, d){ return '<tr><td>'+name+'</td><td>'+F(a,d)+'</td><td>'+F(b,d)+'</td><td><b>'+pick(a,b)+'</b></td></tr>'; };
+    return '<div class="tbl-wrap"><table><tr><th>Method</th><th>Score A</th><th>Score B</th><th>Better (lower)</th></tr>' +
+      row('Raw numbers (QB method — mixes ₹ and t)', rawA, rawB, 0) + row('Divide by best value', bA, bB, 3) + row('Divide by worst value', xA, xB, 3) + row('Min–max (0–1)', mA, mB, 3) + '</table></div>' +
+      'Different normalisations can give different answers, so always state your method.';
+  });
+
+  /* ---------- 9. Small Part B calculators ---------- */
+  SCA.widget('wdW', function(v){
+    var s = 0, q = 0, u = 0, n = 0;
+    [1,2,3].forEach(function(i){ if (v['q'+i] > 0) { s += v['d'+i]*v['q'+i]; q += v['q'+i]; u += v['d'+i]; n++; } });
+    if (!q) return 'Enter at least one positive demand.';
+    return 'Weighted = '+F(s,0)+' / '+F(q,0)+' = <span class="big">'+F(s/q,2)+' km</span> · simple (unweighted) average = '+F(u/n,2)+' km';
+  });
+  SCA.widget('utW', function(v){
+    if (!(v.C > 0)) return 'Capacity must be positive.';
+    var u = v.L/v.C*100;
+    return 'Utilisation = '+F(v.L,0)+' / '+F(v.C,0)+' × 100 = <span class="big">'+F(u,1)+'%</span> · headroom '+F(v.C-v.L,0)+' units ' + (u > 100 ? '<span class="pill red">Over capacity</span>' : u > 90 ? '<span class="pill orange">Near limit</span>' : '<span class="pill green">OK</span>');
+  });
+  SCA.widget('slW', function(v){
+    if (!(v.N > 0)) return 'Total orders must be positive.';
+    if (v.S < 0 || v.S > v.N) return 'Stock-outs must be between 0 and total orders.';
+    var sl = (v.N - v.S)/v.N*100;
+    return 'Service level = ('+v.N+' − '+v.S+') / '+v.N+' = <span class="big">'+F(sl,2)+'%</span> ' + (sl >= v.T ? '<span class="pill green">Meets target '+v.T+'%</span>' : '<span class="pill red">Below target '+v.T+'%</span>');
+  });
+  SCA.widget('wacW', function(v){
+    var q = v.q1 + v.q2;
+    if (!(q > 0)) return 'Enter positive volumes.';
+    return '('+v.q1+'×'+v.c1+' + '+v.q2+'×'+v.c2+') / '+q+' = '+F(v.q1*v.c1 + v.q2*v.c2,0)+' / '+q+' = <span class="big">₹'+F((v.q1*v.c1 + v.q2*v.c2)/q,3)+'</span> per unit · simple average ₹'+F((v.c1+v.c2)/2,2);
+  });
+  SCA.widget('bsW', function(v){
+    if (!isFinite(v.B)) return 'Enter the baseline cost.';
+    var o = v.B*(1 - v.p/100);
+    return 'Optimal = '+F(v.B,0)+' × (1 − '+v.p+'%) = <span class="big">₹'+F(o,0)+'</span> · saving ₹'+F(v.B-o,0);
+  });
+};})(window.onSCAReady);
+</script>
+</body>
+</html>

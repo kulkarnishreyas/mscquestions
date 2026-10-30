@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week N — Title · WSMA Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+</head>
+<!-- data-week drives the top-bar highlight and the prev/next pager -->
+<body data-week="0">
+<div class="layout">
+  <aside class="sidebar"></aside> <!-- TOC is auto-built from main h2/h3 -->
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <div class="hero">
+      <div class="eyebrow">Week N · Web &amp; Social Media Analytics</div>
+      <h1>Week Title</h1>
+      <p>One or two sentences on what this week is about and why it matters.</p>
+      <div class="chips"><span>Video 1: …</span><span>Video 2: …</span><span>Class slides: …</span></div>
+    </div>
+
+    <!-- ===================== SECTION ===================== -->
+    <h2 id="s1"><span class="num">1</span>Section title <span class="src">Study material · Video 1</span></h2>
+    <p class="lead">Plain-English opener.</p>
+
+    <!-- Inline glossary term: hover/tap shows definition; ALL terms with data-def are auto-collected into #glossary -->
+    <p>A <span class="term" data-def="The number of edges attached to a node. In a friendship network: how many friends you have.">degree</span> is …</p>
+    <!-- Use data-term when the visible text differs from the glossary headword -->
+    <p>… nodes with high <span class="term" data-term="Degree centrality" data-def="…">degree centrality</span> …</p>
+
+    <h3 id="s1-1">Sub-section</h3>
+
+    <!-- Callouts: analogy | example | instructor | key | warn | formula -->
+    <div class="callout analogy"><span class="label">Everyday analogy</span><p>…</p></div>
+    <div class="callout example"><span class="label">Real-world example</span><p>…</p></div>
+    <div class="callout instructor"><span class="label">From the class slides</span><p>…</p></div>
+    <div class="callout key"><span class="label">Key takeaway</span><p>…</p></div>
+    <div class="callout warn"><span class="label">Common confusion / exam tip</span><p>…</p></div>
+    <div class="callout formula"><span class="label">Formula</span>
+      <span class="eq">C<sub>D</sub>(v) = <span class="frac"><span>deg(v)</span><span>n − 1</span></span></span>
+      <dl class="legend-vars"><dt>deg(v)</dt><dd>number of edges on v</dd><dt>n</dt><dd>number of nodes</dd></dl>
+    </div>
+
+    <!-- Cards grid: g2 / g3 / g4 -->
+    <div class="grid g3">
+      <div class="card"><span class="ic">📊</span><h4>Title</h4><p>…</p></div>
+      <div class="card"><span class="ic">💬</span><h4>Title</h4><p>…</p></div>
+      <div class="card"><span class="ic">🔍</span><h4>Title</h4><p>…</p></div>
+    </div>
+
+    <!-- Comparison -->
+    <div class="vs">
+      <div class="card"><h4>Structured data</h4><p>…</p></div>
+      <div class="mid">VS</div>
+      <div class="card"><h4>Unstructured data</h4><p>…</p></div>
+    </div>
+
+    <!-- Process flow -->
+    <div class="flow">
+      <div class="fstep"><b>1 · Collect</b>…</div>
+      <div class="fstep"><b>2 · Clean</b>…</div>
+      <div class="fstep"><b>3 · Analyse</b>…</div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline"><div class="ti"><b>1997</b> — SixDegrees.com …</div><div class="ti"><b>2004</b> — Facebook …</div></div>
+
+    <!-- Table / adjacency matrix -->
+    <div class="table-wrap"><table class="matrix">
+      <tr><th></th><th>A</th><th>B</th></tr>
+      <tr><th>A</th><td>0</td><td class="one">1</td></tr>
+      <tr><th>B</th><td class="one">1</td><td>0</td></tr>
+    </table></div>
+
+    <!-- Tabs: each .tab-panel's data-title becomes a tab button -->
+    <div class="tabs">
+      <div class="tab-panel" data-title="Facebook">…</div>
+      <div class="tab-panel" data-title="Twitter / X">…</div>
+    </div>
+
+    <!-- Accordion -->
+    <details class="acc"><summary>Worked example: …</summary><div class="acc-body">…</div></details>
+
+    <!-- Stepper: one .step visible at a time with Prev/Next. Listen for the "step" event to drive a diagram. -->
+    <div class="stepper" id="bfsStepper">
+      <div class="step"><div class="step-title">Step 1 · Start</div><p>…</p></div>
+      <div class="step"><div class="step-title">Step 2 · Visit neighbours</div><p>…</p></div>
+    </div>
+
+    <!-- Static SVG figure with CSS animation classes:
+         anim-flow (moving dashes on a line/path), anim-pulse, anim-float, anim-spin, anim-blink,
+         anim-draw (path draws itself when the figure scrolls into view). Use CSS vars for colours. -->
+    <figure>
+      <svg viewBox="0 0 400 120" width="400">
+        <line class="edge anim-flow" x1="60" y1="60" x2="340" y2="60" style="stroke:var(--c1)"/>
+        <g class="node anim-pulse"><circle cx="60" cy="60" r="22"/></g><text class="lbl" x="60" y="60">You</text>
+        <g class="node"><circle cx="340" cy="60" r="22"/></g><text class="lbl" x="340" y="60">Friend</text>
+      </svg>
+      <figcaption><b>Figure 1.</b> Information flowing along a tie.</figcaption>
+    </figure>
+
+    <!-- NetGraph declarative widget. mode: "degree" (click node → neighbours & degree), "path" (click 2 nodes → shortest paths), "none".
+         Omit x/y for automatic force layout; or "layout":"circle". "directed":true for arrows. Edge 3rd item = weight label.
+         "groups": {"A":0,"B":1} colours nodes by community. -->
+    <figure>
+      <div data-netgraph='{"mode":"path","width":460,"height":260,
+        "nodes":[{"id":"A","x":60,"y":130},{"id":"B","x":170,"y":60},{"id":"C","x":170,"y":200},{"id":"D","x":290,"y":130},{"id":"E","x":400,"y":130}],
+        "edges":[["A","B"],["A","C"],["B","D"],["C","D"],["D","E"]]}'></div>
+      <figcaption><b>Try it.</b> Click two nodes to see every shortest path between them.</figcaption>
+    </figure>
+
+    <!-- NetGraph from JS for custom animations (e.g., diffusion / cascade simulation) -->
+    <figure>
+      <div id="spreadDemo"></div>
+      <div class="controls"><button class="btn primary" id="spreadPlay">▶ Spread</button><button class="btn" id="spreadReset">Reset</button><span class="readout" id="spreadOut">Round 0</span></div>
+      <figcaption><b>Figure 2.</b> A rumour spreading round by round.</figcaption>
+    </figure>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var g = NetGraph.create(document.getElementById("spreadDemo"), {
+        width: 460, height: 260, layout: "force",
+        nodes: ["A","B","C","D","E","F","G"],
+        edges: [["A","B"],["A","C"],["B","D"],["C","E"],["D","F"],["E","G"],["F","G"]]
+      });
+      var active = ["A"], round = 0, timer;
+      function paint() { g.reset(); active.forEach(function (n) { g.color(n, "var(--c4)"); }); document.getElementById("spreadOut").textContent = "Round " + round + " · infected: " + active.join(", "); }
+      function tick() {
+        var next = active.slice();
+        active.forEach(function (a) { g.neighbors(a).forEach(function (b) { if (next.indexOf(b) < 0) { next.push(b); g.flash(a, b); } }); });
+        if (next.length === active.length) { clearInterval(timer); return; }
+        round++; setTimeout(function () { active = next; paint(); }, 600);
+      }
+      document.getElementById("spreadPlay").onclick = function () { clearInterval(timer); timer = setInterval(tick, 1200); tick(); };
+      document.getElementById("spreadReset").onclick = function () { clearInterval(timer); active = ["A"]; round = 0; paint(); };
+      paint();
+    });
+    </script>
+
+    <!-- Flashcards (click to flip) -->
+    <div class="flashcards">
+      <div class="fc"><div class="inner"><div class="front">Degree</div><div class="back">Number of edges attached to a node.</div></div></div>
+    </div>
+
+    <!-- Quiz: data-answer = letter(s) of correct option (a,b,c,…). .why is shown after answering. -->
+    <div class="quiz" data-answer="b">
+      <div class="q">Which node has the highest degree?</div>
+      <div class="opts"><button>A</button><button>D</button><button>E</button></div>
+      <div class="why">D touches B, C and E — degree 3.</div>
+    </div>
+
+    <!-- Code -->
+    <pre><code><span class="kw">import</span> networkx <span class="kw">as</span> nx
+G = nx.<span class="fn">Graph</span>()   <span class="cm"># undirected graph</span></code></pre>
+
+    <!-- ===================== END-OF-PAGE (required) ===================== -->
+    <h2 id="summary"><span class="num">★</span>Summary &amp; quick revision</h2>
+    <ul class="checklist"><li>…</li></ul>
+
+    <h2 id="self-test"><span class="num">?</span>Self-test</h2>
+    <p>Score: <span class="quiz-score" id="quizScore"></span></p>
+    <!-- 10–15 .quiz blocks -->
+
+    <h2 id="flashcards"><span class="num">⟲</span>Flashcards</h2>
+    <!-- .flashcards -->
+
+    <h2 id="glossary-h"><span class="num">Aa</span>Glossary of this week</h2>
+    <div id="glossary"></div> <!-- auto-filled from every [data-def] on the page -->
+
+    <div class="pager"></div> <!-- auto-filled prev/next -->
+    <footer class="note">Sources: VIT MSc DS · WSMA Week N study material; class slides “…”.</footer>
+  </main>
+</div>
+</body>
+</html>

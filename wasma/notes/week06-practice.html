@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6 Practice Questions · Information Diffusion · WSMA Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+<style>
+.qa ol, .qa ul { margin: 6px 0; padding-left: 22px; }
+.qa .body table { font-size: 14px; }
+.qa figure { margin: 12px 0; }
+.calc { font-family: var(--mono); font-size: 13.5px; background: var(--surface-2); border-radius: 8px; padding: 10px 12px; margin: 8px 0; overflow-x: auto; white-space: pre-wrap; line-height: 1.55; }
+.calc b { color: var(--accent); }
+.tbl-tight td, .tbl-tight th { padding: 4px 8px; text-align: center; }
+.flag { border-left: 3px solid var(--c4); background: var(--warn); padding: 6px 10px; border-radius: 0 6px 6px 0; font-size: 14px; margin: 8px 0; }
+svg .t { font-size: 12px; }
+</style>
+</head>
+<body data-week="6" data-page="practice">
+<div class="layout">
+  <aside class="sidebar"></aside>
+  <main class="qbank-scope">
+
+    <div class="hero">
+      <div class="eyebrow">Week 6 · Practice question bank</div>
+      <h1>Information Diffusion — Herding, Cascades, Innovations &amp; Epidemics: Practice Questions</h1>
+      <p>30 one-mark, 30 two-mark and 13 five-mark questions, all solved. Answers follow the Week 6 study material (Videos 1–4) and Dr. B. Chandra Mohan’s class slides. Where a source is imprecise, the answer states the source’s version and flags the standard one. Every number was recomputed.</p>
+      <div class="chips"><span>Part A · 1 mark × 30</span><span>Part B · 2 marks × 30</span><span>Part C · 5 marks × 13</span><span><a href="week06.html" style="color:#fff">📖 Back to Week 6 notes</a></span></div>
+    </div>
+
+    <div class="qbank-tools">
+      <button class="btn" data-answers-toggle>Show all answers</button>
+      <span>1-mark score: <span class="quiz-score" id="quizScore"></span></span>
+    </div>
+
+    <!-- ===================== PART A ===================== -->
+    <h2 id="part-a"><span class="num">A</span>One-mark questions</h2>
+    <p class="lead">Click an option to check your answer; the explanation appears below it.</p>
+    <div class="qbank">
+    <h3 id="a-v1">Information diffusion &amp; herd behaviour (Video 1)</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">According to the class slides, information diffusion is the process by which a piece of information is spread and reaches individuals through…</div>
+        <div class="opts"><button>advertising budgets</button><button>interactions</button><button>search engines</button><button>random chance only</button></div>
+        <div class="why">Slide definition: “process by which a piece of information (knowledge) is spread and reaches individuals through interactions”.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">The Super Bowl power outage that Oreo used for its viral tweet lasted about…</div>
+        <div class="opts"><button>4 minutes</button><button>15 minutes</button><button>34 minutes</button><button>3 hours</button></div>
+        <div class="why">About 34 minutes (February 2013). The tweet: “Power out? No problem. You can still dunk in the dark.”</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Which was NOT one of the three aspects of diffusion illustrated by the Oreo tweet?</div>
+        <div class="opts"><button>Timeliness</button><button>Simplicity</button><button>Humour</button><button>A large paid-media budget</button></div>
+        <div class="why">The point was the opposite: near-zero cost compared with ~$4 million for a 30-second Super Bowl ad.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">In the slides, the set of receivers is commonly…</div>
+        <div class="opts"><button>much larger than the set of senders and can overlap with it</button><button>smaller than the set of senders</button><button>always disjoint from the senders</button><button>identical to the medium</button></div>
+        <div class="why">Receivers outnumber senders, and receivers who re-share also become senders, so the sets overlap.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In the slide taxonomy of diffusion types, information cascades fall under…</div>
+        <div class="opts"><button>implicit network</button><button>explicit network with local information</button><button>explicit network with global information</button><button>fully mixed epidemics</button></div>
+        <div class="why">Explicit network → local information → information cascades; global information → herd behaviour; implicit network → diffusion of innovation and epidemics.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">In Milgram’s experiment as given in the class slides, when 5 people stared up at the sky, the share of passers-by who stopped was about…</div>
+        <div class="opts"><button>4%</button><button>12%</button><button>20%</button><button>86%</button></div>
+        <div class="why">1 person → about 4%; 5 people → 20% (class slides, New York City).</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">In Asch’s conformity experiment (study material), the error rate in the control group with no pressure was about…</div>
+        <div class="opts"><button>3%</button><button>13.5%</button><button>32%</button><button>50%</button></div>
+        <div class="why">3% wrong in the control group vs 32% under a unanimous wrong majority. (Asch’s own papers give &lt;1% for controls — the study material’s figure is 3%.)</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Which of the following is NOT a condition for designing a herd-behaviour experiment?</div>
+        <div class="opts"><button>A decision must be made</button><button>Decisions are made sequentially</button><button>People have private information</button><button>People can directly tell each other what they know</button></div>
+        <div class="why">The fourth condition is “no direct communication”: people must infer others’ information from their actions.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">A herding intervention typically works by…</div>
+        <div class="opts"><button>hiding all public information</button><button>increasing the number of bidders</button><button>introducing previously inaccessible private information (e.g. item quality, seller reliability)</button><button>making decisions simultaneous</button></div>
+        <div class="why">Giving people better information lets them decide on evidence instead of copying the crowd.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">Urn: majority-blue (2 blue, 1 red) or majority-red (1 blue, 2 red), equally likely. After privately drawing a blue marble, P(majority blue) =</div>
+        <div class="opts"><button>1/2</button><button>2/3</button><button>4/5</button><button>1/3</button></div>
+        <div class="why">Bayes: (2/3·1/2)/(2/3·1/2 + 1/3·1/2) = 2/3.</div>
+      </div>
+    <h3 id="a-v2">Information cascades, IC, LT &amp; maximisation (Video 2 + slides)</h3>
+      <div class="quiz" data-answer="c">
+        <div class="q">A cascade in which people adopt a behaviour mainly to fit in or gain favour is a…</div>
+        <div class="opts"><button>social cascade</button><button>informational cascade</button><button>reputational cascade</button><button>Independent cascade</button></div>
+        <div class="why">Reputational cascades are driven by status/reputation; informational cascades by the belief that others know better.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Using the “Get your free e-mail at Hotmail” tagline, Hotmail signed up about…</div>
+        <div class="opts"><button>12 million users in 18 months</button><button>1 million users in 3 days</button><button>15,000 users in minutes</button><button>100 million users in 170 days</button></div>
+        <div class="why">Class slides: 12 million users in 18 months (1996/1997). (1 million in 3 days is Melissa; 15,000 is Oreo’s retweets.)</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In the Independent Cascade Model, how many chances does a newly active node get to activate a given inactive neighbour?</div>
+        <div class="opts"><button>Unlimited, every round</button><button>Exactly one</button><button>Two</button><button>As many as its degree</button></div>
+        <div class="why">Assumption 5: a node has only one chance to activate each neighbour.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">The ICM is described as…</div>
+        <div class="opts"><button>receiver-centric</button><button>threshold-based</button><button>deterministic and continuous-time</button><button>sender-centric</button></div>
+        <div class="why">Active senders are responsible for activating receivers. (LT is receiver-centric; the slides call IC probabilistic and discrete-time.)</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">“Activation is progressive” in cascade models means…</div>
+        <div class="opts"><button>once active, a node can never become inactive again</button><button>activation probability grows each round</button><button>nodes activate in index order</button><button>active nodes can deactivate their neighbours</button></div>
+        <div class="why">Progressive = no going back from active to inactive.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">In the cascade maximisation problem, F(S) denotes…</div>
+        <div class="opts"><button>the budget of seed nodes</button><button>the probability on each edge</button><button>the number of nodes ultimately activated when S is the initially activated set</button><button>the number of edges inside S</button></div>
+        <div class="why">S = seed set, K = budget, F(S) = final number of activated nodes; maximise F(S) with |S| ≤ K.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">“Adding more nodes to the seed set either increases or maintains the number of activated nodes.” This property of F(S) is…</div>
+        <div class="opts"><button>non-negativity</button><button>monotonicity</button><button>submodularity</button><button>transitivity</button></div>
+        <div class="why">Monotone: S ⊆ T ⇒ F(S) ≤ F(T). Submodular is about diminishing marginal gains.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">In each iteration the greedy algorithm adds the node v that…</div>
+        <div class="opts"><button>has the smallest degree</button><button>was activated first</button><button>is chosen at random</button><button>maximises F(S ∪ {v})</button></div>
+        <div class="why">Greedy picks the largest marginal increase in spread, repeating until K nodes are chosen.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">According to the slides, the Linear Threshold model is good for modelling…</div>
+        <div class="opts"><button>peer pressure or herd behaviour</button><button>computer worms only</button><button>mass-media advertising</button><button>loss of immunity</button></div>
+        <div class="why">LT: a node activates when a proportion (threshold) of its neighbours are active — natural for peer pressure.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">Among the slides’ sample output metrics, “cascade depth” means…</div>
+        <div class="opts"><button>total number of activated nodes</button><button>the time when most nodes joined</button><button>how many levels deep the information travelled</button><button>the average time taken to adopt</button></div>
+        <div class="why">Spread size = total activated; peak influence time = when most nodes joined; average adoption time = mean time to adopt.</div>
+      </div>
+    <h3 id="a-v3">Diffusion of innovations (Video 3)</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">Everett Rogers defined an innovation (1962) as an idea, practice or object that is…</div>
+        <div class="opts"><button>patented</button><button>perceived as new by an individual or group</button><button>adopted by at least 50% of people</button><button>technologically complex</button></div>
+        <div class="why">Newness is perceived newness — it need not be new to the world.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">“The degree to which an innovation can be experimented with on a limited basis” is…</div>
+        <div class="opts"><button>observability</button><button>compatibility</button><button>relative advantage</button><button>trialability</button></div>
+        <div class="why">Trialability: try before full adoption (free trials, sending ₹1 on UPI).</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">The early majority make up what share of adopters in Rogers’ model?</div>
+        <div class="opts"><button>2.5%</button><button>13.5%</button><button>34%</button><button>16%</button></div>
+        <div class="why">2.5 / 13.5 / 34 / 34 / 16 for innovators / early adopters / early majority / late majority / laggards.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">In Rogers’ five-stage adoption process, the stage immediately after Evaluation is…</div>
+        <div class="opts"><button>Trial</button><button>Interest</button><button>Awareness</button><button>Adoption</button></div>
+        <div class="why">Awareness → Interest → Evaluation → Trial → Adoption.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In dA/dt = I(t)[P − A(t)], the mixed influence model uses…</div>
+        <div class="opts"><button>I(t) = α</button><button>I(t) = α + β·A(t)</button><button>I(t) = β·A(t)</button><button>I(t) = P</button></div>
+        <div class="why">External: constant; internal: depends on current adopters; mixed: combination (equivalent to the Bass model).</div>
+      </div>
+    <h3 id="a-v4">Epidemics (Video 4 + slides)</h3>
+      <div class="quiz" data-answer="c">
+        <div class="q">Once its infected Word document was opened, the Melissa worm emailed itself to…</div>
+        <div class="opts"><button>every contact in the address book</button><button>the first 5 contacts</button><button>the first 50 contacts in the Outlook address book</button><button>random IP addresses</button></div>
+        <div class="why">March 1999; first 50 Outlook contacts; first detected Friday, 26 March; over 1,000,000 computers in three days (study material).</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Which is NOT one of the three components of an epidemic?</div>
+        <div class="opts"><button>Pathogen</button><button>Host population</button><button>Spreading mechanism</button><button>Seed budget</button></div>
+        <div class="why">Pathogen, host population, spreading mechanism. A seed budget belongs to influence maximisation.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">The fully-mixed technique assumes that…</div>
+        <div class="opts"><button>every host has an equal probability of interacting with any other host</button><button>only neighbours in a contact network interact</button><button>hosts breathing the same air are connected by edges</button><button>nobody recovers</button></div>
+        <div class="why">Fully mixed ignores network structure and analyses only rates. Edges between hosts that “breathe the same air” describe an influenza contact network.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In the SIS model, the infection dies out over time when…</div>
+        <div class="opts"><button>βN &gt; γ</button><button>βN ≤ γ</button><button>γ = 0</button><button>I₀ &gt; N/2</button></div>
+        <div class="why">dI/dt = I(βN − γ − βI): if βN ≤ γ the bracket is negative for every I &gt; 0, so I decreases. If βN &gt; γ, I grows logistically to N − γ/β.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">The extra parameter λ in the SIRS model represents…</div>
+        <div class="opts"><button>the contact probability</button><button>the recovery rate</button><button>the rate at which immunity is lost</button><button>the initial number infected</button></div>
+        <div class="why">dS/dt = λR − βIS; dR/dt = γI − λR. β = contact rate, γ = recovery rate.</div>
+      </div>
+    </div>
+
+    <!-- ===================== PART B ===================== -->
+    <h2 id="part-b"><span class="num">B</span>Two-mark questions</h2>
+    <p class="lead">Write 2–5 sentences or a short calculation. Open each answer to compare.</p>
+    <div class="qbank">
+    <h3 id="b-v1">Information diffusion &amp; herd behaviour</h3>
+      <div class="qa">
+        <div class="qq"><span>Define information diffusion and name its three elements.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Information diffusion is the process by which information, ideas or innovations are spread and adopted within a population through interactions. Its elements are the <b>sender(s)</b> — the small set who initiate it; the <b>receiver(s)</b> — the much larger set who receive it (and can overlap with the senders); and the <b>medium</b> — the channel, e.g. personal talk, WhatsApp, Twitter/X, public announcements.</p>
+          <p class="marking">Marking: definition 1 · three elements 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Why was Oreo’s 2013 Super Bowl tweet an effective case of information diffusion?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>During a ~34-minute power outage, Oreo tweeted “Power out? No problem. You can still dunk in the dark.” It was <b>timely</b> (rode a trending live event), <b>simple</b> (short and easy to share) and <b>humorous</b>, so it earned nearly 15,000 retweets and 20,000 Facebook likes within minutes — at almost no cost, compared with about $4 million for a 30-second Super Bowl ad.</p>
+          <p class="marking">Marking: three aspects 1 · outcome / cost comparison 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>What is an intervention in information diffusion? Give one example that accelerates and one that delays diffusion.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>An intervention is any action taken to interfere with the diffusion process, either accelerating or delaying its spread. <i>Accelerate:</i> a brand paying influencers to share a campaign, or a health ministry publicising high vaccination rates. <i>Delay:</i> WhatsApp limiting forwards to five chats, labelling messages “forwarded many times”, or a company limiting distribution of a defective product.</p>
+          <p class="marking">Marking: definition 1 · two correct examples ½ + ½.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Using the class-slide taxonomy, distinguish explicit-network and implicit-network diffusion.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>The first split is <b>network observability</b>. In <b>explicit-network</b> diffusion the social network is known; if individuals see global information we get <b>herd behaviour</b>, and if they see only local (neighbour) information we get <b>information cascades</b>. In <b>implicit-network</b> diffusion the network is not observed, so we model aggregate adoption over time: <b>diffusion of innovation</b> and <b>epidemics</b>.</p>
+          <p class="marking">Marking: explicit with its two branches 1 · implicit with its two branches 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Define herd behaviour and state the two components it requires.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Herd behaviour is a psychological phenomenon in which individuals act in alignment with the actions of a group, often without prior planning or deep analysis. It needs (1) <b>connections</b> between individuals in a network and (2) a <b>method for transferring behaviour</b> between them (being able to observe what others do). Examples: animal herds, sports crowds, demonstrations, financial markets.</p>
+          <p class="marking">Marking: definition 1 · two components 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Explain how herd behaviour arises in online auctions.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Bidders can watch the bids placed on items and view other bidders’ profiles to judge their reputation and expertise. Seeing many bids, they assume the item must be valuable and join in, so even otherwise unpopular items of lesser intrinsic value sell at inflated prices. They are deciding from others’ actions rather than their own judgement — herd behaviour.</p>
+          <p class="marking">Marking: observation of bids/profiles 1 · inference “many bids = value” → inflated price 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>In the popular-restaurant example, why is choosing restaurant B an example of herd behaviour?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>You planned to eat at A because of its excellent online reviews (your private information), but on arrival A is almost empty while B next door, serving the same cuisine, is almost full. Choosing B on the belief that the other diners also had the chance to go to A — so they must know something — means you let the crowd’s visible choice override your own information. That is social proof, i.e. herd behaviour.</p>
+          <p class="marking">Marking: scenario 1 · reasoning (overriding private info using crowd) 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>State the findings of Milgram’s sidewalk experiment as presented in the class slides.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Milgram had one person stand still on a busy New York City street corner staring up at the sky: about <b>4%</b> of passers-by stopped to look up. When <b>5 people</b> stood looking up, <b>20%</b> of passers-by stopped. The larger the visible group, the more people conform — especially in uncertain situations. (The original 1969 study found about 40% stopping with 15 people.)</p>
+          <p class="marking">Marking: two numbers 1 · conclusion 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Describe Asch’s conformity experiment and its result.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>In the 1950s Solomon Asch asked students to match the length of a line to one of three comparison lines. Alone (control group) only <b>3%</b> answered wrongly, but when surrounded by confederates who unanimously gave the same wrong answer, <b>32%</b> conformed to the wrong answer. Social influence can override one’s own clear perception.</p>
+          <p class="flag">Source note: Asch’s original reports give under 1% control errors and roughly one-third conformity; use the study material’s 3% vs 32% in the exam.</p>
+          <p class="marking">Marking: set-up 1 · numbers and conclusion 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>List the four conditions needed to observe herd behaviour in an experiment.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <ol><li>A decision must be made (e.g. which restaurant).</li><li>Decisions are made in sequential order, so earlier choices can influence later ones.</li><li>Decisions are not mindless — individuals hold private information.</li><li>No direct communication — people infer what others know only from their behaviour.</li></ol>
+          <p class="marking">Marking: ½ per condition.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Urn experiment: the first student guessed “majority blue” (revealing a blue draw). The second student draws red. Compute his posterior and state his guess.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">Evidence = {blue, red}
+P(evidence | B) = (2/3)(1/3) = 2/9      P(evidence | R) = (1/3)(2/3) = 2/9
+P(B | evidence) = (2/9 · ½) / (2/9 · ½ + 2/9 · ½) = <b>1/2</b></div>
+          <p>The two signals cancel, so he is indifferent. By the usual tie-break convention he follows his own private draw and guesses <b>red</b> — so his guess still reveals his marble and no cascade has started.</p>
+          <p class="marking">Marking: calculation 1 · guess with tie-break reasoning 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Why does an information cascade begin once the first two students both guess “blue” in the Anderson–Holt experiment?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Both guesses reveal blue draws, so student 3 starts with public evidence {blue, blue}. Even if she draws red, P(B | b, b, r) = (4/27)/(4/27 + 2/27) = 2/3 &gt; ½, so she guesses blue whatever she draws. Her guess therefore carries no information, student 4 faces the same evidence, and everyone after copies “blue” — a cascade, which can be wrong if the urn is actually majority red.</p>
+          <p class="marking">Marking: posterior 2/3 calculation 1 · “guess becomes uninformative → everyone copies” 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>What are the implications of herd behaviour for financial markets?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Herding can drive prices far from fundamentals, creating asset bubbles and crashes; in a crisis people panic and sell because others are selling. Understanding herd psychology helps investors and analysts recognise collective irrationality, while understanding diffusion helps them spot emerging trends early and act before they are widely adopted.</p>
+          <p class="marking">Marking: bubbles/crashes/panic selling 1 · use for investors 1.</p>
+        </div></details>
+      </div>
+    <h3 id="b-v2">Information cascades and cascade models</h3>
+      <div class="qa">
+        <div class="qq"><span>Differentiate a social cascade from an informational cascade.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>In a <b>social cascade</b>, decisions are driven by others’ behaviour: people follow the group regardless of their own beliefs or knowledge (e.g. everyone using the same DP frame). In an <b>informational cascade</b>, people copy because they assume others have better or more accurate information (e.g. forwarding a rumour because so many seem to believe it). (A third type, reputational, is driven by status.)</p>
+          <p class="marking">Marking: 1 mark each with example.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Explain why Hotmail’s growth is a classic information-cascade example.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>In 1996/97 Hotmail added the tagline “Get your free e-mail at Hotmail” to the bottom of every email sent by its users. Each recipient was exposed through a friend, some signed up, and their emails carried the tagline to their own contacts — a self-propagating chain through the network. Hotmail signed up 12 million users in 18 months with this viral marketing.</p>
+          <p class="marking">Marking: mechanism 1 · result 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>State the key assumptions of the Independent Cascade Model.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <ol><li>The network is a graph (slides: directed) — nodes are individuals/actors, edges are communication channels; a node can influence only nodes it is connected to.</li><li>Decisions are binary: active or inactive; active = adopted.</li><li>Activation is progressive: an active node never becomes inactive.</li><li>A node has only one chance to activate each neighbour (with a certain probability).</li></ol>
+          <p class="marking">Marking: ½ per assumption (any four).</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Why is the ICM called a sender-centric model? How does LT differ?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>In the ICM the active nodes (senders) drive the process: each newly activated sender independently tries once to activate each inactive neighbour (receiver) with some probability. In the Linear Threshold model the receiver decides: it becomes active when the (weighted) fraction of its active neighbours reaches its own threshold, so it is receiver-centric.</p>
+          <p class="marking">Marking: IC explanation 1 · LT contrast 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Node v is inactive. In one round, two of its neighbours become active, with activation probabilities 0.4 and 0.5 on their edges to v (IC model). What is the probability that v becomes active in the next round?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">P(both attempts fail) = (1 − 0.4)(1 − 0.5) = 0.6 × 0.5 = 0.30
+P(v activated) = 1 − 0.30 = <b>0.70</b></div>
+          <p>Each neighbour tries independently, once.</p>
+          <p class="marking">Marking: complement method 1 · answer 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>State the information cascade maximisation problem formally.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Let S be the seed set (initially activated nodes) and F(S) the number of nodes ultimately activated when S is activated at the start. Given a budget of K seed nodes, find S with |S| ≤ K that <b>maximises F(S)</b>. Example: a company with a limited budget choosing which few users should promote its product so that word of mouth reaches the most people.</p>
+          <p class="marking">Marking: notation S, F(S), K 1 · objective 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>The ICM is random. How does the study material make the maximisation problem deterministic?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>All the random numbers are generated at the start of the process (one per edge attempt). Comparing each number with its edge probability fixes in advance which attempts would succeed (“live” edges) and which fail, so the outcome of activating any seed set is predictable — F(S) becomes the number of nodes reachable from S through live edges — and different seed sets can be compared fairly. In practice this is repeated for many random draws and averaged.</p>
+          <p class="marking">Marking: pre-generated random numbers 1 · consequence (predictable, comparable) 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>What does it mean for F(S) to be submodular? Give a simple illustration.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Submodularity means diminishing marginal returns: the gain from adding a node to the seed set shrinks (or stays the same) as the seed set grows — F(S ∪ {v}) − F(S) ≥ F(T ∪ {v}) − F(T) for S ⊆ T. Example: a node V6 that reaches {V6, V5} adds 2 to an empty seed set, but only 1 once a seed that already reaches V5 has been chosen.</p>
+          <p class="marking">Marking: definition 1 · example 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Write the steps of the greedy algorithm for maximising spread.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <ol><li><b>Input:</b> graph G(V, E), budget K, empty seed set S.</li><li><b>Initialise:</b> i = 0, S = ∅.</li><li><b>Select:</b> choose the node v that maximises F(S ∪ {v}) and add it to S.</li><li><b>Iterate:</b> repeat until K nodes are selected; output S.</li></ol>
+          <p>Because F is non-negative, monotone and submodular, greedy reaches at least (1 − 1/e) ≈ 63% of the optimal spread.</p>
+          <p class="marking">Marking: steps 1.5 · justification ½.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>LT model: node v has 4 neighbours (equal weights ¼) and threshold θ<sub>v</sub> = 0.6. Will v activate when 2 neighbours are active? When 3 are?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">2 active: 2 × ¼ = 0.50 &lt; 0.6 → <b>stays inactive</b>
+3 active: 3 × ¼ = 0.75 ≥ 0.6 → <b>activates</b></div>
+          <p class="marking">Marking: 1 mark each.</p>
+        </div></details>
+      </div>
+    <h3 id="b-v3">Diffusion of innovations</h3>
+      <div class="qa">
+        <div class="qq"><span>Distinguish relative advantage and compatibility as attributes of an innovation.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Relative advantage</b> is how much better the innovation is perceived to be than what it replaces — cheaper, more convenient, more functional (UPI vs cash). <b>Compatibility</b> is how consistent it is with existing values, past experiences and needs of adopters (UPI works with the bank account and phone people already have). Both speed up adoption.</p>
+          <p class="marking">Marking: 1 mark each.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>List Rogers’ five stages of innovation adoption.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Awareness</b> (knows it exists, little detail) → <b>Interest</b> (seeks information) → <b>Evaluation</b> (weighs benefits and drawbacks for own context) → <b>Trial</b> (tries on a small scale) → <b>Adoption</b> (integrates fully). (Later editions rename these Knowledge, Persuasion, Decision, Implementation, Confirmation.)</p>
+          <p class="marking">Marking: correct order 2 (½ deducted per error).</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Contrast the external and internal influence models of diffusion.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Both use dA/dt = I(t)[P − A(t)]. In the <b>external influence</b> model, adoption is driven by outside sources such as mass media, so I(t) = α is constant; adoption is fastest at the start (A(t) = P(1 − e<sup>−αt</sup>)). In the <b>internal influence</b> model, adoption is driven by interpersonal communication/imitation, so I(t) = β·A(t) grows with current adopters, giving a logistic S-curve.</p>
+          <p class="marking">Marking: 1 mark each (driver + form of I(t)).</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>A company finds its newly released product is defective. What interventions can slow its diffusion?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>Limiting distribution</b> — restrict availability; (2) <b>reducing interest</b> — inform potential adopters of the faults; (3) <b>minimising social interactions</b> that promote imitation. The study material summarises these as reducing P, the number of potential adopters; more precisely, limiting distribution lowers P while the other two lower the coefficient of diffusion I(t) (α and β).</p>
+          <p class="marking">Marking: three methods 1.5 · model link ½.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>A new campus app will eventually be adopted by 1,200 students. Using Rogers’ categories, how many are early adopters and how many laggards?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">Early adopters = 13.5% × 1,200 = <b>162</b>
+Laggards       = 16%   × 1,200 = <b>192</b></div>
+          <p class="marking">Marking: 1 mark each.</p>
+        </div></details>
+      </div>
+    <h3 id="b-v4">Epidemics</h3>
+      <div class="qa">
+        <div class="qq"><span>Differentiate the contact-network and fully-mixed approaches to modelling epidemics.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A <b>contact network</b> represents hosts as nodes and their interactions as edges (e.g. HIV: sexual contacts; influenza: hosts breathing the same air), and studies how epidemics travel along these edges. The <b>fully-mixed</b> method ignores network structure, assumes every host is equally likely to interact with any other, and analyses only the rates of infection and recovery (SI, SIR, SIS, SIRS).</p>
+          <p class="marking">Marking: 1 mark each.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>SIR model: N = 500, β = 0.002, γ = 0.5. Compute R₀ and the herd-immunity threshold.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">R₀ = βN / γ = 0.002 × 500 / 0.5 = 1 / 0.5 = <b>2</b>   (&gt; 1 → outbreak spreads)
+Herd-immunity threshold = 1 − 1/R₀ = 1 − 1/2 = <b>50%</b> (250 people)</div>
+          <p class="marking">Marking: R₀ 1 · threshold 1.</p>
+        </div></details>
+      </div>
+    </div>
+
+    <!-- ===================== PART C ===================== -->
+    <h2 id="part-c"><span class="num">C</span>Important five-mark questions</h2>
+    <p class="lead">Full model answers with diagrams and working. Aim to write about one page per question.</p>
+    <div class="qbank">
+      <!-- C1 -->
+      <div class="qa long">
+        <div class="qq"><span>What is information diffusion? Explain its elements, the types of diffusion studies (with the class-slide taxonomy diagram) and the role of interventions.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Definition.</b> Information diffusion is the process by which a piece of information, an idea or an innovation is spread and reaches/gets adopted by individuals through interactions. It is studied using methods from sociology, epidemiology and ethnography, all useful for social media mining. Examples (slides): a tweet going viral, spread of political opinions, adoption of TikTok/Clubhouse, the ripple effect of fake news; Oreo’s 2013 “dunk in the dark” tweet.</p>
+          <p><b>2. Elements.</b> <b>Sender(s)</b>: a small set that initiates diffusion. <b>Receiver(s)</b>: a much larger set that receives it, which can overlap with senders (receivers who forward become senders). <b>Medium</b>: the channel — personal communication for a rumour, or WhatsApp/Twitter/TV.</p>
+          <figure>
+            <svg viewBox="0 0 600 230" width="600">
+              <g style="fill:none;stroke:var(--muted);stroke-width:1.5"><path d="M300,40 V60 H160 V82"/><path d="M300,40 V60 H460 V82"/><path d="M160,108 V128 H85 V150"/><path d="M160,108 V128 H240 V150"/><path d="M85,176 V196"/><path d="M240,176 V196"/><path d="M460,108 V128 H400 V150"/><path d="M460,108 V128 H530 V150"/></g>
+              <g style="stroke-width:1.5">
+                <rect x="220" y="14" width="160" height="26" rx="13" style="fill:var(--accent-soft);stroke:var(--c1)"/><text x="300" y="32" text-anchor="middle" class="t" font-weight="700">Information diffusion</text>
+                <rect x="100" y="82" width="120" height="26" rx="13" style="fill:var(--accent-soft);stroke:var(--c6)"/><text x="160" y="100" text-anchor="middle" class="t" font-weight="700">Explicit network</text>
+                <rect x="400" y="82" width="120" height="26" rx="13" style="fill:var(--accent-soft);stroke:var(--c5)"/><text x="460" y="100" text-anchor="middle" class="t" font-weight="700">Implicit network</text>
+                <rect x="25" y="150" width="120" height="26" rx="13" style="fill:var(--surface);stroke:var(--c2)"/><text x="85" y="168" text-anchor="middle" class="t">Global information</text>
+                <rect x="180" y="150" width="120" height="26" rx="13" style="fill:var(--surface);stroke:var(--c3)"/><text x="240" y="168" text-anchor="middle" class="t">Local information</text>
+                <rect x="25" y="196" width="120" height="26" rx="13" style="fill:var(--c2);stroke:var(--c2)"/><text x="85" y="214" text-anchor="middle" class="t" style="fill:#fff" font-weight="700">Herd behaviour</text>
+                <rect x="168" y="196" width="144" height="26" rx="13" style="fill:var(--c3);stroke:var(--c3)"/><text x="240" y="214" text-anchor="middle" class="t" style="fill:#000" font-weight="700">Information cascades</text>
+                <rect x="322" y="150" width="156" height="26" rx="13" style="fill:var(--c5);stroke:var(--c5)"/><text x="400" y="168" text-anchor="middle" class="t" style="fill:#fff" font-weight="700">Diffusion of innovation</text>
+                <rect x="484" y="150" width="92" height="26" rx="13" style="fill:var(--c4);stroke:var(--c4)"/><text x="530" y="168" text-anchor="middle" class="t" style="fill:#fff" font-weight="700">Epidemics</text>
+              </g>
+              
+            </svg>
+            <figcaption><b>Diagram.</b> Class-slide taxonomy: network observability (explicit vs implicit) then network availability (global vs local information).</figcaption>
+          </figure>
+          <p><b>3. Types of diffusion studies.</b> (i) <b>Herd behaviour</b> — individuals observe others’ actions (global information) and align with them. (ii) <b>Information cascades</b> — individuals act on what their immediate neighbours do (local information), producing a chain reaction. (iii) <b>Diffusion of innovations</b> — how new ideas/products spread through a population, often via early adopters (implicit network). (iv) <b>Epidemic models</b> — the innovation is treated as a pathogen; adoption mimics infection (implicit network / fully mixed).</p>
+          <p><b>4. Interventions.</b> Any action taken to interfere with diffusion, to accelerate it (influencer campaigns, publicising high vaccination rates) or delay it (forward limits, fact-check labels, limiting distribution of a defective product, vaccination and movement bans in epidemics).</p>
+          <p class="marking">Marking scheme: definition + example 1 · three elements 1 · diagram 1 · four types 1.5 · interventions ½.</p>
+        </div></details>
+      </div>
+
+      <!-- C2 -->
+      <div class="qa long">
+        <div class="qq"><span>Explain herd behaviour with suitable examples (online auction, restaurant, Milgram, Asch) and state the conditions required to observe it experimentally.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition.</b> Herd behaviour: individuals act in alignment with a group, often without prior planning or deep analysis. It requires connections between individuals and a way to transfer behaviour (observing others). Seen in animal herds, sports events, demonstrations, financial markets and social movements.</p>
+          <figure>
+            <svg viewBox="0 0 560 170" width="560">
+              <rect x="40" y="40" width="190" height="110" rx="10" style="fill:var(--surface-2);stroke:var(--c2);stroke-width:2"/><text x="135" y="30" text-anchor="middle" font-weight="700" class="t">A: ★★★★★ reviews, empty</text>
+              <circle cx="135" cy="100" r="9" style="fill:var(--c2)"/>
+              <rect x="330" y="40" width="190" height="110" rx="10" style="fill:var(--surface-2);stroke:var(--c6);stroke-width:2"/><text x="425" y="30" text-anchor="middle" font-weight="700" class="t">B: same cuisine, full</text>
+              <g style="fill:var(--c4)"><circle cx="360" cy="70" r="9"/><circle cx="390" cy="70" r="9"/><circle cx="420" cy="70" r="9"/><circle cx="450" cy="70" r="9"/><circle cx="480" cy="70" r="9"/><circle cx="360" cy="100" r="9"/><circle cx="390" cy="100" r="9"/><circle cx="420" cy="100" r="9"/><circle cx="450" cy="100" r="9"/><circle cx="480" cy="100" r="9"/><circle cx="360" cy="130" r="9"/><circle cx="390" cy="130" r="9"/><circle cx="420" cy="130" r="9"/></g>
+              <path d="M280,160 Q300,110 322,100" style="fill:none;stroke:var(--c3);stroke-width:2.5" marker-end="url(#pa)"/><defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--c3)"/></marker></defs>
+              <text x="280" y="125" text-anchor="middle" class="t" style="fill:var(--c3)" font-weight="700">you</text>
+            </svg>
+            <figcaption><b>Diagram.</b> Popular-restaurant example: the crowd in B (public information) overrides A’s reviews (private information).</figcaption>
+          </figure>
+          <p><b>Examples.</b></p>
+          <ul>
+            <li><b>Online auctions:</b> bidders watch bids and profiles; many bids are read as a signal of value, so even unpopular items get bid up — herding.</li>
+            <li><b>Restaurant:</b> you chose A for its reviews, but A is empty and B (same cuisine) is full; you pick B, believing the other diners also had the chance to go to A.</li>
+            <li><b>Milgram:</b> one person staring up at the sky on a New York street → ~4% of passers-by stop; 5 people → 20% (slides). Larger crowd → more conformity.</li>
+            <li><b>Asch:</b> line-matching task; 3% errors alone vs 32% when confederates unanimously gave a wrong answer.</li>
+          </ul>
+          <p><b>Conditions for herding experiments.</b> (1) A decision must be made; (2) decisions are sequential; (3) decisions are not mindless — people have private information; (4) no direct communication — people infer others’ information from their actions. Anderson &amp; Holt’s urn experiment satisfies all four and Bayesian modelling shows herding can be rational.</p>
+          <p class="flag">Source notes: the original Milgram study reported ~40% stopping with 15 starers; Asch’s control error rate was under 1%. Use the slide/study-material figures in exams.</p>
+          <p class="marking">Marking scheme: definition + components 1 · four examples 2 · four conditions 1.5 · diagram ½.</p>
+        </div></details>
+      </div>
+
+      <!-- C3 -->
+      <div class="qa long">
+        <div class="qq"><span>Anderson–Holt urn experiment: the urn is majority-blue (2 blue, 1 red) or majority-red (1 blue, 2 red) with equal prior probability. It is actually <b>majority red</b>. Five students draw privately (with replacement) and announce guesses in turn; their private draws are blue, blue, red, red, red. Using Bayes’ theorem, compute each student’s posterior and guess, identify where the cascade begins, and comment.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Set-up.</b> P(B) = P(R) = ½; P(blue | B) = 2/3, P(blue | R) = 1/3. Each informative blue signal multiplies the odds B:R by 2 and each red divides by 2, so with net d = (#blue − #red) signals, P(B | evidence) = 2<sup>d</sup> / (2<sup>d</sup> + 1). Ties are broken by following one’s own draw. A guess is informative (reveals the draw) only while the public net |d| ≤ 1.</p>
+          <div class="table-wrap"><table class="tbl-tight">
+            <tr><th>Student</th><th>Public evidence (inferred)</th><th>Own draw</th><th>Net d′</th><th>P(majority blue)</th><th>Guess</th><th>Reveals draw?</th></tr>
+            <tr><td>1</td><td>none (d = 0)</td><td>blue</td><td>+1</td><td>2/3</td><td>Blue</td><td>yes</td></tr>
+            <tr><td>2</td><td>{blue} (d = 1)</td><td>blue</td><td>+2</td><td>4/5</td><td>Blue</td><td>yes</td></tr>
+            <tr><td>3</td><td>{blue, blue} (d = 2)</td><td>red</td><td>+1</td><td>2/3</td><td>Blue</td><td><b>no — cascade</b></td></tr>
+            <tr><td>4</td><td>{blue, blue} (d = 2)</td><td>red</td><td>+1</td><td>2/3</td><td>Blue</td><td>no</td></tr>
+            <tr><td>5</td><td>{blue, blue} (d = 2)</td><td>red</td><td>+1</td><td>2/3</td><td>Blue</td><td>no</td></tr>
+          </table></div>
+          <div class="calc">Student 1: P(B|b) = (2/3·½)/(2/3·½ + 1/3·½) = (1/3)/(1/2) = <b>2/3</b>
+Student 2: P(B|b,b) = (4/9)/(4/9 + 1/9) = <b>4/5</b>
+Student 3: P(B|b,b,r) = (2/3·2/3·1/3)/(4/27 + 1/3·1/3·2/3) = (4/27)/(6/27) = <b>2/3</b> &gt; ½ → Blue</div>
+          <p><b>Cascade.</b> It starts at <b>student 3</b>: with two revealed blue signals, one red draw cannot overturn the public lead, so she guesses blue regardless of her draw. Her guess therefore carries no information, students 4 and 5 face exactly the same public evidence, and all copy “blue”.</p>
+          <p><b>Comment.</b> The class is wrong (the urn is majority red) even though three of five private draws were red and every student reasoned correctly. This is a <b>wrong information cascade</b> — herding can be individually rational yet collectively wrong. Probability that a cascade is wrong: (1/3)² / ((2/3)² + (1/3)²) = 1/5 = 20%. Cascades are fragile: releasing private information (e.g. announcing the draws) would break it.</p>
+          <p class="marking">Marking scheme: Bayes set-up 1 · posteriors for students 1–3 2 · identification of cascade start 1 · interpretation (wrong cascade, fragility) 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C4 -->
+      <div class="qa long">
+        <div class="qq"><span>Independent Cascade Model. For the graph below (edge probabilities shown), seed set S = {A}. The pre-generated random numbers for the first attempt along each edge are: A–B 0.30, A–C 0.70, B–D 0.20, C–D 0.10, D–E 0.25, C–E 0.90 (an attempt succeeds if r &lt; p). (a) Trace the cascade round by round. (b) Report spread size, cascade depth, average adoption time and peak influence time. (c) Without the pre-drawn numbers, what is the probability that D becomes active in round 2?</span> <span class="marks">5 marks</span></div>
+        <figure>
+          <svg viewBox="0 0 560 210" width="560">
+            <g style="stroke:var(--muted);stroke-width:2"><line x1="70" y1="105" x2="210" y2="45"/><line x1="70" y1="105" x2="210" y2="165"/><line x1="210" y1="45" x2="350" y2="105"/><line x1="210" y1="165" x2="350" y2="105"/><line x1="350" y1="105" x2="490" y2="105"/><line x1="210" y1="165" x2="490" y2="105"/></g>
+            <g class="t" style="fill:var(--c3);font-weight:700"><text x="130" y="65">0.5</text><text x="125" y="155">0.4</text><text x="285" y="65">0.6</text><text x="270" y="125">0.5</text><text x="415" y="98">0.3</text><text x="360" y="155">0.7</text></g>
+            <g class="node"><circle cx="70" cy="105" r="18" style="stroke:var(--c5)"/><circle cx="210" cy="45" r="18"/><circle cx="210" cy="165" r="18"/><circle cx="350" cy="105" r="18"/><circle cx="490" cy="105" r="18"/></g>
+            <g class="lbl"><text class="lbl" x="70" y="105">A</text><text class="lbl" x="210" y="45">B</text><text class="lbl" x="210" y="165">C</text><text class="lbl" x="350" y="105">D</text><text class="lbl" x="490" y="105">E</text></g>
+          </svg>
+          <figcaption><b>Figure.</b> Undirected network with IC activation probabilities; A is the seed.</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>(a) Trace.</b> Each newly active node gets one attempt on each inactive neighbour.</p>
+          <div class="table-wrap"><table class="tbl-tight">
+            <tr><th>Round</th><th>Attempts (r vs p)</th><th>Newly active</th><th>Active set</th></tr>
+            <tr><td>0</td><td>—</td><td>A (seed)</td><td>{A}</td></tr>
+            <tr><td>1</td><td>A→B: 0.30 &lt; 0.5 ✔ · A→C: 0.70 ≥ 0.4 ✘</td><td>B</td><td>{A, B}</td></tr>
+            <tr><td>2</td><td>B→D: 0.20 &lt; 0.6 ✔ (B’s other neighbour A is already active)</td><td>D</td><td>{A, B, D}</td></tr>
+            <tr><td>3</td><td>D→C: 0.10 &lt; 0.5 ✔ · D→E: 0.25 &lt; 0.3 ✔</td><td>C, E</td><td>{A, B, C, D, E}</td></tr>
+            <tr><td>4</td><td>C and E have no inactive neighbours (edge C–E never attempted)</td><td>—</td><td>stop</td></tr>
+          </table></div>
+          <p>Note: A’s single chance on C failed in round 1; C is still activated later through a different edge (D–C) — this is allowed.</p>
+          <p><b>(b) Metrics (class slides).</b> Spread size = <b>5</b> (all nodes). Cascade depth = <b>3</b> levels (A → B → D → C/E). Average adoption time (non-seeds) = (1 + 2 + 3 + 3)/4 = <b>2.25</b> rounds. Peak influence time = <b>round 3</b> (two nodes joined).</p>
+          <p><b>(c) Probability.</b> In round 1, B becomes active with prob 0.5 and C with prob 0.4 (independently). In round 2, D is tried by B (0.6) if B is active and by C (0.5) if C is active.</p>
+          <div class="calc">P(D not activated in round 2) = E[(1 − 0.6·1<sub>B</sub>)(1 − 0.5·1<sub>C</sub>)]
+                              = (1 − 0.5×0.6)(1 − 0.4×0.5) = 0.7 × 0.8 = 0.56
+P(D activated in round 2)    = 1 − 0.56 = <b>0.44</b></div>
+          <p class="marking">Marking scheme: correct IC rules stated ½ · round-by-round trace 2 · four metrics 1 · probability in (c) 1.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C5 -->
+      <div class="qa long">
+        <div class="qq"><span>Explain the information cascade maximisation problem, Kempe’s three properties of F(S) and the greedy algorithm. Apply greedy with K = 2 to the six-node live-edge graph below (solid = live edges after pre-generating random numbers; dashed = dead).</span> <span class="marks">5 marks</span></div>
+        <figure>
+          <svg viewBox="0 0 560 230" width="560">
+            <defs><marker id="pg" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--muted)"/></marker></defs>
+            <g style="stroke:var(--c2);stroke-width:2.5" marker-end="url(#pg)"><line x1="108" y1="65" x2="268" y2="52" marker-end="url(#pg)"/><line x1="308" y1="57" x2="460" y2="83" marker-end="url(#pg)"/><line x1="108" y1="198" x2="258" y2="206" marker-end="url(#pg)"/><line x1="298" y1="208" x2="438" y2="200" marker-end="url(#pg)"/><line x1="465" y1="182" x2="478" y2="110" marker-end="url(#pg)"/></g>
+            <g style="stroke:var(--muted);stroke-width:2;stroke-dasharray:6 5;opacity:.6"><line x1="90" y1="88" x2="90" y2="178" marker-end="url(#pg)"/><line x1="288" y1="196" x2="290" y2="74" marker-end="url(#pg)"/><line x1="462" y1="96" x2="110" y2="76" marker-end="url(#pg)"/></g>
+            <g class="node"><circle cx="90" cy="68" r="20"/><circle cx="290" cy="50" r="20"/><circle cx="480" cy="90" r="20"/><circle cx="90" cy="200" r="20"/><circle cx="280" cy="210" r="20"/><circle cx="460" cy="200" r="20"/></g>
+            <text class="lbl" x="90" y="68">V1</text><text class="lbl" x="290" y="50">V6</text><text class="lbl" x="480" y="90">V5</text><text class="lbl" x="90" y="200">V2</text><text class="lbl" x="280" y="210">V3</text><text class="lbl" x="460" y="200">V4</text>
+          </svg>
+          <figcaption><b>Figure.</b> Live edges: V1→V6, V6→V5, V2→V3, V3→V4, V4→V5. Dead: V1→V2, V3→V6, V5→V1. (So V1 can only activate V6.)</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Problem.</b> Choose a seed set S of at most K nodes to maximise F(S), the number of nodes ultimately activated under the ICM. Since ICM is random, the random numbers are generated in advance so each edge is live or dead, making F(S) = |nodes reachable from S via live edges| deterministic and comparable.</p>
+          <p><b>Kempe’s properties.</b> F is (1) <b>non-negative</b> — at worst 0 nodes activate; (2) <b>monotone</b> — adding seeds never decreases F; (3) <b>submodular</b> — marginal gain of adding a node decreases as S grows. Hence greedy gives at least (1 − 1/e) ≈ 63% of the optimum (exact optimisation is NP-hard).</p>
+          <p><b>Greedy.</b> Input G, K, S = ∅; i = 0; repeat: pick v maximising F(S ∪ {v}), add to S, until |S| = K.</p>
+          <div class="table-wrap"><table class="tbl-tight">
+            <tr><th>v</th><th>Reach of {v}</th><th>F({v})</th><th>Gain given S = {V2}</th></tr>
+            <tr><td>V1</td><td>{V1, V6, V5}</td><td>3</td><td><b>+2</b> (V1, V6)</td></tr>
+            <tr><td>V2</td><td>{V2, V3, V4, V5}</td><td><b>4</b></td><td>—</td></tr>
+            <tr><td>V3</td><td>{V3, V4, V5}</td><td>3</td><td>0</td></tr>
+            <tr><td>V4</td><td>{V4, V5}</td><td>2</td><td>0</td></tr>
+            <tr><td>V5</td><td>{V5}</td><td>1</td><td>0</td></tr>
+            <tr><td>V6</td><td>{V6, V5}</td><td>2</td><td>+1 (V6)</td></tr>
+          </table></div>
+          <p><b>Iteration 1:</b> V2 has the largest spread (4) → S = {V2}. <b>Iteration 2:</b> V1 has the largest marginal gain (+2) → S = {V2, V1}, F(S) = <b>6</b> (all nodes). Submodularity is visible: V6’s gain falls from 2 (alone) to 1 after V2 is chosen.</p>
+          <p class="marking">Marking scheme: problem statement 1 · three properties 1 · greedy steps 1 · worked iterations 1.5 · submodularity remark ½.</p>
+        </div></details>
+      </div>
+
+      <!-- C6 -->
+      <div class="qa long">
+        <div class="qq"><span>Linear Threshold model. In the graph below each node weighs all its neighbours equally (b = 1/degree). Thresholds: θ<sub>B</sub> = 0.3, θ<sub>C</sub> = 0.6, θ<sub>D</sub> = 0.5, θ<sub>E</sub> = 0.5, θ<sub>F</sub> = 0.6. Seed set {A}. (a) Trace the LT process with synchronous rounds. (b) What happens if θ<sub>D</sub> = 0.6 instead? (c) Contrast LT with IC.</span> <span class="marks">5 marks</span></div>
+        <figure>
+          <svg viewBox="0 0 520 205" width="520">
+            <g style="stroke:var(--muted);stroke-width:2"><line x1="60" y1="60" x2="180" y2="40"/><line x1="60" y1="60" x2="180" y2="160"/><line x1="180" y1="40" x2="180" y2="160"/><line x1="180" y1="40" x2="310" y2="100"/><line x1="180" y1="160" x2="310" y2="100"/><line x1="310" y1="100" x2="440" y2="50"/><line x1="440" y1="50" x2="440" y2="160"/><line x1="310" y1="100" x2="440" y2="160"/></g>
+            <g class="node"><circle cx="60" cy="60" r="18" style="stroke:var(--c5)"/><circle cx="180" cy="40" r="18"/><circle cx="180" cy="160" r="18"/><circle cx="310" cy="100" r="18"/><circle cx="440" cy="50" r="18"/><circle cx="440" cy="160" r="18"/></g>
+            <text class="lbl" x="60" y="60">A</text><text class="lbl" x="180" y="40">B</text><text class="lbl" x="180" y="160">C</text><text class="lbl" x="310" y="100">D</text><text class="lbl" x="440" y="50">E</text><text class="lbl" x="440" y="160">F</text>
+            <g class="t" style="fill:var(--muted)"><text x="60" y="95" text-anchor="middle">seed</text><text x="215" y="30">θ=.3 (deg 3)</text><text x="200" y="195">θ=.6 (deg 3)</text><text x="310" y="140" text-anchor="middle">θ=.5 (deg 4)</text><text x="440" y="22" text-anchor="middle">θ=.5 (deg 2)</text><text x="440" y="196" text-anchor="middle">θ=.6 (deg 2)</text></g>
+          </svg>
+          <figcaption><b>Figure.</b> Edges A–B, A–C, B–C, B–D, C–D, D–E, D–F, E–F with thresholds.</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Rule.</b> v activates when (active neighbours)/deg(v) ≥ θ<sub>v</sub>, evaluated on the state at the start of each round.</p>
+          <div class="table-wrap"><table class="tbl-tight">
+            <tr><th>Round</th><th>Checks</th><th>Newly active</th></tr>
+            <tr><td>1</td><td>B: 1/3 = 0.33 ≥ 0.3 ✔ · C: 1/3 = 0.33 &lt; 0.6 · D: 0/4</td><td>B</td></tr>
+            <tr><td>2</td><td>C: {A, B} = 2/3 = 0.67 ≥ 0.6 ✔ · D: {B} = 1/4 = 0.25 &lt; 0.5</td><td>C</td></tr>
+            <tr><td>3</td><td>D: {B, C} = 2/4 = 0.50 ≥ 0.5 ✔</td><td>D</td></tr>
+            <tr><td>4</td><td>E: {D} = 1/2 = 0.50 ≥ 0.5 ✔ · F: {D} = 0.50 &lt; 0.6</td><td>E</td></tr>
+            <tr><td>5</td><td>F: {D, E} = 2/2 = 1.00 ≥ 0.6 ✔</td><td>F</td></tr>
+          </table></div>
+          <p>All six nodes are active after round 5 (spread 6, depth 5).</p>
+          <p><b>(b) θ<sub>D</sub> = 0.6:</b> in round 3, D sees 2/4 = 0.5 &lt; 0.6 and never gets more active neighbours (E, F depend on D), so the cascade stops with <b>{A, B, C}</b> — spread 3. A single stubborn bridge node blocks the cascade.</p>
+          <p><b>(c) LT vs IC.</b> LT is receiver-centric and deterministic once thresholds are fixed; pressure accumulates as more neighbours activate (good for peer pressure/herding — class slides). IC is sender-centric and probabilistic: each newly active node gets one independent chance per neighbour. Both are binary, progressive and discrete-time, and both have monotone submodular spread functions.</p>
+          <p class="marking">Marking scheme: rule ½ · trace 2.5 · part (b) 1 · comparison 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C7 -->
+      <div class="qa long">
+        <div class="qq"><span>Explain Rogers’ Diffusion of Innovations: the attributes affecting adoption, the five-stage adoption process and the adopter categories (with a diagram). A university of 2,000 students will eventually adopt a new campus-payment app — how many students fall into each category, and how many have adopted once the early majority has finished?</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Innovation</b> (Rogers, 1962): an idea, practice or object perceived as new; diffusion = how it is communicated and adopted in a social system over time.</p>
+          <p><b>Attributes:</b> relative advantage (better than what it replaces), compatibility (fits values/experience/needs), complexity (difficulty — slows adoption), observability (visible results), trialability (can be tried on a limited basis).</p>
+          <p><b>Stages:</b> Awareness → Interest → Evaluation → Trial → Adoption.</p>
+          <figure>
+            <svg viewBox="0 0 600 200" width="600">
+              <path d="M40.0,170.0 L40.0,168.6 L44.3,168.3 L48.7,168.1 L53.0,167.8 L57.3,167.4 L61.7,167.0 L66.0,166.6 L70.3,166.1 L74.7,165.6 L79.0,165.0 L83.3,164.3 L87.7,163.5 L92.0,162.7 L96.3,161.8 L100.7,160.8 L105.0,159.7 L109.3,158.4 L113.7,157.1 L118.0,155.7 L122.3,154.1 L126.7,152.4 L126.7,170.0 Z" style="fill:color-mix(in srgb,var(--c5) 35%,transparent);stroke:var(--c5)"/>
+              <path d="M126.7,170.0 L126.7,152.4 L131.0,150.6 L135.3,148.6 L139.7,146.5 L144.0,144.3 L148.3,141.9 L152.7,139.3 L157.0,136.7 L161.3,133.9 L165.7,130.9 L170.0,127.8 L174.3,124.6 L178.7,121.2 L183.0,117.7 L187.3,114.2 L191.7,110.5 L196.0,106.7 L200.3,102.9 L204.7,99.0 L209.0,95.1 L213.3,91.1 L213.3,170.0 Z" style="fill:color-mix(in srgb,var(--c1) 35%,transparent);stroke:var(--c1)"/>
+              <path d="M213.3,170.0 L213.3,91.1 L217.7,87.2 L222.0,83.3 L226.3,79.4 L230.7,75.6 L235.0,71.9 L239.3,68.2 L243.7,64.7 L248.0,61.4 L252.3,58.2 L256.7,55.3 L261.0,52.5 L265.3,50.0 L269.7,47.7 L274.0,45.7 L278.3,44.0 L282.7,42.6 L287.0,41.4 L291.3,40.6 L295.7,40.1 L300.0,40.0 L300.0,170.0 Z" style="fill:color-mix(in srgb,var(--c2) 35%,transparent);stroke:var(--c2)"/>
+              <path d="M300.0,170.0 L300.0,40.0 L304.3,40.1 L308.7,40.6 L313.0,41.4 L317.3,42.6 L321.7,44.0 L326.0,45.7 L330.3,47.7 L334.7,50.0 L339.0,52.5 L343.3,55.3 L347.7,58.2 L352.0,61.4 L356.3,64.7 L360.7,68.2 L365.0,71.9 L369.3,75.6 L373.7,79.4 L378.0,83.3 L382.3,87.2 L386.7,91.1 L386.7,170.0 Z" style="fill:color-mix(in srgb,var(--c3) 35%,transparent);stroke:var(--c3)"/>
+              <path d="M386.7,170.0 L386.7,91.1 L395.3,99.0 L404.0,106.7 L412.7,114.2 L421.3,121.2 L430.0,127.8 L438.7,133.9 L447.3,139.3 L456.0,144.3 L464.7,148.6 L473.3,152.4 L482.0,155.7 L490.7,158.4 L499.3,160.8 L508.0,162.7 L516.7,164.3 L525.3,165.6 L534.0,166.6 L542.7,167.4 L551.3,168.1 L560.0,168.6 L560.0,170.0 Z" style="fill:color-mix(in srgb,var(--c4) 35%,transparent);stroke:var(--c4)"/>
+              <path d="M40.0,169.8 L48.7,169.7 L57.3,169.6 L66.0,169.5 L74.7,169.3 L83.3,169.1 L92.0,168.9 L100.7,168.5 L109.3,168.1 L118.0,167.5 L126.7,166.8 L135.3,166.0 L144.0,165.0 L152.7,163.8 L161.3,162.3 L170.0,160.6 L178.7,158.7 L187.3,156.4 L196.0,153.9 L204.7,151.0 L213.3,147.8 L222.0,144.2 L230.7,140.3 L239.3,136.1 L248.0,131.6 L256.7,126.8 L265.3,121.8 L274.0,116.5 L282.7,111.1 L291.3,105.6 L300.0,100.0 L308.7,94.4 L317.3,88.9 L326.0,83.5 L334.7,78.2 L343.3,73.2 L352.0,68.4 L360.7,63.9 L369.3,59.7 L378.0,55.8 L386.7,52.2 L395.3,49.0 L404.0,46.1 L412.7,43.6 L421.3,41.3 L430.0,39.4 L438.7,37.7 L447.3,36.2 L456.0,35.0 L464.7,34.0 L473.3,33.2 L482.0,32.5 L490.7,31.9 L499.3,31.5 L508.0,31.1 L516.7,30.9 L525.3,30.7 L534.0,30.5 L542.7,30.4 L551.3,30.3 L560.0,30.2" style="fill:none;stroke:var(--text);stroke-width:2"/>
+              <line x1="40" y1="170" x2="560" y2="170" style="stroke:var(--muted)"/>
+              <g class="t" text-anchor="middle" font-weight="700"><text x="90" y="150">2.5%</text><text x="180" y="150">13.5%</text><text x="258" y="120">34%</text><text x="343" y="120">34%</text><text x="440" y="150">16%</text></g>
+              <g class="t" text-anchor="middle" style="fill:var(--muted)"><text x="126" y="186">μ−2σ</text><text x="213" y="186">μ−σ</text><text x="300" y="186">μ</text><text x="387" y="186">μ+σ</text></g>
+              <g class="t" text-anchor="middle"><text x="70" y="22" style="fill:var(--c5)">Innovators</text><text x="170" y="22" style="fill:var(--c1)">Early adopters</text><text x="262" y="22" style="fill:var(--c2)">Early majority</text><text x="355" y="22" style="fill:var(--c3)">Late majority</text><text x="470" y="22" style="fill:var(--c4)">Laggards</text></g>
+              <text x="540" y="45" class="t" font-weight="700">S-curve</text>
+            </svg>
+            <figcaption><b>Diagram.</b> Adopter categories under the normal (bell) curve of adoption time; the dark line is the cumulative S-curve.</figcaption>
+          </figure>
+          <div class="calc">Innovators      2.5%  × 2000 =   <b>50</b>
+Early adopters 13.5%  × 2000 =  <b>270</b>
+Early majority   34%  × 2000 =  <b>680</b>
+Late majority    34%  × 2000 =  <b>680</b>
+Laggards         16%  × 2000 =  <b>320</b>     total = 2000 ✔
+Adopted after the early majority = 50 + 270 + 680 = <b>1000</b> (50%, the mean μ of the bell curve)</div>
+          <p>Innovators + early adopters (16% = 320 students) form the critical mass; opinion leaders among early adopters drive the majority through interpersonal communication, producing the slow-fast-slow S-curve.</p>
+          <p class="marking">Marking scheme: definition ½ · five attributes 1 · five stages 1 · categories with diagram 1 · numerical 1.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C8 -->
+      <div class="qa long">
+        <div class="qq"><span>Explain the external, internal and mixed influence models of diffusion using dA/dt = I(t)[P − A(t)]. With P = 1000: (a) external, α = 0.1, A(0) = 0 — find A(5) and the time to reach half the market; (b) internal, β = 0.0005, A(0) = 10 — find A(10); (c) mixed, α = 0.03, β = 0.0005 — find the adoption rate when A = 100. Sketch the curves.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Model.</b> A(t) = adopters at time t, P = potential adopters, I(t) = coefficient of diffusion (innovativeness / influence). <b>External</b>: driven by mass media, I(t) = α constant. <b>Internal</b>: driven by interpersonal imitation, I(t) = β·A(t). <b>Mixed</b>: both, I(t) = α + β·A(t) (the Bass model).</p>
+          <div class="calc">(a) External: A(t) = P(1 − e<sup>−αt</sup>)
+    A(5) = 1000(1 − e<sup>−0.5</sup>) = 1000(1 − 0.6065) = <b>393.5</b>
+    Half market: 1 − e<sup>−0.1t</sup> = 0.5 → t = ln 2 / 0.1 = <b>6.93</b>
+(b) Internal: A(t) = P / (1 + ((P − A₀)/A₀) e<sup>−βPt</sup>),  βP = 0.5
+    A(10) = 1000 / (1 + 99 e<sup>−5</sup>) = 1000 / (1 + 99 × 0.006738) = 1000 / 1.667 = <b>599.9</b>
+(c) Mixed: I = α + βA = 0.03 + 0.0005 × 100 = 0.08
+    dA/dt = 0.08 × (1000 − 100) = <b>72 adopters per unit time</b></div>
+          <figure>
+            <svg viewBox="0 0 600 210" width="600">
+              <line x1="50" y1="190" x2="575" y2="190" style="stroke:var(--muted)"/><line x1="50" y1="15" x2="50" y2="190" style="stroke:var(--muted)"/>
+              <line x1="50" y1="20" x2="570" y2="20" style="stroke:var(--muted);stroke-dasharray:5 4"/><text x="55" y="14" class="t" style="fill:var(--muted)">P = 1000</text>
+              <path d="M50.0,188.3 L56.5,185.8 L63.0,183.3 L69.5,180.9 L76.0,178.5 L82.5,176.1 L89.0,173.8 L95.5,171.5 L102.0,169.3 L108.5,167.0 L115.0,164.8 L121.5,162.7 L128.0,160.6 L134.5,158.5 L141.0,156.4 L147.5,154.4 L154.0,152.4 L160.5,150.4 L167.0,148.5 L173.5,146.5 L180.0,144.7 L186.5,142.8 L193.0,141.0 L199.5,139.2 L206.0,137.4 L212.5,135.6 L219.0,133.9 L225.5,132.2 L232.0,130.5 L238.5,128.9 L245.0,127.3 L251.5,125.7 L258.0,124.1 L264.5,122.6 L271.0,121.0 L277.5,119.5 L284.0,118.0 L290.5,116.6 L297.0,115.1 L303.5,113.7 L310.0,112.3 L316.5,110.9 L323.0,109.6 L329.5,108.3 L336.0,106.9 L342.5,105.6 L349.0,104.4 L355.5,103.1 L362.0,101.9 L368.5,100.7 L375.0,99.5 L381.5,98.3 L388.0,97.1 L394.5,96.0 L401.0,94.8 L407.5,93.7 L414.0,92.6 L420.5,91.5 L427.0,90.5 L433.5,89.4 L440.0,88.4 L446.5,87.4 L453.0,86.4 L459.5,85.4 L466.0,84.4 L472.5,83.4 L479.0,82.5 L485.5,81.6 L492.0,80.6 L498.5,79.7 L505.0,78.8 L511.5,78.0 L518.0,77.1 L524.5,76.3 L531.0,75.4 L537.5,74.6 L544.0,73.8 L550.5,73.0 L557.0,72.2 L563.5,71.4 L570.0,70.6" style="fill:none;stroke:var(--c6);stroke-width:2.5"/>
+              <path d="M50.0,188.3 L56.5,187.8 L63.0,187.2 L69.5,186.5 L76.0,185.5 L82.5,184.3 L89.0,182.8 L95.5,180.8 L102.0,178.4 L108.5,175.5 L115.0,171.8 L121.5,167.4 L128.0,162.1 L134.5,155.8 L141.0,148.5 L147.5,140.3 L154.0,131.1 L160.5,121.2 L167.0,110.7 L173.5,100.1 L180.0,89.7 L186.5,79.6 L193.0,70.3 L199.5,61.9 L206.0,54.4 L212.5,48.0 L219.0,42.6 L225.5,38.1 L232.0,34.4 L238.5,31.4 L245.0,29.0 L251.5,27.1 L258.0,25.5 L264.5,24.3 L271.0,23.4 L277.5,22.6 L284.0,22.1 L290.5,21.6 L297.0,21.2 L303.5,21.0 L310.0,20.8 L316.5,20.6 L323.0,20.5 L329.5,20.4 L336.0,20.3 L342.5,20.2 L349.0,20.2 L355.5,20.1 L362.0,20.1 L368.5,20.1 L375.0,20.1 L381.5,20.0 L388.0,20.0 L394.5,20.0 L401.0,20.0 L407.5,20.0 L414.0,20.0 L420.5,20.0 L427.0,20.0 L433.5,20.0 L440.0,20.0 L446.5,20.0 L453.0,20.0 L459.5,20.0 L466.0,20.0 L472.5,20.0 L479.0,20.0 L485.5,20.0 L492.0,20.0 L498.5,20.0 L505.0,20.0 L511.5,20.0 L518.0,20.0 L524.5,20.0 L531.0,20.0 L537.5,20.0 L544.0,20.0 L550.5,20.0 L557.0,20.0 L563.5,20.0 L570.0,20.0" style="fill:none;stroke:var(--c4);stroke-width:2.5"/>
+              <path d="M50.0,188.3 L56.5,185.0 L63.0,181.0 L69.5,176.0 L76.0,169.9 L82.5,162.7 L89.0,154.3 L95.5,144.7 L102.0,134.1 L108.5,122.7 L115.0,110.9 L121.5,99.0 L128.0,87.5 L134.5,76.7 L141.0,66.9 L147.5,58.2 L154.0,50.8 L160.5,44.5 L167.0,39.4 L173.5,35.2 L180.0,31.9 L186.5,29.2 L193.0,27.1 L199.5,25.5 L206.0,24.2 L212.5,23.3 L219.0,22.5 L225.5,21.9 L232.0,21.5 L238.5,21.1 L245.0,20.9 L251.5,20.7 L258.0,20.5 L264.5,20.4 L271.0,20.3 L277.5,20.2 L284.0,20.2 L290.5,20.1 L297.0,20.1 L303.5,20.1 L310.0,20.1 L316.5,20.0 L323.0,20.0 L329.5,20.0 L336.0,20.0 L342.5,20.0 L349.0,20.0 L355.5,20.0 L362.0,20.0 L368.5,20.0 L375.0,20.0 L381.5,20.0 L388.0,20.0 L394.5,20.0 L401.0,20.0 L407.5,20.0 L414.0,20.0 L420.5,20.0 L427.0,20.0 L433.5,20.0 L440.0,20.0 L446.5,20.0 L453.0,20.0 L459.5,20.0 L466.0,20.0 L472.5,20.0 L479.0,20.0 L485.5,20.0 L492.0,20.0 L498.5,20.0 L505.0,20.0 L511.5,20.0 L518.0,20.0 L524.5,20.0 L531.0,20.0 L537.5,20.0 L544.0,20.0 L550.5,20.0 L557.0,20.0 L563.5,20.0 L570.0,20.0" style="fill:none;stroke:var(--c5);stroke-width:2.5"/>
+              <g class="t" font-weight="700"><text x="470" y="68" style="fill:var(--c6)">external (concave)</text><text x="215" y="120" style="fill:var(--c4)">internal (S)</text><text x="70" y="70" style="fill:var(--c5)">mixed</text></g>
+              <text x="310" y="205" class="t" text-anchor="middle" style="fill:var(--muted)">time t (0–40), A(0) = 10, α = 0.03, β = 0.0005</text>
+            </svg>
+            <figcaption><b>Sketch.</b> External influence rises fastest at the start then slows (no S); internal and mixed give S-curves, mixed starting faster.</figcaption>
+          </figure>
+          <p><b>Interventions</b> (defective product): limit distribution (P ↓), reduce interest, minimise social interaction — the study material phrases all as reducing P; more precisely the last two reduce α and β.</p>
+          <p class="marking">Marking scheme: three models with I(t) 1.5 · (a) 1 · (b) 1 · (c) ½ · sketch 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C9 -->
+      <div class="qa long">
+        <div class="qq"><span>Define an epidemic. Explain the components of an epidemic using the Melissa computer worm, and compare the contact-network and fully-mixed approaches to modelling epidemics with a diagram.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Epidemic:</b> widespread occurrence of a disease in a population, significantly exceeding normal expectations; the idea extends to digital spaces (malware) and information.</p>
+          <p><b>Melissa (March 1999):</b> targeted MS Outlook users; an email carried an infected Word document; once opened, it emailed itself to the first 50 contacts in the Outlook address book; first detected Friday, 26 March; over 1,000,000 computers infected within three days (study material).</p>
+          <div class="table-wrap"><table class="tbl-tight">
+            <tr><th>Component</th><th>Biological</th><th>Melissa</th></tr>
+            <tr><td>Pathogen</td><td>virus / bacteria</td><td>the worm (malware)</td></tr>
+            <tr><td>Host population</td><td>humans, animals, plants</td><td>computers running MS Outlook</td></tr>
+            <tr><td>Spreading mechanism</td><td>contact, breathing, ingestion</td><td>email to the first 50 address-book contacts</td></tr>
+          </table></div>
+          <figure>
+            <svg viewBox="0 0 600 180" width="600">
+              <text x="150" y="16" text-anchor="middle" font-weight="700" class="t">Contact network</text>
+              <g style="stroke:var(--muted);stroke-width:2"><line x1="50" y1="60" x2="130" y2="45"/><line x1="130" y1="45" x2="210" y2="80"/><line x1="50" y1="60" x2="90" y2="130"/><line x1="90" y1="130" x2="180" y2="150"/><line x1="210" y1="80" x2="180" y2="150"/><line x1="210" y1="80" x2="270" y2="50"/></g>
+              <g><circle cx="50" cy="60" r="11" style="fill:var(--c4)"/><circle cx="130" cy="45" r="11" style="fill:var(--c4)"/><circle cx="210" cy="80" r="11" style="fill:var(--surface);stroke:var(--c6);stroke-width:2"/><circle cx="90" cy="130" r="11" style="fill:var(--surface);stroke:var(--c6);stroke-width:2"/><circle cx="180" cy="150" r="11" style="fill:var(--surface);stroke:var(--c6);stroke-width:2"/><circle cx="270" cy="50" r="11" style="fill:var(--surface);stroke:var(--c6);stroke-width:2"/></g>
+              <line x1="300" y1="10" x2="300" y2="175" style="stroke:var(--border)"/>
+              <text x="450" y="16" text-anchor="middle" font-weight="700" class="t">Fully mixed</text>
+              <circle cx="450" cy="100" r="70" style="fill:none;stroke:var(--border);stroke-dasharray:4 4"/>
+              <g><circle cx="420" cy="70" r="10" style="fill:var(--c4)"/><circle cx="480" cy="80" r="10" style="fill:var(--surface);stroke:var(--c6);stroke-width:2"/><circle cx="440" cy="130" r="10" style="fill:var(--surface);stroke:var(--c6);stroke-width:2"/><circle cx="490" cy="130" r="10" style="fill:var(--c4)"/><circle cx="410" cy="110" r="10" style="fill:var(--surface);stroke:var(--c6);stroke-width:2"/></g>
+              <text x="450" y="178" text-anchor="middle" class="t" style="fill:var(--muted)">anyone meets anyone · only rates β, γ</text>
+            </svg>
+            <figcaption><b>Diagram.</b> Contact network (infection only along edges) vs fully mixed (equal chance of meeting anyone).</figcaption>
+          </figure>
+          <p><b>Contact network:</b> nodes = hosts, edges = interactions (physical proximity, social, digital); e.g. HIV — sexual contacts; influenza — hosts breathing the same air. Captures who can infect whom, hubs and communities. <b>Fully mixed:</b> ignores structure, assumes every host is equally likely to interact with any other; analyses only infection/recovery rates — basis of SI, SIR, SIS, SIRS.</p>
+          <p class="flag">Note: estimates of Melissa’s reach vary between sources (CERT reported 100,000+ hosts in the first days); quote the study material’s figure in the exam.</p>
+          <p class="marking">Marking scheme: definition ½ · Melissa facts 1 · three components 1.5 · comparison 1.5 · diagram ½.</p>
+        </div></details>
+      </div>
+
+      <!-- C10 -->
+      <div class="qa long">
+        <div class="qq"><span>SIR model: write the equations and explain each term. For N = 100, S(0) = 99, I(0) = 1, R(0) = 0, β = 0.01, γ = 0.1: compute R₀, carry out two Euler steps with Δt = 1, find the peak number infected and the herd-immunity threshold, and sketch S, I, R.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="calc">dS/dt = −βIS        dI/dt = βIS − γI        dR/dt = γI        (S + I + R = N)</div>
+          <p>βIS = new infections per unit time (contacts between infected and susceptible); γI = recoveries per unit time (1/γ = mean infectious period); recovered people are immune and never return to S (Kermack &amp; McKendrick).</p>
+          <p class="flag">The study material prints dI/dt = βIS; the recovery term −γI is missing — without it S + I + R would not stay constant and I could not peak and decline.</p>
+          <div class="calc">R₀ = βN/γ = 0.01 × 100 / 0.1 = <b>10</b>  (&gt; 1 → epidemic)
+
+Step 1 (t = 0 → 1): infections = 0.01 × 1 × 99 = 0.99 ; recoveries = 0.1 × 1 = 0.10
+  S = 99 − 0.99 = <b>98.01</b>   I = 1 + 0.99 − 0.10 = <b>1.89</b>   R = <b>0.10</b>   (sum 100)
+Step 2 (t = 1 → 2): infections = 0.01 × 1.89 × 98.01 = 1.8524 ; recoveries = 0.189
+  S = 98.01 − 1.8524 = <b>96.158</b>   I = 1.89 + 1.8524 − 0.189 = <b>3.553</b>   R = 0.10 + 0.189 = <b>0.289</b>
+
+Peak: dI/dt = 0 when S = γ/β = 10
+  I<sub>max</sub> = N − γ/β − (γ/β) ln(βS₀/γ) = 100 − 10 − 10 ln 9.9 = 100 − 10 − 22.9 ≈ <b>67.1</b>  (at t ≈ 7.8)
+Herd-immunity threshold = 1 − 1/R₀ = <b>90%</b></div>
+          <figure>
+            <svg viewBox="0 0 600 210" width="600">
+              <line x1="50" y1="190" x2="575" y2="190" style="stroke:var(--muted)"/><line x1="50" y1="15" x2="50" y2="190" style="stroke:var(--muted)"/>
+              <path d="M50.0,21.7 L67.3,30.6 L84.7,68.4 L102.0,137.4 L119.3,175.6 L136.7,186.0 L154.0,188.7 L171.3,189.5 L188.7,189.8 L206.0,189.9 L223.3,189.9 L240.7,189.9 L258.0,190.0 L275.3,190.0 L292.7,190.0 L310.0,190.0 L327.3,190.0 L344.7,190.0 L362.0,190.0 L379.3,190.0 L396.7,190.0 L414.0,190.0 L431.3,190.0 L448.7,190.0 L466.0,190.0 L483.3,190.0 L500.7,190.0 L518.0,190.0 L535.3,190.0 L552.7,190.0 L570.0,190.0" style="fill:none;stroke:var(--c6);stroke-width:2.5"/>
+              <path d="M50.0,188.3 L67.3,180.4 L84.7,147.1 L102.0,92.3 L119.3,76.1 L136.7,87.5 L154.0,103.7 L171.3,118.6 L188.7,131.3 L206.0,141.9 L223.3,150.6 L240.7,157.7 L258.0,163.5 L275.3,168.3 L292.7,172.3 L310.0,175.5 L327.3,178.1 L344.7,180.3 L362.0,182.0 L379.3,183.5 L396.7,184.7 L414.0,185.6 L431.3,186.4 L448.7,187.1 L466.0,187.6 L483.3,188.0 L500.7,188.4 L518.0,188.7 L535.3,188.9 L552.7,189.1 L570.0,189.3" style="fill:none;stroke:var(--c4);stroke-width:2.5"/>
+              <path d="M50.0,190.0 L67.3,189.1 L84.7,184.5 L102.0,170.3 L119.3,148.3 L136.7,126.5 L154.0,107.6 L171.3,91.9 L188.7,78.9 L206.0,68.2 L223.3,59.5 L240.7,52.4 L258.0,46.5 L275.3,41.7 L292.7,37.8 L310.0,34.6 L327.3,31.9 L344.7,29.8 L362.0,28.0 L379.3,26.5 L396.7,25.4 L414.0,24.4 L431.3,23.6 L448.7,22.9 L466.0,22.4 L483.3,22.0 L500.7,21.6 L518.0,21.3 L535.3,21.1 L552.7,20.9 L570.0,20.7" style="fill:none;stroke:var(--c2);stroke-width:2.5"/>
+              <g class="t" font-weight="700"><text x="95" y="60" style="fill:var(--c6)">S</text><text x="125" y="70" style="fill:var(--c4)">I (peak ≈ 67)</text><text x="480" y="16" style="fill:var(--c2)">R → ≈100</text></g>
+              <text x="310" y="205" class="t" text-anchor="middle" style="fill:var(--muted)">time t (0–60)</text><text x="44" y="24" class="t" text-anchor="end" style="fill:var(--muted)">100</text>
+            </svg>
+            <figcaption><b>Sketch.</b> S falls, I rises to a peak (~67 at t ≈ 7.8) and fades, R rises to almost everyone.</figcaption>
+          </figure>
+          <p class="marking">Marking scheme: equations + terms 1 · R₀ ½ · two Euler steps 1.5 · peak ½ · threshold ½ · sketch 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C11 -->
+      <div class="qa long">
+        <div class="qq"><span>Compare the SIS and SIRS models with state diagrams and equations. For β = 0.01, γ = 0.1, N = 100 (and λ = 0.02 for SIRS), find the long-run state of each. When does an SIS infection die out?</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <figure>
+            <svg viewBox="0 0 560 165" width="560">
+              <defs><marker id="pe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--muted)"/></marker></defs>
+              <text x="10" y="40" font-weight="800" class="t">SIS</text>
+              <rect x="70" y="20" width="56" height="30" rx="8" style="fill:color-mix(in srgb,var(--c6) 25%,var(--surface));stroke:var(--c6)"/><text x="98" y="40" text-anchor="middle" font-weight="800">S</text>
+              <rect x="230" y="20" width="56" height="30" rx="8" style="fill:color-mix(in srgb,var(--c4) 25%,var(--surface));stroke:var(--c4)"/><text x="258" y="40" text-anchor="middle" font-weight="800">I</text>
+              <path d="M126,28 Q178,8 228,28" style="fill:none;stroke:var(--muted);stroke-width:2" marker-end="url(#pe)"/><text x="178" y="12" text-anchor="middle" class="t">βIS</text>
+              <path d="M230,44 Q178,64 128,44" style="fill:none;stroke:var(--muted);stroke-width:2" marker-end="url(#pe)"/><text x="178" y="70" text-anchor="middle" class="t">γI</text>
+              <text x="10" y="120" font-weight="800" class="t">SIRS</text>
+              <rect x="70" y="100" width="56" height="30" rx="8" style="fill:color-mix(in srgb,var(--c6) 25%,var(--surface));stroke:var(--c6)"/><text x="98" y="120" text-anchor="middle" font-weight="800">S</text>
+              <rect x="230" y="100" width="56" height="30" rx="8" style="fill:color-mix(in srgb,var(--c4) 25%,var(--surface));stroke:var(--c4)"/><text x="258" y="120" text-anchor="middle" font-weight="800">I</text>
+              <rect x="390" y="100" width="56" height="30" rx="8" style="fill:color-mix(in srgb,var(--c2) 25%,var(--surface));stroke:var(--c2)"/><text x="418" y="120" text-anchor="middle" font-weight="800">R</text>
+              <line x1="126" y1="115" x2="228" y2="115" style="stroke:var(--muted);stroke-width:2" marker-end="url(#pe)"/><text x="178" y="108" text-anchor="middle" class="t">βIS</text>
+              <line x1="286" y1="115" x2="388" y2="115" style="stroke:var(--muted);stroke-width:2" marker-end="url(#pe)"/><text x="338" y="108" text-anchor="middle" class="t">γI</text>
+              <path d="M418,130 Q258,152 100,132" style="fill:none;stroke:var(--c5);stroke-width:2" marker-end="url(#pe)"/><text x="258" y="158" text-anchor="middle" class="t" style="fill:var(--c5)">λR (immunity lost)</text>
+            </svg>
+            <figcaption><b>Diagram.</b> SIS: no immunity. SIRS: temporary immunity lost at rate λ.</figcaption>
+          </figure>
+          <div class="calc">SIS : dS/dt = γI − βIS ,  dI/dt = βIS − γI  →  (S = N − I)  dI/dt = I(βN − γ − βI)
+SIRS: dS/dt = λR − βIS ,  dI/dt = βIS − γI ,  dR/dt = γI − λR</div>
+          <p><b>SIS long run:</b> βN = 1 &gt; γ = 0.1 → logistic growth to the endemic equilibrium I* = N − γ/β = 100 − 10 = <b>90 infected, 10 susceptible</b> (no total infection). First step from I = 1: dI/dt = 1(1 − 0.1 − 0.01) = 0.89.</p>
+          <p><b>SIS dies out</b> when <b>βN ≤ γ</b>: then (βN − γ − βI) &lt; 0 for all I &gt; 0. Example: β = 0.0008, N = 100, γ = 0.1 → βN = 0.08 &lt; 0.1; at I = 1, dI/dt = 1(0.08 − 0.1 − 0.0008) = −0.021 → declines.</p>
+          <div class="calc">SIRS equilibrium (all derivatives = 0):
+  dI/dt = 0 → S* = γ/β = 10
+  dR/dt = 0 → R* = γI*/λ = 5 I*
+  S* + I* + R* = 100 → 10 + 6 I* = 100 → I* = <b>15</b>, R* = <b>75</b>, S* = <b>10</b></div>
+          <p><b>Comparison.</b> SIS has two compartments and no immunity (common cold, recurring rumours); SIRS has three and temporary immunity (influenza). In SIRS the first wave resembles SIR (peak ≈ 67.6) but S rises again as immunity wanes, settling to 10/15/75.</p>
+          <p class="flag">The study material describes SIRS as showing “periodic increases” in S; in the deterministic model with these values S rises back and settles (small overshoot) to the equilibrium rather than oscillating forever — repeated waves need seasonality or randomness.</p>
+          <p class="marking">Marking scheme: diagrams 1 · equations 1 · SIS equilibrium 1 · die-out condition 1 · SIRS equilibrium + comparison 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C12 -->
+      <div class="qa long">
+        <div class="qq"><span>Derive the logistic growth solution of the SI model and use it for N = 100, I₀ = 1, β = 0.003 to find I(10), I(20) and the time at which half the population is infected. Discuss the HIV/AIDS comparison and the limitations of the SI model.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="calc">dS/dt = −βIS ,  dI/dt = βIS ,  S + I = N
+⇒ dI/dt = βI(N − I)      (logistic equation; separate variables / partial fractions)
+⇒ I(t) = N·I₀·e<sup>βNt</sup> / (N + I₀(e<sup>βNt</sup> − 1))</div>
+          <p class="flag">The study material writes e<sup>βt</sup> and omits the brackets in the denominator. With β defined per S–I pair (as in dS/dt = −βIS), the exponent must be βNt; e<sup>βt</sup> is correct only for the fraction form with β′ = βN.</p>
+          <div class="calc">βN = 0.003 × 100 = 0.3
+I(10) = 100 · e<sup>3</sup> / (100 + e<sup>3</sup> − 1) = 100 × 20.09 / 119.09 = <b>16.9</b>
+I(20) = 100 · e<sup>6</sup> / (100 + e<sup>6</sup> − 1) = 40,343 / 502.4 = <b>80.3</b>
+Half infected: I = 50 ⇔ I₀e<sup>βNt</sup> = N − I₀ ⇔ e<sup>0.3t</sup> = 99 ⇔ t = ln 99 / 0.3 = <b>15.3</b></div>
+          <figure>
+            <svg viewBox="0 0 600 210" width="600">
+              <line x1="50" y1="190" x2="575" y2="190" style="stroke:var(--muted)"/><line x1="50" y1="15" x2="50" y2="190" style="stroke:var(--muted)"/>
+              <path d="M50.0,21.7 L56.5,22.0 L63.0,22.3 L69.5,22.7 L76.0,23.1 L82.5,23.6 L89.0,24.1 L95.5,24.8 L102.0,25.5 L108.5,26.4 L115.0,27.4 L121.5,28.5 L128.0,29.8 L134.5,31.3 L141.0,33.0 L147.5,34.9 L154.0,37.0 L160.5,39.5 L167.0,42.2 L173.5,45.3 L180.0,48.7 L186.5,52.4 L193.0,56.5 L199.5,61.0 L206.0,65.9 L212.5,71.1 L219.0,76.6 L225.5,82.4 L232.0,88.4 L238.5,94.6 L245.0,101.0 L251.5,107.3 L258.0,113.7 L264.5,119.9 L271.0,126.0 L277.5,131.9 L284.0,137.5 L290.5,142.8 L297.0,147.7 L303.5,152.3 L310.0,156.5 L316.5,160.4 L323.0,163.8 L329.5,167.0 L336.0,169.8 L342.5,172.3 L349.0,174.6 L355.5,176.6 L362.0,178.3 L368.5,179.8 L375.0,181.2 L381.5,182.3 L388.0,183.4 L394.5,184.3 L401.0,185.0 L407.5,185.7 L414.0,186.3 L420.5,186.8 L427.0,187.2 L433.5,187.6 L440.0,187.9 L446.5,188.2 L453.0,188.5 L459.5,188.7 L466.0,188.9 L472.5,189.0 L479.0,189.2 L485.5,189.3 L492.0,189.4 L498.5,189.5 L505.0,189.5 L511.5,189.6 L518.0,189.7 L524.5,189.7 L531.0,189.7 L537.5,189.8 L544.0,189.8 L550.5,189.8 L557.0,189.9 L563.5,189.9 L570.0,189.9" style="fill:none;stroke:var(--c6);stroke-width:2.5"/>
+              <path d="M50.0,188.3 L56.5,188.0 L63.0,187.7 L69.5,187.3 L76.0,186.9 L82.5,186.4 L89.0,185.9 L95.5,185.2 L102.0,184.5 L108.5,183.6 L115.0,182.6 L121.5,181.5 L128.0,180.2 L134.5,178.7 L141.0,177.0 L147.5,175.1 L154.0,173.0 L160.5,170.5 L167.0,167.8 L173.5,164.7 L180.0,161.3 L186.5,157.6 L193.0,153.5 L199.5,149.0 L206.0,144.1 L212.5,138.9 L219.0,133.4 L225.5,127.6 L232.0,121.6 L238.5,115.4 L245.0,109.0 L251.5,102.7 L258.0,96.3 L264.5,90.1 L271.0,84.0 L277.5,78.1 L284.0,72.5 L290.5,67.2 L297.0,62.3 L303.5,57.7 L310.0,53.5 L316.5,49.6 L323.0,46.2 L329.5,43.0 L336.0,40.2 L342.5,37.7 L349.0,35.4 L355.5,33.4 L362.0,31.7 L368.5,30.2 L375.0,28.8 L381.5,27.7 L388.0,26.6 L394.5,25.7 L401.0,25.0 L407.5,24.3 L414.0,23.7 L420.5,23.2 L427.0,22.8 L433.5,22.4 L440.0,22.1 L446.5,21.8 L453.0,21.5 L459.5,21.3 L466.0,21.1 L472.5,21.0 L479.0,20.8 L485.5,20.7 L492.0,20.6 L498.5,20.5 L505.0,20.5 L511.5,20.4 L518.0,20.3 L524.5,20.3 L531.0,20.3 L537.5,20.2 L544.0,20.2 L550.5,20.2 L557.0,20.1 L563.5,20.1 L570.0,20.1" style="fill:none;stroke:var(--c4);stroke-width:2.5"/>
+              <circle cx="180" cy="161.3" r="4" style="fill:var(--c4)"/><text x="186" y="176" class="t">(10, 16.9)</text>
+              <circle cx="310" cy="53.5" r="4" style="fill:var(--c4)"/><text x="316" y="70" class="t">(20, 80.3)</text>
+              <g class="t" font-weight="700"><text x="420" y="34" style="fill:var(--c4)">I(t)</text><text x="420" y="182" style="fill:var(--c6)">S(t)</text></g>
+              <text x="310" y="205" class="t" text-anchor="middle" style="fill:var(--muted)">time t (years, 0–40)</text>
+            </svg>
+            <figcaption><b>Sketch.</b> SI model, N = 100, I₀ = 1, β = 0.003: logistic I(t) and mirror-image S(t).</figcaption>
+          </figure>
+          <p><b>HIV/AIDS comparison.</b> The study material compares this SI curve (20 years) with the US HIV/AIDS epidemic: both show logistic growth. In reality not everyone gets infected because the entire population is not susceptible, whereas the SI model predicts I → N. <b>Limitations:</b> no recovery or immunity (unsuitable for most diseases), fully-mixed assumption ignores contact structure, constant β and N.</p>
+          <p class="marking">Marking scheme: derivation 1.5 · I(10), I(20) 1 · half-time 1 · HIV discussion + limitations 1.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C13 -->
+      <div class="qa long">
+        <div class="qq"><span>Explain herd immunity and network-based intervention strategies for epidemics, using the 2001 UK livestock-outbreak case study. If a disease has R₀ = 4, what fraction must be vaccinated at random?</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Herd immunity:</b> when enough of the population is immune, the pathogen cannot find enough susceptible hosts and chains of transmission break, protecting even the unvaccinated.</p>
+          <div class="calc">Vaccinating a fraction v reduces the reproduction number to R₀(1 − v). Need R₀(1 − v) &lt; 1:
+v<sub>c</sub> = 1 − 1/R₀ = 1 − 1/4 = <b>0.75 → 75%</b>
+(R₀ = 10 → 90%; very contagious diseases such as measles need ≈ 92–96%)</div>
+          <p><b>Network-based strategy.</b> The study material: vaccinating 96% can give herd immunity, but targeting key individuals gives similar results with fewer resources — randomly selecting 30% of the population and vaccinating their (most connected) friends. This is <b>acquaintance immunisation</b>: by the friendship paradox, a random friend tends to have more connections than a random person, so hubs get vaccinated without knowing the whole network.</p>
+          <p class="flag">Precise recipe (Cohen et al., 2003): vaccinate a <i>random</i> friend of each randomly chosen person; such friends are well connected on average.</p>
+          <p><b>Case study.</b> The outbreak appeared in the UK in January 2001; 43 farms were infected by February and about 9,000 by September. It spread through <b>weak links</b> — movement of infected animals and soil carried by tourists — connecting otherwise separate farm clusters. Interventions: banning animal movement (cutting the weak links) and slaughtering millions of animals (removing hosts) halted it.</p>
+          <p class="flag">The study material calls this “mad cow disease”; the 2001 UK epidemic with these figures was foot-and-mouth disease (FMD). Mad cow disease (BSE) peaked in the late 1980s–1990s.</p>
+          <p><b>Summary of strategies:</b> vaccinate/remove hubs, cut bridging weak ties (travel/movement bans), reduce β (masks, distancing, forward limits for rumours), and remove infected hosts quickly (raise γ / isolation).</p>
+          <p class="marking">Marking scheme: herd-immunity definition 1 · threshold calculation 1 · acquaintance strategy 1 · case study 1.5 · other strategies ½.</p>
+        </div></details>
+      </div>
+
+    </div>
+
+    <div class="pager"></div>
+    <footer class="note">Based on: VIT MSc DS · WSMA Week 6 study material “Community Analysis and Information Diffusion: Part 2” (Videos 1–4) and class slides “W6 WSA” by Dr. B. Chandra Mohan. Gentle corrections reference Kempe, Kleinberg &amp; Tardos (2003), Rogers’ <i>Diffusion of Innovations</i>, Kermack &amp; McKendrick (1927) and Zafarani, Abbasi &amp; Liu, <i>Social Media Mining</i>, ch. 7.</footer>
+  </main>
+</div>
+</body>
+</html>

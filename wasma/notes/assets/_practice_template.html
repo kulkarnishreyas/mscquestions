@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week N Practice Questions · WSMA Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+</head>
+<!-- data-page="practice" switches the top-bar week links to the practice pages and adds a "📖 Notes" link -->
+<body data-week="0" data-page="practice">
+<div class="layout">
+  <aside class="sidebar"></aside>
+  <main class="qbank-scope">
+
+    <div class="hero">
+      <div class="eyebrow">Week N · Practice question bank</div>
+      <h1>Week Title: Practice Questions</h1>
+      <p>30 one-mark, 30 two-mark and N five-mark questions, all with full solutions.</p>
+      <div class="chips"><span>Part A · 1 mark × 30</span><span>Part B · 2 marks × 30</span><span>Part C · 5 marks × N</span></div>
+    </div>
+
+    <div class="qbank-tools">
+      <button class="btn" data-answers-toggle>Show all answers</button>
+      <span>1-mark score: <span class="quiz-score" id="quizScore"></span></span>
+    </div>
+
+    <!-- ============ PART A: 1-mark (interactive MCQ; also fill-in/true-false phrased as options) ============ -->
+    <h2 id="part-a"><span class="num">A</span>One-mark questions</h2>
+    <p class="lead">Click an option to check your answer; the explanation appears below it.</p>
+    <!-- Optional h3 sub-groups by topic (they appear in the sidebar). Numbering is automatic. -->
+    <h3 id="a-topic1">Topic 1</h3>
+    <div class="qbank">
+      <div class="quiz" data-answer="c">
+        <div class="q">Which of these is unstructured data?</div>
+        <div class="opts"><button>Follower count</button><button>Timestamp</button><button>A tweet's text</button><button>Post ID</button></div>
+        <div class="why">Free text has no fixed schema. The other three are fixed fields.</div>
+      </div>
+    </div>
+
+    <!-- ============ PART B: 2-mark (short answer, 2–5 sentences or a small calculation) ============ -->
+    <h2 id="part-b"><span class="num">B</span>Two-mark questions</h2>
+    <div class="qbank">
+      <div class="qa">
+        <div class="qq">Differentiate social media monitoring and social media intelligence. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>…model answer…</p>
+          <p class="marking">Marking: 1 mark for each correct distinction.</p>
+        </div></details>
+      </div>
+    </div>
+
+    <!-- ============ PART C: 5-mark (long answer / numericals with full working, diagrams welcome) ============ -->
+    <h2 id="part-c"><span class="num">C</span>Important five-mark questions</h2>
+    <div class="qbank">
+      <div class="qa long">
+        <div class="qq">For the graph below, compute degree, closeness and betweenness centrality of every node and identify the most central node. <span class="marks">5 marks</span></div>
+        <figure><!-- inline SVG / NetGraph for the question --></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Step 1.</b> …</p>
+          <div class="table-wrap"><table>…</table></div>
+          <p><b>Conclusion.</b> …</p>
+          <p class="marking">Marking scheme: definitions 1 · degree 1 · closeness 1.5 · betweenness 1.5.</p>
+        </div></details>
+      </div>
+    </div>
+
+    <div class="pager"></div>
+    <footer class="note">Based on: VIT MSc DS · WSMA Week N study material; class slides "…".</footer>
+  </main>
+</div>
+</body>
+</html>

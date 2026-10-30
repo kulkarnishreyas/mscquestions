@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5 Practice Questions · Community Analysis &amp; Evaluation · WSMA Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+<style>
+.qa ol, .qa ul { margin: 6px 0; padding-left: 22px; }
+.qa .body table { font-size: 14px; }
+.qa figure { margin: 12px 0; }
+.calc { font-family: var(--mono); font-size: 13.5px; background: var(--surface-2); border-radius: 8px; padding: 10px 12px; margin: 8px 0; overflow-x: auto; white-space: pre-wrap; line-height: 1.55; }
+.calc b { color: var(--accent); }
+.tbl-tight td, .tbl-tight th { padding: 4px 8px; text-align: center; }
+</style>
+</head>
+<body data-week="5" data-page="practice">
+<div class="layout">
+  <aside class="sidebar"></aside>
+  <main class="qbank-scope">
+
+    <div class="hero">
+      <div class="eyebrow">Week 5 · Practice question bank</div>
+      <h1>Community Analysis &amp; Evaluation: Practice Questions</h1>
+      <p>30 one-mark, 30 two-mark and 17 five-mark questions, all solved. Answers follow the Week 5 study material (Videos 1–4: Community Analysis 1–3, Community Evaluation). Where the material is imprecise, the answer gives the material’s version and flags the standard one. Every number was recomputed in Python/NetworkX.</p>
+      <div class="chips"><span>Part A · 1 mark × 30</span><span>Part B · 2 marks × 30</span><span>Part C · 5 marks × 17</span><span><a href="week05.html" style="color:#fff">📖 Back to Week 5 notes</a></span></div>
+    </div>
+
+    <div class="qbank-tools">
+      <button class="btn" data-answers-toggle>Show all answers</button>
+      <span>1-mark score: <span class="quiz-score" id="quizScore"></span></span>
+    </div>
+
+    <!-- ===================== PART A ===================== -->
+    <h2 id="part-a"><span class="num">A</span>One-mark questions</h2>
+    <p class="lead">Click an option to check your answer; the explanation appears below it.</p>
+
+    <h3 id="a-intro">Communities: types and uses (Video 1)</h3>
+    <div class="qbank">
+      <div class="quiz" data-answer="c"><div class="q">Communities that emerge from interaction patterns, without users deliberately joining, are called…</div>
+        <div class="opts"><button>Explicit communities</button><button>Disjoint communities</button><button>Implicit communities</button><button>Ground-truth communities</button></div>
+        <div class="why">Implicit communities (also called clusters, cohesive subgroups or modules) arise organically and must be detected from the network structure (§1.3.2).</div></div>
+      <div class="quiz" data-answer="a"><div class="q">Which is an example of an explicit community given in the study material?</div>
+        <div class="opts"><button>Google Groups email list</button><button>A cluster found by Girvan–Newman</button><button>A module found by modularity maximisation</button><button>A k-core</button></div>
+        <div class="why">Explicit communities form by deliberate action: Facebook groups, Google Groups, following pages on Twitter/LinkedIn (§1.3.1).</div></div>
+      <div class="quiz" data-answer="b"><div class="q">When a single node belongs to several communities at the same time, the communities are…</div>
+        <div class="opts"><button>Disjoint</button><button>Overlapping</button><button>Balanced</button><button>Robust</button></div>
+        <div class="why">Overlapping communities share nodes (e.g. a person in both a professional and a hobby group). Disjoint communities share none (§1.5).</div></div>
+      <div class="quiz" data-answer="d"><div class="q">Zachary’s Karate Club study observed how many members?</div>
+        <div class="opts"><button>24</button><button>78</button><button>17</button><button>34</button></div>
+        <div class="why">34 members over two years; a dispute between administrator and instructor split the club into two (§1.6.1). (78 is the number of friendship edges.)</div></div>
+      <div class="quiz" data-answer="c"><div class="q">Analysing network properties at the community level without disclosing details about individual nodes supports…</div>
+        <div class="opts"><button>Polarisation</button><button>Crowdsourcing</button><button>Privacy preservation</button><button>Recall</button></div>
+        <div class="why">§1.7: community detection aids network summarisation and privacy preservation.</div></div>
+      
+    </div>
+
+    <h3 id="a-member">Member-based detection (Video 1)</h3>
+    <div class="qbank">
+      <div class="quiz" data-answer="b"><div class="q">Which of these is NOT a member-based criterion in the study material?</div>
+        <div class="opts"><button>Node degree</button><button>Modularity</button><button>Node reachability</button><button>Node similarity</button></div>
+        <div class="why">Member-based detection uses node degree, reachability and similarity. Modularity is a group-based property (§1.8, §2.1.1).</div></div>
+      <div class="quiz" data-answer="d"><div class="q">How many edges does a clique of 5 nodes (K₅) have?</div>
+        <div class="opts"><button>5</button><button>8</button><button>20</button><button>10</button></div>
+        <div class="why">k(k−1)/2 = 5 × 4 / 2 = 10.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">A clique that cannot be extended by adding any adjacent node is a…</div>
+        <div class="opts"><button>maximum clique</button><button>k-club</button><button>maximal clique</button><button>k-plex</button></div>
+        <div class="why">Maximal = not a subset of a larger clique (§1.9.1). Maximum = the largest clique in the graph.</div></div>
+      <div class="quiz" data-answer="a"><div class="q">In the material’s example (triangles {a,f,e} and {b,d,c} joined by edge e–d), why is {a, f} not a maximal clique?</div>
+        <div class="opts"><button>Because e is adjacent to both a and f</button><button>Because a and f are not connected</button><button>Because it has only one edge</button><button>Because d is adjacent to both</button></div>
+        <div class="why">{a,f} can be extended with e to the larger clique {a,f,e} (§1.9.2).</div></div>
+      <div class="quiz" data-answer="b"><div class="q">In the Clique Percolation Method with k = 3, two triangles belong to the same community chain if they share…</div>
+        <div class="opts"><button>1 node</button><button>2 nodes</button><button>3 nodes</button><button>at least one edge to a third triangle</button></div>
+        <div class="why">Adjacent k-cliques share k − 1 = 2 nodes (§1.9.3).</div></div>
+      
+      
+      <div class="quiz" data-answer="a"><div class="q">N(u) = {p, q, r} and N(v) = {q, r, s, t}. The Jaccard similarity is…</div>
+        <div class="opts"><button>0.40</button><button>0.58</button><button>0.67</button><button>0.50</button></div>
+        <div class="why">∩ = {q, r} = 2, ∪ = {p, q, r, s, t} = 5 → 2/5 = 0.40. (Cosine = 2/√12 = 0.577.)</div></div>
+    </div>
+
+    <h3 id="a-group">Group-based detection: cuts, spectral, robust, modularity (Video 2)</h3>
+    <div class="qbank">
+      <div class="quiz" data-answer="b"><div class="q">The size of a cut is…</div>
+        <div class="opts"><button>the number of nodes in the smaller part</button><button>the number of edges removed to separate the parts</button><button>the sum of degrees in a part</button><button>the number of communities</button></div>
+        <div class="why">§2.2.1: cut size = number of edges removed to create the communities.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">The main drawback of the minimum cut is that it…</div>
+        <div class="opts"><button>is NP-hard to compute</button><button>ignores node degrees completely</button><button>often produces unbalanced partitions such as singletons</button><button>gives overlapping communities</button></div>
+        <div class="why">Minimum cuts tend to chop off one weakly connected node; ratio and normalised cuts fix this (§2.2.1).</div></div>
+      <div class="quiz" data-answer="d"><div class="q">In the normalised cut, the cut of community Pᵢ is divided by…</div>
+        <div class="opts"><button>|Pᵢ|, the number of nodes</button><button>k, the number of communities only</button><button>m, the number of edges</button><button>vol(Pᵢ), the sum of degrees in Pᵢ</button></div>
+        <div class="why">Normalised cut = (1/k) Σ cut(Pᵢ, P̄ᵢ)/vol(Pᵢ) (§2.2.3). Ratio cut divides by |Pᵢ|.</div></div>
+      <div class="quiz" data-answer="a"><div class="q">For the material’s Cut A ({1..8} | {9}, one edge cut) the ratio cut is…</div>
+        <div class="opts"><button>9/16 ≈ 0.56</button><button>9/20 = 0.45</button><button>7/48 ≈ 0.15</button><button>14/27 ≈ 0.52</button></div>
+        <div class="why">½(1/8 + 1/1) = 9/16. (14/27 is its normalised cut; 0.45 and 0.15 belong to Cut B.)</div></div>
+      <div class="quiz" data-answer="b"><div class="q">For the normalised-cut version of spectral clustering, the Laplacian is…</div>
+        <div class="opts"><button>D − A</button><button>I − D<sup>−½</sup> A D<sup>−½</sup></button><button>A − d d<sup>T</sup>/2m</button><button>D + A</button></div>
+        <div class="why">§2.3.1: ratio cut → L = D − A; normalised cut → L = I − D<sup>−½</sup>AD<sup>−½</sup>. Option c is the modularity matrix.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">The i-th diagonal element of Xᵀ(D − A)X equals…</div>
+        <div class="opts"><button>the degree of node i</button><button>the number of nodes in community i</button><button>the number of edges separating community i from the other nodes</button><button>the modularity of community i</button></div>
+        <div class="why">§2.3: it is cut(Pᵢ, P̄ᵢ).</div></div>
+      <div class="quiz" data-answer="a"><div class="q">A graph from which at least k nodes must be removed to disconnect it is called…</div>
+        <div class="opts"><button>k-vertex connected</button><button>k-edge connected</button><button>a k-clique</button><button>k-balanced</button></div>
+        <div class="why">§2.4 robust communities: k-vertex connected (nodes) and k-edge connected (edges).</div></div>
+      <div class="quiz" data-answer="d"><div class="q">In modularity, the term dᵢdⱼ/2m represents…</div>
+        <div class="opts"><button>the actual number of edges between i and j</button><button>the cut size</button><button>the normalised degree of i</button><button>the expected number of edges between i and j</button></div>
+        <div class="why">§2.5.2: dᵢdⱼ/2m is the expected number of edges between nodes i and j under random wiring with the same degrees.</div></div>
+      
+      
+    </div>
+
+    <h3 id="a-hier">Hierarchical detection (Video 3)</h3>
+    <div class="qbank">
+      <div class="quiz" data-answer="a"><div class="q">The Girvan–Newman algorithm is an example of…</div>
+        <div class="opts"><button>divisive hierarchical clustering</button><button>agglomerative hierarchical clustering</button><button>member-based detection</button><button>evaluation without ground truth</button></div>
+        <div class="why">It starts from the whole network and recursively removes edges (top-down) (§3.2.1).</div></div>
+      <div class="quiz" data-answer="d"><div class="q">Edge betweenness of an edge counts…</div>
+        <div class="opts"><button>the degrees of its endpoints</button><button>the triangles containing it</button><button>common neighbours of its endpoints</button><button>shortest paths passing through it</button></div>
+        <div class="why">§3.3: the number of shortest paths traversing the edge (computed with BFS).</div></div>
+      
+      <div class="quiz" data-answer="b"><div class="q">Nodes i and j have degrees 4 and 4 and share 3 neighbours. D<sub>ij</sub> = Kᵢ + Kⱼ − 2nᵢⱼ is…</div>
+        <div class="opts"><button>5</button><button>2</button><button>8</button><button>0</button></div>
+        <div class="why">4 + 4 − 2 × 3 = 2.</div></div>
+      <div class="quiz" data-answer="a"><div class="q">Single linkage defines the distance between two clusters as the…</div>
+        <div class="opts"><button>minimum distance between their members</button><button>maximum distance between their members</button><button>average of all pairwise distances</button><button>distance between their largest-degree nodes</button></div>
+        <div class="why">Single = closest neighbour (min); complete = max; average = mean (§3.4.1).</div></div>
+      <div class="quiz" data-answer="c"><div class="q">In a dendrogram, the y-axis shows…</div>
+        <div class="opts"><button>the node degree</button><button>the number of clusters</button><button>the distance / dissimilarity at which clusters merge</button><button>the edge betweenness</button></div>
+        <div class="why">§3.4.2: x-axis = nodes/clusters, y-axis = distance or dissimilarity; branch height = merge distance.</div></div>
+    </div>
+
+    <h3 id="a-eval">Community evaluation (Video 4)</h3>
+    <div class="qbank">
+      <div class="quiz" data-answer="b"><div class="q">Precision is defined as…</div>
+        <div class="opts"><button>TP / (TP + FN)</button><button>TP / (TP + FP)</button><button>(TP + TN) / all pairs</button><button>2TP / (FP + FN)</button></div>
+        <div class="why">§4.2.1: P = TP/(TP + FP); recall R = TP/(TP + FN).</div></div>
+      <div class="quiz" data-answer="d"><div class="q">“Dissimilar members incorrectly assigned to the same community” is a…</div>
+        <div class="opts"><button>True positive</button><button>True negative</button><button>False negative</button><button>False positive</button></div>
+        <div class="why">§4.2.2: FP = dissimilar members put together; FN = similar members split apart.</div></div>
+      <div class="quiz" data-answer="a"><div class="q">With precision 0.56 and recall 0.52, the F-measure (material’s example) is about…</div>
+        <div class="opts"><button>0.54</button><button>0.29</button><button>1.08</button><button>0.56</button></div>
+        <div class="why">2 × 0.56 × 0.52 / (0.56 + 0.52) = 0.5824/1.08 = 0.54.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">Two clusters: {5 ×, 1 +} and {6 +, 2 ×}. Purity is…</div>
+        <div class="opts"><button>6/14</button><button>12/14</button><button>11/14 ≈ 0.79</button><button>5/8</button></div>
+        <div class="why">(5 + 6)/14 = 0.786; the material writes 0.78 (truncated).</div></div>
+      <div class="quiz" data-answer="b"><div class="q">An NMI value close to 1 indicates that the two community structures are…</div>
+        <div class="opts"><button>independent</button><button>highly similar</button><button>equally sized</button><button>overlapping</button></div>
+        <div class="why">§4.3.1: NMI ≈ 1 → highly similar; ≈ 0 → very different.</div></div>
+      <div class="quiz" data-answer="d"><div class="q">Which of these is an intrinsic quality measure used when ground truth is absent, as named in the material?</div>
+        <div class="opts"><button>Precision</button><button>Purity</button><button>NMI</button><button>Sum of Squared Errors (SSE)</button></div>
+        <div class="why">§4.4: semantic evaluation, human evaluation, crowdsourcing and SSE. The others need ground truth.</div></div>
+    </div>
+
+    <!-- ===================== PART B ===================== -->
+    <h2 id="part-b"><span class="num">B</span>Two-mark questions</h2>
+    <p class="lead">Try to answer in 2–5 sentences, then open the model answer.</p>
+
+    <h3 id="b-intro">Communities and member-based detection</h3>
+    <div class="qbank">
+            <div class="qa"><div class="qq">Distinguish explicit and implicit communities with one example each. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Explicit</b> communities form through deliberate, visible actions such as joining a Facebook group, subscribing to a Google Group or following a LinkedIn page; membership is recorded. <b>Implicit</b> communities emerge organically from interaction patterns (e.g. classmates who constantly like and comment on each other’s posts) and must be detected by analysing the network; they are also called clusters, cohesive subgroups or modules.</p>
+          <p class="marking">Marking: explicit + example 1 · implicit + example 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Differentiate overlapping and disjoint communities. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>In <b>overlapping</b> communities a node can belong to several communities at once (a person in both a professional and a hobby group). In <b>disjoint</b> communities each node belongs to exactly one community and no nodes are shared, so the communities form a partition. The distinction shows how fluid interactions are and what roles people play across social spheres.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Why is Zachary’s Karate Club important in community detection? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Zachary recorded interactions among <b>34 members</b> of a karate club over <b>two years</b>; a disagreement between the <b>administrator and the instructor</b> split the club into two groups. Because the real split is known, it serves as a ground-truth benchmark: an algorithm that sees only the friendship edges should recover the two factions (Girvan–Newman’s first split misplaces only 2 of 34 members).</p>
+          <p class="marking">Marking: facts 1 · why it is a benchmark 1.</p></div></details></div>
+
+            <div class="qa"><div class="qq">Differentiate member-based and group-based community detection. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Member-based</b> detection judges individual nodes — node degree (cliques), node reachability (k-cliques, k-clubs, k-clans) and node similarity (Jaccard, cosine). <b>Group-based</b> detection judges the group as a whole — balanced, robust, modular, dense and hierarchical communities (cuts, spectral clustering, modularity, Girvan–Newman).</p>
+          <p class="marking">Marking: 1 mark each with criteria.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Define a clique. How many edges does a clique on 6 nodes have, and what is each node’s degree inside it? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A clique is a set of nodes that are all directly connected to each other (a complete subgraph). K₆ has 6 × 5/2 = <b>15 edges</b>, and every node has <b>5</b> neighbours inside it (k − 1).</p>
+          <p class="marking">Marking: definition 1 · 15 edges and degree 5: 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Differentiate maximal clique and maximum clique. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A <b>maximal clique</b> cannot be extended by adding an adjacent node (it is not a subset of a larger clique). A <b>maximum clique</b> is the clique with the most vertices in the whole graph. Every maximum clique is maximal, but not vice versa: in the material’s example {e, d} is maximal (size 2) while {a, f, e} and {b, d, c} are maximum (size 3).</p>
+          <p class="marking">Marking: definitions 1 · example/relationship 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Briefly explain the Clique Percolation Method. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>CPM finds all cliques of a fixed size k. Two k-cliques are adjacent if they share k − 1 nodes; each maximal chain of adjacent cliques is merged into one community. Since a node can belong to cliques in different chains, CPM detects <b>overlapping</b> communities, which suits dense social networks.</p>
+          <p class="marking">Marking: procedure 1 · overlap property 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Differentiate k-clique and k-club in reachability-based detection. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A <b>k-clique</b> is a maximal set in which every pair of nodes is at most k hops apart in the <i>whole</i> graph — the short paths may pass through outsiders. A <b>k-club</b> is a maximal subgraph whose own diameter is at most k — paths must stay inside. A k-clique that also satisfies the k-club condition is a <b>k-clan</b>. (Standard definitions from Zafarani et al.; the material only names these subgraphs.)</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">N(u) = {a, b, c} and N(v) = {b, c, d, e}. Compute Jaccard and cosine similarity. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">N(u) ∩ N(v) = {b, c} → 2     N(u) ∪ N(v) = {a, b, c, d, e} → 5
+Jaccard = 2/5 = <b>0.40</b>
+Cosine  = 2/√(3 × 4) = 2/3.464 = <b>0.577</b></div>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+    </div>
+
+    <h3 id="b-group">Group-based detection</h3>
+    <div class="qbank">
+      <div class="qa"><div class="qq">List the four key properties used in group-based community detection. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>Balanced condition</b> – communities evenly distributed in size and connectivity; (2) <b>Robust mode</b> – resilience to node/edge removal; (3) <b>Modularity value</b> – strength of the division from the rest of the network; (4) <b>Hierarchical structure</b> – levels of sub-communities within larger ones.</p>
+          <p class="marking">Marking: ½ mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What is a cut? Why is the minimum cut not enough for community detection? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A cut partitions the graph into disjoint sets; its size is the number of edges removed. The minimum cut minimises those edges, but it often produces <b>unbalanced partitions</b> — e.g. it isolates a single low-degree node (a singleton), as Cut A does to node 9. Ratio cut and normalised cut are used to get balanced communities.</p>
+          <p class="marking">Marking: definition 1 · problem 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">A 2-way partition cuts 2 edges and has parts of 3 and 5 nodes. Compute the ratio cut. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">Ratio cut = (1/k) Σ cut/|Pᵢ| = ½ (2/3 + 2/5) = ½ (0.667 + 0.400) = <b>0.533</b></div>
+          <p class="marking">Marking: formula 1 · value 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">A 2-way partition cuts 2 edges; the parts have volumes 8 and 20. Compute the normalised cut. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">Normalised cut = ½ (2/8 + 2/20) = ½ (0.25 + 0.10) = <b>0.175</b></div>
+          <p>(This is Cut C of the material’s v1–v9 figure: {v1, v2, v3} has volume 2 + 2 + 4 = 8.)</p>
+          <p class="marking">Marking: formula 1 · value 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">State the objective function of spectral clustering and the two Laplacians. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>min<sub>X̂</sub> Tr(X̂ᵀ L X̂), where X̂ is the relaxed community-membership matrix. For ratio cut L = D − A; for normalised cut L = I − D<sup>−½</sup>AD<sup>−½</sup>. The solution X̂ consists of the eigenvectors of L with the smallest eigenvalues (the trivial eigenvalue-0 eigenvector is skipped).</p>
+          <p class="marking">Marking: objective 1 · Laplacians 1.</p></div></details></div>
+
+            <div class="qa"><div class="qq">Differentiate k-vertex connected and k-edge connected graphs. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A graph is <b>k-vertex connected</b> if at least k nodes must be removed to disconnect it, and <b>k-edge connected</b> if at least k edges must be removed. Both measure robustness of a community. E.g. K₄ is 3-vertex and 3-edge connected; a cycle of 5 nodes is 2-vertex and 2-edge connected.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Write the modularity formula and explain dᵢdⱼ/2m. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Q = Σ<sub>l</sub> Σ<sub>i,j∈C<sub>l</sub></sub> (Aᵢⱼ − dᵢdⱼ/2m). Aᵢⱼ is the actual edge (1/0); dᵢdⱼ/2m is the <b>expected</b> number of edges between i and j if the m edges were wired randomly with the same degrees. Q adds up “actual − expected” inside communities, so higher Q = stronger community structure.</p>
+          <p class="marking">Marking: formula 1 · interpretation 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Two connected nodes have degrees 3 and 5 in a graph with 12 edges. Find their modularity term; what if they were not connected? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">Connected:     1 − (3 × 5)/(2 × 12) = 1 − 15/24 = <b>0.375</b>
+Not connected: 0 − 15/24 = <b>−0.625</b></div>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What is the modularity matrix and how is it used? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>B<sub>ij</sub> = A<sub>ij</sub> − d<sub>i</sub>d<sub>j</sub>/2m collects the actual-minus-expected value for every pair. Spectral modularity maximisation computes the <b>leading eigenvectors</b> of B (largest eigenvalues); splitting nodes by the signs of the leading eigenvector gives a high-modularity division.</p>
+          <p class="marking">Marking: definition 1 · use 1.</p></div></details></div>
+    </div>
+
+    <h3 id="b-hier">Hierarchical detection</h3>
+    <div class="qbank">
+      <div class="qa"><div class="qq">Differentiate divisive and agglomerative hierarchical clustering. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Divisive</b> (top-down) starts with one large community and repeatedly partitions it into smaller subsets, e.g. Girvan–Newman removing high-betweenness edges. <b>Agglomerative</b> (bottom-up) starts with each vertex in its own group and repeatedly merges the two most similar groups by a distance function; the result is shown as a dendrogram.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Define edge betweenness. Why do edges between communities have high betweenness? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Edge betweenness is the number of shortest paths (between all pairs of nodes) that pass through an edge, with fractional credit when several shortest paths exist; it is computed by BFS. Edges between communities act as bridges: every shortest path from one community to the other must cross them, so they collect far more paths than edges inside a community.</p>
+          <p class="marking">Marking: definition 1 · reason 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">List the steps of the Girvan–Newman algorithm. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <ol><li>Calculate the edge betweenness of all edges using BFS (each node originates one unit of information).</li><li>Remove the edge with the highest betweenness.</li><li>Recalculate the betweenness of the edges affected by the removal.</li><li>Repeat until distinct communities are identified (all edges evaluated).</li></ol>
+          <p class="marking">Marking: ½ mark per step.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Compute D<sub>ij</sub> for two nodes with degrees 4 and 3 sharing 2 neighbours. What does D<sub>ij</sub> = 0 mean? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">D = Kᵢ + Kⱼ − 2nᵢⱼ = 4 + 3 − 2 × 2 = <b>3</b></div>
+          <p>D = 0 means the two nodes have exactly the same neighbours (structurally equivalent) — they are the first to be merged.</p>
+          <p class="marking">Marking: value 1 · interpretation 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Explain single, complete and average linkage. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>They extend a node distance to a cluster distance. <b>Single</b> linkage uses the minimum distance between members of the two clusters (closest neighbours); <b>complete</b> linkage uses the maximum distance; <b>average</b> linkage uses the mean distance over all cross-cluster pairs.</p>
+          <p class="marking">Marking: all three correct 2 · two correct 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What is a dendrogram and how do you read the number of clusters from it? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A dendrogram is a tree diagram of the merges made by agglomerative clustering: nodes on the x-axis, merge distance (dissimilarity) on the y-axis, branch height = distance at which two clusters merged. Drawing a horizontal threshold line at a chosen dissimilarity, the number of vertical branches it crosses is the number of clusters (in the material’s figure, a line between heights 2 and 3 gives {1,4,3,5} and {2}).</p>
+          <p class="marking">Marking: definition 1 · threshold reading 1.</p></div></details></div>
+    </div>
+
+    <h3 id="b-eval">Community evaluation</h3>
+    <div class="qbank">
+      <div class="qa"><div class="qq">Define TP, TN, FP and FN in community evaluation. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>For pairs of members: <b>TP</b> – similar members correctly assigned to the same community; <b>TN</b> – dissimilar members correctly assigned to different communities; <b>FP</b> – dissimilar members incorrectly assigned to the same community; <b>FN</b> – similar members incorrectly assigned to different communities.</p>
+          <p class="marking">Marking: ½ mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">TP = 20, FP = 5, FN = 15. Compute precision and recall. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">Precision = 20/(20 + 5) = <b>0.80</b>
+Recall    = 20/(20 + 15) = <b>0.571</b>   (F = 2·0.8·0.571/1.371 = 0.667)</div>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+            <div class="qa"><div class="qq">Define purity and compute it for clusters {4 ×, 1 +} and {3 +, 2 ×}. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Purity = (1/N) Σᵢ maxⱼ |Cᵢ ∩ Lⱼ|: the fraction of nodes that carry the majority label of their community.</p>
+          <div class="calc">Majorities: 4 (×) and 3 (+); N = 10 → Purity = (4 + 3)/10 = <b>0.70</b></div>
+          <p class="marking">Marking: definition 1 · value 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Why is NMI preferred over raw mutual information? Interpret NMI = 0 and NMI = 1. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Raw MI has no fixed upper bound (it depends on the entropies of the partitions), so values can’t be compared across algorithms. NMI = MI/√(H(L)·H(H)) rescales it to [0, 1]. NMI = 1: the detected communities match the ground truth exactly; NMI = 0: they are independent / share no information.</p>
+          <p class="marking">Marking: reason 1 · interpretation 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Name the methods for evaluating communities without ground truth. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Semantic evaluation</b> (examine content, profile information or interactions of members), <b>human evaluation</b> (domain experts judge the communities), <b>crowdsourcing</b> (e.g. Amazon Mechanical Turk for scalable feedback), and intrinsic quality measures such as the <b>Sum of Squared Errors (SSE)</b>.</p>
+          <p class="marking">Marking: ½ mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">List four challenges in community evaluation. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>Ambiguity</b> in community definitions (overlapping/dynamic communities blur boundaries); (2) <b>data quality</b> (noise, missing data); (3) <b>algorithm bias</b> affecting results; (4) <b>scalability</b> on large, frequently changing networks.</p>
+          <p class="marking">Marking: ½ mark each.</p></div></details></div>
+    </div>
+
+    <!-- ===================== PART C ===================== -->
+    <h2 id="part-c"><span class="num">C</span>Important five-mark questions</h2>
+    <p class="lead">Exam-style long answers and numericals. Write the definitions, draw the diagram, show every step of working.</p>
+    <h3 id="c-theory">Concepts and diagrams</h3>
+    <div class="qbank">
+      <div class="qa long"><div class="qq">Explain the types of social media communities. Distinguish explicit and implicit communities, and overlapping and disjoint communities, with neat diagrams and examples. <span class="marks">5 marks</span></div>
+        
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Community (1 mark).</b> A group of two or more like-minded nodes that share a common interest and interact regularly, with stronger connections inside the group than outside; frequency and intensity of interactions strengthen it. Studying communities reveals collective behaviours that are invisible at the individual level.</p>
+          <div class="table-wrap"><table>
+            <tr><th></th><th>Explicit</th><th>Implicit</th></tr>
+            <tr><td>Formation</td><td>Deliberate action: join a group, follow a page, subscribe to a forum</td><td>Emerges organically from interaction patterns</td></tr>
+            <tr><td>Visibility</td><td>Intentional and visible; easy to list members</td><td>Members may be unaware; must be detected by network analysis</td></tr>
+            <tr><td>Other names</td><td>—</td><td>Clusters, cohesive subgroups, modules</td></tr>
+            <tr><td>Examples</td><td>Facebook groups, Google Groups, Twitter/LinkedIn pages</td><td>Classmates who keep commenting on each other’s posts</td></tr>
+          </table></div>
+          <p><b>Overlapping vs disjoint (2 marks).</b> In overlapping communities a node belongs to several communities at once (a person in a professional and a hobby group); in disjoint communities each node is in exactly one community (a partition), with no shared nodes.</p>
+          <figure><svg viewBox="0 0 560 170" width="560" role="img">
+<ellipse cx="110" cy="85" rx="95" ry="70" fill="color-mix(in srgb, var(--c1) 14%, transparent)" stroke="var(--c1)" stroke-width="2"/>
+<ellipse cx="200" cy="85" rx="95" ry="70" fill="color-mix(in srgb, var(--c2) 14%, transparent)" stroke="var(--c2)" stroke-width="2"/>
+<g class="node"><circle cx="70" cy="60" r="10"/><circle cx="70" cy="115" r="10"/><circle cx="155" cy="85" r="12" style="stroke:var(--c3);fill:color-mix(in srgb, var(--c3) 35%, var(--surface))"/><circle cx="240" cy="60" r="10"/><circle cx="240" cy="115" r="10"/></g>
+<text x="155" y="160" text-anchor="middle" style="font-size:12px;font-weight:800">Overlapping: shared node</text>
+<ellipse cx="380" cy="85" rx="55" ry="60" fill="color-mix(in srgb, var(--c1) 14%, transparent)" stroke="var(--c1)" stroke-width="2"/>
+<ellipse cx="490" cy="85" rx="55" ry="60" fill="color-mix(in srgb, var(--c2) 14%, transparent)" stroke="var(--c2)" stroke-width="2"/>
+<line class="edge" x1="405" y1="85" x2="465" y2="85"/>
+<g class="node"><circle cx="370" cy="55" r="10"/><circle cx="365" cy="115" r="10"/><circle cx="405" cy="85" r="10"/><circle cx="465" cy="85" r="10"/><circle cx="500" cy="55" r="10"/><circle cx="505" cy="115" r="10"/></g>
+<text x="435" y="160" text-anchor="middle" style="font-size:12px;font-weight:800">Disjoint: no shared node</text></svg><figcaption>Overlapping (left): the yellow node is in both communities. Disjoint (right): every node in exactly one community; communities linked only by an edge.</figcaption></figure>
+          <p>Implicit communities are visualised as graphs with thick (strong) intra-community edges and thin (weak) inter-community edges. Knowing whether communities overlap tells us how fluid interactions are and what roles people play across social spheres.</p>
+          <p class="marking">Marking scheme: definition 1 · explicit vs implicit with examples 2 · overlapping vs disjoint with diagram 2.</p>
+        </div></details>
+      </div>
+      <div class="qa long"><div class="qq">Classify community detection algorithms with a neat diagram. Explain member-based detection and the key properties used by group-based detection. <span class="marks">5 marks</span></div>
+        
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <figure><svg viewBox="0 0 560 190" width="560" role="img">
+<g class="edge"><path d="M280 40 V60 H140 V80" fill="none"/><path d="M280 60 H420 V80" fill="none"/><path d="M140 108 V170" fill="none"/><path d="M420 108 V170" fill="none"/></g>
+<rect x="190" y="12" width="180" height="30" rx="14" fill="var(--accent)"/><text x="280" y="27" text-anchor="middle" dominant-baseline="central" style="fill:#fff;font-weight:800;font-size:12.5px">Community detection</text>
+<rect x="70" y="80" width="140" height="28" rx="10" fill="color-mix(in srgb, var(--c3) 30%, var(--surface))" stroke="var(--c3)"/><text x="140" y="94" text-anchor="middle" dominant-baseline="central" style="font-weight:800;font-size:12px">Member-based</text>
+<rect x="350" y="80" width="140" height="28" rx="10" fill="color-mix(in srgb, var(--c3) 30%, var(--surface))" stroke="var(--c3)"/><text x="420" y="94" text-anchor="middle" dominant-baseline="central" style="font-weight:800;font-size:12px">Group-based</text>
+<text x="140" y="128" text-anchor="middle" style="font-size:12px">Node degree (cliques, CPM)</text><text x="140" y="146" text-anchor="middle" style="font-size:12px">Node reachability (k-clique/club/clan)</text><text x="140" y="164" text-anchor="middle" style="font-size:12px">Node similarity (Jaccard, cosine)</text>
+<text x="420" y="128" text-anchor="middle" style="font-size:12px">Balanced (ratio / normalised cut)</text><text x="420" y="146" text-anchor="middle" style="font-size:12px">Robust · Modular · Dense</text><text x="420" y="164" text-anchor="middle" style="font-size:12px">Hierarchical (Girvan–Newman, agglomerative)</text>
+</svg><figcaption>Taxonomy of community detection algorithms (after the study material’s chart).</figcaption></figure>
+          <p><b>Member-based detection (2 marks)</b> looks at the characteristics of individual members:</p>
+          <ul><li><b>Node degree</b> – the number of connections; leads to cliques (complete subgraphs) and the Clique Percolation Method.</li>
+          <li><b>Node reachability</b> – how easily nodes reach each other even without a direct link; k-cliques, k-clubs, k-clans.</li>
+          <li><b>Node similarity</b> – shared attributes/neighbours, measured by Jaccard or cosine similarity; similar nodes go to the same community.</li></ul>
+          <p><b>Group-based detection (2 marks)</b> finds groups more densely connected inside than outside, judged by group properties:</p>
+          <ol><li><b>Balanced condition</b> – communities even in size and connectivity (ratio cut, normalised cut, spectral clustering).</li>
+          <li><b>Robust mode</b> – resilience to node/edge removal (k-vertex / k-edge connectivity).</li>
+          <li><b>Modularity value</b> – strength of the division from the rest of the network (Q).</li>
+          <li><b>Hierarchical structure</b> – levels of sub-communities (divisive Girvan–Newman, agglomerative clustering).</li></ol>
+          <p class="marking">Marking scheme: diagram 1 · member-based (three criteria) 2 · group-based (four properties) 2.</p>
+        </div></details>
+      </div>
+      <div class="qa long"><div class="qq">Define clique, maximal clique and maximum clique. Identify all maximal cliques and the maximum clique(s) in the graph below and justify why {a, f} is not a maximal clique. <span class="marks">5 marks</span></div>
+        <figure><svg viewBox="0 0 380 190" width="380" role="img"><line class="edge" x1="70" y1="45" x2="35" y2="150"/><line class="edge" x1="70" y1="45" x2="140" y2="150"/><line class="edge" x1="35" y1="150" x2="140" y2="150"/><line class="edge" x1="140" y1="150" x2="245" y2="150"/><line class="edge" x1="295" y1="45" x2="245" y2="150"/><line class="edge" x1="295" y1="45" x2="345" y2="150"/><line class="edge" x1="245" y1="150" x2="345" y2="150"/><g class="node"><circle cx="70" cy="45" r="16"/></g><text class="lbl" x="70" y="45">a</text><g class="node"><circle cx="35" cy="150" r="16"/></g><text class="lbl" x="35" y="150">f</text><g class="node"><circle cx="140" cy="150" r="16"/></g><text class="lbl" x="140" y="150">e</text><g class="node"><circle cx="245" cy="150" r="16"/></g><text class="lbl" x="245" y="150">d</text><g class="node"><circle cx="295" cy="45" r="16"/></g><text class="lbl" x="295" y="45">b</text><g class="node"><circle cx="345" cy="150" r="16"/></g><text class="lbl" x="345" y="150">c</text></svg><figcaption>Graph from the study material §1.9.2.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definitions (2 marks).</b> A <b>clique</b> is a set of nodes all directly connected to each other (complete subgraph; a k-clique has k(k−1)/2 edges, each member has k−1 neighbours inside). A <b>maximal clique</b> cannot be extended by adding an adjacent node (it is not a subset of a larger clique). A <b>maximum clique</b> is the clique with the most vertices in the graph.</p>
+          <p><b>Maximal cliques (2 marks).</b></p>
+          <div class="table-wrap"><table class="tbl-tight"><tr><th>Clique</th><th>Size</th><th>Maximal?</th><th>Maximum?</th><th>Reason</th></tr>
+          <tr><td>{a, f, e}</td><td>3</td><td>✓</td><td>✓</td><td>no outside node adjacent to all three</td></tr>
+          <tr><td>{b, d, c}</td><td>3</td><td>✓</td><td>✓</td><td>e is adjacent to d only</td></tr>
+          <tr><td>{e, d}</td><td>2</td><td>✓</td><td>✗</td><td>bridge; no node adjacent to both e and d</td></tr></table></div>
+          <figure><svg viewBox="0 0 380 190" width="380" role="img"><line class="edge" x1="70" y1="45" x2="35" y2="150" style="stroke:var(--c1);stroke-width:4;opacity:1"/><line class="edge" x1="70" y1="45" x2="140" y2="150" style="stroke:var(--c1);stroke-width:4;opacity:1"/><line class="edge" x1="35" y1="150" x2="140" y2="150" style="stroke:var(--c1);stroke-width:4;opacity:1"/><line class="edge" x1="140" y1="150" x2="245" y2="150" style="stroke:var(--c4);stroke-width:4;opacity:1"/><line class="edge" x1="295" y1="45" x2="245" y2="150" style="stroke:var(--c2);stroke-width:4;opacity:1"/><line class="edge" x1="295" y1="45" x2="345" y2="150" style="stroke:var(--c2);stroke-width:4;opacity:1"/><line class="edge" x1="245" y1="150" x2="345" y2="150" style="stroke:var(--c2);stroke-width:4;opacity:1"/><g class="node"><circle cx="70" cy="45" r="16" style="stroke:var(--c1);fill:color-mix(in srgb, var(--c1) 24%, var(--surface))"/></g><text class="lbl" x="70" y="45">a</text><g class="node"><circle cx="35" cy="150" r="16" style="stroke:var(--c1);fill:color-mix(in srgb, var(--c1) 24%, var(--surface))"/></g><text class="lbl" x="35" y="150">f</text><g class="node"><circle cx="140" cy="150" r="16" style="stroke:var(--c1);fill:color-mix(in srgb, var(--c1) 24%, var(--surface))"/></g><text class="lbl" x="140" y="150">e</text><g class="node"><circle cx="245" cy="150" r="16" style="stroke:var(--c2);fill:color-mix(in srgb, var(--c2) 24%, var(--surface))"/></g><text class="lbl" x="245" y="150">d</text><g class="node"><circle cx="295" cy="45" r="16" style="stroke:var(--c2);fill:color-mix(in srgb, var(--c2) 24%, var(--surface))"/></g><text class="lbl" x="295" y="45">b</text><g class="node"><circle cx="345" cy="150" r="16" style="stroke:var(--c2);fill:color-mix(in srgb, var(--c2) 24%, var(--surface))"/></g><text class="lbl" x="345" y="150">c</text></svg><figcaption>Two maximum (and maximal) cliques of size 3; the red edge {e, d} is a maximal clique of size 2.</figcaption></figure>
+          <p><b>{a, f} (1 mark).</b> It is a clique (edge a–f exists) but not maximal, because e is adjacent to both a and f, so it extends to the larger clique {a, f, e}.</p>
+          <p class="mini">Note: the material says “all nodes within a clique have the same degree” — true for degree <i>inside</i> the clique (k−1); in the whole graph e has degree 3 while a and f have degree 2.</p>
+          <p class="marking">Marking scheme: three definitions 2 · list of maximal/maximum cliques 2 · justification for {a, f} 1.</p>
+        </div></details>
+      </div>
+      <div class="qa long"><div class="qq">Explain the Clique Percolation Method (CPM). Apply it with k = 3 to the graph below and find the communities. Which node is overlapping? <span class="marks">5 marks</span></div>
+        <figure><svg viewBox="0 0 500 220" width="500" role="img"><line class="edge" x1="40" y1="110" x2="120" y2="40"/><line class="edge" x1="40" y1="110" x2="120" y2="180"/><line class="edge" x1="120" y1="40" x2="120" y2="180"/><line class="edge" x1="120" y1="40" x2="210" y2="110"/><line class="edge" x1="120" y1="180" x2="210" y2="110"/><line class="edge" x1="210" y1="110" x2="300" y2="40"/><line class="edge" x1="210" y1="110" x2="300" y2="180"/><line class="edge" x1="300" y1="40" x2="300" y2="180"/><line class="edge" x1="300" y1="40" x2="380" y2="110"/><line class="edge" x1="300" y1="180" x2="380" y2="110"/><line class="edge" x1="380" y1="110" x2="460" y2="110"/><g class="node"><circle cx="40" cy="110" r="16"/></g><text class="lbl" x="40" y="110">1</text><g class="node"><circle cx="120" cy="40" r="16"/></g><text class="lbl" x="120" y="40">2</text><g class="node"><circle cx="120" cy="180" r="16"/></g><text class="lbl" x="120" y="180">3</text><g class="node"><circle cx="210" cy="110" r="16"/></g><text class="lbl" x="210" y="110">4</text><g class="node"><circle cx="300" cy="40" r="16"/></g><text class="lbl" x="300" y="40">5</text><g class="node"><circle cx="300" cy="180" r="16"/></g><text class="lbl" x="300" y="180">6</text><g class="node"><circle cx="380" cy="110" r="16"/></g><text class="lbl" x="380" y="110">7</text><g class="node"><circle cx="460" cy="110" r="16"/></g><text class="lbl" x="460" y="110">8</text></svg><figcaption>8 nodes, 11 edges.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Method (2 marks).</b> (1) Fix the clique size k. (2) Find all k-cliques. (3) Two k-cliques are adjacent if they share k − 1 nodes. (4) Each connected chain of adjacent k-cliques forms one community (the union of its cliques). Since a node can belong to cliques of different chains, CPM yields <b>overlapping</b> communities; nodes in no k-clique stay unassigned.</p>
+          <div class="calc">Step 1 – all 3-cliques (triangles): T1 = {1,2,3}, T2 = {2,3,4}, T3 = {4,5,6}, T4 = {5,6,7}
+Step 2 – adjacency (share k−1 = 2 nodes):
+   T1–T2 share {2,3} ✓     T3–T4 share {5,6} ✓     T2–T3 share {4} only ✗
+Step 3 – chains: {T1, T2} and {T3, T4}
+<b>Community A = {1,2,3,4}     Community B = {4,5,6,7}</b></div>
+          <figure><svg viewBox="0 0 500 220" width="500" role="img"><line class="edge" x1="40" y1="110" x2="120" y2="40" style="stroke:var(--c1);stroke-width:4;opacity:1"/><line class="edge" x1="40" y1="110" x2="120" y2="180" style="stroke:var(--c1);stroke-width:4;opacity:1"/><line class="edge" x1="120" y1="40" x2="120" y2="180" style="stroke:var(--c1);stroke-width:4;opacity:1"/><line class="edge" x1="120" y1="40" x2="210" y2="110" style="stroke:var(--c1);stroke-width:4;opacity:1"/><line class="edge" x1="120" y1="180" x2="210" y2="110" style="stroke:var(--c1);stroke-width:4;opacity:1"/><line class="edge" x1="210" y1="110" x2="300" y2="40" style="stroke:var(--c2);stroke-width:4;opacity:1"/><line class="edge" x1="210" y1="110" x2="300" y2="180" style="stroke:var(--c2);stroke-width:4;opacity:1"/><line class="edge" x1="300" y1="40" x2="300" y2="180" style="stroke:var(--c2);stroke-width:4;opacity:1"/><line class="edge" x1="300" y1="40" x2="380" y2="110" style="stroke:var(--c2);stroke-width:4;opacity:1"/><line class="edge" x1="300" y1="180" x2="380" y2="110" style="stroke:var(--c2);stroke-width:4;opacity:1"/><line class="edge" x1="380" y1="110" x2="460" y2="110"/><g class="node"><circle cx="40" cy="110" r="16" style="stroke:var(--c1);fill:color-mix(in srgb, var(--c1) 24%, var(--surface))"/></g><text class="lbl" x="40" y="110">1</text><g class="node"><circle cx="120" cy="40" r="16" style="stroke:var(--c1);fill:color-mix(in srgb, var(--c1) 24%, var(--surface))"/></g><text class="lbl" x="120" y="40">2</text><g class="node"><circle cx="120" cy="180" r="16" style="stroke:var(--c1);fill:color-mix(in srgb, var(--c1) 24%, var(--surface))"/></g><text class="lbl" x="120" y="180">3</text><g class="node"><circle cx="210" cy="110" r="16" style="stroke:var(--c5);fill:color-mix(in srgb, var(--c5) 24%, var(--surface))"/></g><text class="lbl" x="210" y="110">4</text><text x="210" y="138" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">A and B</text><g class="node"><circle cx="300" cy="40" r="16" style="stroke:var(--c2);fill:color-mix(in srgb, var(--c2) 24%, var(--surface))"/></g><text class="lbl" x="300" y="40">5</text><g class="node"><circle cx="300" cy="180" r="16" style="stroke:var(--c2);fill:color-mix(in srgb, var(--c2) 24%, var(--surface))"/></g><text class="lbl" x="300" y="180">6</text><g class="node"><circle cx="380" cy="110" r="16" style="stroke:var(--c2);fill:color-mix(in srgb, var(--c2) 24%, var(--surface))"/></g><text class="lbl" x="380" y="110">7</text><g class="node"><circle cx="460" cy="110" r="16"/></g><text class="lbl" x="460" y="110">8</text><text x="460" y="138" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">none</text></svg><figcaption>CPM result: node 4 (purple) is in both communities; node 8 is in no 3-clique and is not assigned.</figcaption></figure>
+          <p><b>Overlap (1 mark).</b> Node <b>4</b> belongs to both A and B. Node 8 belongs to none. (Verified with NetworkX <code>k_clique_communities(G, 3)</code>.)</p>
+          <p class="marking">Marking scheme: method 2 · triangles and adjacency 1.5 · communities 1 · overlap/unassigned node 0.5.</p>
+        </div></details>
+      </div>
+    </div>
+    <h3 id="c-group">Group-based numericals</h3>
+    <div class="qbank">
+      <div class="qa long"><div class="qq">For the 9-node graph below (study material §2.2.4), compute the ratio cut and normalised cut for Cut A = {1,…,8} | {9} and Cut B = {1,2,3,4} | {5,…,9}. Which cut gives more balanced communities, and why is the minimum cut not preferred? <span class="marks">5 marks</span></div>
+        <figure><svg viewBox="0 0 340 340" width="340" role="img"><line class="edge" x1="70" y1="125" x2="70" y2="40"/><line class="edge" x1="70" y1="40" x2="200" y2="40"/><line class="edge" x1="200" y1="40" x2="200" y2="125"/><line class="edge" x1="70" y1="125" x2="200" y2="125"/><line class="edge" x1="70" y1="125" x2="200" y2="40"/><line class="edge" x1="200" y1="125" x2="70" y2="300"/><line class="edge" x1="200" y1="125" x2="70" y2="215"/><line class="edge" x1="70" y1="215" x2="200" y2="215"/><line class="edge" x1="70" y1="300" x2="70" y2="215"/><line class="edge" x1="200" y1="215" x2="200" y2="300"/><line class="edge" x1="70" y1="300" x2="200" y2="300"/><line class="edge" x1="70" y1="215" x2="200" y2="300"/><line class="edge" x1="70" y1="300" x2="200" y2="215"/><line class="edge" x1="200" y1="215" x2="300" y2="258"/><g class="node"><circle cx="70" cy="40" r="16"/></g><text class="lbl" x="70" y="40">2</text><g class="node"><circle cx="200" cy="40" r="16"/></g><text class="lbl" x="200" y="40">3</text><g class="node"><circle cx="70" cy="125" r="16"/></g><text class="lbl" x="70" y="125">1</text><g class="node"><circle cx="200" cy="125" r="16"/></g><text class="lbl" x="200" y="125">4</text><g class="node"><circle cx="70" cy="215" r="16"/></g><text class="lbl" x="70" y="215">6</text><g class="node"><circle cx="200" cy="215" r="16"/></g><text class="lbl" x="200" y="215">7</text><g class="node"><circle cx="70" cy="300" r="16"/></g><text class="lbl" x="70" y="300">5</text><g class="node"><circle cx="200" cy="300" r="16"/></g><text class="lbl" x="200" y="300">8</text><g class="node"><circle cx="300" cy="258" r="16"/></g><text class="lbl" x="300" y="258">9</text></svg><figcaption>14 edges. Cut A removes (7,9); Cut B removes (4,5) and (4,6).</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Formulas (1 mark).</b> Ratio cut(P) = (1/k) Σ cut(Pᵢ, P̄ᵢ)/|Pᵢ|; Normalised cut(P) = (1/k) Σ cut(Pᵢ, P̄ᵢ)/vol(Pᵢ), vol = sum of degrees.</p>
+          <div class="calc">Degrees: d1=3 d2=2 d3=3 d4=4 d5=4 d6=4 d7=4 d8=3 d9=1   (sum 28 = 2 × 14)
+<b>Cut A</b>: cut = 1, |P| = 8 and 1, vol = 27 and 1
+  Ratio cut      = ½ (1/8 + 1/1)  = 9/16  = <b>0.5625 ≈ 0.56</b>
+  Normalised cut = ½ (1/27 + 1/1) = 14/27 = <b>0.519 ≈ 0.52</b>
+<b>Cut B</b>: cut = 2, |P| = 4 and 5, vol = 3+2+3+4 = 12 and 4+4+4+3+1 = 16
+  Ratio cut      = ½ (2/4 + 2/5)   = 9/20 = <b>0.45</b>
+  Normalised cut = ½ (2/12 + 2/16) = 7/48 = <b>0.146 ≈ 0.15</b></div>
+          <p><b>Conclusion (1 mark).</b> Cut B has the lower ratio cut and normalised cut, so it gives the more balanced partition — even though it removes 2 edges against 1. Cut A is the <b>minimum cut</b>, but it isolates node 9 as a singleton; minimum cuts tend to produce such unbalanced partitions, which ratio and normalised cuts penalise by dividing by community size or volume. (Brute force over all 255 two-way splits confirms Cut B is optimal for both measures; its modularity is 0.347 vs −0.003 for Cut A.)</p>
+          <p class="marking">Marking scheme: formulas 1 · degrees/volumes 0.5 · four values 2 (½ each) · conclusion + min-cut explanation 1.5.</p>
+        </div></details>
+      </div>
+      <div class="qa long"><div class="qq">Explain spectral clustering for community detection. For the graph below, write the degree matrix and the ratio-cut Laplacian, and use the given second eigenvector to find two communities. (Eigenvalues of L: 0, 0.438, 3, 3, 3, 4.562; eigenvector for 0.438: (−0.465, −0.465, −0.261, 0.261, 0.465, 0.465).) <span class="marks">5 marks</span></div>
+        <figure><svg viewBox="0 0 370 200" width="370" role="img"><line class="edge" x1="40" y1="40" x2="40" y2="160"/><line class="edge" x1="40" y1="40" x2="130" y2="100"/><line class="edge" x1="40" y1="160" x2="130" y2="100"/><line class="edge" x1="130" y1="100" x2="240" y2="100"/><line class="edge" x1="240" y1="100" x2="330" y2="40"/><line class="edge" x1="240" y1="100" x2="330" y2="160"/><line class="edge" x1="330" y1="40" x2="330" y2="160"/><g class="node"><circle cx="40" cy="40" r="16"/></g><text class="lbl" x="40" y="40">1</text><g class="node"><circle cx="40" cy="160" r="16"/></g><text class="lbl" x="40" y="160">2</text><g class="node"><circle cx="130" cy="100" r="16"/></g><text class="lbl" x="130" y="100">3</text><g class="node"><circle cx="240" cy="100" r="16"/></g><text class="lbl" x="240" y="100">4</text><g class="node"><circle cx="330" cy="40" r="16"/></g><text class="lbl" x="330" y="40">5</text><g class="node"><circle cx="330" cy="160" r="16"/></g><text class="lbl" x="330" y="160">6</text></svg><figcaption>Two triangles joined by the bridge 3–4.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Idea (2 marks).</b> Spectral clustering rewrites ratio/normalised cut in matrix form. X is the n × k membership matrix (Xᵢⱼ = 1 if node i is in community j), D = diag(d₁, …, dₙ) the degree matrix and A the adjacency matrix; the i-th diagonal entry of Xᵀ(D − A)X is the cut of community i. Relaxing X to real values X̂ gives the objective <b>min Tr(X̂ᵀLX̂)</b>, with L = D − A (ratio cut) or L = I − D<sup>−½</sup>AD<sup>−½</sup> (normalised cut). The solution is the eigenvectors of L with the smallest eigenvalues; the first (eigenvalue 0, constant vector) is trivial and skipped, the rest are clustered (e.g. k-means, or by sign for k = 2).</p>
+          <p><b>Matrices (1.5 marks).</b> D = diag(2, 2, 3, 3, 2, 2); L = D − A:</p>
+          <div class="table-wrap"><table class="matrix tbl-tight"><tr><th>L</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><th>1</th><td class="one">2</td><td>−1</td><td>−1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>2</th><td>−1</td><td class="one">2</td><td>−1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>3</th><td>−1</td><td>−1</td><td class="one">3</td><td>−1</td><td>0</td><td>0</td></tr>
+<tr><th>4</th><td>0</td><td>0</td><td>−1</td><td class="one">3</td><td>−1</td><td>−1</td></tr>
+<tr><th>5</th><td>0</td><td>0</td><td>0</td><td>−1</td><td class="one">2</td><td>−1</td></tr>
+<tr><th>6</th><td>0</td><td>0</td><td>0</td><td>−1</td><td>−1</td><td class="one">2</td></tr></table></div>
+          <p><b>Communities (1.5 marks).</b> The eigenvector of the second-smallest eigenvalue 0.438 (Fiedler vector) has negative entries for nodes 1, 2, 3 and positive entries for 4, 5, 6 → <b>C1 = {1, 2, 3}, C2 = {4, 5, 6}</b>, cutting only the bridge 3–4. Check: ratio cut = ½(1/3 + 1/3) = 0.333, normalised cut = ½(1/7 + 1/7) = 0.143. (Eigen-decomposition verified with NumPy; the overall sign of an eigenvector is arbitrary.)</p>
+          <p class="marking">Marking scheme: explanation and objective 2 · D and L 1.5 · split using signs with check 1.5.</p>
+        </div></details>
+      </div>
+      <div class="qa long"><div class="qq">Define modularity. For the graph below (m = 7), compute the modularity of P1 = {1,2,3} | {4,5,6} and P2 = {1,2} | {3,4,5,6} using the normalised (standard) modularity, and state which partition is better. <span class="marks">5 marks</span></div>
+        <figure><svg viewBox="0 0 370 200" width="370" role="img"><line class="edge" x1="40" y1="40" x2="40" y2="160"/><line class="edge" x1="40" y1="40" x2="130" y2="100"/><line class="edge" x1="40" y1="160" x2="130" y2="100"/><line class="edge" x1="130" y1="100" x2="240" y2="100"/><line class="edge" x1="240" y1="100" x2="330" y2="40"/><line class="edge" x1="240" y1="100" x2="330" y2="160"/><line class="edge" x1="330" y1="40" x2="330" y2="160"/><g class="node"><circle cx="40" cy="40" r="16"/></g><text class="lbl" x="40" y="40">1</text><g class="node"><circle cx="40" cy="160" r="16"/></g><text class="lbl" x="40" y="160">2</text><g class="node"><circle cx="130" cy="100" r="16"/></g><text class="lbl" x="130" y="100">3</text><g class="node"><circle cx="240" cy="100" r="16"/></g><text class="lbl" x="240" y="100">4</text><g class="node"><circle cx="330" cy="40" r="16"/></g><text class="lbl" x="330" y="40">5</text><g class="node"><circle cx="330" cy="160" r="16"/></g><text class="lbl" x="330" y="160">6</text></svg><figcaption>Degrees: d1 = d2 = d5 = d6 = 2, d3 = d4 = 3; 2m = 14.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition (1 mark).</b> Modularity compares the actual edges inside communities with the edges expected by chance: Q = Σₗ Σ<sub>i,j∈Cₗ</sub> (Aᵢⱼ − dᵢdⱼ/2m); the normalised version multiplies by 1/2m. For the normalised (standard) form, summing over all ordered pairs including i = j simplifies to <b>Q = Σ<sub>c</sub> [L<sub>c</sub>/m − (D<sub>c</sub>/2m)²]</b>, L<sub>c</sub> = edges inside c, D<sub>c</sub> = sum of degrees in c. Higher Q = stronger community structure.</p>
+          <div class="calc"><b>P1</b>: {1,2,3}: L = 3, D = 2+2+3 = 7 → 3/7 − (7/14)² = 0.4286 − 0.25 = 0.1786
+     {4,5,6}: L = 3, D = 7 → 0.1786
+     <b>Q(P1) = 0.357</b>
+<b>P2</b>: {1,2}: L = 1, D = 4 → 1/7 − (4/14)² = 0.1429 − 0.0816 = 0.0612
+     {3,4,5,6}: L = 4 (3–4, 4–5, 4–6, 5–6), D = 10 → 4/7 − (10/14)² = 0.5714 − 0.5102 = 0.0612
+     <b>Q(P2) = 0.122</b></div>
+          <p><b>Answer.</b> P1 has the higher modularity (0.357 > 0.122), so the two triangles are the better communities. (Whole graph as one community: Q = 0. Values verified with NetworkX.)</p>
+          <p class="mini">If the examiner uses the material’s worked style (sum Aᵢⱼ − dᵢdⱼ/2m once over each unordered pair i ≠ j, no 1/2m): P1 → 2 × (0.714 + 0.571 + 0.571) = 3.71; P2 → 0.714 + 1.357 = 2.07. Same ranking.</p>
+          <p class="marking">Marking scheme: definition/formula 1 · P1 working 1.5 · P2 working 1.5 · comparison 1.</p>
+        </div></details>
+      </div>
+      <div class="qa long"><div class="qq">Using the study material’s 8-node graph (m = 15), compute the modularity contribution of Community 1 = {1,4,5,7} and Community 2 = {2,3,6,8} and the total modularity. Comment on the result. <span class="marks">5 marks</span></div>
+        <figure><svg viewBox="0 0 500 225" width="500" role="img"><line class="edge" x1="50" y1="55" x2="165" y2="55"/><line class="edge" x1="50" y1="55" x2="50" y2="180"/><line class="edge" x1="50" y1="55" x2="165" y2="180"/><line class="edge" x1="165" y1="55" x2="50" y2="180"/><line class="edge" x1="165" y1="55" x2="165" y2="180"/><line class="edge" x1="50" y1="180" x2="165" y2="180"/><line class="edge" x1="165" y1="55" x2="285" y2="118"/><line class="edge" x1="165" y1="55" x2="375" y2="40"/><line class="edge" x1="285" y1="118" x2="375" y2="40"/><line class="edge" x1="285" y1="118" x2="455" y2="118"/><line class="edge" x1="285" y1="118" x2="165" y2="180"/><line class="edge" x1="375" y1="40" x2="455" y2="118"/><line class="edge" x1="375" y1="40" x2="375" y2="195"/><line class="edge" x1="455" y1="118" x2="375" y2="195"/><line class="edge" x1="165" y1="180" x2="375" y2="195"/><g class="node"><circle cx="50" cy="55" r="16" style="stroke:var(--c1);fill:color-mix(in srgb, var(--c1) 24%, var(--surface))"/></g><text class="lbl" x="50" y="55">7</text><text x="50" y="83" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">d=3</text><g class="node"><circle cx="165" cy="55" r="16" style="stroke:var(--c1);fill:color-mix(in srgb, var(--c1) 24%, var(--surface))"/></g><text class="lbl" x="165" y="55">5</text><text x="165" y="83" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">d=5</text><g class="node"><circle cx="50" cy="180" r="16" style="stroke:var(--c2);fill:color-mix(in srgb, var(--c2) 24%, var(--surface))"/></g><text class="lbl" x="50" y="180">8</text><text x="50" y="208" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">d=3</text><g class="node"><circle cx="165" cy="180" r="16" style="stroke:var(--c2);fill:color-mix(in srgb, var(--c2) 24%, var(--surface))"/></g><text class="lbl" x="165" y="180">6</text><text x="165" y="208" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">d=5</text><g class="node"><circle cx="285" cy="118" r="16" style="stroke:var(--c1);fill:color-mix(in srgb, var(--c1) 24%, var(--surface))"/></g><text class="lbl" x="285" y="118">4</text><text x="285" y="146" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">d=4</text><g class="node"><circle cx="375" cy="40" r="16" style="stroke:var(--c2);fill:color-mix(in srgb, var(--c2) 24%, var(--surface))"/></g><text class="lbl" x="375" y="40">3</text><text x="375" y="68" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">d=4</text><g class="node"><circle cx="455" cy="118" r="16" style="stroke:var(--c1);fill:color-mix(in srgb, var(--c1) 24%, var(--surface))"/></g><text class="lbl" x="455" y="118">1</text><text x="455" y="146" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">d=3</text><g class="node"><circle cx="375" cy="195" r="16" style="stroke:var(--c2);fill:color-mix(in srgb, var(--c2) 24%, var(--surface))"/></g><text class="lbl" x="375" y="195">2</text><text x="375" y="223" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">d=3</text></svg><figcaption>Blue = Community 1, green = Community 2 (the material’s partition).</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Method (material §2.5.1).</b> For each pair inside a community add Aᵢⱼ − dᵢdⱼ/2m with 2m = 30.</p>
+          <div class="calc"><b>Community 1 {1,4,5,7}</b>
+ 1–4 edge: 1 − 3·4/30 = 0.600     1–5: 0 − 3·5/30 = −0.500
+ 4–5 edge: 1 − 4·5/30 = 0.333     1–7: 0 − 3·3/30 = −0.300
+ 5–7 edge: 1 − 5·3/30 = 0.500     4–7: 0 − 4·3/30 = −0.400
+ Q₁ = 1.433 − 1.200 = <b>0.233</b>
+<b>Community 2 {2,3,6,8}</b>
+ 2–3 edge: 1 − 3·4/30 = 0.600     2–8: 0 − 9/30  = −0.300
+ 2–6 edge: 1 − 3·5/30 = 0.500     3–6: 0 − 20/30 = −0.667
+ 6–8 edge: 1 − 5·3/30 = 0.500     3–8: 0 − 12/30 = −0.400
+ Q₂ = 1.600 − 1.367 = <b>0.233</b>
+<b>Total Q = 0.23 + 0.23 = 0.46</b> (0.467 unrounded) — the material’s answer</div>
+          <p><b>Comment (1.5 marks).</b> Positive contributions come from edges that exist between low-degree nodes; missing pairs are penalised. But this partition is <b>not</b> a strong one: only 6 of the 15 edges are inside communities. With the standard (normalised) modularity Q = Σ[L<sub>c</sub>/m − (D<sub>c</sub>/2m)²], it is 2 × (3/15 − (15/30)²) = <b>−0.10</b>, worse than random. The natural partition {1,2,3,4} | {5,6,7,8} gives standard Q = 0.231 (the maximum; material-style sum 5.43). Write the material’s 0.46 if asked “as per the material”, and mention the standard check for full credit.</p>
+          <p class="marking">Marking scheme: method 1 · Community 1 pairs 1.5 · Community 2 pairs 1.5 · total + comment 1.</p>
+        </div></details>
+      </div>
+      <div class="qa long"><div class="qq">What are robust communities? Determine the vertex connectivity and edge connectivity of (a) K₄, (b) a 5-node cycle C₅, (c) the 9-node graph of the ratio-cut question above and its sub-communities {1,2,3,4} and {5,6,7,8}. <span class="marks">5 marks</span></div>
+        
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition (1.5 marks).</b> Robust communities keep their structure (stay connected) when some nodes or edges are removed. A graph is <b>k-vertex connected</b> if at least k nodes must be removed to disconnect it, and <b>k-edge connected</b> if at least k edges must be removed. Higher k = more robust. (Useful fact: vertex connectivity ≤ edge connectivity ≤ minimum degree.)</p>
+          <div class="table-wrap"><table class="tbl-tight"><tr><th>Graph</th><th>Vertex conn.</th><th>Edge conn.</th><th>Reason</th></tr>
+          <tr><td>(a) K₄</td><td>3</td><td>3</td><td>removing 2 nodes leaves an edge; each node has degree 3, all 3 edges at a node must go</td></tr>
+          <tr><td>(b) C₅</td><td>2</td><td>2</td><td>a cycle survives any single node/edge removal; removing 2 non-adjacent nodes or 2 edges splits it</td></tr>
+          <tr><td>(c) 9-node graph</td><td>1</td><td>1</td><td>removing node 7 or edge 7–9 isolates node 9 (node 4 is also a cut vertex)</td></tr>
+          <tr><td>{1,2,3,4}</td><td>2</td><td>2</td><td>node 2 has degree 2 inside; removing 1 and 3 isolates 2</td></tr>
+          <tr><td>{5,6,7,8}</td><td>3</td><td>3</td><td>it is a K₄ — the most robust community</td></tr></table></div>
+          <p>(All values verified with NetworkX <code>node_connectivity</code> / <code>edge_connectivity</code>.)</p>
+          <p class="marking">Marking scheme: definitions 1.5 · (a) 1 · (b) 1 · (c) with sub-communities 1.5.</p>
+        </div></details>
+      </div>
+    </div>
+    <h3 id="c-hier">Hierarchical detection numericals</h3>
+    <div class="qbank">
+      <div class="qa long"><div class="qq">Explain the Girvan–Newman algorithm. Apply one full iteration to the graph below: compute the edge betweenness of every edge, remove the edge with the highest value, recompute, and state the communities obtained. <span class="marks">5 marks</span></div>
+        <figure><svg viewBox="0 0 370 200" width="370" role="img"><line class="edge" x1="40" y1="40" x2="40" y2="160"/><line class="edge" x1="40" y1="40" x2="130" y2="100"/><line class="edge" x1="40" y1="160" x2="130" y2="100"/><line class="edge" x1="130" y1="100" x2="240" y2="100"/><line class="edge" x1="240" y1="100" x2="330" y2="40"/><line class="edge" x1="240" y1="100" x2="330" y2="160"/><line class="edge" x1="330" y1="40" x2="330" y2="160"/><g class="node"><circle cx="40" cy="40" r="16"/></g><text class="lbl" x="40" y="40">1</text><g class="node"><circle cx="40" cy="160" r="16"/></g><text class="lbl" x="40" y="160">2</text><g class="node"><circle cx="130" cy="100" r="16"/></g><text class="lbl" x="130" y="100">3</text><g class="node"><circle cx="240" cy="100" r="16"/></g><text class="lbl" x="240" y="100">4</text><g class="node"><circle cx="330" cy="40" r="16"/></g><text class="lbl" x="330" y="40">5</text><g class="node"><circle cx="330" cy="160" r="16"/></g><text class="lbl" x="330" y="160">6</text></svg><figcaption>Two triangles {1,2,3}, {4,5,6} joined by edge 3–4.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Algorithm (1.5 marks).</b> A divisive hierarchical method: (1) compute the edge betweenness of all edges by BFS from every node (each node originates one unit of information); (2) remove the edge with the highest betweenness; (3) recalculate betweenness of the affected edges; (4) repeat until the network separates into communities. Edges with high betweenness are bridges between communities.</p>
+          <p><b>Edge betweenness (2 marks)</b> — count shortest paths between the 15 unordered node pairs (each pair once):</p>
+          <div class="calc">3–4: every pair with one node in {1,2,3} and one in {4,5,6} → 3 × 3 = <b>9</b>
+1–3: pairs (1,3), (1,4), (1,5), (1,6) → <b>4</b>     2–3: (2,3), (2,4), (2,5), (2,6) → <b>4</b>
+4–5: (5,4), (5,3), (5,1), (5,2) → <b>4</b>          4–6: (6,4), (6,3), (6,1), (6,2) → <b>4</b>
+1–2: only (1,2) → <b>1</b>                          5–6: only (5,6) → <b>1</b>
+Check: total = 9+4+4+4+4+1+1 = 27 = sum of all pairwise distances ✓</div>
+          <figure><svg viewBox="0 0 370 200" width="370" role="img"><line class="edge" x1="40" y1="40" x2="40" y2="160"/><line class="edge" x1="40" y1="40" x2="130" y2="100"/><line class="edge" x1="40" y1="160" x2="130" y2="100"/><line class="edge" x1="130" y1="100" x2="240" y2="100" style="stroke:var(--c4);stroke-width:4;opacity:1"/><line class="edge" x1="240" y1="100" x2="330" y2="40"/><line class="edge" x1="240" y1="100" x2="330" y2="160"/><line class="edge" x1="330" y1="40" x2="330" y2="160"/><text x="185.0" y="100.0" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:800;fill:var(--c3);paint-order:stroke;stroke:var(--surface);stroke-width:4px">9</text><text x="85.0" y="70.0" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:800;fill:var(--c3);paint-order:stroke;stroke:var(--surface);stroke-width:4px">4</text><text x="85.0" y="130.0" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:800;fill:var(--c3);paint-order:stroke;stroke:var(--surface);stroke-width:4px">4</text><text x="285.0" y="70.0" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:800;fill:var(--c3);paint-order:stroke;stroke:var(--surface);stroke-width:4px">4</text><text x="285.0" y="130.0" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:800;fill:var(--c3);paint-order:stroke;stroke:var(--surface);stroke-width:4px">4</text><text x="40.0" y="100.0" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:800;fill:var(--c3);paint-order:stroke;stroke:var(--surface);stroke-width:4px">1</text><text x="330.0" y="100.0" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:800;fill:var(--c3);paint-order:stroke;stroke:var(--surface);stroke-width:4px">1</text><g class="node"><circle cx="40" cy="40" r="16"/></g><text class="lbl" x="40" y="40">1</text><g class="node"><circle cx="40" cy="160" r="16"/></g><text class="lbl" x="40" y="160">2</text><g class="node"><circle cx="130" cy="100" r="16"/></g><text class="lbl" x="130" y="100">3</text><g class="node"><circle cx="240" cy="100" r="16"/></g><text class="lbl" x="240" y="100">4</text><g class="node"><circle cx="330" cy="40" r="16"/></g><text class="lbl" x="330" y="40">5</text><g class="node"><circle cx="330" cy="160" r="16"/></g><text class="lbl" x="330" y="160">6</text></svg><figcaption>Edge betweenness values; the bridge 3–4 (red) is highest.</figcaption></figure>
+          <p><b>Removal and recomputation (1.5 marks).</b> Remove 3–4 (betweenness 9). The graph splits into two components; recomputed betweenness of every remaining edge is 1 (each triangle edge carries only its own pair). Communities: <b>C1 = {1, 2, 3}, C2 = {4, 5, 6}</b> (modularity 0.357). Continuing would break the triangles into singletons, so we stop at the level with the highest modularity. (Values verified with NetworkX; textbooks that count both directions s→t and t→s report double values, e.g. 18 for 3–4.)</p>
+          <p class="marking">Marking scheme: algorithm steps 1.5 · betweenness of all edges 2 · removal, recomputation and communities 1.5.</p>
+        </div></details>
+      </div>
+      <div class="qa long"><div class="qq">Using BFS from node A, compute the number of shortest paths to every node and the contribution of source A to the betweenness of every edge in graph G (edges A–B, B–C, A–D, B–E, C–F, D–E, E–F), as in the study material’s Girvan–Newman illustration. <span class="marks">5 marks</span></div>
+        <figure><svg viewBox="0 0 400 220" width="400" role="img"><line class="edge" x1="340" y1="50" x2="200" y2="50"/><line class="edge" x1="200" y1="50" x2="60" y2="50"/><line class="edge" x1="340" y1="50" x2="340" y2="170"/><line class="edge" x1="200" y1="50" x2="200" y2="170"/><line class="edge" x1="60" y1="50" x2="60" y2="170"/><line class="edge" x1="340" y1="170" x2="200" y2="170"/><line class="edge" x1="200" y1="170" x2="60" y2="170"/><g class="node"><circle cx="60" cy="50" r="16"/></g><text class="lbl" x="60" y="50">C</text><g class="node"><circle cx="200" cy="50" r="16"/></g><text class="lbl" x="200" y="50">B</text><g class="node"><circle cx="340" cy="50" r="16"/></g><text class="lbl" x="340" y="50">A</text><g class="node"><circle cx="60" cy="170" r="16"/></g><text class="lbl" x="60" y="170">F</text><g class="node"><circle cx="200" cy="170" r="16"/></g><text class="lbl" x="200" y="170">E</text><g class="node"><circle cx="340" cy="170" r="16"/></g><text class="lbl" x="340" y="170">D</text></svg><figcaption>Graph G from the study material §3.3.1 (two squares sharing B–E).</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Step 1 – top-down BFS (1.5 marks).</b> Levels from A: L0 = {A}, L1 = {B, D}, L2 = {C, E}, L3 = {F}. Number of shortest paths σ: σ<sub>A</sub> = 1; σ<sub>B</sub> = σ<sub>D</sub> = 1; σ<sub>C</sub> = σ<sub>B</sub> = 1; σ<sub>E</sub> = σ<sub>B</sub> + σ<sub>D</sub> = 2; σ<sub>F</sub> = σ<sub>C</sub> + σ<sub>E</sub> = 3 (the numbers in the material’s BFS tree).</p>
+          <p><b>Step 2 – bottom-up credits (2.5 marks).</b> Every node holds 1 unit; a node passes its credit (1 + credit received from below) to its parents in proportion to their σ.</p>
+          <div class="calc">F: credit 1 → to C: 1 × 1/3 = <b>1/3</b> (edge C–F), to E: 1 × 2/3 = <b>2/3</b> (edge E–F)
+C: 1 + 1/3 = 4/3 → all to B: edge B–C = <b>4/3</b>
+E: 1 + 2/3 = 5/3 → split equally (σB = σD = 1): B–E = <b>5/6</b>, D–E = <b>5/6</b>
+B: 1 + 4/3 + 5/6 = 19/6 → edge A–B = <b>19/6 ≈ 3.17</b>
+D: 1 + 5/6 = 11/6 → edge A–D = <b>11/6 ≈ 1.83</b>
+Check: A–B + A–D = 19/6 + 11/6 = 5 = number of other nodes ✓</div>
+          <figure><svg viewBox="0 0 340 290" width="340" role="img"><line class="edge" x1="180" y1="30" x2="100" y2="100"/><line class="edge" x1="180" y1="30" x2="260" y2="100"/><line class="edge" x1="100" y1="100" x2="60" y2="175"/><line class="edge" x1="100" y1="100" x2="200" y2="175"/><line class="edge" x1="260" y1="100" x2="200" y2="175"/><line class="edge" x1="60" y1="175" x2="130" y2="250"/><line class="edge" x1="200" y1="175" x2="130" y2="250"/><text x="140.0" y="65.0" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:800;fill:var(--c3);paint-order:stroke;stroke:var(--surface);stroke-width:4px">19/6</text><text x="220.0" y="65.0" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:800;fill:var(--c3);paint-order:stroke;stroke:var(--surface);stroke-width:4px">11/6</text><text x="80.0" y="137.5" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:800;fill:var(--c3);paint-order:stroke;stroke:var(--surface);stroke-width:4px">4/3</text><text x="150.0" y="137.5" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:800;fill:var(--c3);paint-order:stroke;stroke:var(--surface);stroke-width:4px">5/6</text><text x="230.0" y="137.5" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:800;fill:var(--c3);paint-order:stroke;stroke:var(--surface);stroke-width:4px">5/6</text><text x="95.0" y="212.5" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:800;fill:var(--c3);paint-order:stroke;stroke:var(--surface);stroke-width:4px">1/3</text><text x="165.0" y="212.5" text-anchor="middle" dominant-baseline="central" style="font-size:12px;font-weight:800;fill:var(--c3);paint-order:stroke;stroke:var(--surface);stroke-width:4px">2/3</text><g class="node"><circle cx="180" cy="30" r="16" style="stroke:var(--c4);fill:color-mix(in srgb, var(--c4) 24%, var(--surface))"/></g><text class="lbl" x="180" y="30">A</text><text x="180" y="58" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">σ=1</text><g class="node"><circle cx="100" cy="100" r="16"/></g><text class="lbl" x="100" y="100">B</text><text x="100" y="128" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">σ=1</text><g class="node"><circle cx="260" cy="100" r="16"/></g><text class="lbl" x="260" y="100">D</text><text x="260" y="128" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">σ=1</text><g class="node"><circle cx="60" cy="175" r="16"/></g><text class="lbl" x="60" y="175">C</text><text x="60" y="203" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">σ=1</text><g class="node"><circle cx="200" cy="175" r="16"/></g><text class="lbl" x="200" y="175">E</text><text x="200" y="203" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">σ=2</text><g class="node"><circle cx="130" cy="250" r="16"/></g><text class="lbl" x="130" y="250">F</text><text x="130" y="278" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">σ=3</text></svg><figcaption>BFS tree from A with σ under each node and A’s credit on each edge.</figcaption></figure>
+          <p><b>Step 3 – total (1 mark).</b> Repeating from all six sources, summing and halving (each pair counted from both ends) gives the edge betweenness: A–B = B–C = D–E = E–F = <b>4</b>, B–E = 11/3 ≈ 3.67, A–D = C–F = 8/3 ≈ 2.67. Girvan–Newman would remove one of the value-4 edges first. (Verified with NetworkX.)</p>
+          <p class="marking">Marking scheme: BFS levels and σ 1.5 · bottom-up credits 2.5 · final totals/interpretation 1.</p>
+        </div></details>
+      </div>
+      <div class="qa long"><div class="qq">Explain agglomerative hierarchical clustering. For the graph below, compute the distance matrix using Dᵢⱼ = Kᵢ + Kⱼ − 2nᵢⱼ, perform single-linkage clustering, draw the dendrogram and give the clusters at threshold 2.5. <span class="marks">5 marks</span></div>
+        <figure><svg viewBox="0 0 320 240" width="320" role="img"><line class="edge" x1="80" y1="50" x2="160" y2="120"/><line class="edge" x1="80" y1="50" x2="240" y2="50"/><line class="edge" x1="80" y1="50" x2="80" y2="195"/><line class="edge" x1="160" y1="120" x2="240" y2="50"/><line class="edge" x1="160" y1="120" x2="240" y2="195"/><line class="edge" x1="160" y1="120" x2="80" y2="195"/><line class="edge" x1="240" y1="50" x2="240" y2="195"/><g class="node"><circle cx="80" cy="50" r="16"/></g><text class="lbl" x="80" y="50">1</text><g class="node"><circle cx="160" cy="120" r="16"/></g><text class="lbl" x="160" y="120">2</text><g class="node"><circle cx="240" cy="50" r="16"/></g><text class="lbl" x="240" y="50">3</text><g class="node"><circle cx="240" cy="195" r="16"/></g><text class="lbl" x="240" y="195">4</text><g class="node"><circle cx="80" cy="195" r="16"/></g><text class="lbl" x="80" y="195">5</text></svg><figcaption>Edges 1–2, 1–3, 1–5, 2–3, 2–4, 2–5, 3–4.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Algorithm (1 mark).</b> Bottom-up: (1) assign every vertex to its own group; (2) find the two most similar (least distant) groups using the distance function and merge them; (3) compute distances between groups by single (min), complete (max) or average linkage; repeat until one group remains. The merge history is drawn as a dendrogram.</p>
+          <p><b>Distance matrix (1.5 marks).</b> Degrees K: 1→3, 2→4, 3→3, 4→2, 5→2. Common neighbours e.g. n₁₄ = |{2,3}| = 2, n₃₅ = |{1,2}| = 2, n₁₃ = |{2}| = 1.</p>
+          <div class="table-wrap"><table class="matrix tbl-tight"><tr><th>D</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+          <tr><th>1</th><td>0</td><td>3</td><td>4</td><td class="one">1</td><td>3</td></tr><tr><th>2</th><td>3</td><td>0</td><td>3</td><td>4</td><td>4</td></tr>
+          <tr><th>3</th><td>4</td><td>3</td><td>0</td><td>3</td><td class="one">1</td></tr><tr><th>4</th><td class="one">1</td><td>4</td><td>3</td><td>0</td><td>2</td></tr>
+          <tr><th>5</th><td>3</td><td>4</td><td class="one">1</td><td>2</td><td>0</td></tr></table></div>
+          <div class="calc">e.g. D₁₄ = 3 + 2 − 2·2 = 1,  D₃₅ = 3 + 2 − 2·2 = 1,  D₁₃ = 3 + 3 − 2·1 = 4,  D₄₅ = 2 + 2 − 2·1 = 2
+<b>Single linkage merges</b>
+ 1. {1} + {4} at 1          2. {3} + {5} at 1
+ 3. {1,4} + {3,5} at min(D₁₃, D₁₅, D₄₃, D₄₅) = min(4, 3, 3, 2) = 2
+ 4. {2} + {1,3,4,5} at min(D₂₁, D₂₃, D₂₄, D₂₅) = min(3, 3, 4, 4) = 3</div>
+          <figure><svg viewBox="0 0 330 220" width="330" role="img">
+<g style="font-size:11px;fill:var(--muted)"><text x="10" y="190" dominant-baseline="central">0</text><text x="10" y="150" dominant-baseline="central">1</text><text x="10" y="110" dominant-baseline="central">2</text><text x="10" y="70" dominant-baseline="central">3</text></g>
+<g stroke="var(--border)"><line x1="22" x2="320" y1="190" y2="190"/><line x1="22" x2="320" y1="150" y2="150"/><line x1="22" x2="320" y1="110" y2="110"/><line x1="22" x2="320" y1="70" y2="70"/></g>
+<g stroke="var(--accent)" stroke-width="2.5" fill="none">
+<path d="M50 190 V150 H110 V190"/><path d="M170 190 V150 H230 V190"/><path d="M80 150 V110 H200 V150"/><path d="M140 110 V70 H290 V190"/></g>
+<line x1="22" x2="320" y1="90" y2="90" stroke="var(--c4)" stroke-width="2" stroke-dasharray="6 4"/><text x="318" y="82" text-anchor="end" style="font-size:11px;fill:var(--c4)">threshold 2.5</text>
+<g style="font-weight:800" text-anchor="middle"><text x="50" y="207">1</text><text x="110" y="207">4</text><text x="170" y="207">3</text><text x="230" y="207">5</text><text x="290" y="207">2</text></g></svg><figcaption>Dendrogram (single linkage) — identical to the study material’s figure; the dashed line at 2.5 cuts two branches.</figcaption></figure>
+          <p><b>Clusters at threshold 2.5 (1 mark):</b> {1, 3, 4, 5} and {2}. At threshold 1.5: {1,4}, {3,5}, {2}. (With average linkage the heights would be 1, 1, 3, 3.5; with complete linkage there is a three-way tie at 4. Verified in Python.)</p>
+          <p class="marking">Marking scheme: algorithm 1 · distance matrix 1.5 · merge steps 1 · dendrogram 1 · clusters at threshold 0.5.</p>
+        </div></details>
+      </div>
+      <div class="qa long"><div class="qq">Compare divisive and agglomerative hierarchical community detection. Explain why hierarchical detection is useful and how a dendrogram is read. <span class="marks">5 marks</span></div>
+        
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="table-wrap"><table><tr><th>Aspect</th><th>Divisive</th><th>Agglomerative</th></tr>
+          <tr><td>Direction</td><td>Top-down: one big community split into smaller subsets</td><td>Bottom-up: every vertex its own group, merged step by step</td></tr>
+          <tr><td>Key operation</td><td>Remove edges (highest edge betweenness)</td><td>Merge the two most similar groups</td></tr>
+          <tr><td>Measure</td><td>Edge betweenness via BFS, recomputed after each removal</td><td>Distance Dᵢⱼ = Kᵢ + Kⱼ − 2nᵢⱼ with single/complete/average linkage</td></tr>
+          <tr><td>Example</td><td>Girvan–Newman</td><td>Agglomerative hierarchical clustering</td></tr>
+          <tr><td>View</td><td>Global (shortest paths across the network)</td><td>Local (neighbourhood overlap)</td></tr></table></div>
+          <p><b>Usefulness (1 mark).</b> Real communities are nested (university → department → batch → project team). Hierarchical detection reveals communities at several levels of granularity — sub-communities inside super-communities — and is adaptable and scalable, rather than giving a single flat partition.</p>
+          <p><b>Dendrogram (1 mark).</b> Tree diagram of merges: nodes on the x-axis, distance/dissimilarity on the y-axis; the height of a bracket is the distance at which two clusters merged. A horizontal threshold line cuts the tree into clusters (e.g. the material’s line between 2 and 3 gives {1,4,3,5} and {2}).</p>
+          <p class="marking">Marking scheme: comparison table (5 aspects) 3 · usefulness 1 · dendrogram reading 1.</p>
+        </div></details>
+      </div>
+      <div class="qa long"><div class="qq">Find the k-core decomposition of the study material’s 9-node cut graph (edges 1–2, 2–3, 3–4, 1–4, 1–3, 4–5, 4–6, 6–7, 5–6, 7–8, 5–8, 6–8, 5–7, 7–9). Show the peeling steps for the 3-core. <span class="marks">5 marks</span></div>
+        
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p class="mini">Note: k-core is a degree-based relaxation of the clique from the course textbook (Zafarani et al., Ch. 6); the study material discusses node degree and cliques but does not define k-core explicitly.</p>
+          <p><b>Definition (1 mark).</b> The k-core is the maximal subgraph in which every node has at least k neighbours inside the subgraph. It is found by <b>peeling</b>: repeatedly delete nodes with degree &lt; k until none remain.</p>
+          <div class="calc">Degrees: d1=3 d2=2 d3=3 d4=4 d5=4 d6=4 d7=4 d8=3 d9=1
+<b>1-core</b>: every node has degree ≥ 1 → all 9 nodes
+<b>2-core</b>: remove 9 (deg 1); then d7 = 3, nothing else < 2 → {1,2,3,4,5,6,7,8}
+<b>3-core</b>:
+  Round 1: remove 2 (deg 2) and 9 (deg 1)
+  Round 2: now d1 = 2 (3,4), d3 = 2 (1,4) → remove 1 and 3
+  Round 3: now d4 = 2 (5,6) → remove 4
+  Remaining {5,6,7,8}: each has degree 3 inside → <b>3-core = {5,6,7,8}</b>
+<b>4-core</b>: in {5,6,7,8} every degree is 3 < 4 → empty</div>
+          <figure><svg viewBox="0 0 340 340" width="340" role="img"><line class="edge" x1="70" y1="125" x2="70" y2="40"/><line class="edge" x1="70" y1="40" x2="200" y2="40"/><line class="edge" x1="200" y1="40" x2="200" y2="125"/><line class="edge" x1="70" y1="125" x2="200" y2="125"/><line class="edge" x1="70" y1="125" x2="200" y2="40"/><line class="edge" x1="200" y1="125" x2="70" y2="300"/><line class="edge" x1="200" y1="125" x2="70" y2="215"/><line class="edge" x1="70" y1="215" x2="200" y2="215"/><line class="edge" x1="70" y1="300" x2="70" y2="215"/><line class="edge" x1="200" y1="215" x2="200" y2="300"/><line class="edge" x1="70" y1="300" x2="200" y2="300"/><line class="edge" x1="70" y1="215" x2="200" y2="300"/><line class="edge" x1="70" y1="300" x2="200" y2="215"/><line class="edge" x1="200" y1="215" x2="300" y2="258"/><g class="node"><circle cx="70" cy="40" r="16" style="stroke:var(--c1);fill:color-mix(in srgb, var(--c1) 24%, var(--surface))"/></g><text class="lbl" x="70" y="40">2</text><text x="70" y="68" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">core 2</text><g class="node"><circle cx="200" cy="40" r="16" style="stroke:var(--c1);fill:color-mix(in srgb, var(--c1) 24%, var(--surface))"/></g><text class="lbl" x="200" y="40">3</text><text x="200" y="68" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">core 2</text><g class="node"><circle cx="70" cy="125" r="16" style="stroke:var(--c1);fill:color-mix(in srgb, var(--c1) 24%, var(--surface))"/></g><text class="lbl" x="70" y="125">1</text><text x="70" y="153" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">core 2</text><g class="node"><circle cx="200" cy="125" r="16" style="stroke:var(--c1);fill:color-mix(in srgb, var(--c1) 24%, var(--surface))"/></g><text class="lbl" x="200" y="125">4</text><text x="200" y="153" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">core 2</text><g class="node"><circle cx="70" cy="215" r="16" style="stroke:var(--c2);fill:color-mix(in srgb, var(--c2) 24%, var(--surface))"/></g><text class="lbl" x="70" y="215">6</text><text x="70" y="243" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">core 3</text><g class="node"><circle cx="200" cy="215" r="16" style="stroke:var(--c2);fill:color-mix(in srgb, var(--c2) 24%, var(--surface))"/></g><text class="lbl" x="200" y="215">7</text><text x="200" y="243" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">core 3</text><g class="node"><circle cx="70" cy="300" r="16" style="stroke:var(--c2);fill:color-mix(in srgb, var(--c2) 24%, var(--surface))"/></g><text class="lbl" x="70" y="300">5</text><text x="70" y="328" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">core 3</text><g class="node"><circle cx="200" cy="300" r="16" style="stroke:var(--c2);fill:color-mix(in srgb, var(--c2) 24%, var(--surface))"/></g><text class="lbl" x="200" y="300">8</text><text x="200" y="328" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">core 3</text><g class="node"><circle cx="300" cy="258" r="16" style="stroke:var(--c4);fill:color-mix(in srgb, var(--c4) 24%, var(--surface))"/></g><text class="lbl" x="300" y="258">9</text><text x="300" y="286" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-weight:700">core 1</text></svg><figcaption>Core numbers: node 9 → 1, nodes 1–4 → 2, nodes 5–8 → 3.</figcaption></figure>
+          <p><b>Interpretation (1 mark).</b> Core numbers: 9 → 1; 1, 2, 3, 4 → 2; 5, 6, 7, 8 → 3. The 3-core {5,6,7,8} is in fact a 4-clique — the densest, most cohesive community. (Verified with NetworkX <code>core_number</code>.)</p>
+          <p class="marking">Marking scheme: definition 1 · 1- and 2-core 1 · 3-core peeling steps 2 · interpretation 1.</p>
+        </div></details>
+      </div>
+    </div>
+    <h3 id="c-eval">Community evaluation numericals</h3>
+    <div class="qbank">
+      <div class="qa long"><div class="qq">A detection algorithm returns three communities: C1 = {4 ×, 1 +}, C2 = {4 +, 1 ×}, C3 = {3 ▲, 1 +}, where the symbols are the ground-truth labels. Compute TP, FP, FN, TN, precision, recall, F-measure and purity. <span class="marks">5 marks</span></div>
+        <figure><svg viewBox="0 0 520 160" width="520" role="img">
+<g fill="var(--surface-2)" stroke="var(--border)" stroke-width="2"><circle cx="90" cy="75" r="62"/><circle cx="260" cy="75" r="62"/><circle cx="430" cy="75" r="62"/></g>
+<g style="font-size:22px;font-weight:900" text-anchor="middle" dominant-baseline="central">
+<text x="65" y="50" style="fill:var(--c4)">×</text><text x="110" y="48" style="fill:var(--c4)">×</text><text x="60" y="95" style="fill:var(--c4)">×</text><text x="105" y="100" style="fill:var(--c4)">×</text><text x="88" y="75" style="fill:var(--c1)">+</text>
+<text x="235" y="50" style="fill:var(--c1)">+</text><text x="285" y="50" style="fill:var(--c1)">+</text><text x="235" y="100" style="fill:var(--c1)">+</text><text x="285" y="100" style="fill:var(--c1)">+</text><text x="260" y="75" style="fill:var(--c4)">×</text>
+<text x="405" y="50" style="fill:var(--c2)">▲</text><text x="455" y="50" style="fill:var(--c2)">▲</text><text x="430" y="100" style="fill:var(--c2)">▲</text><text x="430" y="70" style="fill:var(--c1)">+</text></g>
+<g style="font-size:12px;font-weight:700" text-anchor="middle"><text x="90" y="152">C1: 4 ×, 1 +</text><text x="260" y="152">C2: 4 +, 1 ×</text><text x="430" y="152">C3: 3 ▲, 1 +</text></g></svg><figcaption>14 nodes, three detected communities, three true labels.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Pair counting (2 marks).</b> n = 14 nodes → C(14,2) = 91 pairs.</p>
+          <div class="calc">TP (same community AND same label) = C(4,2) + C(4,2) + C(3,2) = 6 + 6 + 3 = <b>15</b>
+Same-community pairs = C(5,2) + C(5,2) + C(4,2) = 10 + 10 + 6 = 26 → FP = 26 − 15 = <b>11</b>
+Same-label pairs split across communities (FN):
+   × : 4 in C1, 1 in C2 → 4 × 1 = 4
+   + : 1 in C1, 4 in C2, 1 in C3 → 1·4 + 1·1 + 4·1 = 9
+   ▲ : all 3 in C3 → 0                      FN = <b>13</b>
+TN = 91 − 15 − 11 − 13 = <b>52</b></div>
+          <p><b>Measures (2 marks).</b></p>
+          <div class="calc">Precision = TP/(TP+FP) = 15/26 = <b>0.577</b>
+Recall    = TP/(TP+FN) = 15/28 = <b>0.536</b>
+F-measure = 2PR/(P+R) = 2 × 0.577 × 0.536 / (0.577 + 0.536) = <b>0.556</b></div>
+          <p><b>Purity (1 mark).</b> Majority labels: C1 → × (4), C2 → + (4), C3 → ▲ (3). Purity = (4 + 4 + 3)/14 = 11/14 = <b>0.786</b>. (All values verified in Python; NMI for this case = 0.504.)</p>
+          <p class="marking">Marking scheme: TP/FP 1 · FN/TN 1 · precision and recall 1 · F-measure 1 · purity 1.</p>
+        </div></details>
+      </div>
+      <div class="qa long"><div class="qq">Define mutual information and NMI. Six nodes A–F: an algorithm finds H = {A, B, C}, {D, E, F}; the ground truth is L = {A, B}, {C, D}, {E, F}. Compute MI, H(H), H(L) and NMI. <span class="marks">5 marks</span></div>
+        
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definitions (1.5 marks).</b> MI = I(H, L) = Σ<sub>h</sub> Σ<sub>l</sub> (n<sub>h,l</sub>/n) log(n·n<sub>h,l</sub> / (n<sub>h</sub> n<sub>l</sub>)) measures how much the found communities tell us about the true labels. NMI = MI / √(H(L)·H(H)) with entropies H(L) = −Σ (n<sub>l</sub>/n) log(n<sub>l</sub>/n) and H(H) = −Σ (n<sub>h</sub>/n) log(n<sub>h</sub>/n); NMI ∈ [0, 1], 1 = identical structures, 0 = very different.</p>
+          <div class="table-wrap"><table class="tbl-tight"><tr><th>n<sub>h,l</sub></th><th>{A,B} (2)</th><th>{C,D} (2)</th><th>{E,F} (2)</th><th>n<sub>h</sub></th></tr>
+          <tr><th>{A,B,C}</th><td>2</td><td>1</td><td>0</td><td>3</td></tr><tr><th>{D,E,F}</th><td>0</td><td>1</td><td>2</td><td>3</td></tr></table></div>
+          <div class="calc">MI (natural log, n = 6):
+  (2/6) ln(6·2/(3·2)) = (1/3) ln 2 = 0.2310
+  (1/6) ln(6·1/(3·2)) = (1/6) ln 1 = 0
+  (1/6) ln(6·1/(3·2)) = 0
+  (2/6) ln(6·2/(3·2)) = 0.2310          zero cells contribute 0
+  <b>MI = (2/3) ln 2 = 0.462</b>
+H(H) = −2 × (1/2) ln(1/2) = ln 2 = <b>0.693</b>
+H(L) = −3 × (1/3) ln(1/3) = ln 3 = <b>1.099</b>
+<b>NMI = 0.462 / √(0.693 × 1.099) = 0.462 / 0.873 = 0.53</b>
+(base 2: MI = 0.667, H(H) = 1, H(L) = 1.585 → NMI = 0.667/1.259 = 0.53 — same)</div>
+          <p><b>Interpretation (0.5 mark).</b> Moderate agreement: each found community is dominated by one true pair, but C and D are split and there are only 2 found communities for 3 labels. (For the material’s 5-node example, MI = 0.29 and NMI ≈ 0.43; note there the pair {A,B,C}, {C,D,E} shares C, so its term is −0.118, not 0.) Verified in Python.</p>
+          <p class="marking">Marking scheme: definitions 1.5 · contingency table 0.5 · MI 1.5 · entropies 1 · NMI and interpretation 0.5.</p>
+        </div></details>
+      </div>
+      <div class="qa long"><div class="qq">Why is community evaluation important? Explain evaluation without ground truth and the challenges in evaluating communities. <span class="marks">5 marks</span></div>
+        
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Importance (1 mark).</b> Evaluation compares algorithms so the best one is chosen for an application, checks whether the detected communities represent real network patterns, and prevents unreliable results and erroneous conclusions. Communities are “perfect” when all members share one type (homogeneity).</p>
+          <p><b>Without ground truth (2 marks).</b> When true communities are unknown, we judge intrinsic characteristics:</p>
+          <ul><li><b>Semantic evaluation</b> – examine members’ content, profile information or interactions (e.g. a word cloud of each community’s posts shows a coherent theme).</li>
+          <li><b>Human evaluation</b> – domain experts assess the quality of the communities.</li>
+          <li><b>Crowdsourcing</b> – platforms such as Amazon Mechanical Turk collect scalable feedback from many people.</li>
+          <li><b>Intrinsic measures</b> – e.g. Sum of Squared Errors (SSE = Σ<sub>i</sub> Σ<sub>x∈Cᵢ</sub> ‖x − cᵢ‖², lower = more coherent); modularity is another structure-only score.</li></ul>
+          <p><b>Challenges (2 marks).</b> (1) <b>Ambiguity</b> in community definitions — overlapping or dynamic communities have no clear boundaries; (2) <b>data quality</b> — noise and missing data; (3) <b>algorithm bias</b> — detection methods may bias the results being evaluated; (4) <b>scalability</b> — evaluation must keep up with large, frequently changing networks.</p>
+          <p class="marking">Marking scheme: importance 1 · three methods + SSE 2 · four challenges 2.</p>
+        </div></details>
+      </div>
+    </div>
+
+    <div class="pager"></div>
+    <footer class="note">Based on: VIT MSc DS · WSMA Week 5 study material “Community Analysis and Information Diffusion: Part 1” (Videos 1–4). k-core, k-club/k-clan definitions and the standard modularity form follow R. Zafarani, M. A. Abbasi &amp; H. Liu, <i>Social Media Mining</i>, Ch. 6. All numerical answers verified with Python/NetworkX.</footer>
+  </main>
+</div>
+</body>
+</html>

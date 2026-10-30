@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2 Practice Questions — Network Essentials · WSMA Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+<style>
+  .calc { font-family: var(--mono); font-size: 14px; background: var(--surface-2); border-radius: 8px; padding: 10px 12px; margin: 8px 0; overflow-x: auto; line-height: 1.6; }
+  .qa figure { margin: 10px 0; }
+  .ok { color: var(--c2); font-weight: 700; }
+  .best { background: color-mix(in srgb, var(--c2) 16%, var(--surface)) !important; font-weight: 800; }
+  .tabs .tab-panel.active, .stepper .step.active { animation: none; }
+</style>
+</head>
+<body data-week="2" data-page="practice">
+<div class="layout">
+  <aside class="sidebar"></aside>
+  <main class="qbank-scope">
+
+    <div class="hero">
+      <div class="eyebrow">Week 2 · Practice question bank</div>
+      <h1>Network Essentials: Practice Questions</h1>
+      <p>30 one-mark, 30 two-mark and 15 five-mark questions, all with full solutions. Every number was checked with Python networkx. The <b>class graph</b> used in many questions is the instructor’s: nodes A–E with edges A–B, A–C, B–D, C–D, D–E.</p>
+      <div class="chips"><span>Part A · 1 mark × 30</span><span>Part B · 2 marks × 30</span><span>Part C · 5 marks × 15</span><span>📖 Notes: week02.html</span></div>
+    </div>
+
+    <div class="qbank-tools">
+      <button class="btn" data-answers-toggle>Show all answers</button>
+      <span>1-mark score: <span class="quiz-score" id="quizScore"></span></span>
+    </div>
+
+    <!-- ===================================================== PART A ===================================================== -->
+    <h2 id="part-a"><span class="num">A</span>One-mark questions</h2>
+    <p class="lead">Click an option to check your answer; the explanation appears below it.</p>
+    <div class="qbank">
+      <h3 id="a-intro">Introduction: networks, types, graphs</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">In the notation G(V, E), what does E stand for?</div>
+        <div class="opts"><button>The set of vertices</button><button>The set of edges (links / ties)</button><button>The number of components</button><button>The eigenvalue</button></div>
+        <div class="why">G(V, E): V = vertices (nodes), E = edges (links, ties).</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">A Twitter/X follower network is an example of a…</div>
+        <div class="opts"><button>undirected network</button><button>complete network</button><button>directed network</button><button>bipartite clique</button></div>
+        <div class="why">“A follows B” does not imply “B follows A”, so edges have a direction — the material’s example of a directed network.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Which of these is NOT one of the three fundamental components of a network listed in the study material?</div>
+        <div class="opts"><button>Nodes</button><button>Edges / links</button><button>Attributes</button><button>Modularity</button></div>
+        <div class="why">The three components are nodes, edges (links) and attributes. Modularity is a network-level metric (metadata).</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">If A is friends with B on Facebook, B is automatically friends with A. Facebook friendship is therefore best modelled as…</div>
+        <div class="opts"><button>an undirected network</button><button>a directed network</button><button>a weighted directed network</button><button>an ego network</button></div>
+        <div class="why">Mutual relationships = undirected edges (the material’s Facebook example).</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In a transportation network, the weight of an edge typically represents…</div>
+        <div class="opts"><button>the age of the passenger</button><button>time or distance between two locations</button><button>the number of nodes</button><button>the direction of travel</button></div>
+        <div class="why">Study material: “in a transportation network, the weight of edges may represent time or distance between two locations.”</div>
+      </div>
+
+      <h3 id="a-structure">Structure, attributes, roles, representation</h3>
+      <div class="quiz" data-answer="c">
+        <div class="q">A user’s age, gender and location stored on a social-media profile are examples of…</div>
+        <div class="opts"><button>edge attributes</button><button>metadata</button><button>node attributes</button><button>edge weights</button></div>
+        <div class="why">Properties linked to nodes (demographics, location, role, behaviour) are node attributes.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Network size, density, modularity and centrality measures describing the network as a whole are called…</div>
+        <div class="opts"><button>metadata</button><button>node attributes</button><button>edge attributes</button><button>adjacency lists</button></div>
+        <div class="why">Metadata = descriptive information about the network itself.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">A node on the outskirts of a network with few connections or little influence plays the role of a…</div>
+        <div class="opts"><button>hub</button><button>connector</button><button>authority</button><button>peripheral</button></div>
+        <div class="why">Peripherals sit on the edge of the network; hubs have high degree, connectors bridge parts, authorities are recognised sources.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">Which representation is particularly useful for sparse networks because it lists only existing edges?</div>
+        <div class="opts"><button>Adjacency matrix</button><button>Adjacency list</button><button>Distance matrix</button><button>Incidence of all pairs</button></div>
+        <div class="why">The adjacency list stores only the neighbours that exist; the matrix suits dense networks.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">According to the class slides, Tom Hanks has a Bacon number of…</div>
+        <div class="opts"><button>0</button><button>6</button><button>1</button><button>2</button></div>
+        <div class="why">He acted with Kevin Bacon in <i>Apollo 13</i> (1995) — one direct co-star link.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">For the study-material graph with edges A–B, A–D, B–D, C–D (order A, B, C, D), the row of D in the adjacency matrix is…</div>
+        <div class="opts"><button>1 1 1 0</button><button>0 1 0 1</button><button>1 0 0 1</button><button>0 0 0 1</button></div>
+        <div class="why">D is joined to A, B and C and not to itself → 1 1 1 0.</div>
+      </div>
+
+      <h3 id="a-degree">Degree distribution and connectedness</h3>
+      <div class="quiz" data-answer="d">
+        <div class="q">The degree K<sub>i</sub> of node i can be computed from the adjacency matrix A as…</div>
+        <div class="opts"><button>the diagonal entry a<sub>ii</sub></button><button>the product of row i</button><button>the largest entry of row i</button><button>the sum of row i</button></div>
+        <div class="why">K<sub>i</sub> = Σ<sub>j</sub> a<sub>ij</sub> — the row sum.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">A pendant node has degree…</div>
+        <div class="opts"><button>0</button><button>1</button><button>2</button><button>n − 1</button></div>
+        <div class="why">Isolated = 0, pendant = 1, intermediate ≥ 2.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">An undirected graph has 7 edges. The sum of all node degrees is…</div>
+        <div class="opts"><button>7</button><button>21</button><button>14</button><button>49</button></div>
+        <div class="why">Handshake lemma: Σ degrees = 2m = 14.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">In a directed network the total degree of a node equals…</div>
+        <div class="opts"><button>in-degree + out-degree</button><button>in-degree − out-degree</button><button>in-degree × out-degree</button><button>max(in-degree, out-degree)</button></div>
+        <div class="why">Study material 3.2: total degree is the sum of in- and out-degree.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">A closed path in which no vertex or edge is repeated (except that start = end) is a…</div>
+        <div class="opts"><button>trail</button><button>open walk</button><button>cycle</button><button>Eulerian path</button></div>
+        <div class="why">Cycle = closed path. A circuit is a closed trail (vertices may repeat).</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">A connected undirected graph has an Eulerian path (but maybe not a tour) if the number of odd-degree vertices is…</div>
+        <div class="opts"><button>exactly 1</button><button>0 or 2</button><button>at least 3</button><button>equal to n</button></div>
+        <div class="why">Euler: 0 odd vertices → Eulerian tour; exactly 2 → Eulerian path between them; otherwise none.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">A directed graph that becomes connected only when the directions of its edges are ignored is…</div>
+        <div class="opts"><button>strongly connected</button><button>complete</button><button>a clique</button><button>weakly connected</button></div>
+        <div class="why">Weak connectivity ignores directions; strong requires a directed path between every ordered pair.</div>
+      </div>
+
+      <h3 id="a-cent1">Centrality measures I</h3>
+      <div class="quiz" data-answer="a">
+        <div class="q">In a 7-node undirected network, node V3 has degree 3. Its standardised degree centrality d/(n−1) is…</div>
+        <div class="opts"><button>0.5</button><button>0.43</button><button>3</button><button>0.33</button></div>
+        <div class="why">3/(7 − 1) = 3/6 = 0.5.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">According to the class-slide summary table, betweenness centrality is used for…</div>
+        <div class="opts"><button>identifying well-connected hubs</button><button>ranking web pages</button><button>identifying brokers or gatekeepers</button><button>measuring density</button></div>
+        <div class="why">Betweenness counts shortest paths passing through a node → brokers/gatekeepers.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In the class graph, node A’s distances to B, C, D, E are 1, 1, 2, 3. Its closeness (n−1)/Σd is…</div>
+        <div class="opts"><button>1/7 ≈ 0.143</button><button>4/7 ≈ 0.571</button><button>7/4 = 1.75</button><button>0.8</button></div>
+        <div class="why">Σd = 7, n − 1 = 4 → 4/7. (The slide’s 1/7 is the unnormalised form; 0.8 is D’s value.)</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">“In a network of spies, which spy is most likely to facilitate the flow of confidential information?” This is answered by…</div>
+        <div class="opts"><button>degree centrality</button><button>closeness centrality</button><button>eigenvector centrality</button><button>betweenness centrality</button></div>
+        <div class="why">Study material 4.2: betweenness — the go-between on shortest routes.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">The study material’s formula for proximity prestige is…</div>
+        <div class="opts"><button>C<sub>P</sub>(i) = Σ D(i, j) / n</button><button>C<sub>P</sub>(i) = d(i)/(n−1)</button><button>C<sub>P</sub>(i) = (n−1)/Σ d(i, j)</button><button>C<sub>P</sub>(i) = β(I − αAᵀ)⁻¹1</button></div>
+        <div class="why">As printed in the material (Section 4.5): Σ D(i, j)/n.</div>
+      </div>
+
+      <h3 id="a-cent2">Centrality measures II</h3>
+      <div class="quiz" data-answer="c">
+        <div class="q">The core assumption of eigenvector centrality is that a node is important if…</div>
+        <div class="opts"><button>it has the most edges</button><button>it lies on many shortest paths</button><button>it is connected to other important nodes</button><button>it is close to everyone</button></div>
+        <div class="why">C(i) ∝ sum of neighbours’ centralities — quality as well as quantity of connections.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In Katz centrality C = β(I − αAᵀ)⁻¹·1, the term β is…</div>
+        <div class="opts"><button>the largest eigenvalue</button><button>a bias / baseline score given to every node</button><button>the damping factor 0.85</button><button>the number of out-links</button></div>
+        <div class="why">β is the bias term; α is the decay (controlling) factor that must stay below 1/λ<sub>max</sub>.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">The damping factor d in PageRank is usually set to…</div>
+        <div class="opts"><button>0.1</button><button>0.5</button><button>1.0</button><button>0.85</button></div>
+        <div class="why">Class slide: “d is the damping factor (usually set to 0.85).”</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">PageRank differs from Katz centrality mainly because PageRank…</div>
+        <div class="opts"><button>divides a node’s score among its outgoing links</button><button>ignores incoming links</button><button>uses only degree</button><button>works only on undirected graphs</button></div>
+        <div class="why">PR(U) = Σ PR(V)/Out(V): each linked page receives only a share of V’s rank.</div>
+      </div>
+
+      <h3 id="a-meas3">Centralisation, density, clustering</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">The density of the class graph (5 nodes, 5 undirected edges) is…</div>
+        <div class="opts"><button>1.0</button><button>0.5</button><button>0.25</button><button>0.83</button></div>
+        <div class="why">5 / (5×4/2) = 5/10 = 0.5 — as on the class slide.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">The degree centralisation of a ring (regular lattice) of 6 nodes is…</div>
+        <div class="opts"><button>1.0</button><button>0.4167</button><button>0</button><button>0.2</button></div>
+        <div class="why">All degrees equal 2, so Σ(max − d<sub>i</sub>) = 0 → 0: no node dominates.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">A node has 3 neighbours and exactly 1 edge exists among them. Its local clustering coefficient is…</div>
+        <div class="opts"><button>1/3 ≈ 0.33</button><button>1/6 ≈ 0.17</button><button>0.5</button><button>3</button></div>
+        <div class="why">Possible neighbour pairs = 3×2/2 = 3; 1 exists → 1/3.</div>
+      </div>
+    </div>
+
+
+    <!-- ===================================================== PART B ===================================================== -->
+    <h2 id="part-b"><span class="num">B</span>Two-mark questions</h2>
+    <p class="lead">Write 2–5 sentences or a short calculation. Model answers and marking points are inside each card.</p>
+    <div class="qbank">
+      <h3 id="b-intro">Introduction &amp; representation</h3>
+      <div class="qa">
+        <div class="qq">Define Social Network Analysis (SNA). Why is it called interdisciplinary? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>SNA is the process of investigating social structures using networks and graph theory: actors (people, organisations) are nodes and their relationships/interactions are edges (ties). It is interdisciplinary because it sits at the intersection of <b>network analysis, social science and graph theory</b>, using mathematical and computational techniques to study the structure, dynamics and behaviour of social relationships.</p>
+          <p class="marking">Marking: definition 1 · three disciplines / interdisciplinary reason 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Differentiate directed and undirected networks with one example each. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Directed:</b> edges have a direction (arrows) showing flow from one node to another, like a one-way street; A→B does not imply B→A. Example: Twitter/Instagram follows. <b>Undirected:</b> edges have no direction and represent mutual relationships. Example: Facebook friendship — if A is B’s friend, B is A’s friend.</p>
+          <p class="marking">Marking: each definition + example 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">What is a weighted network? How does it differ from an unweighted one? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A weighted network assigns a number (weight) to each edge to show the frequency, strength or importance of the interaction — e.g., messages per week between two friends, or km/travel time between two stations. An unweighted network only records whether a relationship exists (1/0) and treats all connections equally.</p>
+          <p class="marking">Marking: weighted definition + example 1 · contrast with unweighted 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">List the four types of social structures mentioned in the study material / class agenda with an example each. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>Family</b> relationships — parents, siblings, grandparents. (2) <b>Professional</b> — colleagues, mentors, clients. (3) <b>Community</b> — members of a club or social group. (4) <b>Neighbouring</b> — connections with people in nearby cities or villages.</p>
+          <p class="marking">Marking: ½ mark per type with example.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Distinguish node attributes from edge attributes with examples. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Node attributes</b> describe a node: demographic details, geographic position, functional role, behavioural traits (e.g., a user’s age, gender, location). <b>Edge attributes</b> describe a connection: timestamps, interaction type, edge weight, sentiment (e.g., the time two users interacted and whether the message was positive).</p>
+          <p class="marking">Marking: 1 mark each with example.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">What is network metadata? Give the disease-transmission example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Metadata is descriptive information about the network itself — size, density, modularity, centrality measures, topological properties — used to summarise and interpret it. In a disease-transmission network, metadata such as network size, transmission rate and clustering coefficient help predict spread, find super-spreaders and plan containment.</p>
+          <p class="marking">Marking: definition 1 · example 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Explain the network roles hub, connector, authority and peripheral. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Hub:</b> high-degree node, a central point. <b>Connector:</b> node that bridges different parts of the network, enabling communication between otherwise disconnected components. <b>Authority:</b> node recognised for importance/influence, a central source of information. <b>Peripheral:</b> node on the outskirts with few connections or little influence. (Bridges/gateways are the corresponding <i>edges</i> that link separate clusters.)</p>
+          <p class="marking">Marking: ½ mark per role.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Write the adjacency list and adjacency matrix for the undirected graph with edges A–B, B–C, C–A, C–D. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">List:  A: B, C · B: A, C · C: A, B, D · D: C<br>Matrix (A B C D):<br>A [0 1 1 0]<br>B [1 0 1 0]<br>C [1 1 0 1]<br>D [0 0 1 0]</div>
+          <p>The matrix is symmetric with zero diagonal (undirected, no self-loops); row sums give degrees 2, 2, 3, 1.</p>
+          <p class="marking">Marking: list 1 · matrix 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Write the adjacency matrix of the directed graph A→B, B→C, C→A and explain why it is not symmetric. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">     A B C<br>A [ 0 1 0 ]<br>B [ 0 0 1 ]<br>C [ 1 0 0 ]</div>
+          <p>Rows are “from”, columns are “to”. a<sub>AB</sub> = 1 but a<sub>BA</sub> = 0 because the arrow goes only one way; in a directed graph a<sub>ij</sub> ≠ a<sub>ji</sub> in general, so the matrix is asymmetric.</p>
+          <p class="marking">Marking: correct matrix 1 · reason 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Why is an adjacency list preferred for sparse networks and a matrix for dense ones? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A list stores only existing edges, so memory grows with n + m — ideal when m is tiny compared with n² (e.g., Facebook). A matrix always stores n² cells; that is wasteful for sparse graphs but efficient for dense ones, and it answers “is i linked to j?” instantly by looking at one cell.</p>
+          <p class="marking">Marking: list reason 1 · matrix reason 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">What is the XML representation of a network? Give a small snippet. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A hierarchical, readable text format in which nodes and edges are elements with attributes (id, label, weight); useful for sharing network data across platforms (e.g., GraphML).</p>
+          <div class="calc">&lt;graph&gt;<br>&nbsp;&lt;node id="A" label="Node A"/&gt;<br>&nbsp;&lt;node id="B" label="Node B"/&gt;<br>&nbsp;&lt;edge source="A" target="B" weight="1"/&gt;<br>&lt;/graph&gt;</div>
+          <p class="marking">Marking: description 1 · snippet 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Explain “Six degrees of Kevin Bacon” and the property it illustrates. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Actors are nodes, linked if they appeared in the same movie; the game is to connect any actor to Kevin Bacon in six or fewer steps (Bacon number = shortest distance; Tom Hanks = 1 via <i>Apollo 13</i>). It illustrates the <b>small-world property</b>: even huge networks have surprisingly short paths between nodes.</p>
+          <p class="marking">Marking: explanation 1 · small-world property 1.</p>
+        </div></details>
+      </div>
+
+      <h3 id="b-degree">Degree distribution &amp; connectedness</h3>
+      <div class="qa">
+        <div class="qq">Define degree distribution and compute it for a 4-node graph with degrees {2, 2, 1, 3}. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>P(K) = fraction of nodes with degree K = n<sub>K</sub>/n.</p>
+          <div class="calc">n = 4: P(1) = 1/4 = 0.25 · P(2) = 2/4 = 0.50 · P(3) = 1/4 = 0.25 (sum = 1)</div>
+          <p class="marking">Marking: definition 1 · computation 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Differentiate isolated, pendant and intermediate nodes. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Isolated:</b> degree 0, no incident edges. <b>Pendant:</b> degree 1, hangs on a single edge (E in the class graph). <b>Intermediate:</b> degree ≥ 2 — connected to at least two others, neither isolated nor pendant (A, B, C, D in the class graph).</p>
+          <p class="marking">Marking: 2 marks for all three correctly (1 for two).</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">For the directed graph A→B, B→C, C→A, C→D, D→E, E→C (class slide), find the in-degree, out-degree and total degree of C. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">Out-edges of C: C→A, C→D → out-degree 2<br>In-edges of C: B→C, E→C → in-degree 2<br>Total degree = 2 + 2 = 4 (the largest in the graph)</div>
+          <p class="marking">Marking: in/out 1 · total 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Differentiate a walk, a trail and a path. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Walk:</b> sequence of adjacent vertices; vertices and edges may repeat. <b>Trail</b> (the material spells it “trial”): an open walk with no repeated edge, vertices may repeat. <b>Path:</b> no vertex (hence no edge) repeated. So path ⊂ trail ⊂ walk. Class graph: A–B–A–C (walk), E–D–B–A–C–D (trail), A–B–D–E (path).</p>
+          <p class="marking">Marking: two of three correct 1 · all three with example 2.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Differentiate a circuit and a cycle. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A <b>circuit</b> is a closed trail — it returns to its start and repeats no edge, but may revisit vertices. A <b>cycle</b> is a closed path — no vertex is repeated except that start = end. Every cycle is a circuit, not vice versa (a figure-8 route through a shared vertex is a circuit but not a cycle).</p>
+          <p class="marking">Marking: 1 mark each.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Distinguish a Hamiltonian path from an Eulerian path, using the class graph. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Hamiltonian path:</b> visits every <i>vertex</i> exactly once — E–D–B–A–C. <b>Eulerian path:</b> traverses every <i>edge</i> exactly once (vertices may repeat) — E–D–B–A–C–D, possible because exactly two vertices (D, E) have odd degree. Neither closes into a cycle/tour here.</p>
+          <p class="marking">Marking: definitions 1 · examples 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Define a connected component. How many components does the graph with edges 1–2, 1–3, 1–4, 2–3, 4–5, 6–7 and an isolated node 8 have? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A connected component is a maximal subset of vertices in which every pair is joined by a path. Here: {1, 2, 3, 4, 5}, {6, 7} and {8} → <b>3 components</b> (a disconnected graph).</p>
+          <p class="marking">Marking: definition 1 · count 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Define bridge and articulation point; identify them in the class graph. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A <b>bridge</b> is an edge whose removal increases the number of connected components; an <b>articulation point</b> (cut vertex) is a vertex whose removal does so. Class graph: bridge = <b>D–E</b>; articulation point = <b>D</b>. Edges of the square A–B–D–C lie on a cycle, so none of them is a bridge.</p>
+          <p class="marking">Marking: definitions 1 · identification 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Distinguish strongly and weakly connected directed graphs. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Strongly connected: there is a <b>directed</b> path from every vertex to every other vertex. Weakly connected: the graph is connected only when edge directions are ignored. The slide graph A→B, B→C, C→A, C→D, D→E, E→C is strongly connected; reversing D→E to E→D makes it only weakly connected (D can reach no one).</p>
+          <p class="marking">Marking: 1 mark each.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Compute the degree centralisation of a path (line) of 4 nodes P1–P2–P3–P4. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">Degrees 1, 2, 2, 1 → max = 2<br>Σ(max − d<sub>i</sub>) = 1 + 0 + 0 + 1 = 2<br>(N−1)(N−2) = 3 × 2 = 6 → C<sub>DC</sub> = 2/6 = <span class="ok">0.333</span></div>
+          <p>Low-to-moderate centralisation: the two middle nodes dominate only slightly.</p>
+          <p class="marking">Marking: working 1 · answer 1.</p>
+        </div></details>
+      </div>
+
+      <h3 id="b-cent">Centrality</h3>
+      <div class="qa">
+        <div class="qq">Compute the raw and standardised degree centrality of D and E in the class graph. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">D: neighbours B, C, E → d = 3 → 3/(5−1) = <span class="ok">0.75</span><br>E: neighbour D → d = 1 → 1/4 = <span class="ok">0.25</span></div>
+          <p class="marking">Marking: 1 mark per node.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Compute the closeness centrality of D in the class graph using both 1/Σd and (n−1)/Σd. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">d(D,B)=1, d(D,C)=1, d(D,E)=1, d(D,A)=2 → Σd = 5<br>1/Σd = 1/5 = <span class="ok">0.2</span> · (n−1)/Σd = 4/5 = <span class="ok">0.8</span></div>
+          <p>D has the highest closeness in the graph either way.</p>
+          <p class="marking">Marking: distances 1 · both values 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">The class handout says “betweenness centrality of A = 4”. Is this the standard value? Give the correct one. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>No. The handout counted shortest paths that <i>start</i> at A (A–B, A–C, A–D, A–E); betweenness only counts pairs (s, t) with s, t ≠ A. The only such pair routed through A is B–C, which has two shortest paths (B–A–C, B–D–C), so C<sub>B</sub>(A) = ½ = <b>0.5</b> (normalised 0.5/6 ≈ 0.083). networkx agrees.</p>
+          <p class="marking">Marking: reason 1 · correct value 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">How does Katz centrality improve on eigenvector centrality? State the roles of α and β. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>In directed graphs eigenvector centrality gives 0 to nodes with no incoming links and they pass 0 on, so many nodes collapse to zero. Katz adds a <b>bias term β</b> (baseline score for every node) and a <b>decay/controlling factor α</b> (0 &lt; α &lt; 1/λ<sub>max</sub>) so that direct and indirect connections all count, longer paths less: C = β(I − αAᵀ)⁻¹·1.</p>
+          <p class="marking">Marking: limitation fixed 1 · α and β 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">How does PageRank differ from Katz centrality? Write its formula with damping. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>In Katz a high-scoring node passes its full (α-scaled) score to every node it points to, however many. PageRank divides a node’s score by its number of out-links, so each neighbour gets a share: PR(i) = (1 − d)/N + d Σ<sub>j∈M(i)</sub> PR(j)/L(j), with damping d ≈ 0.85 (random-surfer teleport).</p>
+          <p class="marking">Marking: difference 1 · formula 1.</p>
+        </div></details>
+      </div>
+
+      <h3 id="b-meas">Density, clustering, reciprocity</h3>
+      <div class="qa">
+        <div class="qq">Compute the density of (a) an undirected 4-node graph with 5 edges and (b) a directed 4-node graph with 5 arcs. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">(a) possible = N(N−1)/2 = 6 → 5/6 ≈ <span class="ok">0.83</span><br>(b) possible = N(N−1) = 12 → 5/12 ≈ <span class="ok">0.42</span></div>
+          <p class="marking">Marking: 1 mark each (study-material values).</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Differentiate transitivity and reciprocity. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Transitivity:</b> tendency of friendships to form triangles — if A–B and B–C, then A–C is likely (measured by the clustering coefficient). <b>Reciprocity:</b> mutual recognition in directed networks — if A→B then B→A; measured as the fraction of reciprocated edges (e.g., 2 reciprocated arcs out of 8 → 0.25).</p>
+          <p class="marking">Marking: 1 mark each.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">An ego has 4 alters with 3 ties among them. Compute the ego’s clustering coefficient and interpret it. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">C = m / (n(n−1)/2) = 3 / (4×3/2) = 3/6 = <span class="ok">0.5</span></div>
+          <p>Half of the possible friendships among the ego’s friends exist — a moderately tight circle; the ego is partly a broker between the unconnected pairs.</p>
+          <p class="marking">Marking: computation 1 · interpretation 1.</p>
+        </div></details>
+      </div>
+    </div>
+
+
+    <!-- ===================================================== PART C ===================================================== -->
+    <h2 id="part-c"><span class="num">C</span>Important five-mark questions</h2>
+    <p class="lead">University-style long answers: explain-with-diagram, compare/contrast, applications and full numericals. Draw the diagram, show every step, and state the formula you use.</p>
+    <div class="qbank">
+
+      <h3 id="c-theory">Concepts with diagrams</h3>
+      <div class="qa long">
+        <div class="qq">Explain the components of a network and classify networks as directed/undirected and weighted/unweighted with neat diagrams and real-world examples. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Components (1½ marks).</b> A network G(V, E) has three fundamental components: <b>nodes</b> (vertices — people, computers, airports), <b>edges/links</b> (relationships or flows — friendships, cables, routes) and <b>attributes</b> (extra characteristics on nodes or edges — node size, edge weight, edge direction; e.g., travel time on a road).</p>
+          <p><b>2. Classification (2 marks).</b> <i>Directed</i> networks have arrows showing the direction of flow (one-way street; Twitter follows). <i>Undirected</i> networks have mutual ties (Facebook friendship). <i>Unweighted</i> networks record only presence/absence of a tie; <i>weighted</i> networks attach a number showing frequency, strength or importance (messages per week, distance). Combining the two gives four types (as on the class slide):</p>
+          <figure>
+            <svg viewBox="0 0 640 170" width="640" role="img" aria-label="Four types of networks">
+              <defs><marker id="pa" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+              <g transform="translate(0,0)">
+                <line class="edge" x1="30" y1="40" x2="120" y2="40"/><line class="edge" x1="30" y1="40" x2="75" y2="100"/><line class="edge" x1="120" y1="40" x2="75" y2="100"/><line class="edge" x1="75" y1="100" x2="30" y2="135"/>
+                <g class="node"><circle cx="30" cy="40" r="11"/><circle cx="120" cy="40" r="11"/><circle cx="75" cy="100" r="11"/><circle cx="30" cy="135" r="11"/></g>
+                <text x="80" y="160" class="lbl" style="font-size:11px">Undirected · unweighted</text>
+              </g>
+              <g transform="translate(160,0)">
+                <line class="edge" x1="30" y1="40" x2="120" y2="40"/><line class="edge" x1="30" y1="40" x2="75" y2="100"/><line class="edge" x1="120" y1="40" x2="75" y2="100"/><line class="edge" x1="75" y1="100" x2="30" y2="135"/>
+                <text x="75" y="32" class="lbl" style="font-size:11px;fill:var(--c3)">5</text><text x="42" y="74" class="lbl" style="font-size:11px;fill:var(--c3)">12</text><text x="108" y="74" class="lbl" style="font-size:11px;fill:var(--c3)">7</text><text x="62" y="126" class="lbl" style="font-size:11px;fill:var(--c3)">4</text>
+                <g class="node"><circle cx="30" cy="40" r="11"/><circle cx="120" cy="40" r="11"/><circle cx="75" cy="100" r="11"/><circle cx="30" cy="135" r="11"/></g>
+                <text x="80" y="160" class="lbl" style="font-size:11px">Undirected · weighted</text>
+              </g>
+              <g transform="translate(320,0)">
+                <line class="edge" x1="41" y1="40" x2="107" y2="40" marker-end="url(#pa)"/><line class="edge" x1="68" y1="91" x2="37" y2="49" marker-end="url(#pa)"/><line class="edge" x1="113" y1="49" x2="83" y2="91" marker-end="url(#pa)"/><line class="edge" x1="66" y1="107" x2="39" y2="127" marker-end="url(#pa)"/>
+                <g class="node"><circle cx="30" cy="40" r="11"/><circle cx="120" cy="40" r="11"/><circle cx="75" cy="100" r="11"/><circle cx="30" cy="135" r="11"/></g>
+                <text x="80" y="160" class="lbl" style="font-size:11px">Directed · unweighted</text>
+              </g>
+              <g transform="translate(480,0)">
+                <line class="edge" x1="41" y1="40" x2="107" y2="40" marker-end="url(#pa)"/><line class="edge" x1="68" y1="91" x2="37" y2="49" marker-end="url(#pa)"/><line class="edge" x1="113" y1="49" x2="83" y2="91" marker-end="url(#pa)"/><line class="edge" x1="66" y1="107" x2="39" y2="127" marker-end="url(#pa)"/>
+                <text x="75" y="32" class="lbl" style="font-size:11px;fill:var(--c3)">2</text><text x="42" y="74" class="lbl" style="font-size:11px;fill:var(--c3)">12</text><text x="108" y="74" class="lbl" style="font-size:11px;fill:var(--c3)">7</text><text x="62" y="126" class="lbl" style="font-size:11px;fill:var(--c3)">4</text>
+                <g class="node"><circle cx="30" cy="40" r="11"/><circle cx="120" cy="40" r="11"/><circle cx="75" cy="100" r="11"/><circle cx="30" cy="135" r="11"/></g>
+                <text x="80" y="160" class="lbl" style="font-size:11px">Directed · weighted</text>
+              </g>
+            </svg>
+            <figcaption><b>Diagram to draw.</b> Same four nodes, four network types.</figcaption>
+          </figure>
+          <p><b>3. Examples (1 mark).</b> Undirected-unweighted: Facebook friends. Undirected-weighted: co-authorship with number of joint papers. Directed-unweighted: Instagram follows. Directed-weighted: emails sent from A to B per week; one-way roads with travel times.</p>
+          <p><b>4. Representation (½ mark).</b> In the adjacency matrix an undirected network is symmetric; a directed one is not; weighted networks store the weight instead of 1.</p>
+          <p class="marking">Marking scheme: components 1½ · four types explained 2 · diagram + examples 1 · representation note ½.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Explain the methods of representing a network. For the graph with edges A–B, A–C, B–C, C–D, D–E, write the adjacency list, adjacency matrix and an XML representation, and derive the degree of each node and the density. <span class="marks">5 marks</span></div>
+        <figure><div data-netgraph='{"mode":"none","width":360,"height":180,"nodes":[{"id":"A","x":50,"y":40},{"id":"B","x":50,"y":140},{"id":"C","x":150,"y":90},{"id":"D","x":250,"y":90},{"id":"E","x":330,"y":90}],"edges":[["A","B"],["A","C"],["B","C"],["C","D"],["D","E"]]}'></div><figcaption>Graph for the question.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Methods (1½).</b> (i) <b>Adjacency list</b> — each node with its neighbours; stores only existing edges, best for sparse networks. (ii) <b>Adjacency matrix</b> — n×n table, a<sub>ij</sub> = 1 if i and j are linked; efficient for dense networks, symmetric if undirected. (iii) <b>XML standard format</b> (e.g., GraphML) — hierarchical elements with attributes (id, label, weight); best for sharing between tools.</p>
+          <div class="calc"><b>Adjacency list</b><br>A: B, C<br>B: A, C<br>C: A, B, D<br>D: C, E<br>E: D</div>
+          <div class="table-wrap"><table class="matrix"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>row sum = degree</th></tr>
+            <tr><th>A</th><td>0</td><td class="one">1</td><td class="one">1</td><td>0</td><td>0</td><td>2</td></tr>
+            <tr><th>B</th><td class="one">1</td><td>0</td><td class="one">1</td><td>0</td><td>0</td><td>2</td></tr>
+            <tr><th>C</th><td class="one">1</td><td class="one">1</td><td>0</td><td class="one">1</td><td>0</td><td>3</td></tr>
+            <tr><th>D</th><td>0</td><td>0</td><td class="one">1</td><td>0</td><td class="one">1</td><td>2</td></tr>
+            <tr><th>E</th><td>0</td><td>0</td><td>0</td><td class="one">1</td><td>0</td><td>1</td></tr></table></div>
+          <div class="calc">&lt;graph edgedefault="undirected"&gt;<br>&nbsp;&lt;node id="A"/&gt; &lt;node id="B"/&gt; &lt;node id="C"/&gt; &lt;node id="D"/&gt; &lt;node id="E"/&gt;<br>&nbsp;&lt;edge source="A" target="B" weight="1"/&gt; &lt;edge source="A" target="C" weight="1"/&gt;<br>&nbsp;&lt;edge source="B" target="C" weight="1"/&gt; &lt;edge source="C" target="D" weight="1"/&gt;<br>&nbsp;&lt;edge source="D" target="E" weight="1"/&gt;<br>&lt;/graph&gt;</div>
+          <div class="calc">Degrees (row sums): A 2, B 2, C 3, D 2, E 1 → Σ = 10 = 2m (m = 5) ✔<br>Density = m / (n(n−1)/2) = 5 / 10 = <span class="ok">0.5</span></div>
+          <p><b>Comment.</b> Only 10 of the 25 matrix cells are 1 (the rest are 0), so even this small graph is half empty; for large sparse social networks the adjacency list is far more economical.</p>
+          <p class="marking">Marking scheme: three methods explained 1½ · list 1 · matrix 1 · XML ½ · degrees + density 1.</p>
+        </div></details>
+      </div>
+
+      <h3 id="c-degree">Degree distribution &amp; connectedness numericals</h3>
+      <div class="qa long">
+        <div class="qq">A network has nodes 1–8 and edges 1–2, 1–3, 1–4, 2–3, 4–5, 6–7 (node 8 has no edges). (a) Find each node’s degree and classify it as isolated, pendant or intermediate. (b) Compute and plot the degree distribution P(K). (c) Verify the handshake lemma, find the number of connected components and the density. <span class="marks">5 marks</span></div>
+        <figure><div data-netgraph='{"mode":"none","width":420,"height":170,"nodes":[{"id":"1","x":90,"y":85},{"id":"2","x":30,"y":30},{"id":"3","x":30,"y":140},{"id":"4","x":170,"y":85},{"id":"5","x":250,"y":85},{"id":"6","x":310,"y":40},{"id":"7","x":310,"y":130},{"id":"8","x":390,"y":85}],"edges":[["1","2"],["1","3"],["1","4"],["2","3"],["4","5"],["6","7"]],"radius":16}'></div><figcaption>The 8-node network.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="table-wrap"><table><tr><th>Node</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+            <tr><td>Degree</td><td>3</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+            <tr><td>Type</td><td>intermediate</td><td>intermediate</td><td>intermediate</td><td>intermediate</td><td>pendant</td><td>pendant</td><td>pendant</td><td>isolated</td></tr></table></div>
+          <div class="calc">n = 8 · n₀ = 1, n₁ = 3, n₂ = 3, n₃ = 1<br>P(0) = 1/8 = 0.125 · P(1) = 3/8 = 0.375 · P(2) = 3/8 = 0.375 · P(3) = 1/8 = 0.125 (sum = 1 ✔)</div>
+          <figure><svg viewBox="0 0 300 170" width="300" role="img" aria-label="Degree distribution histogram">
+            <line x1="40" y1="140" x2="280" y2="140" stroke="var(--muted)"/><line x1="40" y1="20" x2="40" y2="140" stroke="var(--muted)"/>
+            <rect x="55" y="110" width="40" height="30" fill="var(--c1)"/><rect x="115" y="50" width="40" height="90" fill="var(--c1)"/><rect x="175" y="50" width="40" height="90" fill="var(--c1)"/><rect x="235" y="110" width="40" height="30" fill="var(--c1)"/>
+            <text x="75" y="100" class="lbl" style="font-size:11px">0.125</text><text x="135" y="40" class="lbl" style="font-size:11px">0.375</text><text x="195" y="40" class="lbl" style="font-size:11px">0.375</text><text x="255" y="100" class="lbl" style="font-size:11px">0.125</text>
+            <text x="75" y="155" class="lbl" style="font-size:11px">K=0</text><text x="135" y="155" class="lbl" style="font-size:11px">1</text><text x="195" y="155" class="lbl" style="font-size:11px">2</text><text x="255" y="155" class="lbl" style="font-size:11px">3</text>
+            <text x="18" y="80" class="lbl" style="font-size:11px" transform="rotate(-90 18 80)">P(K)</text>
+          </svg><figcaption>Degree distribution histogram.</figcaption></figure>
+          <div class="calc">Handshake: Σ degrees = 3+2+2+2+1+1+1+0 = 12 = 2 × 6 edges ✔<br>Components: {1, 2, 3, 4, 5}, {6, 7}, {8} → <span class="ok">3</span> (disconnected graph)<br>Density = 6 / (8×7/2) = 6/28 ≈ <span class="ok">0.214</span> (sparse)</div>
+          <p><b>Observations.</b> Node 1 is the hub; edges 1–4, 4–5 and 6–7 are bridges, and nodes 1 and 4 are articulation points (removing 4 cuts off 5; removing 1 separates {2, 3} from {4, 5}).</p>
+          <p class="marking">Marking scheme: degrees + types 1½ · P(K) 1 · histogram 1 · handshake ½ · components + density 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Define walk, trail, path, circuit and cycle. For the “house” graph (square 1–2–3–4–1 with roof vertex 5 joined to 1 and 2), give an example of each and decide whether a Hamiltonian cycle, an Eulerian path and an Eulerian tour exist. <span class="marks">5 marks</span></div>
+        <figure><div data-netgraph='{"mode":"none","width":240,"height":220,"nodes":[{"id":"5","x":120,"y":30},{"id":"1","x":60,"y":95},{"id":"2","x":180,"y":95},{"id":"4","x":60,"y":190},{"id":"3","x":180,"y":190}],"edges":[["1","2"],["2","3"],["3","4"],["4","1"],["1","5"],["2","5"]]}'></div><figcaption>House graph: 5 vertices, 6 edges.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="table-wrap"><table><tr><th>Term</th><th>Definition</th><th>Example in the house graph</th></tr>
+            <tr><td>Walk</td><td>sequence of adjacent vertices; repeats allowed</td><td>1–5–1–2 (edge 1–5 used twice)</td></tr>
+            <tr><td>Trail</td><td>open walk, no repeated edge (vertices may repeat)</td><td>5–1–2–3–4–1 (vertex 1 twice)</td></tr>
+            <tr><td>Path</td><td>no repeated vertex</td><td>5–1–4–3</td></tr>
+            <tr><td>Circuit</td><td>closed trail (no repeated edge)</td><td>1–5–2–1 or 1–2–3–4–1</td></tr>
+            <tr><td>Cycle</td><td>closed path (only start = end repeats)</td><td>1–2–3–4–1</td></tr></table></div>
+          <div class="calc">Degrees: 1 → 3 (2, 4, 5), 2 → 3 (1, 3, 5), 3 → 2, 4 → 2, 5 → 2<br>Hamiltonian cycle (every vertex once, return): 1–5–2–3–4–1 ✔ exists<br>Odd-degree vertices: 1 and 2 (exactly two) ⇒ Eulerian <b>path</b> exists from 1 to 2:<br>&nbsp;&nbsp;1–5–2–1–4–3–2 uses edges 1-5, 5-2, 2-1, 1-4, 4-3, 3-2 = all 6 once ✔<br>Eulerian <b>tour</b> needs all degrees even ⇒ <span class="ok">does not exist</span></div>
+          <p><b>Note.</b> The study material’s wording “each edge at most once” for an Eulerian path should be read as “every edge exactly once (vertices may repeat)”.</p>
+          <p class="marking">Marking scheme: five definitions 2½ · examples 1 · Hamiltonian ½ · Eulerian path/tour with degree argument 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">(a) For the undirected graph with edges A–B, A–C, B–C, C–D, D–E, E–F, F–D, F–G, H–I, find the connected components, all bridges and all articulation points. (b) Is the directed graph A→B, B→C, C→A, C→D, D→E, E→C strongly or weakly connected? What happens if D→E is reversed? <span class="marks">5 marks</span></div>
+        <figure><div data-netgraph='{"mode":"none","width":470,"height":190,"nodes":[{"id":"A","x":30,"y":40},{"id":"B","x":30,"y":150},{"id":"C","x":120,"y":95},{"id":"D","x":220,"y":95},{"id":"E","x":290,"y":35},{"id":"F","x":300,"y":150},{"id":"G","x":380,"y":160},{"id":"H","x":400,"y":40},{"id":"I","x":450,"y":100}],"edges":[["A","B"],["A","C"],["B","C"],["C","D"],["D","E"],["E","F"],["F","D"],["F","G"],["H","I"]],"radius":16}'></div><figcaption>Graph for part (a).</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>(a) Components (1).</b> {A, B, C, D, E, F, G} and {H, I} → 2 components.</p>
+          <div class="calc">Bridges (edge removal ↑ components):<br>&nbsp;C–D → splits {A,B,C} from {D,E,F,G} ✔ · F–G → isolates G ✔ · H–I → splits H and I ✔<br>&nbsp;A–B, A–C, B–C, D–E, E–F, F–D lie on triangles ⇒ not bridges<br>Articulation points (vertex removal ↑ components):<br>&nbsp;C (separates {A,B} from {D,…}) ✔ · D (separates {A,B,C} from {E,F,G}) ✔ · F (isolates G) ✔<br>&nbsp;A, B, E, G, H, I are not (H, I removal leaves 1 node — no increase)</div>
+          <p><b>(b) Directed connectivity (2).</b> A→B→C→A is a directed cycle and C→D→E→C is another; they share C, so every node can reach every other following arrows ⇒ <b>strongly connected</b>. If D→E is reversed to E→D, D has no outgoing edge, so D cannot reach anyone; the graph is still connected when directions are ignored ⇒ only <b>weakly connected</b>.</p>
+          <p class="marking">Marking scheme: components 1 · bridges 1 · articulation points 1 · strong connectivity 1 · effect of reversal 1.</p>
+        </div></details>
+      </div>
+
+      <h3 id="c-centrality">Centrality numericals</h3>
+      <div class="qa long">
+        <div class="qq">For the class graph (A–B, A–C, B–D, C–D, D–E) compute the degree, betweenness and closeness centrality of every node (raw and normalised), and identify the most central node. Comment on the handout’s values “betweenness(A) = 4” and “closeness(A) = 1/7”. <span class="marks">5 marks</span></div>
+        <figure><div data-netgraph='{"mode":"none","width":380,"height":180,"nodes":[{"id":"A","x":40,"y":90},{"id":"B","x":140,"y":30},{"id":"C","x":140,"y":150},{"id":"D","x":240,"y":90},{"id":"E","x":340,"y":90}],"edges":[["A","B"],["A","C"],["B","D"],["C","D"],["D","E"]]}'></div><figcaption>The instructor’s 5-node graph.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Step 1 — degree (1).</b> A 2, B 2, C 2, D 3, E 1; normalised d/(n−1) = d/4: 0.5, 0.5, 0.5, 0.75, 0.25.</p>
+          <p><b>Step 2 — distances &amp; closeness (1½).</b></p>
+          <div class="table-wrap"><table class="matrix"><tr><th>d</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>Σd</th><th>1/Σd</th><th>4/Σd</th></tr>
+            <tr><th>A</th><td>0</td><td>1</td><td>1</td><td>2</td><td>3</td><td>7</td><td>0.143</td><td>0.571</td></tr>
+            <tr><th>B</th><td>1</td><td>0</td><td>2</td><td>1</td><td>2</td><td>6</td><td>0.167</td><td>0.667</td></tr>
+            <tr><th>C</th><td>1</td><td>2</td><td>0</td><td>1</td><td>2</td><td>6</td><td>0.167</td><td>0.667</td></tr>
+            <tr class="best"><th>D</th><td>2</td><td>1</td><td>1</td><td>0</td><td>1</td><td>5</td><td>0.200</td><td>0.800</td></tr>
+            <tr><th>E</th><td>3</td><td>2</td><td>2</td><td>1</td><td>0</td><td>8</td><td>0.125</td><td>0.500</td></tr></table></div>
+          <p><b>Step 3 — betweenness (1½).</b> C<sub>B</sub>(v) = Σ<sub>s≠v≠t</sub> σ<sub>st</sub>(v)/σ<sub>st</sub>. Only pairs at distance ≥ 2 have intermediates:</p>
+          <div class="calc">A–D: A–B–D, A–C–D → B ½, C ½<br>A–E: A–B–D–E, A–C–D–E → B ½, C ½, D 1<br>B–C: B–A–C, B–D–C → A ½, D ½<br>B–E: B–D–E → D 1 · C–E: C–D–E → D 1<br>Totals: A 0.5 · B 1 · C 1 · D 3.5 · E 0 &nbsp;→ ÷ (n−1)(n−2)/2 = 6: 0.083, 0.167, 0.167, <span class="ok">0.583</span>, 0</div>
+          <p><b>Conclusion.</b> D is the most central on all three measures (degree 3, closeness 0.8, betweenness 3.5): every route to E passes through D, and D is one hop from three nodes. E is the least central.</p>
+          <p><b>Comment on handout (1).</b> “Betweenness(A) = 4” counted the four shortest paths that <i>start</i> at A; betweenness excludes endpoints, giving 0.5. “Closeness(A) = 1/7 ≈ 0.143” is correct for the unnormalised form 1/Σd; with the study-material formula (n−1)/Σd it is 4/7 ≈ 0.571 (networkx). The ranking is unchanged.</p>
+          <p class="marking">Marking scheme: degree 1 · closeness table 1½ · betweenness 1½ · comments/conclusion 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Two friend groups {1, 2, 3} and {4, 5, 6} are triangles joined by a single friendship 3–4. Compute degree, closeness ((n−1)/Σd) and betweenness for all nodes. Which nodes are brokers, which edge is a bridge, and how do the local clustering coefficients of brokers compare with others? <span class="marks">5 marks</span></div>
+        <figure><div data-netgraph='{"mode":"none","width":420,"height":180,"nodes":[{"id":"1","x":40,"y":40},{"id":"2","x":40,"y":140},{"id":"3","x":140,"y":90},{"id":"4","x":280,"y":90},{"id":"5","x":380,"y":40},{"id":"6","x":380,"y":140}],"edges":[["1","2"],["1","3"],["2","3"],["3","4"],["4","5"],["4","6"],["5","6"]]}'></div><figcaption>“Bow-tie” network.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="calc">Degrees: 1→2, 2→2, 3→3, 4→3, 5→2, 6→2<br>Distances from 1: 2:1, 3:1, 4:2, 5:3, 6:3 → Σ = 10 → C<sub>C</sub>(1) = 5/10 = 0.5 (same for 2, 5, 6 by symmetry)<br>Distances from 3: 1:1, 2:1, 4:1, 5:2, 6:2 → Σ = 7 → C<sub>C</sub>(3) = 5/7 = <span class="ok">0.714</span> (same for 4)</div>
+          <div class="calc">Betweenness of 3: every shortest path from {1, 2} to {4, 5, 6} passes through 3 → pairs (1,4),(1,5),(1,6),(2,4),(2,5),(2,6) = 6 → C<sub>B</sub>(3) = <span class="ok">6</span><br>Betweenness of 4: pairs from {5, 6} to {1, 2, 3} = 6 → C<sub>B</sub>(4) = 6<br>Nodes 1, 2, 5, 6: 0 (their neighbours are directly linked)<br>Normalised ÷ (5×4/2 = 10): 3 and 4 → 0.6</div>
+          <div class="table-wrap"><table><tr><th>Node</th><th>Degree</th><th>Closeness</th><th>Betweenness</th><th>Local CC</th></tr>
+            <tr><td>1, 2, 5, 6</td><td>2</td><td>0.5</td><td>0</td><td>1.0 (its 2 neighbours are linked)</td></tr>
+            <tr class="best"><td>3, 4</td><td>3</td><td>0.714</td><td>6 (0.6)</td><td>1/3 (only 1 of 3 neighbour pairs linked)</td></tr></table></div>
+          <p><b>Interpretation.</b> Nodes 3 and 4 are <b>brokers/connectors</b>; edge 3–4 is the <b>bridge</b> (removing it splits the network) and 3, 4 are articulation points. Brokers have high betweenness but <i>low</i> clustering — their contacts do not know each other — while the triangle members have C = 1. Global clustering = 3 × 2 triangles / 10 triples = 0.6; density = 7/15 ≈ 0.467; degree centralisation = (1+1+0+0+1+1)/(5×4) = 0.2.</p>
+          <p class="marking">Marking scheme: degree ½ · closeness 1 · betweenness 1½ · clustering 1 · interpretation (broker, bridge) 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Explain eigenvector centrality and how it differs from degree centrality. (a) Using (A − λI)C = 0, find the eigenvector centrality of the path V1–V2–V3. (b) For the graph A–B, A–C, B–C, C–D, perform three iterations of the power method X ← A·X starting from X = (1, 1, 1, 1) and state the converged values. <span class="marks">5 marks</span></div>
+        <figure><div data-netgraph='{"mode":"none","width":300,"height":160,"nodes":[{"id":"A","x":40,"y":40},{"id":"B","x":40,"y":130},{"id":"C","x":150,"y":85},{"id":"D","x":260,"y":85}],"edges":[["A","B"],["A","C"],["B","C"],["C","D"]]}'></div><figcaption>Graph for part (b): a triangle with a tail.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Concept (1½).</b> Eigenvector centrality: a node is important if it is connected to important nodes: C(i) = (1/λ) Σ<sub>j</sub> A<sub>ji</sub> C(j), i.e. λC = AC or (A − λI)C = 0 with λ the largest eigenvalue. Degree counts <i>how many</i> neighbours; eigenvector also weighs <i>how important</i> they are (quantity and quality) — a node with few but influential friends can outrank a node with many peripheral ones.</p>
+          <div class="calc"><b>(a)</b> A = [[0,1,0],[1,0,1],[0,1,0]]<br>det(A − λI) = −λ(λ² − 1) − 1(−λ) = −λ³ + 2λ = 0 ⇒ λ = 0, ±√2 → take λ = √2<br>−√2 c₁ + c₂ = 0 ⇒ c₂ = √2 c₁ ; c₃ = c₁ ⇒ C ∝ (1, √2, 1) → unit length (0.5, 0.707, 0.5)<br>⇒ V2 is the most central (as in the study material).</div>
+          <div class="calc"><b>(b)</b> new score = sum of neighbours’ old scores<br>k=1: A = B+C = 2, B = A+C = 2, C = A+B+D = 3, D = C = 1 → (2, 2, 3, 1) ÷3 → (0.667, 0.667, 1, 0.333)<br>k=2: A·(2,2,3,1) = (5, 5, 5, 3) → (1, 1, 1, 0.6)<br>k=3: A·(5,5,5,3) = (10, 10, 13, 5) → (0.769, 0.769, 1, 0.385)<br>… converges to (0.855, 0.855, 1, 0.461); unit length (A, B, C, D) = (0.5227, 0.5227, <span class="ok">0.6116</span>, 0.2818), λ<sub>max</sub> ≈ 2.170<br>Check C: (0.5227 + 0.5227 + 0.2818)/2.170 = 0.6116 ✔</div>
+          <p><b>Note on the class handout.</b> Its printed output “0.5774 for every node” for the class graph cannot be right (the true values are A 0.4352, B 0.4647, C 0.4647, D 0.5573, E 0.2610). Also, on a bipartite graph like the class graph plain X ← AX oscillates; networkx effectively iterates with (A + I), which has the same eigenvector.</p>
+          <p class="marking">Marking scheme: concept + contrast with degree 1½ · part (a) 1½ · part (b) iterations 1½ · conclusion ½.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Explain how Katz centrality and PageRank evolve from eigenvector centrality. For the directed graph A→B, B→C, C→A, C→D, D→E, E→C, compute two iterations of PageRank with d = 0.85 starting from 0.2 each, and state the converged ranking. What happens without damping? <span class="marks">5 marks</span></div>
+        <figure><div data-netgraph='{"mode":"none","directed":true,"width":330,"height":200,"nodes":[{"id":"A","x":50,"y":45},{"id":"B","x":50,"y":160},{"id":"C","x":160,"y":100},{"id":"D","x":280,"y":40},{"id":"E","x":280,"y":165}],"edges":[["A","B"],["B","C"],["C","A"],["C","D"],["D","E"],["E","C"]]}'></div><figcaption>The class-slide directed graph.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Evolution (1½).</b> Eigenvector centrality fails on directed graphs: nodes without in-links score 0 and pass 0 on. <b>Katz</b> adds a bias β for every node and a decay α: C = β(I − αAᵀ)⁻¹·1 (all walks, longer ones discounted). But in Katz a node with a high score passes it in full to all its (possibly thousands of) out-neighbours. <b>PageRank</b> divides the score by out-degree and adds damping: PR(i) = (1 − d)/N + d Σ<sub>j∈M(i)</sub> PR(j)/L(j).</p>
+          <div class="calc">Out-degrees: A 1, B 1, C 2, D 1, E 1 · (1 − d)/N = 0.15/5 = 0.03<br><b>Iteration 1</b> (all PR₀ = 0.2):<br>A = 0.03 + 0.85(PR(C)/2) = 0.03 + 0.85(0.1) = 0.115<br>B = 0.03 + 0.85(PR(A)/1) = 0.03 + 0.17 = 0.200<br>C = 0.03 + 0.85(PR(B) + PR(E)) = 0.03 + 0.85(0.4) = 0.370<br>D = 0.03 + 0.85(PR(C)/2) = 0.115 · E = 0.03 + 0.85(PR(D)) = 0.200 (Σ = 1 ✔)<br><b>Iteration 2:</b><br>A = 0.03 + 0.85(0.370/2) = 0.1873 · B = 0.03 + 0.85(0.115) = 0.1278<br>C = 0.03 + 0.85(0.200 + 0.200) = 0.370 · D = 0.1873 · E = 0.1278<br><b>Converged</b> (networkx): A 0.167, B 0.172, <span class="ok">C 0.322</span>, D 0.167, E 0.172</div>
+          <p><b>Ranking.</b> C ≫ B = E &gt; A = D: C receives links from two nodes and sits on both loops. (Katz with α = 0.1, β = 1 gives the same leader: C 1.222 vs others ≈ 1.11–1.12.)</p>
+          <p><b>Without damping (d = 1, the material’s simple PR(U) = Σ PR(V)/Out(V)).</b> Iteration 1 → (0.1, 0.2, 0.4, 0.1, 0.2), iteration 2 → (0.2, 0.1, 0.4, 0.2, 0.1): the values keep rotating around the 3-cycles and never settle. The damping/teleport term breaks such cycles and also handles dead-end pages.</p>
+          <p class="marking">Marking scheme: Katz &amp; PageRank evolution 1½ · iteration 1 1 · iteration 2 1 · final ranking ½ · role of damping 1.</p>
+        </div></details>
+      </div>
+
+      <h3 id="c-network">Network-level measures</h3>
+      <div class="qa long">
+        <div class="qq">What is centralisation? Derive the degree centralisation for a star of 6 nodes, a ring of 6 nodes, a line of 6 nodes and the class graph. Interpret the results, and correct the Python snippet on the class slide if necessary. <span class="marks">5 marks</span></div>
+        <div class="grid g3">
+          <figure><div data-netgraph='{"mode":"none","width":180,"height":160,"nodes":[{"id":"V6","x":90,"y":80},{"id":"V1","x":90,"y":20},{"id":"V2","x":150,"y":60},{"id":"V3","x":130,"y":135},{"id":"V4","x":50,"y":135},{"id":"V5","x":30,"y":60}],"edges":[["V6","V1"],["V6","V2"],["V6","V3"],["V6","V4"],["V6","V5"]],"radius":15}'></div><figcaption>Star</figcaption></figure>
+          <figure><div data-netgraph='{"mode":"none","layout":"circle","width":180,"height":160,"nodes":["V1","V2","V3","V4","V5","V6"],"edges":[["V1","V2"],["V2","V3"],["V3","V4"],["V4","V5"],["V5","V6"],["V6","V1"]],"radius":15}'></div><figcaption>Ring / lattice</figcaption></figure>
+          <figure><div data-netgraph='{"mode":"none","width":180,"height":160,"nodes":[{"id":"V1","x":20,"y":50},{"id":"V2","x":48,"y":115},{"id":"V3","x":76,"y":50},{"id":"V4","x":104,"y":115},{"id":"V5","x":132,"y":50},{"id":"V6","x":160,"y":115}],"edges":[["V1","V2"],["V2","V3"],["V3","V4"],["V4","V5"],["V5","V6"]],"radius":13}'></div><figcaption>Line</figcaption></figure>
+        </div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition (1).</b> Centralisation measures how much a whole network is dominated by its most central node: sum the differences between the maximum centrality and every node’s centrality, divided by the maximum possible sum. For degree: C<sub>DC</sub> = Σ(C<sub>D,max</sub> − C<sub>D,i</sub>) / ((N−1)(N−2)).</p>
+          <div class="calc">Star N=6: degrees 1,1,1,1,1,5 → Σ = 4×5 + 0 = 20 → 20/(5×4) = <span class="ok">1.0</span><br>Ring N=6: all 2 → Σ = 0 → <span class="ok">0</span><br>Line N=6: degrees 1,2,2,2,2,1 → max 2 → Σ = 1+0+0+0+0+1 = 2 → 2/20 = <span class="ok">0.1</span><br>Class graph N=5: degrees 2,2,2,3,1 → max 3 → Σ = 1+1+1+0+2 = 5 → 5/(4×3) = <span class="ok">0.4167</span></div>
+          <p><b>Interpretation (1½).</b> The star is perfectly <b>hierarchical/centralised</b> — V6 dominates; removing V6 leaves 5 isolated nodes. The ring is fully <b>decentralised</b> — no node dominates and no single failure disconnects it. The line has low centralisation but is fragile (removing V5 cuts V6 off from V1). The class graph is moderately centralised around D.</p>
+          <p><b>Slide code (1).</b> The handout divides differences of <code>nx.degree_centrality</code> (already ÷ (n−1)) by (n−1)(n−2), which prints 0.1042, not 0.4167. Fix: use raw degrees <code>dict(G.degree())</code> with (n−1)(n−2), or keep normalised values and divide by (n−2): 1.25/3 = 0.4167.</p>
+          <p class="marking">Marking scheme: definition/formula 1 · four computations 1½ (star, ring compulsory) · interpretation 1½ · code note 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">For the undirected graph with edges 1–2, 1–3, 2–3, 2–4, 3–4, 4–5, compute (a) the density, (b) the local clustering coefficient of every node, (c) the global clustering coefficient using both “6 × triangles / paths of length 2” and “3 × triangles / connected triples”, and (d) the average clustering. Interpret. <span class="marks">5 marks</span></div>
+        <figure><div data-netgraph='{"mode":"none","width":360,"height":180,"nodes":[{"id":"1","x":40,"y":90},{"id":"2","x":130,"y":30},{"id":"3","x":130,"y":150},{"id":"4","x":220,"y":90},{"id":"5","x":320,"y":90}],"edges":[["1","2"],["1","3"],["2","3"],["2","4"],["3","4"],["4","5"]]}'></div><figcaption>Graph for the question.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="calc">(a) n = 5, m = 6 → density = 6 / (5×4/2) = 6/10 = <span class="ok">0.6</span></div>
+          <div class="table-wrap"><table><tr><th>Node</th><th>Neighbours</th><th>k</th><th>Pairs k(k−1)/2</th><th>Linked pairs</th><th>C<sub>i</sub></th></tr>
+            <tr><td>1</td><td>2, 3</td><td>2</td><td>1</td><td>2–3 ✔</td><td>1</td></tr>
+            <tr><td>2</td><td>1, 3, 4</td><td>3</td><td>3</td><td>1–3 ✔, 3–4 ✔, 1–4 ✘</td><td>2/3 = 0.667</td></tr>
+            <tr><td>3</td><td>1, 2, 4</td><td>3</td><td>3</td><td>1–2 ✔, 2–4 ✔, 1–4 ✘</td><td>0.667</td></tr>
+            <tr><td>4</td><td>2, 3, 5</td><td>3</td><td>3</td><td>2–3 ✔ only</td><td>1/3 = 0.333</td></tr>
+            <tr><td>5</td><td>4</td><td>1</td><td>0</td><td>—</td><td>0</td></tr></table></div>
+          <div class="calc">(c) Triangles: {1,2,3} and {2,3,4} → 2<br>Connected triples = Σ k(k−1)/2 = 1 + 3 + 3 + 3 + 0 = 10 → ordered paths of length 2 = 20<br>6 × 2 / 20 = <span class="ok">0.6</span> &nbsp;=&nbsp; 3 × 2 / 10 = 0.6 ✔<br>(d) average local = (1 + 0.667 + 0.667 + 0.333 + 0)/5 = <span class="ok">0.533</span></div>
+          <p><b>Interpretation.</b> 60% of the possible ties exist and 60% of “friend-of-friend” situations are closed — a cohesive, cliquish group (high transitivity). Node 4 bridges the cluster to the pendant node 5, so its clustering is low; node 5 is peripheral. Global and average clustering differ because the average treats every node equally (including C = 0 for node 5).</p>
+          <p class="marking">Marking scheme: density 1 · local CC 1½ · global CC (both forms) 1½ · average + interpretation 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">What is an ego-centric network? An ego has five alters a, b, c, d, e; among the alters the ties are a–b, b–c, a–c and d–e. Compute the ego’s clustering coefficient, the density of the whole ego network and the ego’s betweenness. What do these say about the ego’s social position? <span class="marks">5 marks</span></div>
+        <figure><svg viewBox="0 0 360 220" width="360" role="img" aria-label="Ego network">
+          <g><line class="edge" x1="180" y1="110" x2="70" y2="40"/><line class="edge" x1="180" y1="110" x2="60" y2="140"/><line class="edge" x1="180" y1="110" x2="140" y2="195"/><line class="edge" x1="180" y1="110" x2="300" y2="50"/><line class="edge" x1="180" y1="110" x2="300" y2="170"/></g>
+          <line class="edge" x1="70" y1="40" x2="60" y2="140" style="stroke:var(--c2);stroke-width:3.5"/><line class="edge" x1="60" y1="140" x2="140" y2="195" style="stroke:var(--c2);stroke-width:3.5"/><line class="edge" x1="70" y1="40" x2="140" y2="195" style="stroke:var(--c2);stroke-width:3.5"/><line class="edge" x1="300" y1="50" x2="300" y2="170" style="stroke:var(--c2);stroke-width:3.5"/>
+          <g class="node"><circle cx="180" cy="110" r="20" style="stroke:var(--c4)"/></g><text x="180" y="110" class="lbl">Ego</text>
+          <g class="node"><circle cx="70" cy="40" r="15"/></g><text x="70" y="40" class="lbl">a</text>
+          <g class="node"><circle cx="60" cy="140" r="15"/></g><text x="60" y="140" class="lbl">b</text>
+          <g class="node"><circle cx="140" cy="195" r="15"/></g><text x="140" y="195" class="lbl">c</text>
+          <g class="node"><circle cx="300" cy="50" r="15"/></g><text x="300" y="50" class="lbl">d</text>
+          <g class="node"><circle cx="300" cy="170" r="15"/></g><text x="300" y="170" class="lbl">e</text>
+        </svg><figcaption>Ego network: alter–alter ties in green.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition (1).</b> An ego-centric network is the immediate social environment of one focal node (ego): the ego, its direct contacts (alters) and the ties among the alters. The ego’s clustering coefficient measures the density of ties among alters when the ego is removed: C = m / (n(n−1)/2).</p>
+          <div class="calc">Ego clustering: n = 5 alters → possible alter pairs = 5×4/2 = 10; m = 4 → C = 4/10 = <span class="ok">0.4</span><br>Whole ego network: 6 nodes, edges = 5 (ego–alter) + 4 = 9; possible = 6×5/2 = 15 → density = 9/15 = <span class="ok">0.6</span><br>Ego betweenness: pairs {a,b,c} × {d,e} = 6 pairs, each joined only via the ego (a–Ego–d, …) → 6; pairs within a group need no ego → C<sub>B</sub>(Ego) = <span class="ok">6</span> (normalised 6/10 = 0.6)</div>
+          <p><b>Interpretation (1½).</b> The alters form two separate groups ({a, b, c} is a clique; {d, e} a dyad) with no ties between them — a <b>structural hole</b>. The ego is the only bridge between the groups: a <b>connector/broker</b> with high betweenness, able to control or combine information from both sides, but with only moderate clustering (0.4). If the ego leaves, the two groups lose contact.</p>
+          <p class="marking">Marking scheme: definition + formula 1 · clustering 1 · density 1 · betweenness 1 · interpretation 1.</p>
+        </div></details>
+      </div>
+
+      <h3 id="c-apply">Applications &amp; comparison</h3>
+      <div class="qa long">
+        <div class="qq">Case study: a district health department models COVID-19 contacts (or WhatsApp rumour forwards) as a network. Explain how nodes, edges, attributes and metadata would be defined, and which centrality measures it should use to (i) find super-spreaders, (ii) find people who link otherwise separate communities, (iii) find who can reach everyone fastest. Use the small network shown to justify. <span class="marks">5 marks</span></div>
+        <figure><div data-netgraph='{"mode":"none","width":420,"height":200,"nodes":[{"id":"S","x":210,"y":100,"r":22},{"id":"a1","x":120,"y":60},{"id":"a2","x":40,"y":30},{"id":"a3","x":40,"y":110},{"id":"b1","x":300,"y":60},{"id":"b2","x":380,"y":30},{"id":"b3","x":380,"y":110},{"id":"c1","x":210,"y":170},{"id":"c2","x":120,"y":180}],"edges":[["S","a1"],["S","b1"],["S","c1"],["a1","a2"],["a2","a3"],["a1","a3"],["b1","b2"],["b2","b3"],["b1","b3"],["c1","c2"]],"radius":16}'></div><figcaption>Contacts among three neighbourhoods; S is a delivery worker.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Modelling (1½).</b> Nodes = individuals; edges = contacts (or message forwards — directed, from sender to receiver). Node attributes: age, gender, vaccination status, occupation, location. Edge attributes: timestamp, duration/closeness of contact (weight), interaction type. Metadata: network size, transmission rate, density, clustering coefficient.</p>
+          <p><b>(i) Super-spreaders (1).</b> Degree centrality (many direct contacts) and eigenvector centrality (contacts who themselves are well connected). In the figure a1, b1 and S all have degree 3 — degree alone cannot separate them.</p>
+          <p><b>(ii) Linking communities (1).</b> Betweenness centrality. S lies on every shortest path between the three neighbourhoods: C<sub>B</sub>(S) = 21 (normalised 21/28 = 0.75) versus 12 for a1 and b1 — S is the broker/bridge and the best person to test, isolate or vaccinate first (as in the notes’ simulation, vaccinating the hub stops cross-community spread).</p>
+          <p><b>(iii) Fastest reach (½).</b> Closeness centrality: S is within 2 hops of everyone (Σd = 3×1 + 5×2 = 13 → 8/13 ≈ 0.62, the highest), so a public-health message seeded at S reaches all fastest.</p>
+          <p><b>Other analyses (1).</b> Bridges/articulation points (S–a1, S–b1, S–c1 and c1–c2 are bridges; S, a1, b1, c1 are cut vertices) show where to cut transmission; clustering (triangles a and b) shows tight households where infection spreads internally; directed in-/out-degree in a WhatsApp graph separates rumour originators (high out-degree) from receivers.</p>
+          <p class="marking">Marking scheme: modelling 1½ · (i) 1 · (ii) 1 · (iii) ½ · additional insight 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Explain the small-world property using “Six degrees of Kevin Bacon”. For the network K–T, K–M, T–R, M–R, R–S, S–U, U–V, run breadth-first search from K to find every node’s “Bacon number”, the diameter and the average path length, and say which node is the best place to start a broadcast. <span class="marks">5 marks</span></div>
+        <figure><div data-netgraph='{"mode":"none","width":460,"height":170,"nodes":[{"id":"K","x":30,"y":85},{"id":"T","x":100,"y":30},{"id":"M","x":100,"y":140},{"id":"R","x":180,"y":85},{"id":"S","x":260,"y":85},{"id":"U","x":340,"y":85},{"id":"V","x":420,"y":85}],"edges":[["K","T"],["K","M"],["T","R"],["M","R"],["R","S"],["S","U"],["U","V"]],"radius":16}'></div><figcaption>K plays the role of Kevin Bacon.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Concept (1½).</b> In the co-star network (actors = nodes, shared movie = edge), any actor can be linked to Kevin Bacon in ≤ 6 steps; the Bacon number is the shortest-path distance (Tom Hanks = 1 via <i>Apollo 13</i>; the Oracle of Bacon computes it for any two actors). This is the <b>small-world property</b>: huge, sparse networks still have short paths, because a few hubs and bridging ties shortcut between clusters.</p>
+          <div class="calc">BFS from K (level by level):<br>Level 0: K<br>Level 1: T, M<br>Level 2: R (via T or M — two shortest paths)<br>Level 3: S · Level 4: U · Level 5: V<br>Bacon numbers: T 1, M 1, R 2, S 3, U 4, V 5 (all ≤ 6 ✔)</div>
+          <div class="calc">Diameter = longest shortest path = d(K, V) = <span class="ok">5</span><br>Sum of distances over all 21 pairs = 48 → average path length = 48/21 ≈ <span class="ok">2.29</span><br>Closeness (n−1)/Σd: K 6/16 = 0.375, T = M 6/13 = 0.462, R 6/10 = <span class="ok">0.6</span>, S 6/11 = 0.545, U 6/14 = 0.429, V 6/19 = 0.316</div>
+          <p><b>Best broadcast point (1).</b> R has the highest closeness (and betweenness 9.5), being at most 3 hops from anyone — start the broadcast at R. K, the “Bacon” of this network, is actually peripheral (closeness 0.375): being famous is not the same as being central.</p>
+          <p class="marking">Marking scheme: concept 1½ · BFS levels 1½ · diameter + average path length 1 · broadcast choice 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Compare and contrast degree, betweenness, closeness, eigenvector, Katz and PageRank centrality (definition, formula, use case, limitation), and state which node of the class graph each identifies as most central. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="table-wrap"><table>
+            <tr><th>Measure</th><th>Idea / formula</th><th>Use case (class slide)</th><th>Limitation</th><th>Class graph top</th></tr>
+            <tr><td>Degree</td><td>d(i) or d(i)/(n−1); directed: in/out-degree</td><td>well-connected nodes, hubs</td><td>local only; ignores who the neighbours are</td><td>D (3)</td></tr>
+            <tr><td>Betweenness</td><td>Σ<sub>s≠v≠t</sub> σ<sub>st</sub>(v)/σ<sub>st</sub></td><td>brokers, gatekeepers</td><td>costly to compute; assumes flow uses shortest paths</td><td>D (3.5)</td></tr>
+            <tr><td>Closeness</td><td>(n−1)/Σ d(i, j)</td><td>efficiency in spreading influence</td><td>undefined for disconnected graphs (needs penalty)</td><td>D (0.8)</td></tr>
+            <tr><td>Eigenvector</td><td>λC = AC (largest λ)</td><td>influential nodes</td><td>zero scores in directed acyclic parts</td><td>D (0.557)</td></tr>
+            <tr><td>Katz</td><td>β(I − αAᵀ)⁻¹·1, α &lt; 1/λ<sub>max</sub></td><td>nodes with indirect connections</td><td>high-score nodes pass full score to all out-links; α must be tuned</td><td>D (0.486)</td></tr>
+            <tr><td>PageRank</td><td>(1−d)/N + dΣ PR(j)/L(j), d = 0.85</td><td>ranking web pages by link structure</td><td>needs iteration; depends on d; can be gamed by link farms</td><td>D (0.294)</td></tr>
+          </table></div>
+          <p><b>Contrast.</b> Degree, betweenness and closeness are <b>structural/path-based</b> and treat all neighbours alike; eigenvector, Katz and PageRank are <b>recursive (spectral)</b> — importance flows from important neighbours. Each later measure fixes a weakness of the earlier one: eigenvector → Katz (adds β for directed graphs) → PageRank (splits score over out-links, adds damping). On the class graph all six agree that D is most central and E least; they disagree on A versus B/C (A ties on degree, is lower on betweenness/closeness/eigenvector/Katz, and fractionally higher on PageRank: 0.1978 vs 0.1974). The handout’s printed eigenvector (all 0.5774), Katz (A 0.6885 highest) and PageRank (A 0.2211 highest) outputs are inconsistent with the code; the correct values are shown above.</p>
+          <p class="marking">Marking scheme: six measures × ½ for definition/formula 3 · use cases/limitations 1 · class-graph comparison 1.</p>
+        </div></details>
+      </div>
+    </div>
+
+    <div class="pager"></div>
+    <footer class="note">Based on: VIT MSc DS · WSMA Week 2 “Network Essential” study material (Videos 1–6) and class slides “W2 VITOL W2-2” and “W2 Calculation WSA W2-1” (Dr. B. Chandra Mohan). All numerical answers verified with Python networkx 3.6. See the full notes: <a href="week02.html">week02.html</a>.</footer>
+  </main>
+</div>
+</body>
+</html>

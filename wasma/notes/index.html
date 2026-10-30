@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web &amp; Social Media Analytics · Interactive Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+<style>
+  .index-main { max-width: 1120px; margin: 0 auto; padding: 32px 28px 100px; }
+  .unit-row { display: grid; grid-template-columns: 200px 1fr; gap: 18px; align-items: start; margin: 26px 0; }
+  .unit-row .unit-label { position: sticky; top: 80px; }
+  .unit-row .unit-label b { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .unit-row .unit-label h3 { margin: 4px 0 0; font-size: 1.15rem; }
+  @media (max-width: 760px) { .unit-row { grid-template-columns: 1fr; } .unit-row .unit-label { position: static; } }
+  .legend-grid .callout { margin: 0; }
+  .week-card { cursor: pointer; display: flex; flex-direction: column; }
+  .week-card ul { flex: 1; }
+  .card-links { display: flex; gap: 8px; margin-top: 14px; }
+  .card-links a { font-size: 13px; font-weight: 700; text-decoration: none; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); }
+  .mixed-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  #courseMap text { font-size: 12px; font-weight: 700; }
+  #courseMap .stage { cursor: pointer; }
+  #courseMap .stage rect { transition: transform .2s; transform-box: fill-box; transform-origin: center; }
+  #courseMap .stage:hover rect { transform: scale(1.06); }
+</style>
+</head>
+<body data-week="0">
+<div class="index-main">
+
+  <div class="hero">
+    <div class="eyebrow">VIT MSc Data Science · Dr. B. Chandra Mohan</div>
+    <h1>Web &amp; Social Media Analytics<br>Interactive Week-wise Notes</h1>
+    <p>All 12 weeks of the course in one place. Each week combines the official study material with the instructor's class slides, explains every term, and uses diagrams, animations, simulations and everyday examples. Each week ends with a self-test, flashcards and a glossary, and has its own practice page with 30 one-mark, 30 two-mark and the important five-mark questions, all solved.</p>
+    <div class="chips"><span>12 weeks</span><span>Hover any <u>dotted</u> term for its meaning</span><span>Dark mode ◐</span><span>Works offline</span></div>
+    <svg class="hero-net" viewBox="0 0 300 220" aria-hidden="true">
+      <g stroke="#fff" stroke-width="2" opacity=".8">
+        <line x1="40" y1="60" x2="120" y2="30"/><line x1="120" y1="30" x2="200" y2="70"/><line x1="40" y1="60" x2="90" y2="140"/>
+        <line x1="90" y1="140" x2="200" y2="70"/><line x1="200" y1="70" x2="260" y2="150"/><line x1="90" y1="140" x2="170" y2="190"/><line x1="170" y1="190" x2="260" y2="150"/>
+      </g>
+      <g fill="#fff"><circle class="anim-pulse" cx="40" cy="60" r="9"/><circle cx="120" cy="30" r="7"/><circle class="anim-pulse" cx="200" cy="70" r="12"/><circle cx="90" cy="140" r="9"/><circle cx="260" cy="150" r="8"/><circle cx="170" cy="190" r="7"/></g>
+    </svg>
+  </div>
+
+  <h2>The course at a glance</h2>
+  <p class="lead">The course moves from <em>what</em> social media analytics is, to the <em>maths of networks</em>, to <em>how things spread and who influences whom</em>, to <em>abuse and privacy</em>, and finally to <em>hands-on analysis of real platforms</em>. Click a block to jump to that week.</p>
+  <figure>
+    <svg id="courseMap" viewBox="0 0 980 190" width="980">
+      <defs><marker id="cmArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+      <g stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#cmArr)">
+        <path class="anim-flow" d="M150,95 L178,95"/><path class="anim-flow" d="M330,95 L358,95"/><path class="anim-flow" d="M510,95 L538,95"/><path class="anim-flow" d="M690,95 L718,95"/>
+      </g>
+      <g class="stage" data-go="week01.html"><rect x="10" y="40" width="140" height="110" rx="14" fill="color-mix(in srgb, var(--c1) 16%, var(--surface))" stroke="var(--c1)" stroke-width="2"/>
+        <text x="80" y="70" text-anchor="middle" fill="var(--c1)">WEEK 1</text><text x="80" y="95" text-anchor="middle">What is WSMA?</text><text x="80" y="115" text-anchor="middle" style="font-weight:500;fill:var(--muted)">landscape · uses</text></g>
+      <g class="stage" data-go="week02.html"><rect x="180" y="40" width="150" height="110" rx="14" fill="color-mix(in srgb, var(--c2) 16%, var(--surface))" stroke="var(--c2)" stroke-width="2"/>
+        <text x="255" y="70" text-anchor="middle" fill="var(--c2)">WEEKS 2–4</text><text x="255" y="95" text-anchor="middle">Networks &amp; graphs</text><text x="255" y="115" text-anchor="middle" style="font-weight:500;fill:var(--muted)">measures · models</text></g>
+      <g class="stage" data-go="week05.html"><rect x="360" y="40" width="150" height="110" rx="14" fill="color-mix(in srgb, var(--c3) 18%, var(--surface))" stroke="var(--c3)" stroke-width="2"/>
+        <text x="435" y="70" text-anchor="middle" fill="var(--c3)">WEEKS 5–8</text><text x="435" y="95" text-anchor="middle">Groups &amp; spread</text><text x="435" y="115" text-anchor="middle" style="font-weight:500;fill:var(--muted)">communities · diffusion</text><text x="435" y="132" text-anchor="middle" style="font-weight:500;fill:var(--muted)">influence · homophily</text></g>
+      <g class="stage" data-go="week09.html"><rect x="540" y="40" width="150" height="110" rx="14" fill="color-mix(in srgb, var(--c4) 15%, var(--surface))" stroke="var(--c4)" stroke-width="2"/>
+        <text x="615" y="70" text-anchor="middle" fill="var(--c4)">WEEKS 9–10</text><text x="615" y="95" text-anchor="middle">Spam &amp; privacy</text><text x="615" y="115" text-anchor="middle" style="font-weight:500;fill:var(--muted)">abuse · prediction</text><text x="615" y="132" text-anchor="middle" style="font-weight:500;fill:var(--muted)">tagging</text></g>
+      <g class="stage" data-go="week11.html"><rect x="720" y="40" width="250" height="110" rx="14" fill="color-mix(in srgb, var(--c5) 15%, var(--surface))" stroke="var(--c5)" stroke-width="2"/>
+        <text x="845" y="70" text-anchor="middle" fill="var(--c5)">WEEKS 11–12</text><text x="845" y="95" text-anchor="middle">Analysing real platforms</text><text x="845" y="115" text-anchor="middle" style="font-weight:500;fill:var(--muted)">sentiment · NER · campaigns</text><text x="845" y="132" text-anchor="middle" style="font-weight:500;fill:var(--muted)">YouTube · forums · topics</text></g>
+    </svg>
+    <figcaption><b>Course map.</b> Each stage builds on the previous one: you need graph measures (weeks 2–4) before you can find communities or measure influence (weeks 5–8).</figcaption>
+  </figure>
+
+  <h2>Weeks</h2>
+
+  <div class="unit-row">
+    <div class="unit-label"><b>Unit A</b><h3>Foundations</h3></div>
+    <div class="week-grid">
+      <div class="week-card" data-href="week01.html"><div class="wk">Week 1</div><h3>Introduction to Web &amp; Social Media Analytics</h3>
+        <ul><li>Social media &amp; its landscape</li><li>Analysing the social web: monitoring vs intelligence</li><li>Structured vs unstructured data</li><li>Social media analysis in organisations, metrics &amp; applications</li><li>Case studies: Amazon, Airbnb, Nike</li></ul><div class="card-links"><a href="week01.html">📖 Notes</a><a class="practice-link" href="week01-practice.html">📝 Practice Qs</a></div></div>
+    </div>
+  </div>
+
+  <div class="unit-row">
+    <div class="unit-label"><b>Unit B</b><h3>Networks &amp; Graphs</h3></div>
+    <div class="week-grid">
+      <div class="week-card" data-href="week02.html"><div class="wk">Week 2</div><h3>Network Essentials</h3>
+        <ul><li>Nodes, edges, directed/weighted networks</li><li>Network representation (adjacency matrix &amp; list)</li><li>Degree distribution &amp; connectedness</li><li>Network measures &amp; centralities (worked class example)</li></ul><div class="card-links"><a href="week02.html">📖 Notes</a><a class="practice-link" href="week02-practice.html">📝 Practice Qs</a></div></div>
+      <div class="week-card" data-href="week03.html"><div class="wk">Week 3</div><h3>Graph Essentials for SMA — Part 1</h3>
+        <ul><li>Friendship connectivity patterns, social balance</li><li>Network models I–III</li><li>Network visualisation</li></ul><div class="card-links"><a href="week03.html">📖 Notes</a><a class="practice-link" href="week03-practice.html">📝 Practice Qs</a></div></div>
+      <div class="week-card" data-href="week04.html"><div class="wk">Week 4</div><h3>Graph Essentials for SMA — Part 2</h3>
+        <ul><li>Degree &amp; degree distribution</li><li>Network models</li><li>Network visualisations</li><li>Graph algorithms part 2</li></ul><div class="card-links"><a href="week04.html">📖 Notes</a><a class="practice-link" href="week04-practice.html">📝 Practice Qs</a></div></div>
+    </div>
+  </div>
+
+  <div class="unit-row">
+    <div class="unit-label"><b>Unit C</b><h3>Communities, Diffusion &amp; Influence</h3></div>
+    <div class="week-grid">
+      <div class="week-card" data-href="week05.html"><div class="wk">Week 5</div><h3>Community Analysis &amp; Information Diffusion — Part 1</h3>
+        <ul><li>Social communities &amp; how groups form</li><li>Community detection algorithms</li><li>Community evaluation</li></ul><div class="card-links"><a href="week05.html">📖 Notes</a><a class="practice-link" href="week05-practice.html">📝 Practice Qs</a></div></div>
+      <div class="week-card" data-href="week06.html"><div class="wk">Week 6</div><h3>Community Analysis &amp; Information Diffusion — Part 2</h3>
+        <ul><li>Information diffusion &amp; herd behaviour</li><li>Information cascades (IC, LT models)</li><li>Diffusion of innovation</li><li>Epidemics case study (SI/SIR/SIS)</li></ul><div class="card-links"><a href="week06.html">📖 Notes</a><a class="practice-link" href="week06-practice.html">📝 Practice Qs</a></div></div>
+      <div class="week-card" data-href="week07.html"><div class="wk">Week 7</div><h3>Influence &amp; Homophily, Behaviour Analytics — Part 1</h3>
+        <ul><li>Influence, homophily, confounding</li><li>Measuring assortativity</li><li>Measuring influence</li><li>Modelling influence</li></ul><div class="card-links"><a href="week07.html">📖 Notes</a><a class="practice-link" href="week07-practice.html">📝 Practice Qs</a></div></div>
+      <div class="week-card" data-href="week08.html"><div class="wk">Week 8</div><h3>Influence &amp; Homophily, Behaviour Analytics — Part 2</h3>
+        <ul><li>Homophily &amp; its forms</li><li>Distinguishing influence vs homophily (shuffle, randomisation tests)</li><li>Behaviour analytics, link prediction</li><li>Collective behaviour</li></ul><div class="card-links"><a href="week08.html">📖 Notes</a><a class="practice-link" href="week08-practice.html">📝 Practice Qs</a></div></div>
+    </div>
+  </div>
+
+  <div class="unit-row">
+    <div class="unit-label"><b>Unit D</b><h3>Spam, Privacy &amp; Prediction</h3></div>
+    <div class="week-grid">
+      <div class="week-card" data-href="week09.html"><div class="wk">Week 9</div><h3>Social Spam &amp; Privacy — Part 1</h3>
+        <ul><li>Social spam</li><li>Privacy in social networks</li><li>Spam &amp; malicious behaviour</li><li>Geospatial social data mining</li></ul><div class="card-links"><a href="week09.html">📖 Notes</a><a class="practice-link" href="week09-practice.html">📝 Practice Qs</a></div></div>
+      <div class="week-card" data-href="week10.html"><div class="wk">Week 10</div><h3>Social Spam &amp; Privacy — Part 2</h3>
+        <ul><li>Privacy in a networked world I &amp; II</li><li>Predicting the future with social media</li><li>Social tagging &amp; folksonomies</li></ul><div class="card-links"><a href="week10.html">📖 Notes</a><a class="practice-link" href="week10-practice.html">📝 Practice Qs</a></div></div>
+    </div>
+  </div>
+
+  <div class="unit-row">
+    <div class="unit-label"><b>Unit E</b><h3>Analysing Real Platforms</h3></div>
+    <div class="week-grid">
+      <div class="week-card" data-href="week11.html"><div class="wk">Week 11</div><h3>Analysing &amp; Visualising Social Platform Data — Part 1</h3>
+        <ul><li>Social media analytics</li><li>Harnessing social data</li><li>Brand activity, popularity &amp; emotions</li><li>Sentiment analysis &amp; entity recognition</li></ul><div class="card-links"><a href="week11.html">📖 Notes</a><a class="practice-link" href="week11-practice.html">📝 Practice Qs</a></div></div>
+      <div class="week-card" data-href="week12.html"><div class="wk">Week 12</div><h3>Analysing &amp; Visualising Social Platform Data — Part 2</h3>
+        <ul><li>Digital campaigns &amp; customer reaction analytics</li><li>YouTube data analytics</li><li>Scraping forums &amp; extracting topics</li><li>Modelling forum discussions</li></ul><div class="card-links"><a href="week12.html">📖 Notes</a><a class="practice-link" href="week12-practice.html">📝 Practice Qs</a></div></div>
+    </div>
+  </div>
+
+  <div class="unit-row">
+    <div class="unit-label"><b>Exam prep</b><h3>Across all weeks</h3></div>
+    <div class="card mixed-cta"><div><h3 style="margin:0 0 4px">Mixed cross-week questions</h3><p style="margin:0;color:var(--muted)">Five-mark questions that combine concepts from several weeks, all with full solutions.</p></div><a class="practice-link" href="practice-integrated.html">📝 Open mixed questions</a></div>
+  </div>
+
+  <h2>How to read these notes</h2>
+  <p>Each page uses the same coloured boxes, so you can tell at a glance what kind of information you are reading:</p>
+  <div class="grid g3 legend-grid">
+    <div class="callout analogy"><span class="label">Everyday analogy</span><p>The idea explained with a familiar situation.</p></div>
+    <div class="callout example"><span class="label">Real-world example</span><p>Where real companies, platforms or events use it.</p></div>
+    <div class="callout instructor"><span class="label">From the class slides</span><p>Points and examples the instructor added in class.</p></div>
+    <div class="callout key"><span class="label">Key takeaway</span><p>The one thing to remember for the exam.</p></div>
+    <div class="callout warn"><span class="label">Common confusion</span><p>Traps, exam tips, and corrections to the sources.</p></div>
+    <div class="callout formula"><span class="label">Formula</span><p>Every symbol explained, followed by a worked example.</p></div>
+  </div>
+  <ul class="checklist">
+    <li>Hover or tap any <span class="term" data-def="Like this one! Every dotted term shows its meaning on hover/tap, and is also listed in that week's glossary at the bottom of the page.">dotted term</span> to see what it means.</li>
+    <li>Buttons, sliders and clickable graphs are interactive. Use them to try out each idea.</li>
+    <li>The left sidebar tracks where you are; on mobile, open it with <span class="kbd">☰</span>.</li>
+    <li>End each week with the <b>Self-test</b> and <b>Flashcards</b>. Use the <b>Glossary</b> filter to look up a term quickly.</li>
+    <li>Use <span class="kbd">◐</span> to switch between light and dark mode, and your browser's Print to save a PDF (tabs and steppers expand when printed).</li>
+  </ul>
+
+  <footer class="note">Built from: VIT MSc DS · WSMA weekly study materials (Weeks 1–12) and Dr. B. Chandra Mohan's class slides (Weeks 1, 2, 3, 4, 6, 7, 8).</footer>
+</div>
+<script>
+document.querySelectorAll(".week-card[data-href]").forEach(function (c) {
+  c.addEventListener("click", function (e) { if (!e.target.closest("a")) location.href = c.getAttribute("data-href"); });
+});
+document.querySelectorAll("#courseMap .stage").forEach(function (g) {
+  g.addEventListener("click", function () { location.href = g.getAttribute("data-go"); });
+});
+</script>
+</body>
+</html>

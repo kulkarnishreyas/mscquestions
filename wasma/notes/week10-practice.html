@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 10 Practice Questions · WSMA Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+<style>
+svg .boxr { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+svg .bt { font-size: 12.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+svg .st { font-size: 11px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+svg .tick { font-size: 11px; fill: var(--muted); }
+svg .axis { stroke: var(--muted); stroke-width: 1.2; }
+svg .grid-l { stroke: var(--border); stroke-width: 1; }
+.calc { font-family: var(--mono); font-size: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin: 8px 0; line-height: 1.7; }
+</style>
+</head>
+<body data-week="10" data-page="practice">
+<div class="layout">
+  <aside class="sidebar"></aside>
+  <main class="qbank-scope">
+
+    <div class="hero">
+      <div class="eyebrow">Week 10 · Practice question bank</div>
+      <h1>Social Spam &amp; Privacy in Social Networks — Part 2: Practice Questions</h1>
+      <p>30 one-mark, 30 two-mark and 17 five-mark questions on privacy in a networked world, advanced privacy protection, predicting the future with social media, and social tagging &amp; folksonomies — all with full solutions.</p>
+      <div class="chips"><span>Part A · 1 mark × 30</span><span>Part B · 2 marks × 30</span><span>Part C · 5 marks × 17</span></div>
+    </div>
+
+    <div class="callout key"><span class="label">How to use</span><p>Attempt each question before opening the answer. Answers follow the Week 10 study material; where the material contains a slip, the answer says so in a <b>⚠ Note</b>. Revise from the <a href="week10.html">Week 10 notes</a>.</p></div>
+
+    <div class="qbank-tools">
+      <button class="btn" data-answers-toggle>Show all answers</button>
+      <span>1-mark score: <span class="quiz-score" id="quizScore"></span></span>
+    </div>
+
+    <!-- ============ PART A ============ -->
+    <h2 id="part-a"><span class="num">A</span>One-mark questions</h2>
+    <p class="lead">Click an option to check your answer; the explanation appears below it.</p>
+
+    <h3 id="a-privacy">Privacy in a networked world</h3>
+    <div class="qbank">
+      <div class="quiz" data-answer="c">
+        <div class="q">According to the study material, privacy is fundamentally recognised as…</div>
+        <div class="opts"><button>a luxury for celebrities</button><button>a purely technical setting</button><button>a core human right</button><button>an obstacle to innovation</button></div>
+        <div class="why">Privacy is "a core human right, pivotal for maintaining personal autonomy and dignity".</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Which of these is NOT one of the four functions of privacy listed in the material?</div>
+        <div class="opts"><button>Autonomy and freedom</button><button>Personal security</button><button>Fostering trust</button><button>Maximising advertising revenue</button></div>
+        <div class="why">The four are autonomy &amp; freedom, personal security, trust and innovation.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Platforms monitoring your interactions and preferences to personalise ads is described under which challenge?</div>
+        <div class="opts"><button>Data proliferation (behavioural tracking)</button><button>Data localisation</button><button>Zero-knowledge proofs</button><button>Linked data</button></div>
+        <div class="why">Section 1.1.1: behavioural tracking monitors interactions and preferences to personalise content and ads, complicating privacy.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">People avoiding open discussion because they fear surveillance is classified as which implication of privacy erosion?</div>
+        <div class="opts"><button>Economic</button><button>Psychological</button><button>Legal</button><button>Technical</button></div>
+        <div class="why">Psychological impact: anxiety and self-censorship that restricts open dialogue and free expression.</div>
+      </div>
+
+    <h3 id="a-protect">Protection strategies &amp; case studies</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">Which tools are named in the material as password managers?</div>
+        <div class="opts"><button>uBlock Origin, Ghostery</button><button>LastPass, 1Password, Dashlane</button><button>Norton, Bitdefender</button><button>ExpressVPN, NordVPN</button></div>
+        <div class="why">Password managers generate and store complex passwords: LastPass, 1Password, Dashlane.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">A padlock symbol in the browser's address bar indicates…</div>
+        <div class="opts"><button>the site uses HTTPS</button><button>the site has no cookies</button><button>you are using Tor</button><button>the site is a government site</button></div>
+        <div class="why">Secure connections: verify websites employ HTTPS, indicated by a padlock.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">How does the Tor browser conceal location and identity?</div>
+        <div class="opts"><button>By deleting cookies every hour</button><button>By using SMS 2FA</button><button>By routing traffic through multiple servers</button><button>By blocking all JavaScript</button></div>
+        <div class="why">Tor routes traffic through multiple servers (relays), each knowing only part of the path.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">In the LinkedIn 2021 incident, data of ~700 million users was exposed mainly through…</div>
+        <div class="opts"><button>ransomware</button><button>a CEO-impersonation email</button><button>a third-party quiz app</button><button>data scraping of publicly accessible data</button></div>
+        <div class="why">Automated scraping of public profile data; the lesson was CAPTCHA and stronger API security.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In the Snapchat 2016 leak, whom did the attacker impersonate?</div>
+        <div class="opts"><button>A celebrity user</button><button>The CEO</button><button>A government regulator</button><button>A cloud provider</button></div>
+        <div class="why">A phishing email impersonating the CEO requested payroll information.</div>
+      </div>
+
+    <h3 id="a-adv">Advanced techniques &amp; encryption</h3>
+      <div class="quiz" data-answer="c">
+        <div class="q">Sovrin is cited as an example of…</div>
+        <div class="opts"><button>homomorphic encryption</button><button>a privacy-focused cryptocurrency</button><button>a decentralised identity network</button><button>a VPN</button></div>
+        <div class="why">Section 2.1.10: Sovrin is a decentralised identity network. (Zcash is the ZKP cryptocurrency.)</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Federated learning — training models without exposing the data itself — is listed under…</div>
+        <div class="opts"><button>AI and machine learning</button><button>Blockchain</button><button>Symmetric encryption</button><button>Data masking</button></div>
+        <div class="why">Section 2.1.8: AI/ML contribute through federated learning, automation and anomaly detection.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">Multi-party computation (MPC) allows several parties to…</div>
+        <div class="opts"><button>share one password</button><button>jointly compute a function over their inputs while keeping those inputs private</button><button>publish data with noise</button><button>store data on a blockchain</button></div>
+        <div class="why">Useful for collaborative data analysis and secure voting.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">RSA, ECC and DSA are algorithms for…</div>
+        <div class="opts"><button>symmetric encryption</button><button>data masking</button><button>hashing passwords</button><button>asymmetric (public-key) cryptography</button></div>
+        <div class="why">Asymmetric: a public/private key pair. (Strictly, DSA is for signatures only.)</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">The main drawback of homomorphic encryption mentioned in the material is that it is…</div>
+        <div class="opts"><button>computationally intensive and slower than traditional methods</button><button>impossible to use in the cloud</button><button>not secure</button><button>only usable for images</button></div>
+        <div class="why">It enables computing on encrypted data but is slow; research focuses on efficiency.</div>
+      </div>
+
+    <h3 id="a-anon">Anonymisation</h3>
+      <div class="quiz" data-answer="c">
+        <div class="q">Replacing personal identifiers with codes while still allowing linkage across datasets is called…</div>
+        <div class="opts"><button>data masking</button><button>differential privacy</button><button>pseudonymisation</button><button>t-closeness</button></div>
+        <div class="why">Pseudonymisation reduces re-identification risk while allowing data linkage; needs careful key management.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">Which company is cited for using data masking in testing environments?</div>
+        <div class="opts"><button>Apple</button><button>Netflix</button><button>WhatsApp</button><button>Google</button></div>
+        <div class="why">Apple → differential privacy; WhatsApp → E2EE; Google → homomorphic encryption; Netflix → data masking.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">In a k-anonymous dataset, each record is indistinguishable from at least how many other records?</div>
+        <div class="opts"><button>k − 1</button><button>k</button><button>k + 1</button><button>2k</button></div>
+        <div class="why">Each record looks the same as at least k−1 others on the chosen attributes, so each group has ≥ k rows.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">T-closeness requires that the sensitive attribute in each group…</div>
+        <div class="opts"><button>has exactly one value</button><button>is encrypted</button><button>is deleted</button><button>has a distribution close to its distribution in the whole dataset</button></div>
+        <div class="why">L-diversity: well-represented values; t-closeness: close to the overall distribution.</div>
+      </div>
+
+    <h3 id="a-predict">Predicting the future with social media</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">Which methodology maps influential individuals and identifies communities with shared interests?</div>
+        <div class="opts"><button>Geospatial analysis</button><button>Network analysis</button><button>Image analysis</button><button>Exponential smoothing</button></div>
+        <div class="why">Network analysis maps influencers, assesses impact, identifies communities.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">ARIMA models forecast data by accounting for…</div>
+        <div class="opts"><button>sarcasm and irony</button><button>hyperparameters only</button><button>trends and seasonality</button><button>image features</button></div>
+        <div class="why">Time-series analysis: ARIMA handles trends and seasonality; exponential smoothing uses weighted averages.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">K-means clustering for user segmentation is an example of…</div>
+        <div class="opts"><button>unsupervised learning</button><button>supervised learning</button><button>reinforcement learning</button><button>a lexicon method</button></div>
+        <div class="why">Unsupervised learning works on unlabelled data: K-means, hierarchical clustering, PCA, LDA.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Self-training, co-training and GANs are listed under…</div>
+        <div class="opts"><button>supervised learning</button><button>ensemble methods</button><button>lexicon-based sentiment</button><button>semi-supervised learning</button></div>
+        <div class="why">Semi-supervised learning combines labelled and unlabelled data.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">Sentiment analysis is also known as…</div>
+        <div class="opts"><button>trend detection</button><button>opinion mining</button><button>data masking</button><button>topic modelling</button></div>
+        <div class="why">It uncovers feelings and attitudes, classifying them as positive, negative or neutral.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">Named Entity Recognition (NER) and word embeddings are mentioned as NLP techniques for…</div>
+        <div class="opts"><button>password management</button><button>homomorphic encryption</button><button>trend detection</button><button>k-anonymity</button></div>
+        <div class="why">Trend detection uses statistical (time series), ML (clustering, topic modelling) and NLP (NER, word embeddings) techniques.</div>
+      </div>
+
+    <h3 id="a-tags">Social tagging, folksonomies &amp; the semantic web</h3>
+      <div class="quiz" data-answer="a">
+        <div class="q">The word "folksonomy" combines…</div>
+        <div class="opts"><button>folk + taxonomy</button><button>folder + economy</button><button>follow + autonomy</button><button>folk + astronomy</button></div>
+        <div class="why">Folk (people) + taxonomy (classification): collaborative, bottom-up classification.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">Unlike traditional taxonomies, social tagging has a structure that is…</div>
+        <div class="opts"><button>strictly hierarchical</button><button>non-hierarchical — all tags hold equal significance</button><button>controlled by experts</button><button>fixed and unchanging</button></div>
+        <div class="why">Core principle: non-hierarchical, flexible, continuously evolving.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">A broad folksonomy is one in which…</div>
+        <div class="opts"><button>only the creator tags content</button><button>an expert committee assigns tags</button><button>many users tag the same content</button><button>tags are hierarchical</button></div>
+        <div class="why">Broad: many users, diverse tags (Delicious, and per the material Flickr). Narrow: fewer users (Evernote).</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Users tagging the same concept as #mobile, #cellphone and #smartphone illustrates…</div>
+        <div class="opts"><button>synonymy</button><button>polysemy</button><button>tag spam</button><button>linked data</button></div>
+        <div class="why">Synonymy = different words, same meaning. Polysemy = one word, many meanings.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Which is the query language for retrieving data from RDF?</div>
+        <div class="opts"><button>OWL</button><button>RDFS</button><button>HTML</button><button>SPARQL</button></div>
+        <div class="why">SPARQL queries RDF triples; OWL and RDFS define ontologies.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">Linked Data uses ____ as unique identifiers for consistent referencing.</div>
+        <div class="opts"><button>IP addresses</button><button>URIs (HTTP URIs)</button><button>hashtags</button><button>cookies</button></div>
+        <div class="why">Linked Data names things with URIs, uses HTTP URIs so they can be looked up, returns RDF, and links to other URIs.</div>
+      </div>
+    </div>
+
+<!-- PARTB -->
+    <!-- ============ PART B ============ -->
+    <h2 id="part-b"><span class="num">B</span>Two-mark questions</h2>
+    <p class="lead">Write 2–5 sentences (or a short calculation). Open the model answer to compare.</p>
+
+    <h3 id="b-privacy">Privacy &amp; its erosion</h3>
+    <div class="qbank">
+      <div class="qa"><div class="qq">Define privacy and list the four functions it serves. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Privacy is a core human right: the ability to control one's personal information and make decisions without external coercion or undue influence. It serves (1) <b>autonomy and freedom</b>, (2) <b>personal security</b> (less identity theft/fraud), (3) <b>trust</b> in businesses, institutions and people, and (4) <b>innovation</b>, by allowing ideas to be explored without fear of scrutiny or exploitation.</p>
+          <p class="marking">Marking: definition 1 · all four functions 1 (½ for two or three).</p></div></details></div>
+
+      <div class="qa"><div class="qq">What is data proliferation, and why does it threaten privacy on social media? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Data proliferation is the rapid multiplication of personal data through extensive sharing of user-generated content (photos, status updates). Once copied, reshared or screenshotted, the data can no longer be controlled or deleted. Many users don't know how it may be used or misused, and platforms' behavioural tracking (monitoring interactions and preferences for personalised content and ads) adds further copies and raises questions about handling and access.</p>
+          <p class="marking">Marking: meaning 1 · reason (loss of control / tracking / unawareness) 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Explain "surveillance and data monetisation" with an example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Social media companies collect vast amounts of data (including sensitive browsing history and location), often without explicit consent, and turn it into money through targeted advertising. When third parties get access, misuse follows. Example: in the Cambridge Analytica scandal, a third-party app harvested Facebook data that was used for targeted political ads.</p>
+          <p class="marking">Marking: explanation 1 · relevant example 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What is meant by "lack of user control and transparency"? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Privacy policies are often long and complex, so users do not understand how their data is used (lack of transparency). Consent mechanisms are insufficient — e.g. all-or-nothing permission prompts — so users cannot manage their data effectively (lack of control). The remedy is clearer policies and better user control.</p>
+          <p class="marking">Marking: transparency point 1 · control/consent point 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">State the three implications of privacy erosion on social media. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Psychological:</b> a sense of being monitored causes anxiety and self-censorship. <b>Economic:</b> breaches cause financial losses (breach management, reputational damage) and lower user trust and engagement. <b>Legal and ethical:</b> laws struggle to keep pace with technology, and ethical practice must balance personalisation with privacy.</p>
+          <p class="marking">Marking: ⅔ mark each.</p></div></details></div>
+
+    <h3 id="b-protect">Protection strategies &amp; case studies</h3>
+      <div class="qa"><div class="qq">What makes a password strong? Compute the entropy of a random 10-character password drawn from 62 characters (a–z, A–Z, 0–9). <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A strong password is long, complex (mix of letters, numbers and special characters) and unique to each account, e.g. "G7$k2b#F!x9R" rather than "password123"; a password manager helps.</p>
+          <div class="calc">H = L × log₂N = 10 × log₂62 = 10 × 5.954 ≈ 59.5 bits (≈ 8.4 × 10¹⁷ possible passwords)</div>
+          <p class="marking">Marking: properties 1 · calculation 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Explain two-factor authentication. Why are authenticator-app codes preferred over SMS codes? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>2FA adds a second verification step beyond the password — a code sent to the phone or generated by an authenticator app (Google Authenticator, Authy) — so a stolen password alone is not enough. SMS codes are vulnerable to interception (and SIM-swap fraud), whereas app-generated codes stay on the device.</p>
+          <p><b>⚠ Note:</b> the material says "2FA offers superior security compared to SMS codes"; SMS codes are themselves a form of 2FA, so the precise claim is that <i>app-based</i> 2FA is stronger than <i>SMS-based</i> 2FA.</p>
+          <p class="marking">Marking: definition 1 · reason 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">How do HTTPS and a VPN each protect a user on public Wi-Fi? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>HTTPS</b> (padlock symbol) encrypts traffic between your browser and one website, so others on the network cannot read it. A <b>VPN</b> (ExpressVPN, NordVPN, CyberGhost) encrypts <i>all</i> your internet traffic through a tunnel and hides your IP address — especially useful on public Wi-Fi.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">List three common indicators of a phishing message and one countermeasure. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Indicators: <b>spelling errors</b>, <b>generic greetings</b> ("Dear user"), <b>urgent requests</b> (e.g. "account closes in 2 hours"), and unsolicited requests for personal information. Countermeasure: verify the sender's identity before clicking links or downloading attachments (organisations add training and simulated phishing exercises).</p>
+          <p class="marking">Marking: three indicators 1½ · countermeasure ½.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Summarise the Facebook–Cambridge Analytica scandal and give two lessons. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>In 2018 it emerged that the third-party app "This Is Your Digital Life", installed by only ~270,000 users, had harvested data of millions of their Facebook friends. The data built psychological profiles for targeted political ads (2016 US election, Brexit). Facebook was fined $5 billion. Lessons: transparency and <b>explicit user consent</b>, and <b>stringent oversight of third-party apps</b>.</p>
+          <p><b>⚠ Note:</b> the material says it "expedited" GDPR; GDPR was adopted in 2016 and enforced from May 2018, so the scandal raised awareness and enforcement pressure rather than changing GDPR's legal timeline.</p>
+          <p class="marking">Marking: summary 1 · two lessons 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What was the attack vector in the 2020 Twitter Bitcoin scam, and what lesson did it teach? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Attackers used <b>spear phishing</b> to gain access to high-profile accounts (Elon Musk, Bill Gates) and tweeted a Bitcoin scam that defrauded followers of over $100,000. Lesson: better <b>employee training</b> and stronger security protocols, including <b>2FA for staff</b>.</p>
+          <p class="marking">Marking: attack vector 1 · lesson 1.</p></div></details></div>
+
+    <h3 id="b-adv">Advanced techniques &amp; encryption</h3>
+      <div class="qa"><div class="qq">Define end-to-end encryption and state one limitation. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>E2EE encrypts data on the sender's device and decrypts it only on the recipient's device, so intermediaries — including the service provider — cannot read it (Signal, WhatsApp). Limitation: implementation is complex and it may limit features such as cloud-based backups.</p>
+          <p><b>⚠ Note:</b> the material also lists Telegram; Telegram's default chats are not E2EE (only "Secret Chats" are).</p>
+          <p class="marking">Marking: definition 1 · limitation 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What is a zero-knowledge proof? Give an example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A ZKP is a cryptographic method by which one party proves to another that it possesses specific knowledge without disclosing the actual value. It is used in authentication systems and blockchains such as <b>Zcash</b>, a privacy-focused cryptocurrency. Example: proving "I am over 18" without revealing your date of birth.</p>
+          <p class="marking">Marking: definition 1 · example 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Define homomorphic encryption, with one use case and one drawback. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Homomorphic encryption allows computations to be performed directly on encrypted data without decrypting it. Use case: secure cloud processing — a bank or hospital can compute on client data in the cloud without exposing raw data. Drawback: computationally intensive and slower than traditional methods.</p>
+          <p class="marking">Marking: definition 1 · use case ½ · drawback ½.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What is Privacy by Design? Mention two of its principles. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Privacy by Design integrates privacy into the design and development of systems from the outset rather than adding it later; Microsoft and Google use it. Principles named in the material: <b>proactive</b> privacy measures and <b>end-to-end security</b> (others: privacy as the default, embedded into design, transparency, user-centric).</p>
+          <p class="marking">Marking: definition 1 · two principles 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Explain multi-party computation with a simple example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>MPC lets several parties jointly compute a function over their inputs while keeping each input private. Example: three friends want their average pocket money. Each splits their amount into random shares that sum to it and gives one share to each friend; each friend adds the shares received and announces only that sum. The total (and average) is revealed, but no individual amount is. Uses: collaborative data analysis, secure voting.</p>
+          <p class="marking">Marking: definition 1 · example 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Give two differences between symmetric and asymmetric encryption. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="table-wrap"><table><tr><th></th><th>Symmetric</th><th>Asymmetric</th></tr>
+          <tr><td>Keys</td><td>One shared key for encryption and decryption</td><td>Public key encrypts, private key decrypts</td></tr>
+          <tr><td>Speed / use</td><td>Fast; bulk data (files, databases) — AES, DES, 3DES</td><td>Slower; key exchange, digital signatures, email, SSL/TLS — RSA, ECC, DSA</td></tr>
+          <tr><td>Key problem</td><td>Securely distributing/managing the key</td><td>No secure key distribution needed</td></tr></table></div>
+          <p class="marking">Marking: any two correct differences, 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What are decentralised identity management systems? Name an example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Systems that let users control their own digital identities without relying on a central authority, giving them more control over personal information and reducing identity theft and unauthorised access. Example: <b>Sovrin</b>, a decentralised identity network for managing identities across platforms.</p>
+          <p class="marking">Marking: definition 1 · example 1.</p></div></details></div>
+
+    <h3 id="b-anon">Anonymisation</h3>
+      <div class="qa"><div class="qq">Differentiate data masking and pseudonymisation. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Data masking</b> replaces sensitive elements with obfuscated values (character shuffling, random substitution, encryption) while keeping the data usable — e.g. card number shown as XXXX-XXXX-4821; used in testing, sharing and analytics (Netflix). <b>Pseudonymisation</b> replaces personal identifiers with pseudonyms or codes (e.g. Patient P-042), used for health and research records; it still allows linking records across datasets, so the key must be guarded to prevent re-identification.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Explain differential privacy. For a count query (sensitivity 1) with ε = 0.5, what is the Laplace noise scale? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Differential privacy adds random noise to data or query results so individual entries cannot be identified while aggregate analysis stays useful (Apple, Google). The difficulty is choosing the right amount of noise.</p>
+          <div class="calc">b = Δf / ε = 1 / 0.5 = 2 → published count = true count + Laplace(0, 2)</div>
+          <p class="marking">Marking: explanation 1 · calculation 1. (The Laplace formula is standard background, not in the study material.)</p></div></details></div>
+
+      <div class="qa"><div class="qq">Define k-anonymity. A generalised table has equivalence classes of sizes 3, 4, 2 and 5. What is k? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>K-anonymity ensures each record is indistinguishable from at least k−1 other records with respect to certain (quasi-identifying) attributes. k is the size of the smallest group: min(3, 4, 2, 5) = <b>k = 2</b>, so the table is 2-anonymous (a person can be narrowed down to 2 records).</p>
+          <p class="marking">Marking: definition 1 · k = 2 with reason 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">How do l-diversity and t-closeness each strengthen k-anonymity? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>L-diversity</b> ensures sensitive attributes are well-represented in each group (at least l distinct values), so a group where everyone has the same disease doesn't leak it. <b>T-closeness</b> ensures the distribution of the sensitive attribute in each group is close (within t) to its overall distribution. Both give stronger guarantees but are complex and may reduce utility.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+    <h3 id="b-predict">Predicting the future with social media</h3>
+      <div class="qa"><div class="qq">Differentiate descriptive and predictive analytics. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Descriptive analytics</b> focuses on past events — what happened (e.g. last month's engagement). <b>Predictive analytics</b> uses statistical techniques, machine learning and data mining on historical data to anticipate future trends and behaviours (e.g. forecasting a film's opening from pre-release tweets).</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Differentiate supervised and unsupervised learning with one social-media example each. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Supervised</b> learning trains on labelled data (inputs paired with correct outputs), e.g. logistic regression or SVM classifying tweets as spam/not spam. <b>Unsupervised</b> learning uncovers hidden patterns in unlabelled data, e.g. K-means for user segmentation or LDA for topic identification.</p>
+          <p class="marking">Marking: 1 mark each (definition + example).</p></div></details></div>
+
+      <div class="qa"><div class="qq">Name the three approaches to sentiment analysis with a tool or model for each. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>Lexicon-based</b> — predefined sentiment-labelled word lists (SentiWordNet, VADER) plus rule-based systems. (2) <b>Machine learning</b> — supervised Naive Bayes or SVM with n-gram and part-of-speech features; deep learning with CNNs and LSTMs. (3) <b>Hybrid</b> — lexicon scores combined with ML models for better accuracy.</p>
+          <p><b>⚠ Note:</b> the material's "n-grammes" should read <b>n-grams</b>.</p>
+          <p class="marking">Marking: ⅔ mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Daily brand mentions are 50 and then 70. Using simple exponential smoothing with α = 0.4 and s₁ = 50, find the forecast for day 3. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">s₂ = α·x₂ + (1 − α)·s₁ = 0.4 × 70 + 0.6 × 50 = 28 + 30 = 58<br>Forecast for day 3 = s₂ = 58 mentions</div>
+          <p>Exponential smoothing uses a weighted average, with weight α on the newest value and exponentially smaller weights on older ones.</p>
+          <p class="marking">Marking: formula ½ · substitution 1 · answer ½.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What is trend detection? State two of its challenges. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Trend detection identifies emerging patterns and topics over time to support decisions, using time-series analysis, clustering/topic modelling and NLP (NER, word embeddings). Challenges: efficiently processing large, fast-moving data; filtering out noise; capturing rapidly changing trends in real time; integrating sentiment for a complete view.</p>
+          <p class="marking">Marking: definition 1 · two challenges 1.</p></div></details></div>
+
+    <h3 id="b-tags">Tagging, folksonomies &amp; the semantic web</h3>
+      <div class="qa"><div class="qq">Give two differences between a taxonomy and a folksonomy. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) A <b>taxonomy</b> is top-down and created by experts; a <b>folksonomy</b> is bottom-up, emerging from many users' tags. (2) A taxonomy is hierarchical and rigid with a controlled vocabulary; a folksonomy is flat (all tags equal), uses everyday words, allows multiple tags per item and evolves with trends.</p>
+          <p class="marking">Marking: 1 mark per difference.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Distinguish broad and narrow folksonomies with examples. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Broad:</b> many users tag the same content, producing a diverse range of tags — e.g. Delicious (social bookmarking) and, per the material, Flickr. <b>Narrow:</b> fewer users tag the same content, usually personal tagging — e.g. Evernote or individual e-commerce accounts; highly personal but less diverse.</p>
+          <p><b>⚠ Note:</b> Thomas Vander Wal, who coined these terms, cites Flickr as a <i>narrow</i> folksonomy (mainly owners tag their own photos). Quote the material in the exam, but be aware of this.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What is an RDF triple? Write one, and state the role of SPARQL. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>RDF (Resource Description Framework) structures information as triples of <b>(subject, predicate, object)</b>, e.g. <code>(ex:Dhoni, ex:playsFor, ex:CSK)</code>. SPARQL is the query language used to retrieve data from RDF by matching triple patterns, e.g. <code>SELECT ?p WHERE { ?p ex:playsFor ex:CSK }</code>.</p>
+          <p class="marking">Marking: triple definition + example 1 · SPARQL role 1.</p></div></details></div>
+    </div>
+
+<!-- PARTC -->
+    <!-- ============ PART C ============ -->
+    <h2 id="part-c"><span class="num">C</span>Important five-mark questions</h2>
+    <p class="lead">Long answers: structure your answer in points, draw the diagram where shown, and show every step of a calculation.</p>
+
+    <h3 id="c-privacy">Privacy in a networked world</h3>
+    <div class="qbank">
+      <div class="qa long">
+        <div class="qq">Discuss the major challenges to privacy on social media and the implications of privacy erosion. Support your answer with a diagram. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Introduction.</b> Privacy is a core human right — control over one's personal information — serving autonomy, security, trust and innovation. Social media has created four key challenges.</p>
+          <ol>
+            <li><b>Data proliferation:</b> extensive sharing of user-generated content (photos, status updates) makes personal information hard to control; many users don't know how it may be used or misused; behavioural tracking monitors interactions and preferences to personalise content and ads.</li>
+            <li><b>Surveillance and data monetisation:</b> platforms collect vast data — including browsing history and location — for targeted advertising, often without explicit consent; third-party involvement leads to misuse (Cambridge Analytica).</li>
+            <li><b>Data breaches and cybersecurity:</b> platforms are frequent targets of cyberattacks that expose personal data, leading to identity theft and financial loss; continuous investment in cybersecurity is needed.</li>
+            <li><b>Lack of user control and transparency:</b> complex privacy policies and insufficient consent mechanisms leave users unable to manage their data.</li>
+          </ol>
+          <figure>
+            <svg viewBox="0 0 620 230" width="620" role="img" aria-label="Privacy challenges and implications">
+              <rect class="boxr" x="235" y="85" width="150" height="60" rx="12" style="stroke:var(--accent);stroke-width:2.5"/><text class="bt" x="310" y="107">Privacy erosion</text><text class="st" x="310" y="127">on social media</text>
+              <rect class="boxr" x="10" y="15" width="170" height="40" rx="8" style="stroke:var(--c1)"/><text class="bt" x="95" y="35">Data proliferation</text>
+              <rect class="boxr" x="10" y="70" width="170" height="40" rx="8" style="stroke:var(--c1)"/><text class="bt" x="95" y="90">Surveillance &amp; monetisation</text>
+              <rect class="boxr" x="10" y="125" width="170" height="40" rx="8" style="stroke:var(--c1)"/><text class="bt" x="95" y="145">Breaches &amp; cybersecurity</text>
+              <rect class="boxr" x="10" y="180" width="170" height="40" rx="8" style="stroke:var(--c1)"/><text class="bt" x="95" y="200">No control/transparency</text>
+              <rect class="boxr" x="440" y="30" width="170" height="44" rx="8" style="stroke:var(--c4)"/><text class="bt" x="525" y="45">Psychological</text><text class="st" x="525" y="62">anxiety · self-censorship</text>
+              <rect class="boxr" x="440" y="93" width="170" height="44" rx="8" style="stroke:var(--c4)"/><text class="bt" x="525" y="108">Economic</text><text class="st" x="525" y="125">losses · reputation · trust</text>
+              <rect class="boxr" x="440" y="156" width="170" height="44" rx="8" style="stroke:var(--c4)"/><text class="bt" x="525" y="171">Legal &amp; ethical</text><text class="st" x="525" y="188">laws lag · ethics</text>
+              <g style="stroke:var(--muted);stroke-width:1.5"><line x1="180" y1="35" x2="235" y2="100"/><line x1="180" y1="90" x2="235" y2="108"/><line x1="180" y1="145" x2="235" y2="122"/><line x1="180" y1="200" x2="235" y2="130"/><line x1="385" y1="105" x2="440" y2="52"/><line x1="385" y1="115" x2="440" y2="115"/><line x1="385" y1="125" x2="440" y2="178"/></g>
+              <text class="st" x="95" y="8">CHALLENGES (causes)</text><text class="st" x="525" y="18">IMPLICATIONS (effects)</text>
+            </svg>
+            <figcaption>Diagram for the answer: four challenges lead to privacy erosion, which has three implications.</figcaption>
+          </figure>
+          <p><b>Implications.</b> <i>Psychological</i> — constant data sharing creates a feeling of being monitored, causing anxiety and self-censorship that restricts free expression. <i>Economic</i> — breaches cause financial losses for individuals and companies (breach management costs, reputational damage) and reduce trust and engagement. <i>Legal and ethical</i> — laws struggle to keep pace with technology; ethical practices must balance personalisation with privacy.</p>
+          <p><b>Conclusion.</b> Users (strong passwords, 2FA, privacy settings) and platforms (privacy by design, transparency) must act together.</p>
+          <p class="marking">Marking scheme: four challenges 2 (½ each) · three implications 1.5 · diagram 1 · intro/conclusion 0.5.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Explain any five strategies an individual can use to protect personal information online, naming tools for each. Illustrate how two-factor authentication works. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <ol>
+            <li><b>Strong passwords:</b> long, complex, unique per account (e.g. "G7$k2b#F!x9R" vs "password123"); never reuse; password managers LastPass, 1Password, Dashlane.</li>
+            <li><b>Two-factor authentication:</b> a second verification (code to phone or from Google Authenticator / Authy) beyond the password; app codes are safer than SMS, which can be intercepted.</li>
+            <li><b>Device security:</b> keep OS, browsers and apps patched; antivirus/anti-malware (Norton, Bitdefender, Malwarebytes); encryption and disk encryption.</li>
+            <li><b>Secure connections:</b> check HTTPS padlock; use a VPN (ExpressVPN, NordVPN, CyberGhost) on public Wi-Fi to encrypt traffic and hide the IP address.</li>
+            <li><b>Phishing vigilance:</b> distrust unsolicited messages asking for personal data; verify the sender; watch for spelling errors, generic greetings, urgency.</li>
+          </ol>
+          <p>(Other valid strategies: caution with personal information and privacy settings; blocking third-party cookies with uBlock Origin / Privacy Badger / Ghostery; controlling digital footprint with Google Alerts and data-broker opt-outs; anonymous browsing with Tor, DuckDuckGo, Startpage; staying informed via EFF, Coursera, Udemy.)</p>
+          <figure>
+            <svg viewBox="0 0 600 160" width="600" role="img" aria-label="2FA flow">
+              <rect class="boxr" x="10" y="55" width="100" height="50" rx="10"/><text class="bt" x="60" y="80">User</text>
+              <rect class="boxr" x="170" y="10" width="160" height="50" rx="10" style="stroke:var(--c1)"/><text class="bt" x="250" y="28">Factor 1: password</text><text class="st" x="250" y="46">something you know</text>
+              <rect class="boxr" x="170" y="100" width="160" height="50" rx="10" style="stroke:var(--c2)"/><text class="bt" x="250" y="118">Factor 2: app code</text><text class="st" x="250" y="136">something you have</text>
+              <rect class="boxr" x="390" y="55" width="90" height="50" rx="10" style="stroke:var(--c3)"/><text class="bt" x="435" y="80">Both valid?</text>
+              <rect class="boxr" x="520" y="55" width="70" height="50" rx="10" style="stroke:var(--c2)"/><text class="bt" x="555" y="80">Access</text>
+              <g style="stroke:var(--muted);stroke-width:1.5"><line x1="110" y1="75" x2="170" y2="40"/><line x1="110" y1="85" x2="170" y2="120"/><line x1="330" y1="35" x2="390" y2="70"/><line x1="330" y1="125" x2="390" y2="90"/><line x1="480" y1="80" x2="520" y2="80"/></g>
+            </svg>
+            <figcaption>2FA: a stolen password (factor 1) is useless without the device that produces factor 2.</figcaption>
+          </figure>
+          <p class="marking">Marking scheme: five strategies with tools 4 (0.8 each) · 2FA diagram/explanation 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Using the case studies in the study material, compare the Cambridge Analytica scandal, the Twitter Bitcoin scam, the LinkedIn breach and the Snapchat leak in terms of cause, impact and lessons learnt. Comment briefly on TikTok. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="table-wrap"><table>
+            <tr><th>Case</th><th>Cause / attack vector</th><th>Impact</th><th>Lessons</th></tr>
+            <tr><td>Facebook–Cambridge Analytica (2018)</td><td>Third-party app "This Is Your Digital Life": 270,000 installers, but friends' data also harvested</td><td>Data of millions used for psychological profiles and targeted political ads (2016 US election, Brexit); $5 billion fine; boost to GDPR</td><td>Transparency, explicit consent, strict oversight of third-party apps</td></tr>
+            <tr><td>Twitter Bitcoin scam (2020)</td><td>Spear phishing giving access to high-profile accounts (Elon Musk, Bill Gates)</td><td>Bitcoin scam tweets; followers defrauded of &gt;$100,000</td><td>Employee training; stronger protocols incl. 2FA for staff</td></tr>
+            <tr><td>LinkedIn (2021)</td><td>Data scraping — automated collection of public data</td><td>700 million users' emails, phone numbers etc. sold on the dark web</td><td>CAPTCHA, stronger API security against scraping</td></tr>
+            <tr><td>Snapchat (2016)</td><td>Phishing email impersonating the CEO asking for payroll data</td><td>Sensitive employee data exposed</td><td>Regular training, simulated phishing, multi-step verification</td></tr>
+          </table></div>
+          <p><b>TikTok:</b> scrutiny over extensive data collection and possible sharing with the Chinese government; banned in India and facing US regulatory action; responded with more transparency and better data handling. Lesson: clear communication of data practices and compliance with international data-protection regulations to keep trust.</p>
+          <p><b>Common thread:</b> three of the four exploited <i>people</i> (phishing/consent) rather than breaking encryption; one (LinkedIn) showed that aggregated "public" data is still harmful.</p>
+          <p><b>⚠ Note:</b> GDPR was adopted in 2016 and enforced from May 2018; the scandal heightened awareness rather than literally speeding up the law.</p>
+          <p class="marking">Marking scheme: each of four cases 1 (cause, impact, lesson) · TikTok + overall comment 1.</p>
+        </div></details>
+      </div>
+
+    <h3 id="c-adv">Advanced privacy protection</h3>
+      <div class="qa long">
+        <div class="qq">Explain symmetric and asymmetric encryption with a neat diagram. Using toy RSA with p = 3, q = 11 and e = 3, find the private key and encrypt and decrypt the message m = 4. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Symmetric encryption</b> uses the same key to encrypt and decrypt; sender and receiver must both hold it. Algorithms: AES, DES, 3DES. Fast; used for large volumes (file storage, database encryption). Challenge: securing and managing the key.</p>
+          <p><b>Asymmetric encryption</b> uses a key pair — a public key (shared) for encryption and a private key (secret) for decryption. Algorithms: RSA, ECC, DSA. Used for key exchange, digital signatures, email and SSL/TLS. Advantage: no secure key distribution needed; disadvantage: slower and computationally intensive.</p>
+          <figure>
+            <svg viewBox="0 0 620 200" width="620" role="img" aria-label="Symmetric and asymmetric encryption">
+              <text class="bt" x="150" y="12">SYMMETRIC</text>
+              <rect class="boxr" x="10" y="30" width="80" height="40" rx="8"/><text class="bt" x="50" y="50">Plaintext</text>
+              <rect class="boxr" x="110" y="30" width="80" height="40" rx="8" style="stroke:var(--c4)"/><text class="bt" x="150" y="50">Ciphertext</text>
+              <rect class="boxr" x="210" y="30" width="80" height="40" rx="8"/><text class="bt" x="250" y="50">Plaintext</text>
+              <g style="stroke:var(--muted);stroke-width:1.5"><line x1="90" y1="50" x2="110" y2="50"/><line x1="190" y1="50" x2="210" y2="50"/></g>
+              <text class="st" x="100" y="88">🔑 key K</text><text class="st" x="200" y="88">🔑 same key K</text>
+              <text class="bt" x="460" y="12">ASYMMETRIC</text>
+              <rect class="boxr" x="320" y="30" width="80" height="40" rx="8"/><text class="bt" x="360" y="50">Plaintext</text>
+              <rect class="boxr" x="420" y="30" width="80" height="40" rx="8" style="stroke:var(--c4)"/><text class="bt" x="460" y="50">Ciphertext</text>
+              <rect class="boxr" x="520" y="30" width="80" height="40" rx="8"/><text class="bt" x="560" y="50">Plaintext</text>
+              <g style="stroke:var(--muted);stroke-width:1.5"><line x1="400" y1="50" x2="420" y2="50"/><line x1="500" y1="50" x2="520" y2="50"/></g>
+              <text class="st" x="410" y="88" style="fill:var(--c2)">🔓 receiver's PUBLIC key</text><text class="st" x="530" y="106" style="fill:var(--c5)">🔐 receiver's PRIVATE key</text>
+              <text class="st" x="150" y="140">fast · bulk data · key-sharing problem</text>
+              <text class="st" x="460" y="140">slower · key exchange, signatures, TLS</text>
+              <text class="st" x="310" y="180">E2EE (Signal, WhatsApp) combines both: asymmetric to agree a key, symmetric for messages</text>
+            </svg>
+            <figcaption>Diagram for the answer.</figcaption>
+          </figure>
+          <p><b>Toy RSA numerical</b> (standard RSA steps; not in the study material, shown for practice):</p>
+          <div class="calc">n = p × q = 3 × 11 = 33<br>φ(n) = (p − 1)(q − 1) = 2 × 10 = 20<br>Choose e = 3 (gcd(3, 20) = 1). Find d with e·d ≡ 1 (mod 20): 3 × 7 = 21 = 1 × 20 + 1 → <b>d = 7</b><br>Public key (3, 33); private key (7, 33)<br>Encrypt: c = m^e mod n = 4³ mod 33 = 64 mod 33 = <b>31</b><br>Decrypt: m = c^d mod n = 31⁷ mod 33. 31 ≡ −2 (mod 33) → (−2)⁷ = −128; −128 + 4 × 33 = 4 → <b>m = 4</b> ✓</div>
+          <p class="marking">Marking scheme: symmetric 1 · asymmetric 1 · diagram 1 · key generation 1 · encrypt/decrypt 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Describe the advanced techniques for privacy protection in a networked world (E2EE, ZKPs, differential privacy, homomorphic encryption, PETs, blockchain, Privacy by Design, AI/ML, MPC, decentralised identity) with an example of each. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Why needed:</b> data volumes are rising and traditional methods (strong passwords, basic encryption) are inadequate against sophisticated threats.</p>
+          <div class="table-wrap"><table>
+            <tr><th>Technique</th><th>Idea</th><th>Example (material)</th></tr>
+            <tr><td>End-to-end encryption</td><td>Encrypt on sender's device, decrypt only on recipient's; intermediaries can't read</td><td>Signal, WhatsApp, Telegram*</td></tr>
+            <tr><td>Zero-knowledge proofs</td><td>Prove knowledge without revealing the value</td><td>Authentication; Zcash</td></tr>
+            <tr><td>Differential privacy</td><td>Add random noise; aggregates useful, individuals hidden</td><td>Apple, Google</td></tr>
+            <tr><td>Homomorphic encryption</td><td>Compute on encrypted data; slow</td><td>Banks computing on client data in the cloud</td></tr>
+            <tr><td>PETs</td><td>Anonymisation, pseudonymisation, data masking</td><td>Test environments, data sharing</td></tr>
+            <tr><td>Blockchain</td><td>Decentralised distributed ledger, tamper-proof records</td><td>Finance, healthcare</td></tr>
+            <tr><td>Privacy by Design</td><td>Privacy built in from the outset; proactive, end-to-end security</td><td>Microsoft, Google</td></tr>
+            <tr><td>AI and ML</td><td>Federated learning; automating privacy tasks; anomaly detection</td><td>Models trained without exposing data</td></tr>
+            <tr><td>Multi-party computation</td><td>Joint function of private inputs</td><td>Collaborative analysis, secure voting</td></tr>
+            <tr><td>Decentralised identity</td><td>Users control identity without central authority</td><td>Sovrin</td></tr>
+          </table></div>
+          <p><b>⚠ Notes:</b> *Telegram is E2EE only in optional Secret Chats. Blockchain's "tamper-proof record" is strictly <i>integrity</i>; public blockchains are transparent, so privacy needs extra tools like ZKPs.</p>
+          <p><b>Real-world applications (§2.4):</b> Apple's differential privacy, WhatsApp's E2EE, Google's homomorphic-encryption research, Netflix's data masking in testing.</p>
+          <p class="marking">Marking scheme: ½ mark per technique with example (10 × ½ = 5). Answers covering any eight well with applications may earn full marks.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Explain anonymisation techniques. For the generalised table below, find k and l, identify the privacy attack possible, and suggest a fix. <span class="marks">5 marks</span></div>
+        <div class="table-wrap"><table>
+          <tr><th>#</th><th>Age</th><th>PIN</th><th>Disease</th></tr>
+          <tr><td>1</td><td>20–29</td><td>6320**</td><td>Flu</td></tr><tr><td>2</td><td>20–29</td><td>6320**</td><td>Flu</td></tr><tr><td>3</td><td>20–29</td><td>6320**</td><td>Cold</td></tr>
+          <tr><td>4</td><td>30–39</td><td>6321**</td><td>Diabetes</td></tr><tr><td>5</td><td>30–39</td><td>6321**</td><td>Diabetes</td></tr><tr><td>6</td><td>30–39</td><td>6321**</td><td>Diabetes</td></tr>
+          <tr><td>7</td><td>40–49</td><td>6320**</td><td>Asthma</td></tr><tr><td>8</td><td>40–49</td><td>6320**</td><td>Flu</td></tr>
+        </table></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Anonymisation</b> removes or obscures personal identifiers to prevent identification:</p>
+          <ul>
+            <li><b>Data masking</b> — obfuscated values keep data usable (shuffling, substitution, encryption); used in testing/sharing.</li>
+            <li><b>Pseudonymisation</b> — identifiers replaced by codes; allows linkage; key must be guarded.</li>
+            <li><b>Differential privacy</b> — random noise added; aggregate analysis remains possible.</li>
+            <li><b>K-anonymity</b> — each record indistinguishable from at least k−1 others on quasi-identifiers.</li>
+            <li><b>L-diversity / t-closeness</b> — sensitive values well-represented / distribution close to overall.</li>
+          </ul>
+          <p><b>Numerical.</b> Quasi-identifiers = (Age, PIN). Equivalence classes:</p>
+          <div class="calc">E1 = (20–29, 6320**): rows 1,2,3 → size 3, diseases {Flu, Cold} → 2 distinct<br>E2 = (30–39, 6321**): rows 4,5,6 → size 3, diseases {Diabetes} → 1 distinct<br>E3 = (40–49, 6320**): rows 7,8 → size 2, diseases {Asthma, Flu} → 2 distinct<br>k = min(3, 3, 2) = <b>2</b> &nbsp;&nbsp; l = min(2, 1, 2) = <b>1</b></div>
+          <p><b>Attack:</b> the table is 2-anonymous, yet anyone known to be 30–39 with PIN 6321** must have <b>Diabetes</b> — a <b>homogeneity attack</b> (l = 1). <b>Fix:</b> enforce l-diversity (e.g. l ≥ 2) by further generalising (age 30–49, PIN 632***) so E2 merges with records having other diseases, or by suppressing/perturbing records; optionally check t-closeness against the overall disease distribution.</p>
+          <p class="marking">Marking scheme: techniques 2 · k with working 1 · l with working 1 · attack + fix 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">What is differential privacy? (a) A count of 250 students is released with Laplace noise using ε = 0.25. Find the noise scale and the 95% error band. (b) In a randomised-response survey of 1,000 students, 350 answer "Yes". Estimate the true proportion. Comment on the privacy–utility trade-off. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition (material):</b> differential privacy adds random noise to datasets to prevent identification of individuals while still allowing useful aggregate analysis; Apple and Google use it; choosing the right amount of noise is complex. Formally (standard background), the result should be nearly the same whether or not any one person is included, controlled by the privacy budget ε.</p>
+          <p><b>(a) Laplace mechanism.</b></p>
+          <div class="calc">Sensitivity of a count Δf = 1<br>b = Δf / ε = 1 / 0.25 = <b>4</b><br>P(|noise| &gt; t) = e^(−t/b) = 0.05 → t = b·ln 20 = 4 × 2.996 ≈ <b>12</b><br>Published value ≈ 250 ± 12 (95% of the time)</div>
+          <p><b>(b) Randomised response</b> (heads → truth; tails → second coin decides Yes/No):</p>
+          <div class="calc">P(Yes) = 0.5p + 0.25 &nbsp;→&nbsp; p̂ = 2 × P(Yes) − 0.5<br>Observed P(Yes) = 350 / 1000 = 0.35<br>p̂ = 2 × 0.35 − 0.5 = <b>0.20</b> → about 200 students</div>
+          <p><b>Trade-off:</b> smaller ε → bigger noise → stronger privacy but less accurate statistics; larger ε → better accuracy but weaker privacy. With ε = 0.25 a ±12 band hides any single student (who changes the count by only 1) yet still tells a researcher roughly how many. In randomised response, any individual "Yes" is deniable, but the population estimate becomes accurate as N grows.</p>
+          <p class="marking">Marking scheme: definition 1 · (a) b and band 1.5 · (b) estimate 1.5 · trade-off 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Discuss the emerging technologies, best practices and future challenges in privacy protection. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Emerging technologies (§2.5):</b></p>
+          <ul><li><b>AI and ML</b> — federated learning (train without exposing data), automated privacy tasks, anomaly detection.</li>
+          <li><b>Blockchain</b> — decentralised identity management, secure transactions with transparent, immutable records and smart contracts.</li>
+          <li><b>Quantum cryptography</b> — quantum key distribution detects eavesdropping; quantum-resistant algorithms for future security. (⚠ Strictly, quantum-resistant/post-quantum algorithms are classical algorithms, not quantum cryptography.)</li>
+          <li><b>Zero-knowledge proofs</b> — prove knowledge without revealing it; secure transactions and identity verification.</li></ul>
+          <p><b>Best practices (§2.6):</b> Privacy by Design · Data minimisation (collect only what is necessary, anonymise) · User empowerment (informed consent, privacy-setting tools, transparency) · Robust security (encryption, strict access controls, incident response plan) · Continuous monitoring and auditing (real-time breach detection, compliance).</p>
+          <p><b>Future challenges (§2.7):</b> balancing innovation and privacy (ethics, responsible data practice in new tech) · global privacy landscape (harmonising regulations across jurisdictions, cross-border data flows) · data sovereignty and localisation (local storage laws, sovereign clouds, global governance frameworks).</p>
+          <p class="marking">Marking scheme: emerging technologies 2 · best practices 1.5 · future challenges 1.5.</p>
+        </div></details>
+      </div>
+
+    <h3 id="c-predict">Predicting the future with social media</h3>
+      <div class="qa long">
+        <div class="qq">The table shows pre-release tweet volume (thousands) and opening-weekend collection (₹ crore) for five films. Compute the Pearson correlation and the least-squares regression line, predict the collection for a film with 35,000 tweets, and state two cautions in using such a model. <span class="marks">5 marks</span></div>
+        <div class="table-wrap"><table><tr><th>Film</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr><td>Tweets x (000)</td><td>12</td><td>18</td><td>25</td><td>30</td><td>40</td></tr><tr><td>Collection y (₹ cr)</td><td>20</td><td>28</td><td>35</td><td>42</td><td>55</td></tr></table></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="calc">x̄ = (12+18+25+30+40)/5 = 125/5 = 25 &nbsp;&nbsp; ȳ = (20+28+35+42+55)/5 = 180/5 = 36</div>
+          <div class="table-wrap"><table>
+            <tr><th>x</th><th>y</th><th>x − x̄</th><th>y − ȳ</th><th>(x−x̄)(y−ȳ)</th><th>(x−x̄)²</th><th>(y−ȳ)²</th></tr>
+            <tr><td>12</td><td>20</td><td>−13</td><td>−16</td><td>208</td><td>169</td><td>256</td></tr>
+            <tr><td>18</td><td>28</td><td>−7</td><td>−8</td><td>56</td><td>49</td><td>64</td></tr>
+            <tr><td>25</td><td>35</td><td>0</td><td>−1</td><td>0</td><td>0</td><td>1</td></tr>
+            <tr><td>30</td><td>42</td><td>5</td><td>6</td><td>30</td><td>25</td><td>36</td></tr>
+            <tr><td>40</td><td>55</td><td>15</td><td>19</td><td>285</td><td>225</td><td>361</td></tr>
+            <tr><th colspan="4">Σ</th><th>579</th><th>468</th><th>718</th></tr>
+          </table></div>
+          <div class="calc">r = 579 / √(468 × 718) = 579 / √336,024 = 579 / 579.68 = <b>0.999</b> (very strong positive)<br>b = 579 / 468 = <b>1.237</b> &nbsp;&nbsp; a = ȳ − b·x̄ = 36 − 1.237 × 25 = <b>5.07</b><br>ŷ = 5.07 + 1.237x<br>x = 35 → ŷ = 5.07 + 1.237 × 35 = 5.07 + 43.30 = <b>₹48.4 crore</b></div>
+          <figure>
+            <svg viewBox="0 0 420 240" width="420" role="img" aria-label="Scatter plot with regression line">
+              <line class="axis" x1="40" y1="200" x2="400" y2="200"/><line class="axis" x1="40" y1="20" x2="40" y2="200"/>
+              <text class="tick" x="40" y="215" text-anchor="middle">0</text><text class="tick" x="130" y="215" text-anchor="middle">10</text><text class="tick" x="220" y="215" text-anchor="middle">20</text><text class="tick" x="310" y="215" text-anchor="middle">30</text><text class="tick" x="400" y="215" text-anchor="middle">40</text>
+              <text class="tick" x="34" y="204" text-anchor="end">0</text><text class="tick" x="34" y="144" text-anchor="end">20</text><text class="tick" x="34" y="84" text-anchor="end">40</text><text class="tick" x="34" y="24" text-anchor="end">60</text>
+              <line x1="40" y1="184.8" x2="400" y2="36.4" style="stroke:var(--c4);stroke-width:2"/>
+              <g style="fill:var(--c1)"><circle cx="148" cy="140" r="5"/><circle cx="202" cy="116" r="5"/><circle cx="265" cy="95" r="5"/><circle cx="310" cy="74" r="5"/><circle cx="400" cy="35" r="5"/></g>
+              <circle cx="355" cy="54.8" r="6" style="fill:none;stroke:var(--c3);stroke-width:2.5"/><text class="tick" x="340" y="70" text-anchor="middle" style="fill:var(--c3)">x=35 → 48.4</text>
+              <text class="tick" x="220" y="235" text-anchor="middle">tweets (thousands)</text>
+            </svg>
+            <figcaption>Scatter (x-axis 0–40k tweets, y-axis ₹0–60 cr), fitted line ŷ = 5.07 + 1.237x and the prediction at 35k.</figcaption>
+          </figure>
+          <p><b>Cautions:</b> (1) <b>Data quality/bias</b> — bots, paid promotion or spam can inflate tweet counts; Twitter users are not representative of all cinema-goers. (2) <b>Correlation is not causation</b> and n = 5 is tiny — validate out-of-sample; trends shift (dynamic nature), so the model must be updated. (Also: extrapolating beyond 12k–40k is unsafe; sentiment matters as well as volume.)</p>
+          <p class="marking">Marking scheme: means 0.5 · table/sums 1 · r 1 · line 1 · prediction 0.5 · two cautions 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">"Social media data can be used to predict the future." Discuss with case examples the methodologies used and the pitfalls involved. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Why social data predicts:</b> platforms such as Facebook, Twitter, Instagram and LinkedIn generate vast data reflecting global opinions and behaviours, used to assess consumer preferences, monitor brand sentiment, anticipate market trends, evaluate public sentiment and forecast elections, give early warnings of disasters and health outbreaks, and align brands with cultural norms.</p>
+          <p><b>Methodologies (§3.1):</b> NLP (sentiment analysis, topic modelling) · ML (predictive modelling of trends from keywords and hashtags) · network analysis (influencers, communities) · image and video analysis · geospatial analysis (regional patterns).</p>
+          <p><b>Case examples</b> (standard literature, extra context): Asur &amp; Huberman (2010) — tweet rate before release predicted box-office openings; Bollen et al. (2011) — Twitter mood improved stock-index direction prediction; Google Flu Trends (2008) — search queries estimated flu ahead of official data but later overestimated the 2012–13 peak; elections — hashtag volume and sentiment tracked during campaigns.</p>
+          <p><b>Pitfalls (§3.2 + examples):</b></p>
+          <ul><li><b>Data quality and reliability</b> — noisy, biased samples (young, urban users), bots and fake accounts.</li>
+          <li><b>Privacy and ethics</b> — regulations and ethical standards must be followed.</li>
+          <li><b>Technical complexity</b> — real-time processing and integration need advanced infrastructure.</li>
+          <li><b>Dynamic trends</b> — rapid shifts; models need frequent updating (GFT's decline).</li>
+          <li><b>Interpretability</b> — AI predictions must be transparent and actionable.</li>
+          <li>Also: volume ≠ support (negative buzz), sarcasm, spurious correlations.</li></ul>
+          <p><b>Conclusion:</b> social media offers early, cheap signals; combined with sentiment, clean data and validation against real outcomes, it complements rather than replaces traditional data.</p>
+          <p class="marking">Marking scheme: uses 1 · methodologies 1.5 · case examples 1 · pitfalls 1.5.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Explain predictive analytics: its key concepts, the main modelling methodologies, and its benefits and challenges. Draw the predictive-analytics workflow. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition:</b> predictive analytics uses statistical techniques, ML algorithms and data mining to analyse past data and forecast future outcomes (descriptive analytics only describes past events).</p>
+          <figure>
+            <svg viewBox="0 0 640 110" width="640" role="img" aria-label="Predictive analytics workflow">
+              <g><rect class="boxr" x="5" y="25" width="115" height="56" rx="10" style="stroke:var(--c1)"/><text class="bt" x="62" y="44">Collect &amp;</text><text class="bt" x="62" y="62">prepare</text></g>
+              <g><rect class="boxr" x="135" y="25" width="115" height="56" rx="10" style="stroke:var(--c1)"/><text class="bt" x="192" y="44">EDA</text><text class="st" x="192" y="64">stats · charts</text></g>
+              <g><rect class="boxr" x="265" y="25" width="115" height="56" rx="10" style="stroke:var(--c1)"/><text class="bt" x="322" y="44">Feature</text><text class="bt" x="322" y="62">engineering</text></g>
+              <g><rect class="boxr" x="395" y="25" width="115" height="56" rx="10" style="stroke:var(--c1)"/><text class="bt" x="452" y="44">Build &amp;</text><text class="bt" x="452" y="62">select model</text></g>
+              <g><rect class="boxr" x="525" y="25" width="110" height="56" rx="10" style="stroke:var(--c2)"/><text class="bt" x="580" y="44">Deploy</text><text class="st" x="580" y="64">score · CRM</text></g>
+              <g style="stroke:var(--muted);stroke-width:1.5"><line x1="120" y1="53" x2="135" y2="53"/><line x1="250" y1="53" x2="265" y2="53"/><line x1="380" y1="53" x2="395" y2="53"/><line x1="510" y1="53" x2="525" y2="53"/></g>
+              <text class="st" x="320" y="100">feedback: monitor performance and retrain as trends change</text>
+            </svg>
+            <figcaption>Workflow for the answer (the material lists EDA before model building and feature engineering as a separate concept; both orders are acceptable).</figcaption>
+          </figure>
+          <p><b>Key concepts:</b> data collection &amp; preparation (sources: transactional DBs, CRM, social media, sensors; cleaning, transformation) · EDA (mean/median, histograms, scatter plots for patterns and outliers) · model building &amp; selection (linear regression; decision trees, neural nets; evaluate with accuracy) · feature engineering (selection and creation) · deployment (scoring, integration into CRM/business processes).</p>
+          <p><b>Methodologies:</b> regression (linear for continuous, logistic for binary) · time series (ARIMA for trend and seasonality; exponential smoothing) · classification &amp; clustering (decision trees; K-means) · ensembles (random forests; gradient boosting) · neural networks (ANN; CNN for images/video; RNN for sequences).</p>
+          <p><b>Benefits:</b> better decisions, efficiency, personalised experiences, competitive advantage, cost savings (early fraud detection, maintenance), risk management. <b>Challenges:</b> data quality and availability, model complexity vs interpretability, scalability/real-time, ethics and privacy (bias).</p>
+          <p class="marking">Marking scheme: definition 0.5 · diagram 1 · key concepts 1 · methodologies 1.5 · benefits &amp; challenges 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Explain sentiment analysis approaches and challenges. Using the lexicon love = +3.2, good = +1.9, bad = −2.5, negation "not" multiplies by −0.74, booster "very" adds 0.293 in the same direction, and compound = x/√(x² + 15), classify: T1 "I love this phone", T2 "Battery is not good", T3 "Camera very bad", T4 "Delivery on time". Then explain how trend detection complements it. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Sentiment analysis</b> (opinion mining) classifies feelings in text as positive, negative or neutral. Approaches: lexicon-based (SentiWordNet, VADER, rule-based), machine learning (Naive Bayes, SVM with n-grams and POS tags; CNN, LSTM) and hybrid. Challenges: sarcasm and irony, language ambiguity, cultural differences, domain-specific adjustment. Applications: market research, chatbots, political strategy, financial forecasts, healthcare.</p>
+          <div class="table-wrap"><table>
+            <tr><th>Tweet</th><th>Working (x)</th><th>compound = x/√(x²+15)</th><th>Label (±0.05)</th></tr>
+            <tr><td>T1 I love this phone</td><td>x = 3.2</td><td>3.2/√(10.24+15) = 3.2/5.024 = <b>0.637</b></td><td>Positive</td></tr>
+            <tr><td>T2 Battery is not good</td><td>x = 1.9 × (−0.74) = −1.406</td><td>−1.406/√(1.977+15) = −1.406/4.120 = <b>−0.341</b></td><td>Negative</td></tr>
+            <tr><td>T3 Camera very bad</td><td>x = −(2.5 + 0.293) = −2.793</td><td>−2.793/√(7.801+15) = −2.793/4.775 = <b>−0.585</b></td><td>Negative</td></tr>
+            <tr><td>T4 Delivery on time</td><td>no lexicon words → x = 0</td><td><b>0</b></td><td>Neutral</td></tr>
+          </table></div>
+          <p>Summary: 1 positive, 2 negative, 1 neutral → net sentiment = (1 − 2)/4 = −0.25 (mildly negative).</p>
+          <p><b>Trend detection</b> identifies emerging topics over time (time series, clustering/topic modelling, NER, word embeddings); challenges are volume/speed, noise, real-time change and integrating sentiment. <b>Integration</b> tells you both <i>what</i> is rising and <i>how people feel</i> — e.g. a spike in "#battery" mentions with negative sentiment signals a product crisis — improving market insight, crisis management, customer experience and policymaking.</p>
+          <p class="marking">Marking scheme: approaches &amp; challenges 1.5 · four classifications 2 (½ each) · trend detection + integration 1.5. (The VADER-style formula is standard background, not in the study material.)</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Describe the importance of data collection and preprocessing for prediction, and the types of ML models for social media prediction. A hashtag's hourly counts over the last six hours were 40, 44, 38, 42, 41, 45; this hour it is 95. Using a z-score with threshold 3, is it trending? <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Importance:</b> high-quality data gives precise forecasts (errors and missing values mislead); relevance to the task; efficient preprocessing speeds training and evaluation; compliance with privacy regulations.</p>
+          <p><b>Collection:</b> sources — internal (sales, customer records), external (market trends, social media), sensors (IoT); methods — manual (surveys, interviews; targeted but labour-intensive) vs automated (web scraping, APIs; efficient, scalable); quality — accurate, complete, consistent, timely.</p>
+          <p><b>Preprocessing:</b> cleaning (missing values, outliers, duplicates) · transformation (normalise/standardise, encode categories, create features) · integration (combine sources, align formats, resolve conflicts).</p>
+          <p><b>ML models:</b> supervised (linear/logistic regression, SVM, CNN/RNN) · unsupervised (K-means, hierarchical clustering, PCA, LDA) · semi-supervised (self-training, co-training, GANs). Applications: sentiment, trend prediction, spam detection, user-behaviour forecasting, influencer identification, recommendation, crisis management.</p>
+          <div class="calc">μ = (40+44+38+42+41+45)/6 = 250/6 = 41.67<br>Deviations² = 2.78, 5.44, 13.44, 0.11, 0.44, 11.11 → sum = 33.33<br>σ = √(33.33/6) = √5.556 = 2.357<br>z = (95 − 41.67)/2.357 = 53.33/2.357 = <b>22.6</b> &gt; 3 → <b>trending (burst detected)</b></div>
+          <p class="marking">Marking scheme: importance 1 · collection &amp; preprocessing 1.5 · ML types 1 · z-score 1.5. (z-score burst detection is standard background.)</p>
+        </div></details>
+      </div>
+
+    <h3 id="c-tags">Social tagging, folksonomies &amp; the semantic web</h3>
+      <div class="qa long">
+        <div class="qq">Compare and contrast folksonomy and taxonomy with a diagram. Explain the principles and types of folksonomies, and their advantages and challenges. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Folksonomy</b> ("folk" + "taxonomy") is a community-driven system of tagging and classification in which individual tags aggregate into a collective classification. A <b>taxonomy</b> is a hierarchical classification managed by experts.</p>
+          <figure>
+            <svg viewBox="0 0 600 200" width="600" role="img" aria-label="Taxonomy tree versus folksonomy tags">
+              <text class="bt" x="140" y="12">Taxonomy (top-down)</text>
+              <rect class="boxr" x="95" y="25" width="90" height="28" rx="6"/><text class="bt" x="140" y="39">Sports</text>
+              <rect class="boxr" x="30" y="85" width="90" height="28" rx="6"/><text class="bt" x="75" y="99">Cricket</text>
+              <rect class="boxr" x="160" y="85" width="90" height="28" rx="6"/><text class="bt" x="205" y="99">Football</text>
+              <rect class="boxr" x="30" y="145" width="90" height="28" rx="6" style="stroke:var(--accent)"/><text class="bt" x="75" y="159">IPL clip</text>
+              <g style="stroke:var(--muted);stroke-width:1.5"><line x1="125" y1="53" x2="80" y2="85"/><line x1="155" y1="53" x2="200" y2="85"/><line x1="75" y1="113" x2="75" y2="145"/></g>
+              <line x1="300" y1="5" x2="300" y2="195" style="stroke:var(--border);stroke-dasharray:4 4"/>
+              <text class="bt" x="450" y="12">Folksonomy (bottom-up)</text>
+              <rect class="boxr" x="410" y="90" width="80" height="28" rx="6" style="stroke:var(--accent)"/><text class="bt" x="450" y="104">IPL clip</text>
+              <text x="330" y="50" style="font-size:20px;font-weight:800;fill:var(--c1)">#cricket</text><text x="480" y="48" style="font-size:17px;font-weight:800;fill:var(--c2)">#IPL</text>
+              <text x="330" y="160" style="font-size:14px;font-weight:700;fill:var(--c4)">#CSK</text><text x="500" y="165" style="font-size:15px;font-weight:700;fill:var(--c5)">#Dhoni</text><text x="420" y="190" style="font-size:12px;font-weight:700;fill:var(--muted)">#goosebumps</text>
+              <g style="stroke:var(--muted);stroke-width:1;opacity:.6"><line x1="420" y1="90" x2="380" y2="55"/><line x1="470" y1="90" x2="495" y2="55"/><line x1="420" y1="118" x2="355" y2="150"/><line x1="480" y1="118" x2="520" y2="150"/><line x1="450" y1="118" x2="455" y2="175"/></g>
+            </svg>
+            <figcaption>Diagram for the answer: one fixed place in an expert tree vs many equal user tags.</figcaption>
+          </figure>
+          <div class="table-wrap"><table><tr><th>Basis</th><th>Taxonomy</th><th>Folksonomy</th></tr>
+            <tr><td>Creation</td><td>Experts, top-down</td><td>Users, bottom-up, collaborative</td></tr>
+            <tr><td>Structure</td><td>Hierarchical, rigid</td><td>Flat, non-hierarchical; all tags equal</td></tr>
+            <tr><td>Vocabulary</td><td>Controlled</td><td>Everyday language</td></tr>
+            <tr><td>Per item</td><td>One category</td><td>Multiple tags, diverse perspectives</td></tr>
+            <tr><td>Change</td><td>Slow</td><td>Evolves organically with trends</td></tr>
+            <tr><td>Similarity</td><td colspan="2">Both organise content to improve search and retrieval</td></tr></table></div>
+          <p><b>Principles:</b> collaborative classification; organic development reflecting collective intelligence; multiple tags per item; bottom-up; flexible and flat, adapting dynamically.</p>
+          <p><b>Types:</b> broad (many users tag the same item — Delicious, Flickr per material) vs narrow (few users — Evernote, individual e-commerce accounts). ⚠ Vander Wal classed Flickr as narrow.</p>
+          <p><b>Advantages:</b> diverse perspectives and inclusiveness; scalability; quick adaptation to trends; improved discoverability. <b>Challenges:</b> ambiguity; synonymy and polysemy; lack of standardisation (inconsistency, redundancy); spam and irrelevant tags; quality control; too many tags overwhelm users.</p>
+          <p class="marking">Marking scheme: definitions 0.5 · diagram 1 · comparison 1.5 · principles/types 1 · advantages &amp; challenges 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">A set of Instagram posts uses: #ipl 40 times, #cricket 30, #csk 16, #dhoni 10, #chennai 4. (a) Compute tag-cloud font sizes with s_min = 12 px and s_max = 36 px (linear scaling). (b) A photo has 20 tag assignments: "chennai" ×10, "photo" ×5, "marinabeach" ×5. Among 500 photos, "chennai" appears on 25, "photo" on 250 and "marinabeach" on 5. Compute tf-idf (log₁₀) and say which tag best describes the photo. Relate to social tagging. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>(a)</b> size = s_min + (s_max − s_min) × (f − f_min)/(f_max − f_min), with f_min = 4, f_max = 40, so (s_max − s_min)/(f_max − f_min) = 24/36 = 0.667 px per use.</p>
+          <div class="calc">#ipl: 12 + 24 × (40−4)/36 = 12 + 24 = <b>36 px</b><br>#cricket: 12 + 24 × 26/36 = 12 + 17.33 = <b>29.3 px</b><br>#csk: 12 + 24 × 12/36 = 12 + 8 = <b>20 px</b><br>#dhoni: 12 + 24 × 6/36 = 12 + 4 = <b>16 px</b><br>#chennai: 12 + 24 × 0/36 = <b>12 px</b></div>
+          <p><b>(b)</b> tf = n(t, r)/N(r); idf = log₁₀(R/R_t); tf-idf = tf × idf.</p>
+          <div class="calc">chennai: tf = 10/20 = 0.5; idf = log₁₀(500/25) = log₁₀ 20 = 1.301 → <b>0.651</b><br>photo: tf = 5/20 = 0.25; idf = log₁₀(500/250) = log₁₀ 2 = 0.301 → <b>0.075</b><br>marinabeach: tf = 0.25; idf = log₁₀(500/5) = log₁₀ 100 = 2 → <b>0.500</b></div>
+          <p>"chennai" (0.651) best describes the photo, closely followed by the rare, specific "marinabeach"; "photo" is generic and almost useless for search. <b>Link to social tagging:</b> tags are user-generated, everyday keywords that improve searchability and discovery; frequency-weighted tag clouds and tf-idf weighting turn a messy folksonomy into ranked, usable metadata and help suggest tags and filter generic ones. (The formulas are standard background, not in the study material.)</p>
+          <p class="marking">Marking scheme: (a) formula 0.5 + five sizes 1.5 · (b) three tf-idf values 2 · interpretation 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">Explain the semantic web and linked data: technologies (RDF, SPARQL, OWL, RDFS, ontologies, URIs), linked-data principles, benefits and applications. Represent "Dhoni plays for CSK; CSK is based in Chennai" as RDF triples with a graph, and write a SPARQL query to find players whose team is based in Chennai. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Semantic web:</b> an extension of the WWW that lets machines understand and act on requests based on meaning — a web of data with well-defined meanings, using metadata and standard languages like RDF; ontologies define relationships and give a shared vocabulary for precise queries and interoperability; linked data connects information through URIs.</p>
+          <p><b>Technologies:</b> <b>RDF</b> — triples (subject, predicate, object) · <b>SPARQL</b> — query language for complex retrieval · <b>OWL</b> — creates and shares ontologies, enabling advanced reasoning · <b>RDFS</b> — basic ontology elements (classes, properties), a simpler alternative to OWL.</p>
+          <p><b>Linked data principles:</b> URIs as unique identifiers; HTTP URIs so they can be accessed via web protocols; looking up a URI returns structured data (RDF, queryable by SPARQL); links to other URIs create an interconnected network.</p>
+          <figure>
+            <svg viewBox="0 0 560 120" width="560" role="img" aria-label="RDF triples graph">
+              <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+              <circle cx="60" cy="60" r="34" style="fill:var(--surface);stroke:var(--c1);stroke-width:2.5"/><text class="bt" x="60" y="60">ex:Dhoni</text>
+              <circle cx="280" cy="60" r="34" style="fill:var(--surface);stroke:var(--c2);stroke-width:2.5"/><text class="bt" x="280" y="60">ex:CSK</text>
+              <circle cx="500" cy="60" r="34" style="fill:var(--surface);stroke:var(--c3);stroke-width:2.5"/><text class="bt" x="500" y="60">ex:Chennai</text>
+              <line x1="94" y1="60" x2="244" y2="60" style="stroke:var(--muted);stroke-width:2" marker-end="url(#pa)"/><text class="st" x="170" y="48">ex:playsFor</text>
+              <line x1="314" y1="60" x2="464" y2="60" style="stroke:var(--muted);stroke-width:2" marker-end="url(#pa)"/><text class="st" x="390" y="48">ex:basedIn</text>
+              <text class="st" x="170" y="105">subject → predicate → object</text>
+            </svg>
+            <figcaption>Two RDF triples form a graph: nodes are resources (URIs), arrows are predicates.</figcaption>
+          </figure>
+          <pre><code>Triples:  ex:Dhoni ex:playsFor ex:CSK .
+          ex:CSK   ex:basedIn  ex:Chennai .
+
+PREFIX ex: &lt;http://example.org/ipl#&gt;
+SELECT ?player
+WHERE {
+  ?player ex:playsFor ?team .
+  ?team   ex:basedIn  ex:Chennai .
+}
+# Result: ?player = ex:Dhoni</code></pre>
+          <p><b>Benefits:</b> integration of datasets from many sources; discoverability; less redundancy through reuse; scalability. <b>Applications:</b> knowledge management, healthcare (clinical data integration), e-government (transparency), education (personalised learning, digital libraries), e-commerce (product data, customer insight), social media (content search and analytics).</p>
+          <p class="marking">Marking scheme: semantic web + technologies 1.5 · linked-data principles 1 · triples + graph 1 · SPARQL 1 · benefits/applications 0.5.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq">What is social tagging? Explain its core principles, applications and advantages, and discuss Pinterest as a case study. Add a note on future directions. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition:</b> social (collaborative) tagging is users assigning descriptive keywords (tags) to digital content — web pages, photos, videos — to describe, organise and find it; unlike traditional expert-managed hierarchies.</p>
+          <p><b>Core principles:</b> user-generated (anyone contributes) · everyday-language keywords · non-hierarchical (all tags equal) · continuously evolving with trends.</p>
+          <p><b>Applications:</b> Flickr (photo location/subject tags) · Delicious (bookmarks) · hashtags on Twitter, Instagram, LinkedIn (categorise, track trends, topic search) · digital libraries (scholarly papers) · Amazon (product search, review filters) · Spotify and Netflix (genre/mood tags for recommendations).</p>
+          <p><b>Advantages:</b> searchability · user engagement (satisfaction, loyalty) · flexibility (tags created and updated continuously) · personalisation · community building.</p>
+          <figure>
+            <svg viewBox="0 0 600 90" width="600" role="img" aria-label="Pinterest flow">
+              <g><rect class="boxr" x="5" y="20" width="105" height="48" rx="10" style="stroke:var(--c4)"/><text class="bt" x="57" y="44">Pin idea</text></g>
+              <g><rect class="boxr" x="128" y="20" width="105" height="48" rx="10" style="stroke:var(--c4)"/><text class="bt" x="180" y="44">Board (theme)</text></g>
+              <g><rect class="boxr" x="251" y="20" width="105" height="48" rx="10" style="stroke:var(--c4)"/><text class="bt" x="303" y="44">Tags</text></g>
+              <g><rect class="boxr" x="374" y="20" width="105" height="48" rx="10" style="stroke:var(--c4)"/><text class="bt" x="426" y="44">Recommend</text></g>
+              <g><rect class="boxr" x="497" y="20" width="98" height="48" rx="10" style="stroke:var(--c4)"/><text class="bt" x="546" y="44">Shared boards</text></g>
+              <g style="stroke:var(--muted);stroke-width:1.5"><line x1="110" y1="44" x2="128" y2="44"/><line x1="233" y1="44" x2="251" y2="44"/><line x1="356" y1="44" x2="374" y2="44"/><line x1="479" y1="44" x2="497" y2="44"/></g>
+            </svg>
+            <figcaption>Pinterest's tagging loop.</figcaption>
+          </figure>
+          <p><b>Pinterest case study:</b> a visual discovery platform where users "pin" images to virtual boards organised by theme; tags improve searchability and discovery; algorithms recommend content using tags and user behaviour; users collaborate on shared boards, building community; especially influential in fashion and home décor, attracting millions of users.</p>
+          <p><b>Future directions:</b> AI/ML/NLP-driven tag suggestions, personalised tagging and recommendations, cross-platform integration, crowdsourced curation, and attention to privacy, security and consent.</p>
+          <p class="marking">Marking scheme: definition 0.5 · principles 1 · applications 1 · advantages 1 · Pinterest 1 · future 0.5.</p>
+        </div></details>
+      </div>
+    </div>
+
+    <div class="pager"></div>
+    <footer class="note">Based on: VIT MSc DS · WSMA Week 10 study material, "Social Spam and Privacy in Social Networks: Part 2" (Dr. B. Chandra Mohan). No class slides for this week. Numerical methods marked as standard background (RSA, Laplace mechanism, randomised response, regression, VADER-style scoring, z-scores, tf-idf, tag-cloud scaling) go beyond the study material and are included for practice.</footer>
+  </main>
+</div>
+</body>
+</html>

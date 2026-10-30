@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QB Module 3 – Supply Planning Analytics II | Supply Chain Analytics</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="toc"></aside>
+  <main>
+    <header class="hero">
+      <div class="kicker">Question Bank · Module 3 · Supply Chain Analytics (OLMDS609)</div>
+      <h1>Module 3 – Supply Planning Analytics II · Question Bank, fully answered</h1>
+      <p>Every question of Module 3 of the instructor’s question bank — 50 MCQs (Part A), 10 numericals (Part B) and 5 descriptive questions (Part C) — answered and explained, in the original order. Before the questions, a complete concept primer rewrites the whole Module 3 class deck (prescriptive analytics, decision trees, high-uncertainty criteria, warehouse location, GRG Multi-start and Evolutionary Solver, and all five case studies) with diagrams and calculators for every formula Part B uses.</p>
+      <div class="chips"><span>Prescriptive Analytics</span><span>Making the Best Decisions in Settings with Low Uncertainty</span><span>Decision Trees</span><span>Making the Best Decisions in Settings with High Uncertainty</span><span>Warehouse location</span><span>GRG Multi-start and Evolutionary Solver engines</span><span>Case studies</span></div>
+    </header>
+
+    <section id="how">
+      <h2><span class="num">🧭</span> How to use this page</h2>
+      <div class="grid">
+        <div class="card"><div class="ico">📖</div><h4>1 · Learn</h4><p>Read the <a href="#primer">Concept primer</a> first. It is the instructor’s Module 3 deck, rewritten in full, plus everything the questions assume (EMV, regret, break-even, centre of gravity, Solver engines).</p></div>
+        <div class="card"><div class="ico">✍️</div><h4>2 · Try first</h4><p>In Parts A and B click an option — you get instant right/wrong feedback and the full explanation. In Part C write your own answer on paper, <i>then</i> press “Show model answer” and self-mark.</p></div>
+        <div class="card"><div class="ico">🔀</div><h4>3 · Shuffle & retry</h4><p>Use <b>Shuffle</b> to change the question order, <b>Retry wrong only</b> to drill mistakes, and <b>Reveal all</b> for last-minute revision. Your best score is saved in this browser.</p></div>
+        <div class="card"><div class="ico">⚠️</div><h4>4 · Watch the errata</h4><p>Several printed keys in Part B are corrected by the QB itself. All are explained in the question and listed in <a href="#errata">Errata</a>.</p></div>
+      </div>
+      <div class="callout tip"><span class="ct">Which week pages cover this module?</span>
+        <p><a href="week03.html">Week 3</a> (optimisation &amp; Excel Solver) · <a href="week07.html">Week 7</a> (descriptive → predictive → prescriptive analytics) · <a href="week09.html">Week 9</a> (warehousing, LP/MIP) · <a href="week10.html">Week 10</a> (network design &amp; facility location) · <a href="week11.html">Week 11</a> (decision analysis, heuristics, genetic algorithms).</p></div>
+      <div class="callout warn"><span class="ct">Exam warning — every printed Part A key is (a)</span><p>In the question bank all 50 Part A answers are option (a). In the real exam the options will be shuffled, so learn <i>why</i> the answer is right (read each explanation) rather than the letter.</p></div>
+    </section>
+
+    <section id="primer">
+      <h2><span class="num">📘</span> Concept primer — Module 3 class deck, rewritten in full</h2>
+      <p class="lead">Module 3 moves from <i>understanding what happened</i> to <i>deciding what should be done next</i>. <span class="src">Class deck</span> Suggested duration: 12 hours. Six blocks: (1) prescriptive analytics, (2) decisions under low uncertainty &amp; decision trees, (3) decisions under high uncertainty, (4) warehouse location planning, (5) GRG Multi-start and Evolutionary Solver, (6) five applied case studies.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" font-size="13">
+          <rect class="box" x="10" y="20" width="230" height="70" rx="12"/><text x="125" y="48" text-anchor="middle" font-weight="700">1 · Prescriptive analytics</text><text x="125" y="70" text-anchor="middle" class="muted" font-size="11">descriptive → predictive → prescriptive</text>
+          <rect class="box2" x="265" y="20" width="230" height="70" rx="12"/><text x="380" y="48" text-anchor="middle" font-weight="700">2 · Low uncertainty</text><text x="380" y="70" text-anchor="middle" class="muted" font-size="11">decision trees · EMV</text>
+          <rect class="box3" x="520" y="20" width="230" height="70" rx="12"/><text x="635" y="48" text-anchor="middle" font-weight="700">3 · High uncertainty</text><text x="635" y="70" text-anchor="middle" class="muted" font-size="11">criteria · scenarios · robust</text>
+          <rect class="box4" x="10" y="125" width="230" height="70" rx="12"/><text x="125" y="153" text-anchor="middle" font-weight="700">4 · Warehouse location</text><text x="125" y="175" text-anchor="middle" class="muted" font-size="11">factors · MIP model · CoG</text>
+          <rect class="box5" x="265" y="125" width="230" height="70" rx="12"/><text x="380" y="153" text-anchor="middle" font-weight="700">5 · Solver engines</text><text x="380" y="175" text-anchor="middle" class="muted" font-size="11">GRG Multi-start · Evolutionary</text>
+          <rect class="box" x="520" y="125" width="230" height="70" rx="12"/><text x="635" y="153" text-anchor="middle" font-weight="700">6 · Case studies (5)</text><text x="635" y="175" text-anchor="middle" class="muted" font-size="11">applied supply-chain decisions</text>
+          <path class="flow" d="M240,55 L265,55"/><path class="flow" d="M495,55 L520,55"/><path class="flow" d="M635,90 C635,110 125,100 125,125"/><path class="flow" d="M240,160 L265,160"/><path class="flow" d="M495,160 L520,160"/>
+        </svg>
+        <figcaption>Module 3 roadmap (class deck agenda): six blocks, each building on the previous one.</figcaption>
+      </figure>
+
+      <!-- ============ 3.1 ============ -->
+      <h3 id="p31">3.1 Prescriptive analytics — the three levels of analytics</h3>
+      <p><span class="term" data-def="Analytics that recommends the best action to take, using data, predictive models, optimization, simulation and decision rules. Answers: What should we do?">Prescriptive analytics</span> is the advanced stage of data-driven decision-making. It uses data, predictive models, <span class="term" data-def="Mathematically searching for the best value (max or min) of an objective while respecting constraints.">optimization</span>, <span class="term" data-def="Imitating a real system on a computer, often many times with random inputs, to see the range of possible results.">simulation</span> and decision rules to <span class="highlight">recommend the best possible course of action</span>. <span class="src">Class deck</span></p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Level</th><th>Question</th><th>Supply-chain example (deck)</th><th>Typical tools</th></tr>
+        <tr><td><span class="term" data-def="Analytics that summarises past data: What happened? Reports, dashboards, KPIs.">Descriptive</span></td><td>What happened?</td><td>What was last month’s inventory?</td><td>Reports, dashboards, pivot tables</td></tr>
+        <tr><td><span class="term" data-def="Analytics that estimates future values: What will happen? Forecasting, regression, machine learning.">Predictive</span></td><td>What will happen?</td><td>What will next month’s demand be?</td><td>Forecasting, regression, ML</td></tr>
+        <tr><td>Prescriptive</td><td>What should we do?</td><td>How much should we order, and where should it be stored?</td><td>LP/MIP, Solver, decision trees, simulation-optimization</td></tr>
+      </table></div>
+      <p>(Some books add <span class="term" data-def="Analytics that explains why something happened, e.g. root-cause analysis, drill-down, correlation.">diagnostic</span> analytics — “Why did it happen?” — between descriptive and predictive.) Prescriptive analytics <b>combines</b> descriptive and predictive results with optimization: you cannot decide how much to order without knowing past consumption and next month’s forecast.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" font-size="13">
+          <rect class="box" x="20" y="150" width="200" height="60" rx="8"/><text x="120" y="176" text-anchor="middle" font-weight="700">Descriptive</text><text x="120" y="196" text-anchor="middle" font-size="11" class="muted">What happened? 📊</text>
+          <rect class="box2" x="250" y="95" width="200" height="115" rx="8"/><text x="350" y="122" text-anchor="middle" font-weight="700">Predictive</text><text x="350" y="142" text-anchor="middle" font-size="11" class="muted">What will happen? 🔮</text>
+          <rect class="box3" x="480" y="30" width="220" height="180" rx="8"/><text x="590" y="58" text-anchor="middle" font-weight="700">Prescriptive</text><text x="590" y="78" text-anchor="middle" font-size="11" class="muted">What should we do? 🎯</text>
+          <text x="590" y="120" text-anchor="middle" font-size="11">Order 420 units</text><text x="590" y="138" text-anchor="middle" font-size="11">store at Nagpur DC</text><text x="590" y="156" text-anchor="middle" font-size="11">ship by rail</text>
+          <path class="draw" d="M40,140 L230,85 L460,22" fill="none" stroke="var(--accent)" stroke-width="3"/>
+          <text x="250" y="60" font-size="11" class="muted">value &amp; difficulty increase ↗</text>
+          <circle r="6" fill="var(--accent)"><animateMotion dur="4s" repeatCount="indefinite" path="M40,140 L230,85 L460,22"/></circle>
+        </svg>
+        <figcaption>The analytics staircase: each level uses the one below it; prescriptive analytics produces an <i>action</i>.</figcaption>
+      </figure>
+      <div class="callout analogy"><span class="ct">Everyday analogy — the kirana store</span><p>Descriptive: “Last Diwali I sold 200 boxes of sweets.” Predictive: “This Diwali I will probably sell 240.” Prescriptive: “So order 260 boxes from Haldiram’s on 20 October, keep 60 in the back room, and display 200.”</p></div>
+
+      <h4>3.1.2 Four components of a prescriptive problem <span class="src">Class deck</span></h4>
+      <div class="grid">
+        <div class="card"><div class="ico">🎛️</div><h4>1 · Decision variables</h4><p><b>What can be controlled.</b> Order quantity · production quantity · number of warehouses · supplier selection.</p></div>
+        <div class="card"><div class="ico">🎯</div><h4>2 · Objective function</h4><p><b>What should be optimized.</b> Minimise total cost · maximise profit · maximise service level.</p></div>
+        <div class="card"><div class="ico">🚧</div><h4>3 · Constraints</h4><p><b>Limitations on the decision.</b> Capacity · budget · delivery deadlines · demand requirements.</p></div>
+        <div class="card"><div class="ico">📏</div><h4>4 · Parameters</h4><p><b>Known / estimated values used.</b> Product demand · lead time · transportation and holding cost.</p></div>
+      </div>
+      <p>Definitions: a <span class="term" data-def="A quantity the decision-maker controls and the model chooses, e.g. how many units to order.">decision variable</span> is controllable; an <span class="term" data-def="The formula being maximised or minimised, e.g. total cost = transport + holding + fixed cost.">objective function</span> is the goal written as a formula; a <span class="term" data-def="A limit the solution must respect, e.g. warehouse capacity ≤ 6,000 units.">constraint</span> restricts the variables; a <span class="term" data-def="A fixed input number in the model that the decision-maker does not control, e.g. demand, unit cost, lead time.">parameter</span> is an input you do not control. A solution that satisfies every constraint is <span class="term" data-def="A solution that satisfies all constraints. The set of all such solutions is the feasible region.">feasible</span>; the best feasible solution is <span class="term" data-def="The feasible solution with the best objective value.">optimal</span>.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" font-size="13">
+          <rect class="box" x="20" y="20" width="170" height="54" rx="10"/><text x="105" y="44" text-anchor="middle" font-weight="700">Parameters</text><text x="105" y="62" text-anchor="middle" font-size="10" class="muted">demand, costs, lead time</text>
+          <rect class="box4" x="20" y="140" width="170" height="54" rx="10"/><text x="105" y="164" text-anchor="middle" font-weight="700">Decision variables</text><text x="105" y="182" text-anchor="middle" font-size="10" class="muted">x = order qty, y = open?</text>
+          <rect class="box2 pulse" x="270" y="75" width="180" height="70" rx="35"/><text x="360" y="105" text-anchor="middle" font-weight="700">Model / Solver</text><text x="360" y="124" text-anchor="middle" font-size="10" class="muted">optimise</text>
+          <rect class="box5" x="270" y="170" width="180" height="40" rx="10"/><text x="360" y="195" text-anchor="middle">Constraints: capacity, budget</text>
+          <rect class="box3" x="530" y="75" width="170" height="70" rx="10"/><text x="615" y="102" text-anchor="middle" font-weight="700">Objective</text><text x="615" y="122" text-anchor="middle" font-size="10" class="muted">min cost / max profit</text>
+          <path class="flow" d="M190,47 C230,47 240,95 270,100"/><path class="flow" d="M190,167 C230,167 240,125 270,120"/><path class="flow" d="M360,170 L360,145"/><path class="flow orange" d="M450,110 L530,110"/>
+          <text x="615" y="175" text-anchor="middle" font-size="12">➜ best decision</text>
+        </svg>
+        <figcaption>How the four components fit together: parameters + variables go into a model that respects constraints and optimises the objective.</figcaption>
+      </figure>
+
+      <!-- ============ 3.2 ============ -->
+      <h3 id="p32">3.2 Decisions under low uncertainty — the basic decision-making process</h3>
+      <p><span class="term" data-def="Situation where inputs such as demand, lead time and costs are stable and known (or known with reliable probabilities), so outcomes are predictable.">Low-uncertainty</span> environments — <b>stable demand, known lead times, established costs</b> — let decision-makers compare alternatives using relatively predictable outcomes. <span class="src">Class deck</span> In such settings we use <span class="term" data-def="A model with no randomness: the same inputs always give the same output. Valid when parameters are known with certainty.">deterministic models</span> such as <span class="term" data-def="Optimization where the objective and constraints are straight-line (linear) functions of the decision variables. Solved by the Simplex method.">linear programming (LP)</span> and EOQ.</p>
+      <div class="stepper" data-speed="2600">
+        <div class="step"><b>Step 1 · Identify the problem</b> — e.g. “Which warehouse size should we build?”</div>
+        <div class="step"><b>Step 2 · Identify possible alternatives</b> — large warehouse, small warehouse.</div>
+        <div class="step"><b>Step 3 · Identify possible outcomes</b> — demand turns out high or low.</div>
+        <div class="step"><b>Step 4 · Estimate probabilities / consequences</b> — P(high) = 0.6, P(low) = 0.4; payoffs ₹10 lakh / ₹4 lakh.</div>
+        <div class="step"><b>Step 5 · Calculate expected outcomes</b> — EMV = 0.6×10 + 0.4×4 = ₹7.6 lakh.</div>
+        <div class="step"><b>Step 6 · Compare alternatives</b> — set the EMVs side by side.</div>
+        <div class="step"><b>Step 7 · Select the best alternative</b> — highest EMV (profits) or lowest expected cost.</div>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 120" xmlns="http://www.w3.org/2000/svg" font-size="11">
+          <g text-anchor="middle">
+            <rect class="box" x="5" y="30" width="96" height="56" rx="8"/><text x="53" y="54">1 Identify</text><text x="53" y="70">problem</text>
+            <rect class="box" x="112" y="30" width="96" height="56" rx="8"/><text x="160" y="54">2 List</text><text x="160" y="70">alternatives</text>
+            <rect class="box2" x="219" y="30" width="96" height="56" rx="8"/><text x="267" y="54">3 Possible</text><text x="267" y="70">outcomes</text>
+            <rect class="box2" x="326" y="30" width="96" height="56" rx="8"/><text x="374" y="54">4 Probabilities /</text><text x="374" y="70">consequences</text>
+            <rect class="box3" x="433" y="30" width="96" height="56" rx="8"/><text x="481" y="54">5 Expected</text><text x="481" y="70">outcomes</text>
+            <rect class="box3" x="540" y="30" width="96" height="56" rx="8"/><text x="588" y="54">6 Compare</text><text x="588" y="70">alternatives</text>
+            <rect class="box4" x="647" y="30" width="106" height="56" rx="8"/><text x="700" y="54">7 Select</text><text x="700" y="70">best ✔</text>
+          </g>
+          <circle r="5" fill="var(--accent)"><animateMotion dur="6s" repeatCount="indefinite" path="M10,100 L750,100"/></circle>
+          <line class="line" x1="10" y1="100" x2="750" y2="100"/>
+        </svg>
+        <figcaption>The 7-step decision process from the class deck (the moving dot shows the order of work).</figcaption>
+      </figure>
+      <div class="callout ppt"><span class="ct">Revision deck — prescriptive analytics under low uncertainty</span>
+        <p><b>Method:</b> data, mathematical models and optimization. <b>Benefits:</b> lower purchasing, inventory and transport cost; better resource use and delivery. <b>Condition:</b> reliable forecasts, known costs, fixed constraints. <b>Inventory planning example:</b> D = 1,000, S = ₹200, H = ₹5 → EOQ = √(2×1,000×200/5) ≈ <b>283 units per order</b>.</p></div>
+      <div class="formula-box">EOQ = √(2 D S / H)</div>
+      <p>D = annual demand (units/year) · S = ordering cost per order (₹) · H = holding cost per unit per year (₹). At EOQ, annual ordering cost = annual holding cost.</p>
+      <div class="widget" id="eoqW"><div class="wt">EOQ calculator (revision-deck example)</div>
+        <div class="inputs">
+          <label>Annual demand D <input type="number" data-k="D" value="1000"></label>
+          <label>Order cost S (₹/order) <input type="number" data-k="S" value="200"></label>
+          <label>Holding cost H (₹/unit/yr) <input type="number" data-k="H" value="5"></label>
+        </div><div class="out"></div></div>
+      <div class="callout example"><span class="ct">Real-world example</span><p>Asian Paints plans production of its fast-moving emulsions with LP models every month: plant capacities, tinting-machine hours and depot demand are well known, so a deterministic optimization gives a reliable plan. Toyota’s level-scheduled assembly lines are another low-uncertainty setting.</p></div>
+
+      <!-- ============ 3.3 ============ -->
+      <h3 id="p33">3.3 Decision trees — representing sequential decisions graphically</h3>
+      <p>A <span class="term" data-def="A diagram of decision alternatives, uncertain events, their probabilities and payoffs, solved from right to left by expected value.">decision tree</span> is a graphical method used to represent decision alternatives, uncertain events, probabilities and possible outcomes — <span class="highlight">particularly useful when decisions occur sequentially</span> <span class="term" data-def="Decisions taken one after another, where later choices depend on what happened after earlier ones.">(sequential decisions)</span>. <span class="src">Class deck</span></p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Element</th><th>Symbol</th><th>Represents</th></tr>
+        <tr><td><span class="term" data-def="Point in a decision tree where the manager chooses among alternatives. Drawn as a square.">Decision node</span></td><td>□ square</td><td>A choice (controlled by the manager)</td></tr>
+        <tr><td><span class="term" data-def="Point in a decision tree where an uncertain event happens (nature decides). Drawn as a circle; its branches carry probabilities summing to 1.">Chance node</span></td><td>○ circle</td><td>Uncertainty (controlled by nature)</td></tr>
+        <tr><td><span class="term" data-def="A line in a decision tree: either a decision alternative or a possible outcome of a chance event.">Branch</span></td><td>— line</td><td>An alternative / an outcome</td></tr>
+        <tr><td><span class="term" data-def="End point of a decision tree branch showing the final payoff (profit or cost).">Terminal node</span></td><td>◁ / end value</td><td>Final outcome or payoff</td></tr>
+      </table></div>
+      <p><b>Notation:</b> Decision node → Alternative → Chance event → Outcome.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-size="13">
+          <rect class="box" x="30" y="125" width="44" height="44" rx="4"/><text x="52" y="152" text-anchor="middle" font-weight="700">D</text>
+          <path class="line" d="M74,147 L250,75"/><path class="line" d="M74,147 L250,225"/>
+          <text x="120" y="88" font-weight="700">Large warehouse</text><text x="120" y="222" font-weight="700">Small warehouse</text>
+          <line x1="150" y1="198" x2="160" y2="186" stroke="var(--danger)" stroke-width="3"/><line x1="156" y1="202" x2="166" y2="190" stroke="var(--danger)" stroke-width="3"/>
+          <circle class="box3" cx="270" cy="75" r="20"/><circle class="box3" cx="270" cy="225" r="20"/>
+          <path class="line" d="M290,75 L470,30"/><path class="line" d="M290,75 L470,120"/>
+          <path class="line" d="M290,225 L470,180"/><path class="line" d="M290,225 L470,270"/>
+          <text x="330" y="40" font-size="12">High demand (0.6)</text><text x="330" y="118" font-size="12">Low demand (0.4)</text>
+          <text x="330" y="190" font-size="12">High demand (0.6)</text><text x="330" y="268" font-size="12">Low demand (0.4)</text>
+          <polygon class="box2" points="470,30 485,22 485,38"/><polygon class="box2" points="470,120 485,112 485,128"/><polygon class="box2" points="470,180 485,172 485,188"/><polygon class="box2" points="470,270 485,262 485,278"/>
+          <text x="495" y="35">₹10 lakh</text><text x="495" y="125">₹4 lakh</text><text x="495" y="185">₹7 lakh</text><text x="495" y="275">₹5 lakh</text>
+          <text x="240" y="60" text-anchor="end" class="blink" font-weight="700" fill="var(--accent)">EMV 7.6</text>
+          <text x="240" y="255" text-anchor="end" class="blink" font-weight="700" fill="var(--accent)">EMV 6.2</text>
+          <text x="40" y="200" font-weight="700" fill="var(--accent)">Choose Large: ₹7.6 lakh</text>
+          <path class="flow rev" d="M600,150 L700,150"/><text x="650" y="140" text-anchor="middle" font-size="11" class="muted">rollback ←</text>
+        </svg>
+        <figcaption>Warehouse-size decision tree, solved by rollback: EMV at each chance node, best branch chosen at the decision node (‖ = pruned). Small-warehouse payoffs (₹7 / ₹5 lakh) are illustrative — see note below.</figcaption>
+      </figure>
+      <div class="callout ppt"><span class="ct">Class deck example — warehouse size decision</span><p>The deck’s figure shows a decision node D with two alternatives, <b>Large warehouse</b> and <b>Small warehouse</b>, each followed by a chance node with “High demand → ₹10 lakh” and “Low demand → ₹4 lakh”. As printed, both alternatives carry the same payoffs (so they would tie at ₹7.6 lakh); the figure is meant to illustrate the <i>structure</i>. In the diagram above we gave the small warehouse its own realistic payoffs (lower upside, better downside) so you can see how rollback picks a winner.</p></div>
+
+      <h4>3.3.2 Expected Monetary Value (EMV)</h4>
+      <div class="formula-box">EMV = Σ Pᵢ × Vᵢ</div>
+      <p>Pᵢ = probability of outcome i (all Pᵢ of one chance node add up to 1) · Vᵢ = value / payoff of outcome i. <b>The alternative with the highest EMV is selected</b> as the preferred course of action (lowest expected value if the payoffs are costs). <span class="term" data-def="Expected Monetary Value: probability-weighted average payoff, EMV = Σ P × V.">EMV</span> is a weighted average — what you would earn on average if you faced the same decision many times.</p>
+      <div class="callout ppt"><span class="ct">Deck worked example</span><p>P(high demand) = 0.6, P(low demand) = 0.4; profit under high demand ₹10 lakh, under low demand ₹4 lakh. EMV = (0.6 × 10) + (0.4 × 4) = 6 + 1.6 = <b>₹7.6 lakh</b>.</p></div>
+      <div class="callout ppt"><span class="ct">Revision deck — supplier choice</span><p>Decision trees compare alternatives by expected value; they show decisions, outcomes, probabilities and costs or profits. <b>Benefit:</b> transparent, systematic comparison of options. Supplier A: guaranteed ₹50,000. Supplier B: 70% × ₹80,000 + 30% × ₹10,000 = 56,000 + 3,000 = <b>₹59,000</b> expected → B is preferred on expected profit. <b>Caveat:</b> the firm must accept the risk of delayed delivery with Supplier B.</p></div>
+      <p><b>Rollback analysis</b> <span class="term" data-def="Solving a decision tree from the end (right) to the start (left): compute EMV at chance nodes, pick the best branch at decision nodes. Also called backward induction or folding back.">(backward induction)</span>: (1) start at terminal payoffs; (2) at every chance node compute EMV; (3) at every decision node keep the best branch and <span class="term" data-def="Cutting off (marking ‖) the inferior alternatives at a decision node during rollback.">prune</span> the rest; (4) repeat until the root. Software such as <span class="term" data-def="An Excel add-in (Palisade/Lumivero DecisionTools) that draws decision trees and computes EMV, rollback and sensitivity automatically.">PrecisionTree</span> automates this inside Excel.</p>
+      <p><b>Expected value of perfect information</b> <span class="term" data-def="EVPI: the most you should pay for a perfect forecast = expected payoff if you always knew the outcome in advance minus the best EMV.">(EVPI)</span> = (expected payoff if you always knew the outcome) − (best EMV). It caps what a market survey or forecast is worth.</p>
+
+      <div class="widget" id="emvW"><div class="wt">Decision-tree EMV calculator (2 alternatives × 2 outcomes)</div>
+        <div class="inputs">
+          <label>P(high demand / success) <input type="range" min="0" max="1" step="0.05" data-k="p" value="0.6"> <span data-show="p"></span></label>
+          <label>Alt A name <input type="text" data-k="nA" value="Large warehouse"></label>
+          <label>A payoff if high (₹) <input type="number" data-k="AH" value="1000000"></label>
+          <label>A payoff if low (₹) <input type="number" data-k="AL" value="400000"></label>
+          <label>Alt B name <input type="text" data-k="nB" value="Small warehouse"></label>
+          <label>B payoff if high (₹) <input type="number" data-k="BH" value="700000"></label>
+          <label>B payoff if low (₹) <input type="number" data-k="BL" value="500000"></label>
+        </div><div class="out"></div>
+        <svg id="emvTree" viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" font-size="12"></svg></div>
+      <div class="callout tip"><span class="ct">Try it</span><p>Set A = ₹60,000 / ₹20,000 and p = 0.6 → EMV ₹44,000 (Part B Q4). Set A high = 1,00,000, low = 60,000 and p = 0.4 → ₹76,000 (Part B Q6). Set p = 0.7, A = 80,000/10,000, B = 50,000/50,000 → supplier example (₹59,000 vs ₹50,000).</p></div>
+
+      <h4>Advantages and limitations of decision trees</h4>
+      <div class="compare">
+        <div><h4>✔ Advantages</h4><ul><li>Transparent, systematic comparison of options</li><li>Handles <b>sequential</b> decisions (decide → observe → decide)</li><li>Makes risk visible (probabilities on branches)</li><li>Easy to explain to top management</li><li>Supports sensitivity analysis on probabilities</li></ul></div>
+        <div><h4>✘ Limitations</h4><ul><li><b>Complexity grows quickly</b> with multiple decisions and uncertainties (“bushy tree”)</li><li>Needs probability estimates, which may be subjective</li><li>EMV ignores the decision-maker’s risk attitude</li><li>Only a few discrete outcomes per chance node</li></ul></div>
+      </div>
+      <div class="callout analogy"><span class="ct">Everyday analogy — the cricket toss</span><p>A captain decides to bat or bowl (decision node). Then nature decides whether it rains (chance node). Each combination gives a likely result (terminal payoff). A good captain mentally “rolls back” the tree before choosing.</p></div>
+      <div class="callout example"><span class="ct">Company example</span><p>Before building its mega distribution centres, Flipkart evaluated “build a large hub now” versus “start small and expand after the Big Billion Days demand is seen” — a sequential decision ideal for a tree. Pharmaceutical companies like Cipla use trees for “develop drug → trial succeeds/fails → launch or abandon”.</p></div>
+
+      <!-- ============ 3.4 ============ -->
+      <h3 id="p34">3.4 Decisions under high uncertainty — sources of supply-chain uncertainty</h3>
+      <p><span class="term" data-def="Situation where future conditions cannot be predicted reliably: probabilities and even the possible outcomes are not clearly known.">High uncertainty</span> exists when future conditions cannot be predicted reliably — <span class="highlight">historical averages alone may not provide reliable decisions</span>. <span class="src">Class deck</span> Strictly, decision theory distinguishes <span class="term" data-def="Outcomes uncertain but probabilities known or estimable (e.g. 60% chance of high demand). EMV can be used.">risk</span> (probabilities known) from <span class="term" data-def="Outcomes uncertain and probabilities unknown. Use maximax, maximin, minimax regret, Laplace or Hurwicz.">uncertainty</span> (probabilities unknown).</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <circle class="box3 pulse" cx="360" cy="150" r="58"/><text x="360" y="146" text-anchor="middle" font-weight="700">Supply chain</text><text x="360" y="164" text-anchor="middle" font-weight="700">uncertainty</text>
+          <g text-anchor="middle">
+            <rect class="box" x="40" y="20" width="200" height="62" rx="10"/><text x="140" y="44" font-weight="700">1 · Demand 🛒</text><text x="140" y="64" font-size="10" class="muted">customer demand may change unexpectedly</text>
+            <rect class="box2" x="260" y="5" width="200" height="50" rx="10"/><text x="360" y="27" font-weight="700">2 · Supply 🏭</text><text x="360" y="44" font-size="10" class="muted">capacity shortage, quality, delays</text>
+            <rect class="box4" x="480" y="20" width="200" height="62" rx="10"/><text x="580" y="44" font-weight="700">3 · Lead time ⏱</text><text x="580" y="64" font-size="10" class="muted">actual delivery differs from expected</text>
+            <rect class="box5" x="40" y="218" width="200" height="62" rx="10"/><text x="140" y="242" font-weight="700">4 · Price ⛽</text><text x="140" y="262" font-size="10" class="muted">material, fuel &amp; transport prices fluctuate</text>
+            <rect class="box" x="260" y="245" width="200" height="50" rx="10"/><text x="360" y="267" font-weight="700">5 · Operational ⚙️</text><text x="360" y="284" font-size="10" class="muted">machine, warehouse, transport failures</text>
+            <rect class="box2" x="480" y="218" width="200" height="62" rx="10"/><text x="580" y="242" font-weight="700">6 · External 🌧</text><text x="580" y="262" font-size="10" class="muted">weather, regulation, political disruption</text>
+          </g>
+          <path class="flow" d="M240,70 L310,120"/><path class="flow" d="M360,55 L360,92"/><path class="flow" d="M480,70 L410,120"/><path class="flow" d="M240,230 L310,180"/><path class="flow" d="M360,245 L360,208"/><path class="flow" d="M480,230 L410,180"/>
+        </svg>
+        <figcaption>The six sources of supply-chain uncertainty from the class deck.</figcaption>
+      </figure>
+      <div class="callout example"><span class="ct">Real-world examples of each source</span><p><b>Demand:</b> sudden sanitiser demand spike in March 2020. <b>Supply:</b> 2021 semiconductor shortage halting Maruti and Tata Motors lines. <b>Lead time:</b> Suez Canal blockage (Ever Given, 2021) delaying Maersk vessels. <b>Price:</b> diesel price hikes raising truck freight. <b>Operational:</b> a sorting-machine breakdown at a Delhivery hub. <b>External:</b> Chennai floods, GST changes, export bans.</p></div>
+
+      <!-- ============ 3.5 ============ -->
+      <h3 id="p35">3.5.1 Risk &amp; uncertainty — decision criteria under uncertainty</h3>
+      <p>When probabilities are <b>unknown</b>, we lay out a <span class="term" data-def="A table of payoffs: rows = alternatives (decisions), columns = states of nature (scenarios).">payoff table</span> (alternatives × states of nature) and apply one of five criteria. <span class="src">Class deck</span></p>
+      <div class="tbl-wrap"><table>
+        <tr><th>#</th><th>Criterion</th><th>Rule</th><th>Attitude</th></tr>
+        <tr><td>1</td><td><span class="term" data-def="Choose the alternative whose best possible payoff is the highest. Optimistic.">Maximax</span></td><td>Select the best possible outcome — max of the row maximums</td><td>Optimistic strategy</td></tr>
+        <tr><td>2</td><td><span class="term" data-def="Choose the alternative whose worst possible payoff is the highest. Conservative / pessimistic.">Maximin</span></td><td>Select the best worst-case outcome — max of the row minimums</td><td>Conservative strategy</td></tr>
+        <tr><td>3</td><td><span class="term" data-def="Choose the alternative whose largest regret (opportunity loss) is smallest. Regret = best payoff in that state − actual payoff.">Minimax regret</span></td><td>Minimise the maximum possible <span class="term" data-def="Opportunity loss: how much better you could have done in that state of nature had you chosen the best alternative. Regret = Best − Actual.">regret</span>; Regret = Best − Actual (per column)</td><td>Avoid “if only…” feeling</td></tr>
+        <tr><td>4</td><td><span class="term" data-def="Equal-likelihood criterion: assume all states are equally likely and choose the highest simple average.">Laplace</span></td><td>Assume all states are equally likely; choose highest average</td><td>Used when probabilities are unknown</td></tr>
+        <tr><td>5</td><td><span class="term" data-def="Criterion of realism: H = α × Best + (1 − α) × Worst, where α (0–1) is the coefficient of optimism.">Hurwicz</span></td><td>H = α(Best) + (1−α)(Worst), α = <span class="term" data-def="Hurwicz coefficient α between 0 and 1: 1 = pure optimist (maximax), 0 = pure pessimist (maximin).">coefficient of optimism</span></td><td>Blends optimism &amp; pessimism</td></tr>
+      </table></div>
+      <p>If probabilities <b>are</b> known, use the <span class="term" data-def="Choose the alternative with the highest probability-weighted average payoff (EMV).">expected value criterion</span> (EMV) instead. A risk-averse manager may still prefer maximin even when EMV is available.</p>
+      <div class="widget" id="critW"><div class="wt">Decision under uncertainty — maximax / maximin / minimax regret / Laplace / Hurwicz / EMV</div>
+        <p style="margin:.2rem 0 .6rem;font-size:.85rem">Payoffs in ₹’000 (default = Case study 2: produce 500 / 1,000 / 1,500 units against Low / Normal / High demand). Edit any cell.</p>
+        <div class="tbl-wrap"><table>
+          <tr><th>Alternative</th><th>Low</th><th>Normal</th><th>High</th></tr>
+          <tr><td>A1: Produce 500</td><td><input type="number" data-k="a11" value="20" style="width:80px"></td><td><input type="number" data-k="a12" value="20" style="width:80px"></td><td><input type="number" data-k="a13" value="20" style="width:80px"></td></tr>
+          <tr><td>A2: Produce 1,000</td><td><input type="number" data-k="a21" value="0" style="width:80px"></td><td><input type="number" data-k="a22" value="40" style="width:80px"></td><td><input type="number" data-k="a23" value="40" style="width:80px"></td></tr>
+          <tr><td>A3: Produce 1,500</td><td><input type="number" data-k="a31" value="-20" style="width:80px"></td><td><input type="number" data-k="a32" value="20" style="width:80px"></td><td><input type="number" data-k="a33" value="60" style="width:80px"></td></tr>
+          <tr><td>Probabilities (for EMV)</td><td><input type="number" step="0.05" data-k="p1" value="0.25" style="width:80px"></td><td><input type="number" step="0.05" data-k="p2" value="0.5" style="width:80px"></td><td><input type="number" step="0.05" data-k="p3" value="0.25" style="width:80px"></td></tr>
+        </table></div>
+        <div class="inputs"><label>Hurwicz α (optimism) <input type="range" min="0" max="1" step="0.05" data-k="al" value="0.6"> <span data-show="al"></span></label></div>
+        <div class="out"></div></div>
+      <div class="callout analogy"><span class="ct">Everyday analogy — monsoon umbrellas</span><p>A street vendor in Mumbai decides how many umbrellas to stock in June without knowing the rainfall. <b>Maximax</b> vendor stocks 1,000 hoping for a record monsoon. <b>Maximin</b> vendor stocks 200 so the worst case is still OK. <b>Minimax regret</b> vendor asks “in which choice would I kick myself the least?”. <b>Laplace</b> vendor treats weak, normal and heavy monsoon as equally likely. <b>Hurwicz</b> vendor is 60% optimistic.</p></div>
+      <div class="callout exam"><span class="ct">Exam tip</span><p>Always build the <b>regret table column by column</b> (best in that column minus each entry), then take the maximum regret of each <b>row</b>, then choose the <b>smallest</b>. Students often subtract row-wise — that is wrong.</p></div>
+
+      <!-- ============ 3.6–3.8 ============ -->
+      <h3 id="p36">3.6 – 3.8 Planning under uncertainty — scenario, sensitivity &amp; robust decisions</h3>
+      <h4>Scenario analysis</h4>
+      <p><span class="term" data-def="Evaluating a decision under several complete, internally consistent pictures of the future (e.g. optimistic, normal, pessimistic).">Scenario analysis</span> evaluates whether the supply plan remains effective under each possible future. <span class="src">Class deck</span></p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Scenario</th><th>Demand</th><th>Supply</th><th>Transport cost</th></tr>
+        <tr><td><span class="pill green">Optimistic</span></td><td>High</td><td>Stable</td><td>Low</td></tr>
+        <tr><td><span class="pill violet">Normal</span></td><td>Medium</td><td>Stable</td><td>Medium</td></tr>
+        <tr><td><span class="pill red">Pessimistic</span></td><td>Low</td><td>Disrupted</td><td>High</td></tr>
+      </table></div>
+      <div class="callout ppt"><span class="ct">Revision deck — high uncertainty calls for scenarios, buffers and flexibility</span><p><b>Scenario analysis:</b> evaluate decisions under several possible futures. <b>Resilience levers:</b> <span class="term" data-def="Extra inventory held to protect against uncertainty in demand or supply.">safety stock</span>, <span class="term" data-def="Ability to raise or lower output quickly, e.g. overtime, extra shifts, contract manufacturers.">flexible capacity</span>, <span class="term" data-def="A second, pre-qualified supplier that can be switched to if the main one fails (dual sourcing).">backup suppliers</span>. <b>Principle:</b> never rely on a single forecast. <b>Demand scenarios:</b> Low 500 (25%), Normal 1,000 (50%), High 1,500 (25%) → E(D) = 0.25×500 + 0.5×1,000 + 0.25×1,500 = <b>1,000</b>. The expected value hides a 500–1,500 range, so buffers are essential.</p></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <line class="line" x1="50" y1="220" x2="700" y2="220"/><line class="line" x1="50" y1="20" x2="50" y2="220"/>
+          <text x="375" y="244" text-anchor="middle" class="muted">time →</text><text x="20" y="120" class="muted" transform="rotate(-90 20 120)">demand</text>
+          <path d="M50,140 L250,130 L690,50 L690,210 L250,150 Z" fill="var(--soft-blue)" stroke="none"/>
+          <path class="draw" d="M50,140 L250,130 L690,50" fill="none" stroke="var(--brand-2)" stroke-width="3"/>
+          <path class="draw" d="M250,130 L690,130" fill="none" stroke="var(--brand)" stroke-width="3"/>
+          <path class="draw" d="M250,150 L690,210" fill="none" stroke="var(--danger)" stroke-width="3"/>
+          <text x="560" y="62">Optimistic 1,500 (25%)</text><text x="560" y="122">Normal 1,000 (50%)</text><text x="520" y="200">Pessimistic 500 (25%)</text>
+          <text x="120" y="120" class="muted">history</text><text x="300" y="40" class="muted">“never rely on a single forecast”</text>
+        </svg>
+        <figcaption>Scenario fan: one expected forecast (1,000) hides a wide 500–1,500 range of possible futures.</figcaption>
+      </figure>
+
+      <h4>Sensitivity analysis</h4>
+      <p><span class="term" data-def="Changing one input at a time (demand, cost, capacity) to see how much the optimal decision or objective changes.">Sensitivity analysis</span> examines how changes in inputs — demand, transport cost, warehouse capacity, labour / fuel cost — affect the optimal decision. <span class="highlight">If a small change in transportation cost causes a major change in warehouse location, the solution is considered sensitive to that cost.</span> <span class="src">Class deck</span> In Excel Solver the <span class="term" data-def="Solver report showing shadow prices and allowable ranges of coefficients for which the solution stays optimal (LP).">Sensitivity Report</span> gives <span class="term" data-def="Change in the optimal objective if one more unit of a constrained resource were available (also Lagrange multiplier).">shadow prices</span> and allowable ranges; a <span class="term" data-def="Horizontal bar chart ranking inputs by how much they swing the output; the widest bar (most sensitive input) is at the top.">tornado chart</span> ranks inputs by impact.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <line class="line" x1="380" y1="15" x2="380" y2="195"/><text x="380" y="208" text-anchor="middle" class="muted">base-case total cost</text>
+          <g class="bar-anim">
+          <rect class="box5" x="230" y="25" width="300" height="28" rx="4"/><text x="220" y="44" text-anchor="end">Transport cost ±20%</text>
+          <rect class="box3" x="270" y="65" width="220" height="28" rx="4"/><text x="220" y="84" text-anchor="end">Demand ±20%</text>
+          <rect class="box4" x="310" y="105" width="140" height="28" rx="4"/><text x="220" y="124" text-anchor="end">Fuel / labour cost ±20%</text>
+          <rect class="box2" x="345" y="145" width="70" height="28" rx="4"/><text x="220" y="164" text-anchor="end">Warehouse capacity ±20%</text>
+          </g>
+          <text x="545" y="44" font-size="11" class="muted">most sensitive ⚠</text>
+        </svg>
+        <figcaption>Tornado chart (illustrative): the location plan is most sensitive to transport cost, so that input needs the best data.</figcaption>
+      </figure>
+
+      <h4>Robust decision-making</h4>
+      <p>A <span class="term" data-def="A decision that performs reasonably well across many possible future conditions instead of being optimal in only one scenario.">robust decision</span> performs <b>reasonably well across multiple possible future conditions</b> — rather than being optimal only under one specific scenario. Goal: <b>improve resilience and reduce exposure to uncertainty</b>. <span class="src">Class deck</span> In Case study 2 below, producing 1,000 units is never the worst choice and has the lowest maximum regret — it is the robust choice.</p>
+      <h4>Simulation and stochastic optimization (needed for Part A)</h4>
+      <ul>
+        <li><span class="term" data-def="Simulation that draws thousands of random values of uncertain inputs from probability distributions to build the distribution of outputs (cost, profit, service).">Monte Carlo simulation</span> — draws thousands of random demand/lead-time values from their <span class="term" data-def="A description of how likely each value of a random variable is, e.g. Normal(mean 1,000, sd 200).">probability distributions</span> and records the resulting cost or profit; you get a range and probabilities, e.g. “10% chance of stock-out”.</li>
+        <li><span class="term" data-def="Optimization in which some parameters are random variables with probability distributions; it optimises expected or risk-adjusted performance.">Stochastic optimization</span> — optimization where parameters vary according to probability distributions (e.g. two-stage models: choose capacity now, decide shipments after demand is known).</li>
+        <li><span class="term" data-def="Structured process of imagining several plausible futures and preparing strategies for each.">Scenario planning</span> — strategic version of scenario analysis used by firms such as Shell and Maersk.</li>
+      </ul>
+      <div class="callout example"><span class="ct">Company example</span><p>After the 2011 Japan tsunami, Toyota built a supplier database (RESCUE) and rebalanced safety stocks of critical chips — a robust strategy. In 2021, while rivals halted lines, Toyota kept producing longer because of these buffers.</p></div>
+
+      <!-- ============ 3.9 ============ -->
+      <h3 id="p39">3.9 Warehouse location planning — factors</h3>
+      <p><span class="term" data-def="Deciding where warehouses/DCs should be established to serve customers efficiently while controlling cost.">Warehouse location</span> determines where facilities should be established to efficiently serve customers while controlling cost — it affects <b>transport cost, delivery time, inventory cost and service</b>. <span class="src">Class deck</span> Location decisions are <span class="term" data-def="Long-term (years), high-investment, hard-to-reverse decisions such as network design and facility location.">strategic and long-term</span>.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🧑‍🤝‍🧑</div><h4>1 · Customer proximity</h4><p>Closer = faster delivery, lower outbound freight.</p></div>
+        <div class="card"><div class="ico">🚚</div><h4>2 · Transportation cost</h4><p>Inbound + outbound freight, often the biggest cost.</p></div>
+        <div class="card"><div class="ico">🏢</div><h4>3 · Warehouse operating cost</h4><p>Rent, power, handling, staff.</p></div>
+        <div class="card"><div class="ico">📦</div><h4>4 · Warehouse capacity</h4><p>Can the site handle peak (Diwali) volume?</p></div>
+        <div class="card"><div class="ico">🏭</div><h4>5 · Supplier proximity</h4><p>Short inbound lead times.</p></div>
+        <div class="card"><div class="ico">🛣️</div><h4>6 · Infrastructure</h4><p>Road, rail, port, airport access; e.g. dedicated freight corridors.</p></div>
+        <div class="card"><div class="ico">👷</div><h4>7 · Availability of labour</h4><p>Skilled pickers, drivers, wage levels.</p></div>
+        <div class="card"><div class="ico">🧾</div><h4>8 · Taxes &amp; regulations</h4><p>GST, state incentives, zoning, labour laws.</p></div>
+      </div>
+      <div class="callout ppt"><span class="ct">Revision deck</span><p>Warehouse location drives cost, speed and service. <b>Impact:</b> transport cost, delivery time, service and inventory distribution. <b>Distance-based approach:</b> weighted distances to suppliers and customers. <b>Centre of gravity:</b> coordinates weighted by shipment volume.</p></div>
+      <h4>The key trade-off: transportation cost vs facility cost</h4>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <line class="line" x1="60" y1="225" x2="690" y2="225"/><line class="line" x1="60" y1="20" x2="60" y2="225"/>
+          <text x="375" y="250" text-anchor="middle" class="muted">number of warehouses →</text><text x="22" y="130" class="muted" transform="rotate(-90 22 130)">annual cost (₹)</text>
+          <path class="draw" d="M70,40 C150,140 300,190 680,205" fill="none" stroke="var(--brand)" stroke-width="3"/>
+          <path class="draw" d="M70,210 L680,70" fill="none" stroke="var(--accent)" stroke-width="3"/>
+          <path class="draw" d="M70,35 C160,120 260,105 330,108 C430,112 560,80 680,55" fill="none" stroke="var(--danger)" stroke-width="3.5"/>
+          <line x1="330" y1="108" x2="330" y2="225" stroke="var(--brand-2)" stroke-dasharray="5 4"/>
+          <circle cx="330" cy="108" r="7" fill="var(--brand-2)" class="pulse"/>
+          <text x="600" y="198" fill="var(--brand)">Transport cost ↓</text><text x="560" y="88" fill="var(--accent)">Facility + inventory cost ↑</text><text x="560" y="46" fill="var(--danger)" font-weight="700">Total cost (U-shape)</text>
+          <text x="338" y="215" fill="var(--brand-2)" font-weight="700">optimal number</text>
+        </svg>
+        <figcaption>More warehouses cut transport cost but add fixed and inventory cost; the optimum is at the bottom of the total-cost curve.</figcaption>
+      </figure>
+      <h4>Break-even between two candidate locations (fixed + variable cost)</h4>
+      <div class="formula-box">Total cost = F + v × Q &nbsp;&nbsp;|&nbsp;&nbsp; Break-even Q* = (F_A − F_B) / (v_B − v_A)</div>
+      <p>F = annual fixed cost of the site (₹) · v = variable cost per unit (transport/handling, ₹/unit) · Q = volume (units). Below Q* choose the site with the <b>lower fixed cost</b>; above Q* choose the site with the <b>lower variable cost</b>. This is the <span class="term" data-def="Comparing locations by plotting total cost = fixed + variable × volume for each site and finding the volume ranges where each is cheapest.">locational cost-volume (break-even) analysis</span>.</p>
+      <div class="widget" id="beW"><div class="wt">Location break-even calculator (Part B Q1 &amp; Q3)</div>
+        <div class="inputs">
+          <label>Site A fixed cost F_A (₹) <input type="number" data-k="FA" value="500000"></label>
+          <label>Site A variable ₹/unit <input type="number" data-k="vA" value="50"></label>
+          <label>Site B fixed cost F_B (₹) <input type="number" data-k="FB" value="300000"></label>
+          <label>Site B variable ₹/unit <input type="number" data-k="vB" value="70"></label>
+          <label>Volume Q (units) <input type="number" data-k="Q" value="10000"></label>
+        </div><div class="out"></div>
+        <svg id="beChart"></svg></div>
+
+      <!-- ============ 3.10 ============ -->
+      <h3 id="p310">3.10 Warehouse location optimization model</h3>
+      <p>The class deck writes the classic <span class="term" data-def="Capacitated facility location problem: choose which warehouses to open (binary) and how much each ships to each customer, minimising fixed + transport cost.">capacitated facility location</span> model as a <span class="term" data-def="Mixed-integer programming: an LP in which some variables must be integers or binary (0/1), e.g. open a warehouse or not.">mixed-integer program (MIP)</span>. <span class="src">Class deck</span></p>
+      <div class="two-col">
+        <div class="tbl-wrap"><table>
+          <tr><th>Symbol</th><th>Meaning</th></tr>
+          <tr><td>i</td><td>Customer</td></tr>
+          <tr><td>j</td><td>Potential warehouse</td></tr>
+          <tr><td>Dᵢ</td><td>Demand of customer i</td></tr>
+          <tr><td>Cᵢⱼ</td><td>Transport cost per unit, warehouse j → customer i</td></tr>
+          <tr><td>Fⱼ</td><td>Fixed cost of warehouse j</td></tr>
+          <tr><td>xᵢⱼ</td><td>Quantity shipped from j to i (decision variable)</td></tr>
+          <tr><td>yⱼ</td><td>1 if warehouse j selected, else 0 (<span class="term" data-def="A 0/1 decision variable, e.g. y = 1 if a warehouse is opened, 0 if not.">binary variable</span>)</td></tr>
+          <tr><td>Capⱼ</td><td>Capacity of warehouse j</td></tr>
+        </table></div>
+      </div>
+      <div class="formula-box">Minimize Z = Σᵢ Σⱼ Cᵢⱼ xᵢⱼ + Σⱼ Fⱼ yⱼ &nbsp;&nbsp;(transportation cost + fixed warehouse cost)</div>
+      <div class="tbl-wrap"><table>
+        <tr><th>Constraint</th><th>Formula</th><th>Meaning</th></tr>
+        <tr><td>Demand</td><td>Σⱼ xᵢⱼ ≥ Dᵢ for every customer i</td><td>Total shipped to each customer must meet demand</td></tr>
+        <tr><td>Warehouse capacity</td><td>Σᵢ xᵢⱼ ≤ Capⱼ · yⱼ for every warehouse j</td><td>Shipments cannot exceed an open warehouse’s capacity (and are 0 if closed)</td></tr>
+        <tr><td>Warehouse selection</td><td>yⱼ ∈ {0, 1}</td><td>A warehouse is either open or closed</td></tr>
+        <tr><td>Non-negativity</td><td>xᵢⱼ ≥ 0</td><td>No negative shipments</td></tr>
+      </table></div>
+      <p>The clever part is <b>Capⱼ · yⱼ</b>: if yⱼ = 0 the right-hand side becomes 0, so a closed warehouse cannot ship anything — this links the “open?” decision to the “how much?” decision. Adding a per-unit operating cost Oⱼ gives Σⱼ Oⱼ Σᵢ xᵢⱼ (used in Case study 1). Fixing Σⱼ yⱼ = p and replacing cost by distance turns it into the <span class="term" data-def="Location model that chooses exactly p facility sites so that the total demand-weighted distance from customers to their nearest open facility is minimised.">p-median model</span>.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <g text-anchor="middle">
+          <rect class="box2" x="40" y="20" width="120" height="40" rx="8"/><text x="100" y="45">🏭 W1 y=1</text>
+          <rect class="box" x="40" y="80" width="120" height="40" rx="8" opacity=".45"/><text x="100" y="105" class="muted">W2 y=0 (closed)</text>
+          <rect class="box2" x="40" y="140" width="120" height="40" rx="8"/><text x="100" y="165">🏭 W3 y=1</text>
+          <rect class="box" x="40" y="200" width="120" height="40" rx="8" opacity=".45"/><text x="100" y="225" class="muted">W4 y=0 (closed)</text>
+          <rect class="box3" x="560" y="5" width="120" height="36" rx="8"/><text x="620" y="28">🛒 C1 D₁</text>
+          <rect class="box3" x="560" y="57" width="120" height="36" rx="8"/><text x="620" y="80">🛒 C2 D₂</text>
+          <rect class="box3" x="560" y="109" width="120" height="36" rx="8"/><text x="620" y="132">🛒 C3 D₃</text>
+          <rect class="box3" x="560" y="161" width="120" height="36" rx="8"/><text x="620" y="184">🛒 C4 D₄</text>
+          <rect class="box3" x="560" y="213" width="120" height="36" rx="8"/><text x="620" y="236">🛒 C5 D₅</text>
+          </g>
+          <path class="flow" d="M160,40 L560,23"/><path class="flow" d="M160,40 L560,75"/><path class="flow" d="M160,160 L560,127"/><path class="flow" d="M160,160 L560,179"/><path class="flow" d="M160,160 L560,231"/>
+          <text x="330" y="262" text-anchor="middle" class="muted">arrows = xᵢⱼ shipments; only open warehouses (yⱼ = 1) can ship · Fⱼ paid only if open</text>
+        </svg>
+        <figcaption>The facility-location MIP as a network: binary open/close decisions on the left, continuous shipment decisions on the arrows.</figcaption>
+      </figure>
+
+      <h4>Distance-based approaches and the centre-of-gravity model</h4>
+      <p><b>Distance-based approach:</b> for each candidate site compute the <span class="term" data-def="Load-distance score = Σ (volume × distance) from a site to all customers/suppliers; the lower the better.">load-distance</span> Σ wᵢ dᵢ to suppliers and customers and choose the smallest. Two distance measures:</p>
+      <div class="formula-box">Euclidean d = √((x − xᵢ)² + (y − yᵢ)²) &nbsp;&nbsp;|&nbsp;&nbsp; Rectilinear d = |x − xᵢ| + |y − yᵢ|</div>
+      <p><span class="term" data-def="Straight-line (as the crow flies) distance between two points.">Euclidean</span> = straight-line distance; <span class="term" data-def="Distance along a grid of streets: |Δx| + |Δy|; also called Manhattan or city-block distance.">rectilinear</span> = city-block (Manhattan) distance, closer to real roads in a grid city like Chandigarh.</p>
+      <div class="formula-box">Centre of gravity: X* = Σ xᵢ wᵢ / Σ wᵢ &nbsp;&nbsp; Y* = Σ yᵢ wᵢ / Σ wᵢ</div>
+      <p>x, y = demand-point coordinates; w = shipment volume or another weight (revision deck). The <span class="term" data-def="Location found as the volume-weighted average of the x and y coordinates of demand (and supply) points; also called the gravity location model.">centre of gravity</span> is a quick <i>starting point</i>: it ignores roads, land cost, taxes and capacity, so refine it with candidate-site comparison or GRG Multi-start (minimising true weighted Euclidean distance is nonlinear).</p>
+      <div class="widget" id="cogW"><div class="wt">Centre-of-gravity &amp; distance calculator</div>
+        <div class="inputs">
+          <label>Point 1 x <input type="number" data-k="x1" value="2"></label><label>Point 1 y <input type="number" data-k="y1" value="2"></label><label>Point 1 weight w <input type="number" data-k="w1" value="300"></label>
+          <label>Point 2 x <input type="number" data-k="x2" value="6"></label><label>Point 2 y <input type="number" data-k="y2" value="4"></label><label>Point 2 weight w <input type="number" data-k="w2" value="500"></label>
+          <label>Point 3 x <input type="number" data-k="x3" value="8"></label><label>Point 3 y <input type="number" data-k="y3" value="10"></label><label>Point 3 weight w <input type="number" data-k="w3" value="200"></label>
+          <label>Point 4 x <input type="number" data-k="x4" value="0"></label><label>Point 4 y <input type="number" data-k="y4" value="0"></label><label>Point 4 weight w (0 = unused) <input type="number" data-k="w4" value="0"></label>
+          <label>Candidate site x <input type="number" data-k="sx" value="4"></label><label>Candidate site y <input type="number" data-k="sy" value="6"></label>
+        </div><div class="out"></div>
+        <svg id="cogMap" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-size="11"></svg></div>
+      <div class="callout tip"><span class="ct">Try it</span><p>Defaults reproduce Part C Q4 (CoG = 5.2, 4.6) and Part B Q9 (candidate (4, 6): unweighted average Euclidean distance 4.32; rectilinear 6.0).</p></div>
+      <div class="callout analogy"><span class="ct">Everyday analogy — where should the family meet?</span><p>Four cousins in Pune, Mumbai, Nashik and Satara pick a dhaba. The spot naturally drifts towards the city with the most people coming — exactly how volume weights pull the centre of gravity.</p></div>
+      <div class="callout example"><span class="ct">Company example</span><p>Nagpur, near India’s geographic centre (the “Zero Mile”), hosts big multi-modal logistics parks (MIHAN) because it minimises average distance to all four corners. Amazon and Flipkart place fulfilment centres near Bhiwandi (Mumbai), Gurugram (Delhi NCR) and Hoskote (Bengaluru) — the centres of gravity of their demand.</p></div>
+
+      <!-- ============ 3.11–3.13 ============ -->
+      <h3 id="p311">3.11 Optimization Solver engines — GRG Multi-start</h3>
+      <p>Excel Solver offers three engines: <span class="term" data-def="Solver engine for linear models; uses the Simplex method and guarantees the global optimum for LP (and with branch-and-bound for integer LP).">Simplex LP</span> (linear), <span class="term" data-def="Generalized Reduced Gradient: Solver engine for smooth nonlinear problems; uses gradients (slopes) to move towards a local optimum while satisfying constraints.">GRG Nonlinear</span> (smooth nonlinear) and <span class="term" data-def="Solver engine based on genetic algorithms: evolves a population of solutions by selection, crossover and mutation; works on non-smooth problems.">Evolutionary</span> (non-smooth). <b>GRG (Generalized Reduced Gradient)</b> is a method for nonlinear optimization — it <b>improves the objective function while satisfying constraints, moving toward a local optimum</b>. <span class="src">Class deck</span> It uses the <span class="term" data-def="The slope of a function: the direction and rate in which the objective increases fastest.">gradient</span> (slope) of the objective to decide which way to move.</p>
+      <div class="stepper" data-speed="2200">
+        <div class="step"><b>1 · Initial solution</b> — start from the values currently in the changing cells.</div>
+        <div class="step"><b>2 · Evaluate objective</b> — compute cost / profit.</div>
+        <div class="step"><b>3 · Check constraints</b> — which are tight (binding)? “Reduce” the problem to the free variables.</div>
+        <div class="step"><b>4 · Improvement direction</b> — use the reduced gradient to find the direction that improves the objective fastest.</div>
+        <div class="step"><b>5 · Move to better solution</b> — step along that direction while staying feasible.</div>
+        <div class="step"><b>6 · Local optimum</b> — stop when no improving direction exists (Karush–Kuhn–Tucker conditions satisfied).</div>
+      </div>
+      <p><b>Why Multi-start?</b> A conventional nonlinear solver may find only a <span class="term" data-def="A solution better than all nearby solutions but not necessarily the best overall (like the bottom of a small valley).">local optimum</span>. <span class="term" data-def="GRG option that runs GRG from many different (random) starting points and keeps the best local optimum found, to increase the chance of finding the global optimum.">Multi-start</span> addresses this by launching the search from several different starting points (Start 1 … Start 4), comparing the results and reporting the <b>best overall solution</b> — a better chance of the <span class="term" data-def="The best solution over the entire feasible region.">global optimum</span>. In Excel: Solver → Options → GRG Nonlinear → tick “Use Multistart”, set population size; set bounds on variables.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <path d="M20,90 C70,90 90,170 140,170 C190,170 200,60 260,60 C320,60 330,215 390,215 C450,215 470,100 520,100 C560,100 580,150 620,150 C660,150 680,70 700,60" fill="none" stroke="var(--brand)" stroke-width="3"/>
+          <text x="10" y="250" class="muted">cost (minimise) — a rugged nonlinear landscape</text>
+          <text x="140" y="192" text-anchor="middle">local min</text><text x="390" y="240" text-anchor="middle" font-weight="700" fill="var(--brand-2)">global min ★</text><text x="620" y="172" text-anchor="middle">local min</text>
+          <circle r="8" fill="var(--accent)"><animateMotion dur="3s" repeatCount="indefinite" path="M60,108 C90,150 110,170 140,170"/></circle>
+          <circle r="8" fill="var(--violet)"><animateMotion dur="3s" repeatCount="indefinite" path="M300,90 C320,150 340,214 390,215"/></circle>
+          <circle r="8" fill="var(--danger)"><animateMotion dur="3s" repeatCount="indefinite" path="M470,120 C450,180 420,214 390,215"/></circle>
+          <circle r="8" fill="var(--brand-2)"><animateMotion dur="3s" repeatCount="indefinite" path="M690,66 C670,120 650,150 620,150"/></circle>
+          <text x="60" y="80">Start 1</text><text x="290" y="80">Start 2</text><text x="465" y="88">Start 3</text><text x="650" y="50">Start 4</text>
+          <text x="560" y="230" class="muted">compare → keep best overall</text>
+        </svg>
+        <figcaption>GRG always walks “downhill” and stops in the nearest valley (local optimum). Multi-start drops several walkers; two of the four find the global minimum.</figcaption>
+      </figure>
+
+      <h3 id="p312">3.12 Evolutionary Solver</h3>
+      <p>A <b>population-based</b> optimization approach inspired by natural evolution — useful for difficult problems where traditional mathematical methods struggle. <span class="src">Class deck</span> It is a kind of <span class="term" data-def="Search method that mimics natural evolution: a population of solutions improves over generations through selection, crossover and mutation.">genetic algorithm</span>.</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Key concept</th><th>Meaning (deck)</th><th>Distribution-planning example</th></tr>
+        <tr><td><span class="term" data-def="The set of candidate solutions the Evolutionary Solver works on in one generation.">Population</span></td><td>A collection of candidate solutions</td><td>100 different customer-to-DC assignment plans</td></tr>
+        <tr><td><span class="term" data-def="One candidate solution in the population; also called a chromosome.">Individual (chromosome)</span></td><td>One candidate solution</td><td>Plan: Gurugram→Jaipur, Agra→Delhi, …</td></tr>
+        <tr><td><span class="term" data-def="A score of how good a solution is (e.g. negative total cost, with penalties for violated constraints).">Fitness</span></td><td>A measure of how good a solution is</td><td>Total truck cost (lower = fitter)</td></tr>
+        <tr><td><span class="term" data-def="Choosing the better (fitter) solutions to become parents of the next generation.">Selection</span></td><td>Better solutions get more chances to reproduce</td><td>Cheapest plans are kept as parents</td></tr>
+        <tr><td><span class="term" data-def="Combining parts of two parent solutions to create new child solutions (also called recombination).">Crossover</span></td><td>Two solutions combine to form new ones</td><td>Take Gurugram–Agra from parent 1 and Kanpur–Chandigarh from parent 2</td></tr>
+        <tr><td><span class="term" data-def="A small random change to a solution that maintains diversity and helps escape local optima.">Mutation</span></td><td>Small random changes maintain diversity</td><td>Randomly switch Ajmer from Jaipur to Delhi</td></tr>
+      </table></div>
+      <p>The cycle — <b>initial population → evaluate fitness → selection → crossover → mutation → new population</b> — repeats every <span class="term" data-def="One full cycle of evaluate–select–crossover–mutate producing a new population.">generation</span> until <span class="term" data-def="When the population stops improving noticeably and the best solution settles.">convergence</span> on the best solution. Total fitness evaluations ≈ population size × generations (Part B Q10: 200 × 25 = 5,000).</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <g text-anchor="middle">
+          <rect class="box" x="290" y="10" width="140" height="44" rx="10"/><text x="360" y="37">🧬 Initial population</text>
+          <rect class="box2" x="520" y="80" width="150" height="44" rx="10"/><text x="595" y="107">📏 Evaluate fitness</text>
+          <rect class="box3" x="520" y="190" width="150" height="44" rx="10"/><text x="595" y="217">🏆 Selection</text>
+          <rect class="box4" x="290" y="246" width="140" height="44" rx="10"/><text x="360" y="273">🔀 Crossover</text>
+          <rect class="box5" x="50" y="190" width="150" height="44" rx="10"/><text x="125" y="217">🎲 Mutation</text>
+          <rect class="box" x="50" y="80" width="150" height="44" rx="10"/><text x="125" y="107">👶 New population</text>
+          </g>
+          <path class="flow" d="M430,40 C500,45 560,60 595,80"/><path class="flow" d="M595,124 L595,190"/><path class="flow" d="M560,234 C520,260 470,268 430,268"/><path class="flow" d="M290,268 C240,268 180,255 140,234"/><path class="flow" d="M125,190 L125,124"/><path class="flow" d="M200,102 C350,110 450,110 520,102"/>
+          <g class="spin" style="transform-origin:360px 160px"><circle cx="360" cy="160" r="36" fill="none" stroke="var(--accent)" stroke-dasharray="6 6" stroke-width="2"/></g>
+          <text x="360" y="157" text-anchor="middle" font-size="11">repeat each</text><text x="360" y="172" text-anchor="middle" font-size="11">generation</text>
+        </svg>
+        <figcaption>The Evolutionary Solver cycle (class deck): population → fitness → selection → crossover → mutation → new population, repeated until convergence.</figcaption>
+      </figure>
+      <div class="callout analogy"><span class="ct">Everyday analogy — picking an IPL squad</span><p>Selectors try many playing XIs (population), score each by match results (fitness), keep the best combinations (selection), mix strong batting from one XI with strong bowling from another (crossover) and occasionally try an uncapped youngster (mutation). Over a season the team “evolves”.</p></div>
+
+      <h3 id="p313">3.13 Choosing a Solver — GRG Multi-start vs Evolutionary</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>Feature</th><th>GRG Multi-start</th><th>Evolutionary Solver</th></tr>
+        <tr><td>Approach</td><td>Mathematical optimization</td><td>Population-based optimization</td></tr>
+        <tr><td>Best suited for</td><td>Smooth nonlinear problems</td><td>Complex / non-smooth problems</td></tr>
+        <tr><td>Search</td><td>Local optimization, multiple starts</td><td>Global evolutionary search</td></tr>
+        <tr><td>Discontinuous functions</td><td>Less suitable</td><td>More suitable</td></tr>
+        <tr><td>Computational effort</td><td>Often lower</td><td>Can be higher</td></tr>
+        <tr><td>Typical use</td><td>Nonlinear supply planning</td><td>Complex allocation / location problems</td></tr>
+      </table></div>
+      <p><b>Smooth</b> = the formula has no sudden jumps or corners (no IF, ROUNDUP, VLOOKUP, ABS, MAX/MIN). <span class="term" data-def="Functions with jumps or corners (IF, ROUNDUP, lookup tables, step costs) where gradients do not exist; gradient methods struggle with them.">Non-smooth / discontinuous</span> models break GRG because the gradient does not exist at the jumps — Evolutionary does not need gradients. Neither GRG nor Evolutionary <i>guarantees</i> the global optimum; Simplex LP does for linear models.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <g text-anchor="middle">
+          <rect class="box" x="250" y="10" width="220" height="44" rx="10"/><text x="360" y="37">Objective &amp; constraints all linear?</text>
+          <rect class="box2" x="20" y="100" width="190" height="50" rx="10"/><text x="115" y="122" font-weight="700">Simplex LP</text><text x="115" y="140" font-size="10">global optimum guaranteed</text>
+          <rect class="box" x="300" y="100" width="300" height="44" rx="10"/><text x="450" y="127">Smooth? (no IF / ROUNDUP / lookup / steps)</text>
+          <rect class="box3" x="180" y="200" width="240" height="50" rx="10"/><text x="300" y="222" font-weight="700">GRG Nonlinear (+ Multi-start)</text><text x="300" y="240" font-size="10">tick Multistart if several peaks possible</text>
+          <rect class="box5" x="470" y="200" width="230" height="50" rx="10"/><text x="585" y="222" font-weight="700">Evolutionary</text><text x="585" y="240" font-size="10">non-smooth, rugged, integer allocation</text>
+          </g>
+          <path class="flow" d="M300,54 L140,100"/><text x="200" y="76">yes</text>
+          <path class="flow" d="M420,54 L450,100"/><text x="445" y="80">no</text>
+          <path class="flow" d="M400,144 L320,200"/><text x="345" y="175">yes</text>
+          <path class="flow orange" d="M500,144 L570,200"/><text x="545" y="175">no</text>
+          <text x="360" y="285" text-anchor="middle" class="muted">integer/binary variables? Simplex LP handles them with branch-and-bound if linear</text>
+        </svg>
+        <figcaption>Which Solver engine? Linear → Simplex LP; smooth nonlinear → GRG (Multi-start for many peaks); non-smooth → Evolutionary.</figcaption>
+      </figure>
+      <div class="widget" id="solW"><div class="wt">Solver engine chooser</div>
+        <div class="inputs">
+          <label>Are the objective and all constraints linear (only + − × constants)? <select data-k="lin"><option value="y">Yes</option><option value="n" selected>No</option></select></label>
+          <label>Are formulas smooth (no IF, ROUNDUP, VLOOKUP, ABS, MAX, step costs)? <select data-k="smooth"><option value="y" selected>Yes</option><option value="n">No</option></select></label>
+          <label>Could the objective have several hills / valleys (local optima)? <select data-k="multi"><option value="y" selected>Yes / not sure</option><option value="n">No (convex/concave)</option></select></label>
+          <label>Integer / binary decisions (open?, which DC?) <select data-k="int"><option value="n" selected>No</option><option value="y">Yes</option></select></label>
+        </div><div class="out"></div></div>
+      <div class="callout example"><span class="ct">Company examples</span><p>P&amp;G and Dell have used nonlinear/GRG-type models for pricing-and-production planning where demand responds smoothly to price. DHL and Delhivery use genetic/evolutionary heuristics for vehicle routing and hub assignment where truck counts, time windows and IF-rules make the model non-smooth.</p></div>
+
+      <!-- ============ 3.14–3.18 Case studies ============ -->
+      <h3 id="p314">3.14 – 3.18 Applied learning — the five case studies</h3>
+      <p>The class deck lists five case studies with a one-line brief each. Below each brief is rewritten as a complete worked problem (illustrative Indian data, every number re-computed) so you can practise the full method. <span class="src">Class deck</span></p>
+      <div class="tbl-wrap"><table>
+        <tr><th>#</th><th>Case study</th><th>Deck brief</th><th>Technique</th></tr>
+        <tr><td>1</td><td>Warehouse Location Optimization</td><td>4 candidate warehouses, 5 customer zones — minimise fixed + transport + operating cost</td><td>MIP · Simplex LP / Evolutionary</td></tr>
+        <tr><td>2</td><td>Supply Planning Under Demand Uncertainty</td><td>Three demand scenarios (Low / Normal / High) — determine optimal production quantity</td><td>Payoff table · EMV · criteria</td></tr>
+        <tr><td>3</td><td>Supplier Selection</td><td>Weighted scoring on cost, quality, delivery reliability &amp; capacity</td><td>Weighted scoring model</td></tr>
+        <tr><td>4</td><td>GRG Multi-start for Supply Planning</td><td>Nonlinear production plan across three products under capacity limits</td><td>GRG Nonlinear + Multi-start</td></tr>
+        <tr><td>5</td><td>Evolutionary Solver for Distribution Planning</td><td>Multi-warehouse, multi-customer distribution with vehicle &amp; warehouse capacity</td><td>Evolutionary Solver</td></tr>
+      </table></div>
+
+      <details class="acc" open><summary>Case study 1 — Warehouse location optimization (4 candidates × 5 zones)</summary><div class="body">
+        <p><b>Problem.</b> A consumer-electronics firm must serve five zones and can open warehouses at four candidate cities. Minimise <b>fixed + transport + operating cost</b>. No single warehouse is big enough for total demand (10,000 units), so at least two must open. Single sourcing (each zone served by one warehouse).</p>
+        <div class="tbl-wrap"><table>
+          <tr><th>Transport ₹/unit</th><th>Mumbai (2,500)</th><th>Delhi (2,000)</th><th>Kolkata (1,500)</th><th>Chennai (1,800)</th><th>Bengaluru (2,200)</th><th>Fixed Fⱼ (₹)</th><th>Operating ₹/unit</th><th>Capacity</th></tr>
+          <tr><td>Nagpur</td><td>40</td><td>45</td><td>45</td><td>40</td><td>45</td><td>4,00,000</td><td>20</td><td>6,000</td></tr>
+          <tr><td>Pune</td><td>10</td><td>60</td><td>70</td><td>45</td><td>35</td><td>5,00,000</td><td>25</td><td>7,000</td></tr>
+          <tr><td>Hyderabad</td><td>35</td><td>60</td><td>55</td><td>25</td><td>22</td><td>4,50,000</td><td>22</td><td>6,500</td></tr>
+          <tr><td>Bhopal</td><td>35</td><td>25</td><td>50</td><td>55</td><td>55</td><td>3,50,000</td><td>18</td><td>4,000</td></tr>
+        </table></div>
+        <p><b>Model.</b> Minimise Σ Fⱼyⱼ + Σ Oⱼ(Σᵢ xᵢⱼ) + ΣΣ Cᵢⱼxᵢⱼ s.t. demand, capacity (Capⱼyⱼ), yⱼ binary. Solved by enumerating every feasible assignment (equivalent to Simplex LP with branch-and-bound).</p>
+        <div class="tbl-wrap"><table>
+          <tr><th>Open warehouses (best assignment)</th><th>Fixed</th><th>Operating</th><th>Transport</th><th>Total</th></tr>
+          <tr><td><b>Hyderabad + Bhopal</b> ★</td><td>8,00,000</td><td>2,06,000</td><td>3,05,900</td><td><b>₹13,11,900</b></td></tr>
+          <tr><td>Nagpur + Bhopal</td><td>7,50,000</td><td>1,92,000</td><td>4,23,500</td><td>₹13,65,500</td></tr>
+          <tr><td>Pune + Bhopal</td><td>8,50,000</td><td>2,25,500</td><td>3,08,000</td><td>₹13,83,500</td></tr>
+          <tr><td>Nagpur + Hyderabad</td><td>8,50,000</td><td>2,13,000</td><td>3,38,400</td><td>₹14,01,400</td></tr>
+          <tr><td>Best 3-warehouse plan (Nagpur + Hyderabad + Bhopal)</td><td>12,00,000</td><td>2,09,000</td><td>2,98,400</td><td>₹17,07,400</td></tr>
+        </table></div>
+        <p><b>Solution.</b> Open <b>Hyderabad</b> (serves Mumbai, Chennai, Bengaluru = 6,500 units, exactly at capacity) and <b>Bhopal</b> (serves Delhi, Kolkata = 3,500 units). Transport = 2,500×35 + 1,800×25 + 2,200×22 + 2,000×25 + 1,500×50 = 87,500 + 45,000 + 48,400 + 50,000 + 75,000 = ₹3,05,900. Operating = 6,500×22 + 3,500×18 = ₹2,06,000. Fixed = ₹8,00,000. <b>Total ₹13,11,900.</b></p>
+        <p><b>Insights.</b> (1) Pune is the cheapest way to reach Mumbai (₹10) but its high fixed cost loses overall — the transport-vs-facility trade-off. (2) Opening a third warehouse cuts transport only to ₹2,98,400 but adds ₹4,00,000 fixed — not worth it. (3) Hyderabad’s capacity is binding (shadow price &gt; 0): more capacity there would cut cost further.</p>
+      </div></details>
+
+      <details class="acc"><summary>Case study 2 — Supply planning under demand uncertainty (Low / Normal / High)</summary><div class="body">
+        <p><b>Problem.</b> A seasonal product (e.g. Diwali gift hampers) sells at ₹100, costs ₹60 to make; unsold units are cleared at ₹20 (salvage). Demand: Low 500 (25%), Normal 1,000 (50%), High 1,500 (25%). How many to produce?</p>
+        <p><b>Profit formula:</b> Profit = 100 × min(Q, D) − 60 × Q + 20 × max(Q − D, 0).</p>
+        <div class="tbl-wrap"><table>
+          <tr><th>Produce Q</th><th>Low 500 (0.25)</th><th>Normal 1,000 (0.5)</th><th>High 1,500 (0.25)</th><th>EMV</th></tr>
+          <tr><td>500</td><td>₹20,000</td><td>₹20,000</td><td>₹20,000</td><td>₹20,000</td></tr>
+          <tr><td>1,000</td><td>₹0</td><td>₹40,000</td><td>₹40,000</td><td><b>₹30,000</b> ★</td></tr>
+          <tr><td>1,500</td><td>−₹20,000</td><td>₹20,000</td><td>₹60,000</td><td>₹20,000</td></tr>
+        </table></div>
+        <p>Working for Q = 1,000, D = 500: 100×500 − 60×1,000 + 20×500 = 50,000 − 60,000 + 10,000 = 0. Q = 1,500, D = 500: 50,000 − 90,000 + 20,000 = −20,000. EMV(1,000) = 0.25×0 + 0.5×40,000 + 0.25×40,000 = ₹30,000.</p>
+        <p><b>Criteria (if probabilities were unknown):</b> maximax → 1,500; maximin → 500; minimax regret → 1,000 (max regret 20,000 vs 40,000); Laplace → 1,000 (₹26,667); Hurwicz α = 0.6 → 1,500 (₹28,000). <b>Decision:</b> produce <b>1,000 units</b> — best EMV and the most robust (lowest regret). Explore it in the <a href="#critW">criteria calculator</a>.</p>
+      </div></details>
+
+      <details class="acc"><summary>Case study 3 — Supplier selection by weighted scoring</summary><div class="body">
+        <p><b>Problem.</b> Choose a packaging supplier. Criteria and weights: cost 35%, quality 30%, delivery reliability 20%, capacity 15%. Each supplier is scored 1–10 on each criterion.</p>
+        <div class="formula-box">Weighted score = Σ (weightₖ × scoreₖ), with Σ weights = 1</div>
+        <div class="tbl-wrap"><table>
+          <tr><th>Supplier</th><th>Cost (0.35)</th><th>Quality (0.30)</th><th>Delivery (0.20)</th><th>Capacity (0.15)</th><th>Weighted score</th></tr>
+          <tr><td>S1 Pune</td><td>8</td><td>7</td><td>6</td><td>9</td><td>2.80 + 2.10 + 1.20 + 1.35 = 7.45</td></tr>
+          <tr><td>S2 Chennai</td><td>6</td><td>9</td><td>9</td><td>7</td><td>2.10 + 2.70 + 1.80 + 1.05 = <b>7.65</b> ★</td></tr>
+          <tr><td>S3 Ludhiana</td><td>9</td><td>6</td><td>7</td><td>6</td><td>3.15 + 1.80 + 1.40 + 0.90 = 7.25</td></tr>
+        </table></div>
+        <p><b>Decision:</b> S2 wins although it is the most expensive — quality and reliability outweigh price. <b>Sensitivity:</b> raise the cost weight and S3 can overtake — test it below.</p>
+        <div class="widget" id="supW"><div class="wt">Supplier weighted-scoring calculator (weights are normalised to sum to 1)</div>
+          <div class="inputs">
+            <label>Cost weight <input type="range" min="0" max="100" step="5" data-k="wc" value="35"> <span data-show="wc"></span></label>
+            <label>Quality weight <input type="range" min="0" max="100" step="5" data-k="wq" value="30"> <span data-show="wq"></span></label>
+            <label>Delivery weight <input type="range" min="0" max="100" step="5" data-k="wd" value="20"> <span data-show="wd"></span></label>
+            <label>Capacity weight <input type="range" min="0" max="100" step="5" data-k="wk" value="15"> <span data-show="wk"></span></label>
+          </div><div class="out"></div></div>
+        <p>Indian example: Tata Motors and Maruti Suzuki rate vendors on cost, quality (PPM defects), delivery and capacity before awarding contracts.</p>
+      </div></details>
+
+      <details class="acc"><summary>Case study 4 — GRG Multi-start for a nonlinear production plan (3 products)</summary><div class="body">
+        <p><b>Problem.</b> A plant makes products A, B, C. Selling more pushes price down, so margin per unit falls with volume (nonlinear). Machine capacity: 1,200 hours.</p>
+        <div class="formula-box">Max Profit = (300 − 0.5x_A)x_A + (250 − 0.4x_B)x_B + (350 − x_C)x_C &nbsp; s.t. 2x_A + 1.5x_B + 3x_C ≤ 1,200, x ≥ 0</div>
+        <p><b>Why GRG?</b> The objective is a smooth curve (squared terms) — not linear, so Simplex cannot be used; no IFs or steps, so GRG is ideal. <b>Why Multi-start?</b> With real data (volume discounts, learning curves) the profit surface can have several peaks; Multi-start re-runs GRG from many points to be confident the best plan is found.</p>
+        <p><b>Unconstrained optimum</b> (set each derivative to 0): x_A = 300, x_B = 312.5, x_C = 175 → needs 600 + 468.75 + 525 = 1,593.75 hours &gt; 1,200, so capacity binds.</p>
+        <p><b>Constrained optimum</b> (what GRG converges to; Lagrange condition “marginal profit = λ × hours per unit”): 300 − x_A = 2λ, 250 − 0.8x_B = 1.5λ, 350 − 2x_C = 3λ. Substituting into the capacity equation: 1,593.75 − 11.3125λ = 1,200 → λ ≈ <b>₹34.81 per machine hour</b> (shadow price). Hence x_A ≈ <b>230.4</b>, x_B ≈ <b>247.2</b>, x_C ≈ <b>122.8</b>; hours = 460.8 + 370.9 + 368.4 = 1,200 ✓; profit ≈ 42,577 + 37,359 + 27,899 = <b>₹1,07,835</b> (vs ₹1,14,688 if capacity were unlimited).</p>
+        <p><b>Reading the result:</b> one extra machine hour is worth about ₹34.8 — the most you should pay for overtime.</p>
+      </div></details>
+
+      <details class="acc"><summary>Case study 5 — Evolutionary Solver for distribution planning (vehicle &amp; warehouse capacity)</summary><div class="body">
+        <p><b>Problem.</b> Three DCs (Delhi, Jaipur, Lucknow; 30 tonnes each) serve five customers. Trucks carry 10 t, so trucks needed = ROUNDUP(tonnes/10) — a <b>step function</b>. Cost = trucks × trip cost. Each customer is served by exactly one DC (integer assignment).</p>
+        <div class="tbl-wrap"><table>
+          <tr><th>Trip cost ₹/truck</th><th>Gurugram 18 t</th><th>Agra 12 t</th><th>Kanpur 14 t</th><th>Ajmer 9 t</th><th>Chandigarh 16 t</th></tr>
+          <tr><td>Delhi DC</td><td>1,500</td><td>5,000</td><td>9,000</td><td>7,000</td><td>4,500</td></tr>
+          <tr><td>Jaipur DC</td><td>5,500</td><td>4,500</td><td>9,500</td><td>2,500</td><td>9,000</td></tr>
+          <tr><td>Lucknow DC</td><td>9,000</td><td>6,000</td><td>1,800</td><td>11,000</td><td>10,500</td></tr>
+          <tr><td>Trucks needed</td><td>2</td><td>2</td><td>2</td><td>1</td><td>2</td></tr>
+        </table></div>
+        <p><b>Why Evolutionary?</b> ROUNDUP and the 1-of-3 choice make the model non-smooth and integer — GRG’s gradients are meaningless. The Evolutionary Solver treats each assignment as an individual (a “chromosome” of 5 genes), evaluates cost + capacity penalty as fitness and evolves.</p>
+        <p><b>Nearest-DC plan fails:</b> Gurugram &amp; Chandigarh → Delhi (34 t &gt; 30 t), Agra &amp; Ajmer → Jaipur, Kanpur → Lucknow. Moving just Chandigarh or just Gurugram to Jaipur overloads Jaipur too. The search must make a <i>combined</i> swap.</p>
+        <p><b>Best plan found</b> (checked against all 3⁵ = 243 assignments, 54 feasible): Gurugram ← Jaipur (2 × 5,500 = 11,000), Agra ← Delhi (2 × 5,000 = 10,000), Kanpur ← Lucknow (2 × 1,800 = 3,600), Ajmer ← Jaipur (1 × 2,500 = 2,500), Chandigarh ← Delhi (2 × 4,500 = 9,000). <b>Total ₹36,100</b>; loads Delhi 28 t, Jaipur 27 t, Lucknow 14 t. Runner-up ₹37,100 (Gurugram &amp; Agra ← Delhi, Ajmer &amp; Chandigarh ← Jaipur).</p>
+        <p>Real world: Delhivery, BigBasket and Swiggy Instamart solve similar truck-assignment problems daily with genetic and other metaheuristics.</p>
+      </div></details>
+
+      <!-- ============ 3.19 ============ -->
+      <h3 id="p319">3.19 Bringing it together — integrated supply planning analytics framework</h3>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <g text-anchor="middle">
+          <rect class="box" x="20" y="20" width="160" height="50" rx="10"/><text x="100" y="50">📊 Supply chain data</text>
+          <rect class="box4" x="230" y="12" width="260" height="66" rx="10"/><text x="360" y="38" font-weight="700">Define decision problem</text><text x="360" y="58" font-size="11">variables · objective · constraints</text>
+          <rect class="box3" x="540" y="20" width="160" height="50" rx="10"/><text x="620" y="50">Assess uncertainty</text>
+          <rect class="box2" x="420" y="110" width="160" height="50" rx="10"/><text x="500" y="132">Low uncertainty</text><text x="500" y="150" font-size="11">→ Decision tree</text>
+          <rect class="box5" x="560" y="170" width="150" height="50" rx="10"/><text x="635" y="192">High uncertainty</text><text x="635" y="210" font-size="11">→ Scenario analysis</text>
+          <rect class="box" x="170" y="200" width="320" height="50" rx="10"/><text x="330" y="222" font-weight="700">Optimization model</text><text x="330" y="240" font-size="11">GRG Multi-start / Evolutionary Solver</text>
+          <rect class="box3" x="20" y="290" width="180" height="50" rx="10"/><text x="110" y="320">Sensitivity analysis</text>
+          <rect class="box2" x="250" y="290" width="200" height="50" rx="10"/><text x="350" y="320">Select best / robust decision</text>
+          <rect class="box4" x="500" y="290" width="200" height="50" rx="10"/><text x="600" y="320">Implement &amp; monitor 🔁</text>
+          </g>
+          <path class="flow" d="M180,45 L230,45"/><path class="flow" d="M490,45 L540,45"/><path class="flow" d="M590,70 L520,110"/><path class="flow" d="M640,70 L640,170"/>
+          <path class="flow" d="M450,160 L400,200"/><path class="flow" d="M560,200 L490,220"/><path class="flow" d="M200,250 L130,290"/><path class="flow" d="M200,315 L250,315"/><path class="flow" d="M450,315 L500,315"/>
+        </svg>
+        <figcaption>Integrated framework (class deck 3.19): data → define problem → assess uncertainty → tree or scenarios → optimization (GRG Multi-start / Evolutionary) → sensitivity → best/robust decision → implement &amp; monitor.</figcaption>
+      </figure>
+      <div class="callout key"><span class="ct">Learning outcome (class deck) — “From insight to action”</span><p>Students will be able to apply prescriptive analytics, decision trees, warehouse location models and optimization solver engines — GRG Multi-start and Evolutionary Solver — to solve practical supply-planning and supply-chain decision-making problems.</p></div>
+
+      <h3 id="pformulas">Formula sheet (everything Part B uses)</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>Concept</th><th>Formula</th><th>Used in</th></tr>
+        <tr><td>Expected Monetary Value</td><td>EMV = Σ Pᵢ Vᵢ (choose max for profit, min for cost)</td><td>B2, B4, B6</td></tr>
+        <tr><td>Total location / warehouse cost</td><td>TC = F + v × Q</td><td>B1, B3</td></tr>
+        <tr><td>Break-even volume of two sites</td><td>Q* = (F_A − F_B)/(v_B − v_A)</td><td>B1</td></tr>
+        <tr><td>Percentage cost reduction</td><td>(Baseline − New)/Baseline × 100</td><td>B5</td></tr>
+        <tr><td>Unused (slack) capacity</td><td>Σ capacity − demand</td><td>B7</td></tr>
+        <tr><td>Solver run time</td><td>iterations × time per iteration</td><td>B8</td></tr>
+        <tr><td>Euclidean distance</td><td>√((x₁−x₂)² + (y₁−y₂)²)</td><td>B9</td></tr>
+        <tr><td>Rectilinear distance</td><td>|x₁−x₂| + |y₁−y₂|</td><td>B9 (check)</td></tr>
+        <tr><td>Evolutionary evaluations</td><td>population × generations</td><td>B10</td></tr>
+        <tr><td>Centre of gravity</td><td>X* = Σxw/Σw, Y* = Σyw/Σw</td><td>C4</td></tr>
+        <tr><td>Regret</td><td>Best in column − actual</td><td>C3</td></tr>
+        <tr><td>Hurwicz</td><td>H = α·Best + (1−α)·Worst</td><td>C3</td></tr>
+        <tr><td>Laplace</td><td>average of row payoffs</td><td>C3</td></tr>
+        <tr><td>EOQ</td><td>√(2DS/H)</td><td>C1</td></tr>
+        <tr><td>EVPI</td><td>E[payoff with perfect info] − best EMV</td><td>extension</td></tr>
+        <tr><td>Weighted score</td><td>Σ wₖ sₖ</td><td>Case 3</td></tr>
+      </table></div>
+    </section>
+
+    <section id="partA">
+      <h2><span class="num">A</span> Part A · MCQs (50)</h2>
+      <p>All 50 MCQs in the printed order with the printed key and an explanation of every option. Two keys are ambiguous (Q42, Q46) — see <a href="#errata">Errata</a>.</p>
+      <div class="quiz" data-set="partA" data-marks="1"></div>
+    </section>
+
+    <section id="partB">
+      <h2><span class="num">B</span> Part B · Numerical / applied (10)</h2>
+      <p>Every number re-computed. Where the QB prints a wrong key and then corrects itself (Q1, Q3, Q4, Q6, Q10), the quiz marks the <b>corrected</b> answer and the explanation says so.</p>
+      <div class="quiz" data-set="partB" data-marks="2"></div>
+    </section>
+
+    <section id="partC">
+      <h2><span class="num">C</span> Part C · Descriptive (5)</h2>
+      <p>Write your answer first (aim for 1–1½ pages: definition → structured points → table/diagram → worked example → analogy → conclusion), then reveal the model answer and self-mark against the key points.</p>
+      <div class="quiz" data-set="partC" data-marks="5"></div>
+      <details class="acc"><summary>Printable view of all Part C answers</summary><div class="body">
+<div class="reveal"><h4>Q1. Explain the concept of prescriptive analytics in a supply chain context. How does it help managers make the best decisions when uncertainty is low? Provide an example involving inventory or production planning.</h4><h5>Introduction / definition</h5><p><b>Prescriptive analytics</b> is the most advanced stage of data-driven decision-making. It uses data, predictive models, <b>optimization</b>, simulation and decision rules to <b>recommend the best possible course of action</b>. Descriptive analytics asks “What happened?” (last month’s inventory), predictive asks “What will happen?” (next month’s demand) and prescriptive asks <b>“What should we do?”</b> (how much to order, where to store it).</p><h5>Four components of a prescriptive problem</h5><div class='tbl-wrap'><table><tr><th>Component</th><th>Meaning</th><th>Supply-chain examples</th></tr><tr><td>Decision variables</td><td>What we control</td><td>Order quantity, production quantity, number of warehouses, supplier chosen</td></tr><tr><td>Objective function</td><td>What we optimise</td><td>Minimise total cost, maximise profit or service level</td></tr><tr><td>Constraints</td><td>Limits on decisions</td><td>Capacity, budget, delivery deadlines, demand requirements</td></tr><tr><td>Parameters</td><td>Known / estimated inputs</td><td>Demand, lead time, transport and holding cost</td></tr></table></div><h5>Why it works well when uncertainty is low</h5><ul><li><b>Reliable inputs:</b> stable demand, known lead times and established costs mean the parameters can be treated as certain, so <b>deterministic</b> models (LP, EOQ) give trustworthy answers.</li><li><b>Systematic process:</b> identify the problem → list alternatives → identify outcomes → estimate probabilities/consequences → calculate expected outcomes → compare → select the best (7-step process).</li><li><b>Optimal, not just feasible:</b> Solver’s Simplex LP finds the best plan among thousands of feasible ones.</li><li><b>Benefits:</b> lower purchasing, inventory and transport cost; better use of machines and labour; better delivery performance.</li><li><b>Transparency:</b> constraints and shadow prices show <i>why</i> a plan is best and which resource is the bottleneck.</li></ul><h5>Example 1 — inventory (EOQ)</h5><p>A distributor has annual demand D = 1,000 units, ordering cost S = ₹200 per order and holding cost H = ₹5 per unit per year. EOQ = √(2DS/H) = √(2 × 1,000 × 200 / 5) = √80,000 ≈ <b>283 units per order</b>, i.e. about 1,000/283 ≈ 3.5 orders a year. Annual ordering cost = (1000/283) × 200 ≈ ₹707 and holding cost = (283/2) × 5 ≈ ₹707 — they are equal at the optimum, total ≈ ₹1,414.</p><h5>Example 2 — production planning (LP)</h5><p>A plant makes products A (profit ₹40) and B (₹30). A needs 2 machine-hours, B 1; machine time = 400 h; labour: A 1 h, B 2 h, 400 h available. Maximise Z = 40x + 30y s.t. 2x + y ≤ 400, x + 2y ≤ 400, x, y ≥ 0. Corner points: (0,0)=0, (200,0)=₹8,000, (0,200)=₹6,000, (133.3,133.3)=₹9,333. Optimal plan: ≈133 units of each, profit ≈ ₹9,333.</p><h5>Everyday analogy</h5><p>Mom planning the monthly kirana order: she knows the family eats 10 kg rice a month, the shop’s prices and the storage space — so she can calculate the best order size instead of guessing.</p><h5>Conclusion</h5><p>Under low uncertainty prescriptive analytics turns stable, known data into the single best plan using deterministic optimization. Firms like Asian Paints and Walmart use such models for replenishment and production scheduling; when uncertainty rises, the same framework is extended with scenarios, simulation and robust optimization.</p><p><b>Key points examiners look for:</b></p><ul><li>Definition: recommends the best action — “What should we do?”</li><li>Contrast with descriptive and predictive analytics</li><li>Four components: decision variables, objective, constraints, parameters</li><li>Low uncertainty ⇒ known, stable parameters ⇒ deterministic models (LP, EOQ)</li><li>7-step decision process</li><li>Worked example: EOQ ≈ 283 units or LP production plan</li><li>Benefits: lower cost, better resource use, better delivery</li><li>Conclusion / tools: Excel Solver (Simplex LP)</li></ul></div><hr>
+<div class="reveal"><h4>Q2. Describe how decision trees can be used in supply chain decision-making. Construct a simple scenario showing how a decision tree helps evaluate alternatives and associated outcomes.</h4><h5>Definition</h5><p>A <b>decision tree</b> is a graphical method that represents decision alternatives, uncertain events, their probabilities and the resulting payoffs. It is particularly useful when decisions occur <b>sequentially</b> (decide → observe → decide again). Notation: Decision node → Alternative → Chance event → Outcome.</p><h5>Elements</h5><ul><li><b>Decision node (□):</b> a choice made by the manager.</li><li><b>Chance node (○):</b> an uncertain event controlled by nature (demand, delays).</li><li><b>Branch:</b> an alternative or an outcome; outcome branches carry probabilities that sum to 1.</li><li><b>Terminal node (◁):</b> the final payoff (profit or cost).</li></ul><h5>How it is evaluated — EMV and rollback</h5><p>EMV = Σ Pᵢ × Vᵢ. The tree is solved by <b>rollback (backward induction)</b>: start at the payoffs, compute EMV at every chance node, select the best branch at every decision node (prune the others with ‖) and move back to the root.</p><h5>Scenario — warehouse size decision</h5><p>A company must build a <b>large</b> or <b>small</b> warehouse. P(high demand) = 0.6, P(low demand) = 0.4.</p><div class='tbl-wrap'><table><tr><th>Alternative</th><th>High demand (0.6)</th><th>Low demand (0.4)</th><th>EMV</th></tr><tr><td>Large warehouse</td><td>₹10 lakh</td><td>₹4 lakh</td><td>0.6×10 + 0.4×4 = <b>₹7.6 lakh</b></td></tr><tr><td>Small warehouse</td><td>₹7 lakh</td><td>₹5 lakh</td><td>0.6×7 + 0.4×5 = ₹6.2 lakh</td></tr></table></div><p>Tree described: □ Decision → two branches (Large, Small) → each ends in a ○ chance node → two outcome branches (High 0.6, Low 0.4) → payoffs. Rolling back, the Large branch (₹7.6 lakh) beats Small (₹6.2 lakh), so <b>build the large warehouse</b>; the small branch is pruned.</p><h5>Second illustration — supplier choice (class revision deck)</h5><p>Supplier A gives a guaranteed ₹50,000 profit. Supplier B: 70% chance of ₹80,000 (on time), 30% chance of ₹10,000 (delayed). EMV(B) = 0.7×80,000 + 0.3×10,000 = ₹59,000 &gt; ₹50,000, so B is preferred on expected profit — but the manager must accept the risk of delayed delivery.</p><h5>Supply-chain uses</h5><ul><li>Capacity / warehouse size and expansion timing</li><li>Make-or-buy and supplier selection with delivery risk</li><li>New product launch, test-market first or launch nationally</li><li>Choosing transport mode when delays are possible</li></ul><h5>Advantages and limitations</h5><p>Advantages: transparent, systematic, shows risk explicitly, handles sequential decisions; software such as PrecisionTree automates it. Limitations: tree becomes bushy as decisions and uncertainties multiply; needs probability estimates; EMV ignores risk attitude.</p><h5>Analogy & conclusion</h5><p>Like a Swiggy restaurant deciding whether to stock extra biryani before an India–Pakistan match: if the match happens (likely) sales boom, if rain washes it out they waste food — the tree weighs both. Decision trees convert uncertain, multi-stage supply-chain choices into a clear, defensible recommendation.</p><p><b>Key points examiners look for:</b></p><ul><li>Definition and purpose (sequential decisions under risk)</li><li>Symbols: decision □, chance ○, branch, terminal node</li><li>EMV = Σ P × V</li><li>Rollback / backward induction and pruning</li><li>Worked scenario with numbers and the chosen alternative</li><li>Supply-chain applications (capacity, supplier, transport)</li><li>Advantages and limitations (bushy tree, probability estimates, risk attitude)</li></ul></div><hr>
+<div class="reveal"><h4>Q3. Explain how decision-making differs when uncertainty is high. Discuss one analytical method or model that can help make better decisions in high-uncertainty environments.</h4><h5>Introduction</h5><p><b>High uncertainty</b> exists when future conditions cannot be predicted reliably — probabilities and even the possible outcomes are not clearly known, so historical averages alone may not give reliable decisions.</p><h5>Sources of supply-chain uncertainty (class deck)</h5><ol><li><b>Demand</b> — customer demand may change unexpectedly.</li><li><b>Supply</b> — capacity shortages, quality issues, delays.</li><li><b>Lead time</b> — actual delivery differs from expected.</li><li><b>Price</b> — material, fuel and transport prices fluctuate.</li><li><b>Operational</b> — machine, warehouse and transport failures.</li><li><b>External</b> — weather, regulation, political disruption.</li></ol><h5>How decision-making differs</h5><div class='tbl-wrap'><table><tr><th>Aspect</th><th>Low uncertainty</th><th>High uncertainty</th></tr><tr><td>Inputs</td><td>Known, stable</td><td>Ranges / unknown probabilities</td></tr><tr><td>Models</td><td>Deterministic LP, EOQ</td><td>Scenarios, simulation, stochastic & robust optimization</td></tr><tr><td>Goal</td><td>Single optimal plan</td><td>Robust plan that works reasonably in all futures</td></tr><tr><td>Levers</td><td>Lean inventory</td><td>Safety stock, flexible capacity, backup suppliers</td></tr><tr><td>Principle</td><td>Trust the forecast</td><td>Never rely on a single forecast</td></tr></table></div><h5>Method — decision criteria under uncertainty with scenario analysis</h5><p>Build a payoff table for each alternative under each scenario, then apply the five criteria. Example: production quantity with demand Low 500 / Normal 1,000 / High 1,500 (price ₹100, cost ₹60, salvage ₹20; profits in ₹’000):</p><div class='tbl-wrap'><table><tr><th>Produce</th><th>Low</th><th>Normal</th><th>High</th><th>Min</th><th>Max</th><th>Max regret</th><th>Average</th></tr><tr><td>500</td><td>20</td><td>20</td><td>20</td><td><b>20</b></td><td>20</td><td>40</td><td>20</td></tr><tr><td>1,000</td><td>0</td><td>40</td><td>40</td><td>0</td><td>40</td><td><b>20</b></td><td><b>26.7</b></td></tr><tr><td>1,500</td><td>−20</td><td>20</td><td>60</td><td>−20</td><td><b>60</b></td><td>40</td><td>20</td></tr></table></div><ul><li><b>Maximax</b> (optimist) → produce 1,500 (best of the bests, 60).</li><li><b>Maximin</b> (pessimist) → produce 500 (best worst case, 20).</li><li><b>Minimax regret</b> (regret = best in column − actual) → produce 1,000 (max regret only 20).</li><li><b>Laplace</b> (equal probabilities) → 1,000 (average 26.7).</li><li><b>Hurwicz</b> H = α·Best + (1−α)·Worst, α = 0.6 → 500: 20; 1,000: 24; 1,500: 28 → produce 1,500.</li></ul><p>If probabilities become known (25% / 50% / 25%) the expected value criterion gives EMV = 20, 30, 20 → produce 1,000. Notice expected demand E(D) = 1,000 hides a 500–1,500 range, so buffers are essential.</p><h5>Complementary tools</h5><p><b>Sensitivity analysis</b> (does a small change in transport cost flip the decision?), <b>Monte Carlo simulation</b> (thousands of random futures) and <b>robust decision-making</b> (choose the plan that performs reasonably well across all scenarios).</p><h5>Analogy & conclusion</h5><p>Packing for a Mumbai trip in monsoon: you do not know if it will pour, so you carry an umbrella (buffer) — the cautious maximin choice. Under high uncertainty managers move from “find the optimum” to “find a robust, resilient decision”, as Toyota did after the 2011 tsunami by mapping suppliers and holding strategic buffers.</p><p><b>Key points examiners look for:</b></p><ul><li>Definition of high uncertainty; historical averages insufficient</li><li>Six sources: demand, supply, lead time, price, operational, external</li><li>Contrast with low-uncertainty decision-making</li><li>One method explained fully (decision criteria / scenario analysis / Monte Carlo)</li><li>Worked payoff table with maximax, maximin, minimax regret, Laplace, Hurwicz</li><li>Resilience levers: safety stock, flexible capacity, backup suppliers</li><li>Robustness and sensitivity as the goal; conclusion</li></ul></div><hr>
+<div class="reveal"><h4>Q4. Discuss the importance of warehouse location in supply chain performance. Explain how distance-based approaches or center-of-gravity models can be applied to determine optimal warehouse locations.</h4><h5>Introduction</h5><p><b>Warehouse location planning</b> decides where facilities should be established to serve customers efficiently while controlling cost. It is a <b>strategic, long-term</b> decision because warehouses are expensive and hard to move.</p><h5>Importance for supply-chain performance</h5><ul><li><b>Transport cost</b> — distance to customers and suppliers drives freight spend.</li><li><b>Delivery time & service</b> — closer warehouses enable same/next-day delivery (Amazon, Flipkart).</li><li><b>Inventory cost & distribution</b> — more warehouses mean more safety stock.</li><li><b>Trade-off</b> — more warehouses lower transport cost but raise facility cost; total cost is U-shaped.</li></ul><h5>Factors (class deck)</h5><p>Customer proximity, transportation cost, warehouse operating cost, warehouse capacity, supplier proximity, infrastructure (road, rail, port), availability of labour, taxes and regulations.</p><h5>Distance-based approach</h5><p>Compute weighted distances from a candidate site to all suppliers and customers and choose the site with the minimum Σ wᵢ dᵢ (load-distance score). Euclidean distance d = √((x−xᵢ)² + (y−yᵢ)²); rectilinear d = |x−xᵢ| + |y−yᵢ| for grid-like road networks. Extensions: p-median (choose p sites minimising demand-weighted distance) and the MIP model: minimise Z = ΣΣ Cᵢⱼxᵢⱼ + Σ Fⱼyⱼ subject to Σⱼ xᵢⱼ ≥ Dᵢ, Σᵢ xᵢⱼ ≤ Capⱼ yⱼ, yⱼ ∈ {0,1}.</p><h5>Center-of-gravity model</h5><p>X* = Σ xᵢwᵢ / Σ wᵢ, Y* = Σ yᵢwᵢ / Σ wᵢ, where (xᵢ, yᵢ) are demand-point coordinates and wᵢ the shipment volume.</p><p><b>Worked example:</b> three markets — A (2, 2) 300 t, B (6, 4) 500 t, C (8, 10) 200 t. Σw = 1,000. X* = (2×300 + 6×500 + 8×200)/1,000 = (600 + 3,000 + 1,600)/1,000 = <b>5.2</b>; Y* = (2×300 + 4×500 + 10×200)/1,000 = (600 + 2,000 + 2,000)/1,000 = <b>4.6</b>. Recommended starting site ≈ (5.2, 4.6), which is pulled towards B, the heaviest market. Check: a warehouse at (4, 6) would be an average Euclidean distance of 4.32 units from the three markets (unweighted).</p><h5>Limitations</h5><p>Centre of gravity minimises weighted <i>squared</i> distance approximately, ignores roads, land cost, taxes and capacity, and may fall in a lake! So it gives a starting point; final choice uses candidate-site comparison, the MIP model in Solver (Simplex for MIP, GRG Multi-start for continuous coordinates) and qualitative factors.</p><h5>Analogy & conclusion</h5><p>Like choosing where a family of four should meet for dinner — the restaurant naturally drifts towards whoever is coming with the most people. Good location (e.g. Reliance Retail hubs near Nagpur, the geographic centre of India) cuts cost and lead time simultaneously; analytics makes the choice quantitative.</p><p><b>Key points examiners look for:</b></p><ul><li>Strategic, long-term nature of location decisions</li><li>Impact on transport cost, delivery time, service, inventory</li><li>Transport vs facility cost trade-off</li><li>Location factors list</li><li>Distance-based method (Euclidean/rectilinear, load-distance, p-median, MIP model)</li><li>Centre-of-gravity formulas with a worked numerical</li><li>Limitations and refinement with Solver; conclusion</li></ul></div><hr>
+<div class="reveal"><h4>Q5. Explain the difference between GRG Multi-start and Evolutionary Solver engines in optimization problems. Provide an example of a supply chain problem where each engine could be effectively used.</h4><h5>Introduction</h5><p>Excel Solver has three engines: <b>Simplex LP</b> (linear problems), <b>GRG Nonlinear</b> (smooth nonlinear problems, with a <b>Multi-start</b> option) and <b>Evolutionary</b> (non-smooth problems). Choosing the right engine decides whether we get the true best answer.</p><h5>GRG Multi-start</h5><p><b>GRG (Generalized Reduced Gradient)</b> starts from an initial solution, evaluates the objective, checks constraints, finds an improvement direction using gradients (slopes), moves to a better solution and repeats until it reaches a <b>local optimum</b>. A plain nonlinear solver may stop at a local optimum; <b>Multi-start</b> launches GRG from several starting points (Start 1…4), compares the local optima and reports the best overall.</p><h5>Evolutionary Solver</h5><p>A <b>population-based</b> method inspired by natural evolution: initial population → evaluate fitness → selection (better solutions reproduce more) → crossover (two solutions combine) → mutation (small random changes keep diversity) → new population; the cycle repeats every generation until convergence. Key terms: population, individual, fitness.</p><h5>Comparison</h5><div class='tbl-wrap'><table><tr><th>Feature</th><th>GRG Multi-start</th><th>Evolutionary</th></tr><tr><td>Approach</td><td>Mathematical (gradient) optimization</td><td>Population-based, genetic</td></tr><tr><td>Best suited for</td><td>Smooth nonlinear problems</td><td>Complex / non-smooth problems</td></tr><tr><td>Search</td><td>Local optimisation, multiple starts</td><td>Global evolutionary search</td></tr><tr><td>Discontinuous functions (IF, ROUNDUP, lookup)</td><td>Less suitable</td><td>More suitable</td></tr><tr><td>Computational effort</td><td>Often lower</td><td>Can be higher</td></tr><tr><td>Typical use</td><td>Nonlinear supply planning</td><td>Complex allocation / location problems</td></tr></table></div><h5>Example for GRG Multi-start — nonlinear production plan</h5><p>Three products whose price falls as volume rises: profit = (300 − 0.5x_A)x_A + (250 − 0.4x_B)x_B + (350 − x_C)x_C; machine hours 2x_A + 1.5x_B + 3x_C ≤ 1,200. The objective is smooth but curved, so GRG is ideal. Solution ≈ x_A = 230, x_B = 247, x_C = 123, profit ≈ ₹1,07,835, shadow price of a machine hour ≈ ₹34.8. Multi-start confirms no better local optimum exists (useful when volume discounts create several peaks). Other uses: Euclidean-distance warehouse coordinates, EOQ-type cost curves.</p><h5>Example for Evolutionary — distribution planning</h5><p>Assign 5 customers (Gurugram 18 t, Agra 12 t, Kanpur 14 t, Ajmer 9 t, Chandigarh 16 t) to 3 DCs (Delhi, Jaipur, Lucknow; 30 t each). Cost = trucks × trip cost, where trucks = ROUNDUP(tonnes/10) — a step (non-smooth) function, and assignments are integer. The nearest-DC plan overloads Delhi (34 t); Evolutionary search finds the cheapest feasible plan — Gurugram & Ajmer from Jaipur, Agra & Chandigarh from Delhi, Kanpur from Lucknow — ₹36,100. Other uses: vehicle routing, scheduling with IF rules, warehouse open/close with stepwise costs.</p><h5>Analogy & conclusion</h5><p>GRG is a trekker always walking downhill — fast, but may stop in a small valley; Multi-start drops several trekkers. Evolutionary is like a cricket selection committee trying many squads, keeping the best players, mixing them and occasionally trying a wildcard. Use GRG Multi-start for smooth nonlinear models and Evolutionary for rugged, discontinuous ones.</p><p><b>Key points examiners look for:</b></p><ul><li>Three Solver engines and when each is used</li><li>GRG mechanism: gradient, local optimum</li><li>Why Multi-start: multiple starting points to avoid local optima</li><li>Evolutionary mechanism: population, fitness, selection, crossover, mutation, generations</li><li>Comparison table (approach, suitability, search, discontinuity, effort, use)</li><li>Supply-chain example for GRG (nonlinear production / distance model)</li><li>Supply-chain example for Evolutionary (allocation / distribution with step costs)</li><li>Conclusion on choosing the engine</li></ul></div>
+      </div></details>
+    </section>
+
+    <section id="errata">
+      <h2><span class="num">⚠</span> Errata &amp; ambiguous keys</h2>
+      <div class="tbl-wrap"><table>
+        <tr><th>Question</th><th>Printed</th><th>Our finding</th></tr>
+        <tr><td>Part B Q1</td><td>Answer: A (then “✅ Correct Answer: C”)</td><td>A = B = ₹10,00,000 at 10,000 units (the break-even volume). <b>C is correct</b>; the quiz uses C.</td></tr>
+        <tr><td>Part B Q3</td><td>Answer: B (then “✅ Correct: ₹20,00,000 → A”)</td><td>12,00,000 + 20 × 40,000 = ₹20,00,000. <b>A is correct</b>.</td></tr>
+        <tr><td>Part B Q4</td><td>Answer: B (then “✅ Correct: C”)</td><td>0.6×60,000 + 0.4×20,000 = ₹44,000. <b>C is correct</b>.</td></tr>
+        <tr><td>Part B Q6</td><td>Answer: B (then “✅ Correct: C”)</td><td>0.4×1,00,000 + 0.6×60,000 = ₹76,000. <b>C is correct</b>.</td></tr>
+        <tr><td>Part B Q9</td><td>Answer: B (4.8); explanation “4.32 ≈ 4.8”</td><td>True average Euclidean distance = <b>4.32</b>, which matches no option; 4.8 is merely the nearest option (key kept). The rectilinear average is exactly 6.0 (option D), so a question setter may have mixed the two measures.</td></tr>
+        <tr><td>Part B Q10</td><td>Answer: A; explanation “200 × 20 = 5,000 (Correction: 200×25=5,000)”</td><td>200 × 25 = 5,000 → <b>B is correct</b>. (200 × 20 = 4,000 is option A — an arithmetic slip in the printed explanation.)</td></tr>
+        <tr><td>Part B Q5</td><td>Answer: C (≈ 8%)</td><td>Exact value 7.69%; “8%” is correct only after rounding. Fine, but write 7.69% in a descriptive answer.</td></tr>
+        <tr><td>Part A Q42</td><td>Answer: a</td><td>Key (a) is acceptable, but option (d) “finding only local optima” is also a true property of plain GRG — ambiguous.</td></tr>
+        <tr><td>Part A Q46</td><td>Answer: a (Crossover)</td><td>Option (d) “Recombination” is a standard synonym of crossover — ambiguous. Use the deck’s term “crossover”.</td></tr>
+        <tr><td>Part A (all)</td><td>Every key is (a)</td><td>Not an error, but expect shuffled options in the exam.</td></tr>
+        <tr><td>Class deck, slide 3.3</td><td>Large and Small warehouse both shown with ₹10 lakh / ₹4 lakh</td><td>As printed both alternatives tie (EMV ₹7.6 lakh); the figure illustrates structure only. Our primer uses ₹7 / ₹5 lakh for the small warehouse to show a real comparison.</td></tr>
+      </table></div>
+    </section>
+
+    <section id="glossary">
+      <h2><span class="num">📚</span> Glossary</h2>
+      <dl class="glossary">
+        <div><dt>Prescriptive analytics</dt><dd>Analytics that recommends the best action (“What should we do?”) using data, models, optimization, simulation and decision rules. <span class="eg">How much to order and where to store it.</span></dd></div>
+        <div><dt>Descriptive analytics</dt><dd>Summarises the past (“What happened?”). <span class="eg">Last month’s inventory report.</span></dd></div>
+        <div><dt>Diagnostic analytics</dt><dd>Explains why something happened (root cause, drill-down).</dd></div>
+        <div><dt>Predictive analytics</dt><dd>Estimates the future (“What will happen?”). <span class="eg">Next month’s demand forecast.</span></dd></div>
+        <div><dt>Optimization</dt><dd>Finding the maximum or minimum of an objective subject to constraints.</dd></div>
+        <div><dt>Decision variable</dt><dd>A controllable quantity the model chooses. <span class="eg">Order quantity, number of warehouses.</span></dd></div>
+        <div><dt>Objective function</dt><dd>The formula to maximise or minimise. <span class="eg">Minimise total cost.</span></dd></div>
+        <div><dt>Constraint</dt><dd>A limit the solution must satisfy. <span class="eg">Capacity, budget, deadline.</span></dd></div>
+        <div><dt>Parameter</dt><dd>Known or estimated input not controlled by the decision-maker. <span class="eg">Demand, lead time, unit cost.</span></dd></div>
+        <div><dt>Feasible solution / feasible region</dt><dd>A solution satisfying all constraints; the set of all such solutions.</dd></div>
+        <div><dt>Optimal solution</dt><dd>The feasible solution with the best objective value.</dd></div>
+        <div><dt>Low uncertainty</dt><dd>Stable demand, known lead times and established costs; outcomes predictable.</dd></div>
+        <div><dt>High uncertainty</dt><dd>Future conditions cannot be predicted reliably; probabilities/outcomes not clearly known.</dd></div>
+        <div><dt>Risk vs uncertainty</dt><dd>Risk: probabilities known; uncertainty: probabilities unknown.</dd></div>
+        <div><dt>Deterministic model</dt><dd>Model with no randomness; same inputs → same output. <span class="eg">LP, EOQ.</span></dd></div>
+        <div><dt>Stochastic model / stochastic optimization</dt><dd>Model in which parameters are random variables with probability distributions.</dd></div>
+        <div><dt>Linear programming (LP)</dt><dd>Optimization with linear objective and constraints; assumes certainty, proportionality, additivity, divisibility.</dd></div>
+        <div><dt>Mixed-integer programming (MIP)</dt><dd>LP with some integer/binary variables. <span class="eg">Facility location with yⱼ ∈ {0,1}.</span></dd></div>
+        <div><dt>Binary variable</dt><dd>Variable that can be only 0 or 1 (open/closed).</dd></div>
+        <div><dt>EOQ</dt><dd>Economic Order Quantity √(2DS/H), the order size minimising ordering + holding cost. <span class="eg">D=1,000, S=₹200, H=₹5 → 283.</span></dd></div>
+        <div><dt>Decision tree</dt><dd>Diagram of decisions, chance events, probabilities and payoffs, solved by rollback.</dd></div>
+        <div><dt>Decision node</dt><dd>Square; a choice made by the manager.</dd></div>
+        <div><dt>Chance node</dt><dd>Circle; an uncertain event with probabilities summing to 1.</dd></div>
+        <div><dt>Branch</dt><dd>Line representing an alternative or an outcome.</dd></div>
+        <div><dt>Terminal node</dt><dd>End point showing the final payoff.</dd></div>
+        <div><dt>Sequential decision</dt><dd>Decisions made in stages, later ones depending on observed outcomes.</dd></div>
+        <div><dt>Expected Monetary Value (EMV)</dt><dd>Σ P × V, the probability-weighted average payoff. <span class="eg">0.6×10 + 0.4×4 = ₹7.6 lakh.</span></dd></div>
+        <div><dt>Rollback analysis</dt><dd>Solving a tree from right to left (backward induction / folding back).</dd></div>
+        <div><dt>Pruning</dt><dd>Cutting off inferior branches at decision nodes (marked ‖).</dd></div>
+        <div><dt>EVPI</dt><dd>Expected value of perfect information = expected payoff with perfect foresight − best EMV.</dd></div>
+        <div><dt>PrecisionTree</dt><dd>Excel add-in for building and analysing decision trees.</dd></div>
+        <div><dt>Payoff table</dt><dd>Table of payoffs: alternatives (rows) × states of nature (columns).</dd></div>
+        <div><dt>State of nature</dt><dd>A possible future condition outside the manager’s control (low/normal/high demand).</dd></div>
+        <div><dt>Maximax</dt><dd>Optimistic criterion: choose the best of the best outcomes.</dd></div>
+        <div><dt>Maximin</dt><dd>Conservative criterion: choose the best of the worst outcomes.</dd></div>
+        <div><dt>Minimax regret</dt><dd>Choose the alternative with the smallest maximum regret.</dd></div>
+        <div><dt>Regret (opportunity loss)</dt><dd>Best payoff in a state − actual payoff.</dd></div>
+        <div><dt>Laplace criterion</dt><dd>Equal-likelihood criterion: highest simple average.</dd></div>
+        <div><dt>Hurwicz criterion</dt><dd>H = α·Best + (1−α)·Worst, blending optimism and pessimism.</dd></div>
+        <div><dt>Coefficient of optimism (α)</dt><dd>Weight 0–1 on the best outcome in Hurwicz; α=1 → maximax, α=0 → maximin.</dd></div>
+        <div><dt>Expected value criterion</dt><dd>Choose highest EMV; requires known probabilities.</dd></div>
+        <div><dt>Risk-averse</dt><dd>Prefers certainty and protection from losses over a higher but riskier average.</dd></div>
+        <div><dt>Scenario analysis</dt><dd>Testing a decision under several possible futures (optimistic / normal / pessimistic).</dd></div>
+        <div><dt>Scenario planning</dt><dd>Strategic preparation of plans for several plausible futures.</dd></div>
+        <div><dt>Sensitivity analysis</dt><dd>Changing inputs to see how the optimal decision changes.</dd></div>
+        <div><dt>Sensitivity Report</dt><dd>Excel Solver report with shadow prices and allowable ranges.</dd></div>
+        <div><dt>Shadow price</dt><dd>Change in optimal objective per extra unit of a constrained resource. <span class="eg">₹34.8 per machine hour in Case 4.</span></dd></div>
+        <div><dt>Slack</dt><dd>Unused amount of a resource in a ≤ constraint. <span class="eg">1,000 units of spare capacity (B7).</span></dd></div>
+        <div><dt>Tornado chart</dt><dd>Bar chart ranking inputs by their impact on the output.</dd></div>
+        <div><dt>Robust decision</dt><dd>Performs reasonably well across many futures, not optimal in only one.</dd></div>
+        <div><dt>Resilience</dt><dd>Ability of a supply chain to absorb and recover from disruptions.</dd></div>
+        <div><dt>Safety stock</dt><dd>Extra inventory held against demand/supply uncertainty.</dd></div>
+        <div><dt>Flexible capacity</dt><dd>Ability to change output quickly (overtime, contract manufacturing).</dd></div>
+        <div><dt>Backup supplier</dt><dd>Pre-qualified alternative supplier (dual sourcing).</dd></div>
+        <div><dt>Monte Carlo simulation</dt><dd>Repeated random sampling of uncertain inputs to obtain the distribution of outcomes.</dd></div>
+        <div><dt>Probability distribution</dt><dd>Description of how likely each value of a random variable is.</dd></div>
+        <div><dt>Warehouse location planning</dt><dd>Deciding where to establish warehouses to serve customers efficiently at controlled cost.</dd></div>
+        <div><dt>Strategic decision</dt><dd>Long-term, high-investment, hard-to-reverse decision (location, network design).</dd></div>
+        <div><dt>Fixed cost</dt><dd>Cost that does not vary with volume (rent, facility). <span class="eg">Fⱼ.</span></dd></div>
+        <div><dt>Variable cost</dt><dd>Cost per unit handled or transported. <span class="eg">₹50 per unit.</span></dd></div>
+        <div><dt>Break-even volume</dt><dd>Volume at which two locations cost the same: (F_A − F_B)/(v_B − v_A).</dd></div>
+        <div><dt>Transport vs facility cost trade-off</dt><dd>More warehouses lower transport cost but raise fixed/inventory cost; total cost is U-shaped.</dd></div>
+        <div><dt>Facility location problem</dt><dd>Model choosing which facilities to open and how to assign demand to them.</dd></div>
+        <div><dt>p-median model</dt><dd>Choose p sites minimising total demand-weighted distance to nearest open site.</dd></div>
+        <div><dt>Centre of gravity (gravity location model)</dt><dd>X* = Σxw/Σw, Y* = Σyw/Σw; volume-weighted average location.</dd></div>
+        <div><dt>Load-distance score</dt><dd>Σ (volume × distance) from a site; lower is better.</dd></div>
+        <div><dt>Euclidean distance</dt><dd>Straight-line distance √(Δx² + Δy²).</dd></div>
+        <div><dt>Rectilinear distance</dt><dd>City-block distance |Δx| + |Δy|.</dd></div>
+        <div><dt>Excel Solver</dt><dd>Excel optimization add-in with Simplex LP, GRG Nonlinear and Evolutionary engines.</dd></div>
+        <div><dt>Simplex LP</dt><dd>Solver engine for linear models; guarantees global optimum.</dd></div>
+        <div><dt>GRG Nonlinear</dt><dd>Generalized Reduced Gradient engine for smooth nonlinear problems; converges to a local optimum.</dd></div>
+        <div><dt>Gradient</dt><dd>Slope of the objective; the direction of fastest improvement.</dd></div>
+        <div><dt>GRG Multi-start</dt><dd>Runs GRG from many starting points and keeps the best result to avoid local optima.</dd></div>
+        <div><dt>Local optimum</dt><dd>Best among nearby solutions, not necessarily overall.</dd></div>
+        <div><dt>Global optimum</dt><dd>Best solution over the entire feasible region.</dd></div>
+        <div><dt>Smooth / non-smooth function</dt><dd>Smooth: no jumps or corners; non-smooth: IF, ROUNDUP, lookup, step costs.</dd></div>
+        <div><dt>Evolutionary Solver</dt><dd>Genetic-algorithm engine evolving a population by selection, crossover and mutation.</dd></div>
+        <div><dt>Genetic algorithm</dt><dd>Search method mimicking natural evolution.</dd></div>
+        <div><dt>Population</dt><dd>Collection of candidate solutions.</dd></div>
+        <div><dt>Individual / chromosome</dt><dd>One candidate solution.</dd></div>
+        <div><dt>Fitness</dt><dd>Measure of how good a solution is.</dd></div>
+        <div><dt>Selection</dt><dd>Fitter solutions get more chances to reproduce.</dd></div>
+        <div><dt>Crossover (recombination)</dt><dd>Two solutions combine to form new ones.</dd></div>
+        <div><dt>Mutation</dt><dd>Small random changes that maintain diversity.</dd></div>
+        <div><dt>Generation</dt><dd>One full cycle producing a new population.</dd></div>
+        <div><dt>Convergence</dt><dd>When the search stops improving and settles on a solution.</dd></div>
+        <div><dt>Iteration</dt><dd>One step of a solver algorithm. <span class="eg">30 iterations × 0.2 s = 6 s (B8).</span></dd></div>
+        <div><dt>Weighted scoring model</dt><dd>Ranks options by Σ weight × score across criteria. <span class="eg">Supplier selection.</span></dd></div>
+        <div><dt>Service level</dt><dd>Share of demand met on time / probability of not stocking out.</dd></div>
+        <div><dt>Lead time</dt><dd>Time between placing and receiving an order.</dd></div>
+      </dl>
+    </section>
+  </main>
+</div>
+<div class="footer">Supply Chain Analytics · Question Bank Module 3 · built from the OLMDS609 question bank + Module 3 class deck + revision deck</div>
+<script src="data/qb-m3.js"></script>
+<script src="assets/app.js"></script>
+<script>
+window.onSCAReady = (function(prev){ return function(){ prev && prev();
+  var F = SCA.fmt;
+  var R = function(x){ return '₹' + F(x, 0); };
+
+  /* EOQ */
+  SCA.widget('eoqW', function(v){
+    if (!(v.D > 0) || !(v.S > 0) || !(v.H > 0)) return 'Enter positive values for D, S and H.';
+    var q = Math.sqrt(2 * v.D * v.S / v.H), n = v.D / q;
+    return 'EOQ = √(2×' + F(v.D) + '×' + F(v.S) + ' / ' + F(v.H) + ') = <span class="big">' + F(q, 1) + '</span> units per order<br>' +
+      'Orders per year = ' + F(n, 2) + ' · ordering cost = ' + R(n * v.S) + ' · holding cost = ' + R(q / 2 * v.H) + ' · total = ' + R(n * v.S + q / 2 * v.H);
+  });
+
+  /* EMV tree */
+  SCA.widget('emvW', function(v){
+    var p = v.p, q = 1 - p;
+    if ([v.AH, v.AL, v.BH, v.BL].some(function(x){ return !isFinite(x); })) return 'Enter all four payoffs.';
+    var nA = v.nA || 'A', nB = v.nB || 'B';
+    var eA = p * v.AH + q * v.AL, eB = p * v.BH + q * v.BL;
+    var best = eA >= eB ? nA : nB, bestE = Math.max(eA, eB);
+    var perfect = p * Math.max(v.AH, v.BH) + q * Math.max(v.AL, v.BL);
+    var svg = document.getElementById('emvTree');
+    var t = function(x, y, s, extra){ return '<text x="' + x + '" y="' + y + '" fill="var(--ink)" ' + (extra || '') + '>' + s + '</text>'; };
+    var winA = eA >= eB;
+    var h = '<rect class="box" x="10" y="90" width="36" height="36" rx="3"/>' + t(28, 113, 'D', 'text-anchor="middle" font-weight="700"') +
+      '<path class="line" d="M46,108 L200,55"/><path class="line" d="M46,108 L200,165"/>' +
+      t(60, 62, nA + (winA ? ' ✔' : ' ‖'), 'font-weight="700"') + t(60, 172, nB + (winA ? ' ‖' : ' ✔'), 'font-weight="700"') +
+      '<circle class="box3" cx="215" cy="55" r="15"/><circle class="box3" cx="215" cy="165" r="15"/>' +
+      t(215, 30, 'EMV ' + R(eA), 'text-anchor="middle" font-weight="700" fill="var(--accent)"').replace('fill="var(--ink)" ', '') +
+      t(215, 200, 'EMV ' + R(eB), 'text-anchor="middle" font-weight="700" fill="var(--accent)"').replace('fill="var(--ink)" ', '') +
+      '<path class="line" d="M230,55 L400,25"/><path class="line" d="M230,55 L400,85"/><path class="line" d="M230,165 L400,135"/><path class="line" d="M230,165 L400,195"/>' +
+      t(270, 30, 'High (' + F(p, 2) + ')') + t(270, 92, 'Low (' + F(q, 2) + ')') + t(270, 140, 'High (' + F(p, 2) + ')') + t(270, 202, 'Low (' + F(q, 2) + ')') +
+      t(410, 29, R(v.AH)) + t(410, 89, R(v.AL)) + t(410, 139, R(v.BH)) + t(410, 199, R(v.BL));
+    svg.innerHTML = h;
+    return 'EMV(' + nA + ') = ' + F(p, 2) + '×' + R(v.AH) + ' + ' + F(q, 2) + '×' + R(v.AL) + ' = <b>' + R(eA) + '</b><br>' +
+      'EMV(' + nB + ') = ' + F(p, 2) + '×' + R(v.BH) + ' + ' + F(q, 2) + '×' + R(v.BL) + ' = <b>' + R(eB) + '</b><br>' +
+      (Math.abs(eA - eB) < 1e-9 ? 'Both alternatives tie — use risk attitude (worst case) to break the tie.' : 'Choose <span class="big">' + best + '</span> (higher EMV by ' + R(Math.abs(eA - eB)) + ').') +
+      '<br>EVPI = ' + R(perfect) + ' − ' + R(bestE) + ' = <b>' + R(perfect - bestE) + '</b> (max worth paying for a perfect demand forecast).';
+  });
+
+  /* Criteria under uncertainty */
+  SCA.widget('critW', function(v){
+    var names = ['A1: Produce 500', 'A2: Produce 1,000', 'A3: Produce 1,500'];
+    var M = [[v.a11, v.a12, v.a13], [v.a21, v.a22, v.a23], [v.a31, v.a32, v.a33]];
+    if (M.some(function(r){ return r.some(function(x){ return !isFinite(x); }); })) return 'Fill every payoff cell.';
+    var P = [v.p1, v.p2, v.p3], ps = P[0] + P[1] + P[2];
+    if (!(ps > 0) || P.some(function(x){ return !(x >= 0); })) return 'Probabilities must be non-negative and not all zero.';
+    var note = Math.abs(ps - 1) > 1e-6 ? '<br><i>Probabilities summed to ' + F(ps, 2) + '; they were normalised to 1.</i>' : '';
+    P = P.map(function(x){ return x / ps; });
+    var a = Math.min(1, Math.max(0, v.al));
+    var colBest = [0, 1, 2].map(function(j){ return Math.max(M[0][j], M[1][j], M[2][j]); });
+    var rows = M.map(function(r){
+      var mx = Math.max.apply(null, r), mn = Math.min.apply(null, r);
+      var reg = Math.max.apply(null, r.map(function(x, j){ return colBest[j] - x; }));
+      return { max: mx, min: mn, reg: reg, lap: (r[0] + r[1] + r[2]) / 3, hur: a * mx + (1 - a) * mn, emv: r[0] * P[0] + r[1] * P[1] + r[2] * P[2], regs: r.map(function(x, j){ return colBest[j] - x; }) };
+    });
+    var pick = function(key, wantMin){ var b = 0; rows.forEach(function(r, i){ if (wantMin ? r[key] < rows[b][key] : r[key] > rows[b][key]) b = i; }); return b; };
+    var w = { max: pick('max'), min: pick('min'), reg: pick('reg', true), lap: pick('lap'), hur: pick('hur'), emv: pick('emv') };
+    var cell = function(key, i, d){ var s = F(rows[i][key], d); return i === w[key] ? '<b style="color:var(--brand-2)">' + s + ' ★</b>' : s; };
+    var h = '<div class="tbl-wrap"><table><tr><th>Alternative</th><th>Regrets (L / N / H)</th><th>Maximax<br>(row max)</th><th>Maximin<br>(row min)</th><th>Minimax regret<br>(max regret)</th><th>Laplace<br>(average)</th><th>Hurwicz α=' + F(a, 2) + '</th><th>EMV</th></tr>';
+    rows.forEach(function(r, i){
+      h += '<tr><td>' + names[i] + '</td><td>' + r.regs.map(function(x){ return F(x, 1); }).join(' / ') + '</td><td>' + cell('max', i, 1) + '</td><td>' + cell('min', i, 1) + '</td><td>' + cell('reg', i, 1) + '</td><td>' + cell('lap', i, 2) + '</td><td>' + cell('hur', i, 2) + '</td><td>' + cell('emv', i, 2) + '</td></tr>';
+    });
+    h += '</table></div>';
+    h += 'Maximax → <b>' + names[w.max] + '</b> · Maximin → <b>' + names[w.min] + '</b> · Minimax regret → <b>' + names[w.reg] + '</b> · Laplace → <b>' + names[w.lap] + '</b> · Hurwicz → <b>' + names[w.hur] + '</b> · EMV → <b>' + names[w.emv] + '</b>' + note;
+    return h;
+  });
+
+  /* Location break-even */
+  SCA.widget('beW', function(v){
+    if ([v.FA, v.vA, v.FB, v.vB, v.Q].some(function(x){ return !isFinite(x); })) return 'Fill every input.';
+    var TA = v.FA + v.vA * v.Q, TB = v.FB + v.vB * v.Q;
+    var dv = v.vB - v.vA, be = dv !== 0 ? (v.FA - v.FB) / dv : NaN;
+    var out = 'Total cost A = ' + R(v.FA) + ' + ' + F(v.vA) + ' × ' + F(v.Q) + ' = <b>' + R(TA) + '</b><br>Total cost B = ' + R(v.FB) + ' + ' + F(v.vB) + ' × ' + F(v.Q) + ' = <b>' + R(TB) + '</b><br>';
+    out += Math.abs(TA - TB) < 1e-9 ? '<span class="big">Both cost the same</span>' : 'Cheaper: <span class="big">' + (TA < TB ? 'Site A' : 'Site B') + '</span> (saves ' + R(Math.abs(TA - TB)) + ')';
+    out += isFinite(be) && be > 0 ? '<br>Break-even volume Q* = (' + R(v.FA) + ' − ' + R(v.FB) + ') / (' + F(v.vB) + ' − ' + F(v.vA) + ') = <b>' + F(be, 0) + ' units</b>' : '<br>No positive break-even: one site is cheaper at every volume.';
+    var maxQ = Math.max(v.Q, isFinite(be) && be > 0 ? be : 0) * 2 || 1000;
+    var labels = [], sa = [], sb = [];
+    for (var k = 0; k <= 10; k++) { var q = maxQ * k / 10; labels.push(F(q, 0)); sa.push(v.FA + v.vA * q); sb.push(v.FB + v.vB * q); }
+    SCA.chart('beChart', { labels: labels, series: [{ name: 'Site A total cost', data: sa }, { name: 'Site B total cost', data: sb, dash: true }], yLabel: '₹' });
+    return out;
+  });
+
+  /* Centre of gravity */
+  SCA.widget('cogW', function(v){
+    var pts = [1, 2, 3, 4].map(function(i){ return { x: v['x' + i], y: v['y' + i], w: v['w' + i], n: i }; })
+      .filter(function(p){ return isFinite(p.x) && isFinite(p.y) && p.w > 0; });
+    if (!pts.length) return 'Give at least one point a positive weight.';
+    var sw = 0, sx = 0, sy = 0;
+    pts.forEach(function(p){ sw += p.w; sx += p.x * p.w; sy += p.y * p.w; });
+    var X = sx / sw, Y = sy / sw;
+    var site = { x: isFinite(v.sx) ? v.sx : 0, y: isFinite(v.sy) ? v.sy : 0 };
+    var eu = function(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); }, re = function(a, b){ return Math.abs(a.x - b.x) + Math.abs(a.y - b.y); };
+    var avgE = 0, avgR = 0, ldS = 0, ldC = 0, c = { x: X, y: Y };
+    pts.forEach(function(p){ avgE += eu(site, p); avgR += re(site, p); ldS += p.w * eu(site, p); ldC += p.w * eu(c, p); });
+    avgE /= pts.length; avgR /= pts.length;
+    // map
+    var xs = pts.map(function(p){ return p.x; }).concat([X, site.x]), ys = pts.map(function(p){ return p.y; }).concat([Y, site.y]);
+    var x0 = Math.min.apply(null, xs) - 1, x1 = Math.max.apply(null, xs) + 1, y0 = Math.min.apply(null, ys) - 1, y1 = Math.max.apply(null, ys) + 1;
+    var PX = function(x){ return 40 + (x - x0) / (x1 - x0) * 560; }, PY = function(y){ return 270 - (y - y0) / (y1 - y0) * 250; };
+    var maxW = Math.max.apply(null, pts.map(function(p){ return p.w; }));
+    var s = '<rect x="40" y="20" width="560" height="250" fill="none" stroke="var(--line)"/>';
+    pts.forEach(function(p){
+      s += '<line x1="' + PX(X) + '" y1="' + PY(Y) + '" x2="' + PX(p.x) + '" y2="' + PY(p.y) + '" stroke="var(--line)" stroke-dasharray="4 3"/>';
+      s += '<circle cx="' + PX(p.x) + '" cy="' + PY(p.y) + '" r="' + (6 + 12 * p.w / maxW) + '" fill="var(--brand)" opacity=".55"/>';
+      s += '<text x="' + (PX(p.x) + 14) + '" y="' + (PY(p.y) - 8) + '" fill="var(--ink)">P' + p.n + ' (' + p.x + ', ' + p.y + ') w=' + p.w + '</text>';
+    });
+    s += '<rect x="' + (PX(site.x) - 7) + '" y="' + (PY(site.y) - 7) + '" width="14" height="14" fill="var(--violet)"/><text x="' + (PX(site.x) + 10) + '" y="' + (PY(site.y) + 18) + '" fill="var(--ink)">candidate (' + site.x + ', ' + site.y + ')</text>';
+    s += '<circle cx="' + PX(X) + '" cy="' + PY(Y) + '" r="9" fill="var(--accent)"/><text x="' + (PX(X) + 12) + '" y="' + (PY(Y) + 4) + '" fill="var(--ink)" font-weight="700">CoG (' + F(X, 2) + ', ' + F(Y, 2) + ')</text>';
+    document.getElementById('cogMap').innerHTML = s;
+    return 'X* = Σxw/Σw = ' + F(sx, 2) + ' / ' + F(sw, 2) + ' = <b>' + F(X, 2) + '</b> · Y* = Σyw/Σw = ' + F(sy, 2) + ' / ' + F(sw, 2) + ' = <b>' + F(Y, 2) + '</b> → <span class="big">(' + F(X, 2) + ', ' + F(Y, 2) + ')</span><br>' +
+      'Candidate (' + site.x + ', ' + site.y + '): average Euclidean distance (unweighted) = <b>' + F(avgE, 2) + '</b> · average rectilinear = <b>' + F(avgR, 2) + '</b><br>' +
+      'Weighted load-distance Σw·d: candidate = ' + F(ldS, 1) + ' vs CoG = ' + F(ldC, 1) + (ldC <= ldS ? ' (CoG is better)' : ' (candidate is better — CoG is only an approximation)');
+  });
+
+  /* Supplier scoring */
+  SCA.widget('supW', function(v){
+    var W = [v.wc, v.wq, v.wd, v.wk], s = W[0] + W[1] + W[2] + W[3];
+    if (!(s > 0)) return 'Give at least one criterion a positive weight.';
+    W = W.map(function(x){ return x / s; });
+    var S = { 'S1 Pune': [8, 7, 6, 9], 'S2 Chennai': [6, 9, 9, 7], 'S3 Ludhiana': [9, 6, 7, 6] };
+    var best = null, bs = -1, h = 'Normalised weights: cost ' + F(W[0], 2) + ', quality ' + F(W[1], 2) + ', delivery ' + F(W[2], 2) + ', capacity ' + F(W[3], 2) + '<br>';
+    Object.keys(S).forEach(function(k){ var sc = S[k].reduce(function(a, x, i){ return a + x * W[i]; }, 0); h += k + ': <b>' + F(sc, 2) + '</b> · '; if (sc > bs) { bs = sc; best = k; } });
+    return h + '<br>Best supplier: <span class="big">' + best + '</span>';
+  });
+
+  /* Solver chooser */
+  SCA.widget('solW', function(v){
+    var r, why, tip;
+    if (v.smooth === 'n') {
+      r = 'Evolutionary'; why = 'IF / ROUNDUP / lookup / step costs make the model non-smooth, so gradients do not exist and GRG can stall. Evolutionary search needs only the fitness value.';
+      tip = 'Set tight lower/upper bounds on every variable, increase population size and “maximum time without improvement”, and run it more than once.';
+    } else if (v.lin === 'y') {
+      r = 'Simplex LP'; why = 'All relationships are linear, so Simplex is fastest and guarantees the global optimum.';
+      tip = v.int === 'y' ? 'Add int/bin constraints — Solver applies branch-and-bound (e.g. warehouse open/close yⱼ).' : 'Tick “Make unconstrained variables non-negative”; use the Sensitivity Report for shadow prices.';
+    } else {
+      r = v.multi === 'y' ? 'GRG Nonlinear with Multi-start' : 'GRG Nonlinear';
+      why = 'The model is smooth but nonlinear (squares, products, √ distances), so gradients guide the search. ' + (v.multi === 'y' ? 'Several hills/valleys are possible, so Multi-start runs GRG from many starting points and keeps the best.' : 'A convex/concave model has a single optimum, so one GRG run is enough.');
+      tip = (v.multi === 'y' ? 'Solver Options → GRG Nonlinear → tick “Use Multistart”; give every variable bounds. ' : '') + (v.int === 'y' ? 'Integer constraints with GRG are slow (branch-and-bound on a nonlinear model); consider Evolutionary if it struggles.' : '');
+    }
+    return 'Recommended engine: <span class="big">' + r + '</span><br>' + why + '<br><i>' + tip + '</i>';
+  });
+};})(window.onSCAReady);
+</script>
+</body>
+</html>

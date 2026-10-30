@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QB Module 2 – Supply Planning Analytics I | Supply Chain Analytics</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="toc"></aside>
+  <main>
+    <header class="hero">
+      <div class="kicker">Question Bank · Module 2 · Supply Chain Analytics (OLMDS609)</div>
+      <h1>Module 2 – Supply Planning Analytics I · Question Bank, fully answered</h1>
+      <p>Every one of the 65 questions in the instructor’s Module 2 question bank — 50 MCQs (Part A), 10 numericals (Part B) and 5 descriptive questions (Part C) — with full explanations, step-by-step working and exam-ready model answers. A concept primer first rewrites the whole Module 2 class deck (and the Part 2 slides of the revision deck) so you can answer anything the examiner throws at you on procurement, inventory, aggregate planning, procurement analytics and production modeling.</p>
+      <div class="chips"><span>Procurement and Strategic Sourcing</span><span>Inventory Modeling</span><span>Aggregate planning and resource allocation decisions</span><span>Procurement Analytics</span><span>Production Modeling</span></div>
+    </header>
+
+    <section id="how">
+      <h2><span class="num">🧭</span> How to use this page</h2>
+      <div class="grid">
+        <div class="card"><div class="ico">📖</div><h4>1 · Read the primer</h4><p>The <a href="#primer">concept primer</a> teaches every syllabus topic of Module 2 with analogies, diagrams and calculators. Skim it once before attempting the questions.</p></div>
+        <div class="card"><div class="ico">✍️</div><h4>2 · Try first, then reveal</h4><p>Click an option to lock your answer — the explanation appears instantly. For Part C, write your answer on paper first, then press <b>Show model answer</b> and self-mark.</p></div>
+        <div class="card"><div class="ico">🔀</div><h4>3 · Shuffle &amp; retry</h4><p>Use <b>🔀 Shuffle</b> to break the memorised order and <b>Retry wrong only</b> to drill the questions you missed. Your best score is saved in this browser.</p></div>
+        <div class="card"><div class="ico">⚠️</div><h4>4 · Check the errata</h4><p>One printed answer key in Part B is mathematically wrong (Q1, EOQ). See <a href="#errata">Errata</a> before the exam so you know both the key and the truth.</p></div>
+      </div>
+      <div class="callout tip"><span class="ct">Week pages that cover this module</span>
+        <p><a href="week03.html">Week 3</a> — optimisation (LP/IP/NLP), procurement strategy, supplier selection, production planning &amp; lean · <a href="week05.html">Week 5</a> — master/aggregate planning, MPS, MRP · <a href="week06.html">Week 6</a> — inventory planning, EOQ, safety stock, newsvendor.</p></div>
+      <div class="tbl-wrap"><table>
+        <tr><th>Part</th><th>Type</th><th>Count</th><th>Marks (as rendered)</th></tr>
+        <tr><td><a href="#partA">Part A</a></td><td>MCQs — concepts</td><td>50</td><td>1 each</td></tr>
+        <tr><td><a href="#partB">Part B</a></td><td>Numerical / applied MCQs</td><td>10</td><td>2 each</td></tr>
+        <tr><td><a href="#partC">Part C</a></td><td>Descriptive long answers</td><td>5</td><td>5 each</td></tr>
+      </table></div>
+    </section>
+
+    <section id="primer">
+      <h2><span class="num">📚</span> Concept primer</h2>
+      <p class="lead">This primer rewrites <span class="src">Class deck</span> “Module 2 – Supply Planning Analytics I” (slides 2.1–2.6, synthesis and learning outcomes) and the Part 2 slides of the revision deck, then adds the extra theory the question bank asks about (VMI, review systems, ABC, newsvendor, MPS/MRP, lean, bottlenecks…).</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg">
+          <rect class="box" x="10" y="20" width="140" height="70" rx="10"/><text x="80" y="50" text-anchor="middle" font-size="13" font-weight="700">2.1 Supply</text><text x="80" y="68" text-anchor="middle" font-size="13" font-weight="700">planning analytics</text>
+          <rect class="box2" x="160" y="20" width="140" height="70" rx="10"/><text x="230" y="50" text-anchor="middle" font-size="13" font-weight="700">2.2 Procurement</text><text x="230" y="68" text-anchor="middle" font-size="13" font-weight="700">&amp; sourcing</text>
+          <rect class="box3" x="310" y="20" width="140" height="70" rx="10"/><text x="380" y="50" text-anchor="middle" font-size="13" font-weight="700">2.3 Inventory</text><text x="380" y="68" text-anchor="middle" font-size="13" font-weight="700">modeling</text>
+          <rect class="box4" x="460" y="20" width="140" height="70" rx="10"/><text x="530" y="50" text-anchor="middle" font-size="13" font-weight="700">2.4 Aggregate</text><text x="530" y="68" text-anchor="middle" font-size="13" font-weight="700">planning</text>
+          <rect class="box5" x="610" y="20" width="140" height="70" rx="10"/><text x="680" y="50" text-anchor="middle" font-size="13" font-weight="700">2.5 Procurement</text><text x="680" y="68" text-anchor="middle" font-size="13" font-weight="700">analytics</text>
+          <rect class="box" x="235" y="125" width="290" height="60" rx="10"/><text x="380" y="152" text-anchor="middle" font-size="14" font-weight="700">2.6 Production modeling</text><text x="380" y="172" text-anchor="middle" font-size="11" class="muted">Cost &amp; LP optimisation</text>
+          <path class="flow" d="M150,55 L160,55"/><path class="flow" d="M300,55 L310,55"/><path class="flow" d="M450,55 L460,55"/><path class="flow" d="M600,55 L610,55"/>
+          <path class="flow" d="M530,90 C530,110 470,115 450,125"/><path class="flow" d="M230,90 C230,110 290,115 310,125"/>
+          <circle r="6" fill="var(--accent)"><animateMotion dur="6s" repeatCount="indefinite" path="M80,95 L80,110 L680,110 L680,95"/></circle>
+        </svg>
+        <figcaption>The six sub-topics of Module 2 (class deck overview). Each one feeds the next; production modeling turns them into the final plan.</figcaption>
+      </figure>
+
+      <!-- 2.1 -->
+      <h3>2.1 Supply planning analytics — what and why</h3>
+      <p><span class="term" data-def="Using data, mathematical models, optimisation and forecasting to decide what to buy, how much, when, how much stock to hold and how to allocate production resources.">Supply planning analytics</span> uses <b>data, mathematical models, optimisation techniques and forecasting methods</b> to decide <b>what to procure, how much, when, how much inventory to keep, and how to allocate production resources</b>. In plain English: it is the brain that turns a demand forecast into a buying plan, a stock plan and a production plan at the lowest cost for the target service level.</p>
+      <div class="compare">
+        <div><h4>Key decisions (class deck)</h4><ul><li>Demand and supply matching</li><li>Material requirement planning</li><li>Supplier selection</li><li>Procurement quantity and timing</li><li>Inventory level optimisation</li><li>Production capacity planning</li><li>Resource allocation</li><li>Cost and service-level optimisation</li></ul></div>
+        <div><h4>Analytics inputs → output</h4><ul><li><b>Data</b> — sales history, POs, lead times, costs, capacities</li><li><b>Mathematical models</b> — EOQ, ROP, cost models</li><li><b>Optimisation techniques</b> — <span class="term" data-def="Linear programming: maximise or minimise a linear objective (profit or cost) subject to linear constraints (capacity, demand).">LP</span>, <span class="term" data-def="Mixed-integer linear programming: LP where some variables must be whole numbers or 0/1 (e.g. open a plant or not).">MILP</span>, heuristics</li><li><b>Forecasting methods</b> — time series, regression, ML</li><li>⇒ <b>Optimal supply plan</b></li></ul></div>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 700 170" xmlns="http://www.w3.org/2000/svg">
+          <rect class="box" x="10" y="10" width="150" height="32" rx="8"/><text x="85" y="31" text-anchor="middle" font-size="12">📊 Data</text>
+          <rect class="box2" x="10" y="48" width="150" height="32" rx="8"/><text x="85" y="69" text-anchor="middle" font-size="12">∑ Mathematical models</text>
+          <rect class="box3" x="10" y="86" width="150" height="32" rx="8"/><text x="85" y="107" text-anchor="middle" font-size="12">⚙ Optimisation</text>
+          <rect class="box4" x="10" y="124" width="150" height="32" rx="8"/><text x="85" y="145" text-anchor="middle" font-size="12">📈 Forecasting</text>
+          <rect class="box" x="290" y="55" width="140" height="56" rx="12"/><text x="360" y="80" text-anchor="middle" font-size="13" font-weight="700">Supply planning</text><text x="360" y="98" text-anchor="middle" font-size="13" font-weight="700">analytics engine</text>
+          <rect class="box2 pulse" x="530" y="55" width="160" height="56" rx="12"/><text x="610" y="80" text-anchor="middle" font-size="13" font-weight="700">✅ Optimal</text><text x="610" y="98" text-anchor="middle" font-size="13" font-weight="700">supply plan</text>
+          <path class="flow" d="M160,26 C230,26 230,75 290,80"/><path class="flow" d="M160,64 C230,64 240,80 290,83"/><path class="flow" d="M160,102 C230,102 240,86 290,86"/><path class="flow" d="M160,140 C230,140 230,92 290,90"/>
+          <path class="flow orange" d="M430,83 L530,83"/>
+        </svg>
+        <figcaption>Inputs → output: the four analytic ingredients combine into one optimal supply plan (class deck 2.1).</figcaption>
+      </figure>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Planning the family’s monthly grocery run: you look at what was eaten last month (data), guess guests during Diwali (forecast), decide how much atta and oil to buy so you neither run out nor waste space (models), and fit it within the budget (optimisation). That is supply planning analytics in a kitchen.</p></div>
+
+      <!-- 2.2 -->
+      <h3>2.2 Procurement &amp; strategic sourcing</h3>
+      <p><span class="term" data-def="The business function that obtains raw materials, components, equipment and services needed for operations — at the right cost, quality, quantity and time.">Procurement</span> obtains raw materials, components, equipment and services required for operations. Its primary objective is to <b>acquire goods and services at the best possible cost and quality</b> (QB A1). <span class="term" data-def="Long-term, data-driven choice and development of suppliers based on total cost, quality, reliability, risk, technology, sustainability and relationship — not lowest price alone.">Strategic sourcing</span> looks <b>beyond the lowest price</b> to total cost, quality, reliability, risk, technology, sustainability and long-term relationships — it is about <b>long-term value creation with suppliers</b> (QB A2) and is based on <b>long-term demand forecasts and supplier analysis</b> (QB A9).</p>
+      <div class="compare">
+        <div><h4>Tactical purchasing</h4><ul><li>Short-term, transaction by transaction</li><li>Lowest quoted price wins</li><li>Many suppliers, little loyalty</li><li>Reactive — buy when needed</li></ul></div>
+        <div><h4>Strategic sourcing</h4><ul><li>Multi-year view, linked to business strategy</li><li>Total cost of ownership wins</li><li>Segmented supplier base, partnerships with key suppliers</li><li>Proactive — risk, capacity, innovation planned</li></ul></div>
+      </div>
+      <h4>Major procurement activities (class deck — 9 steps)</h4>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg">
+          <g font-size="12" text-anchor="middle">
+            <rect class="box" x="10" y="15" width="135" height="50" rx="10"/><text x="77" y="37">1 Spend</text><text x="77" y="53">analysis</text>
+            <rect class="box" x="160" y="15" width="135" height="50" rx="10"/><text x="227" y="37">2 Supplier</text><text x="227" y="53">identification</text>
+            <rect class="box" x="310" y="15" width="135" height="50" rx="10"/><text x="377" y="37">3 Evaluation &amp;</text><text x="377" y="53">qualification</text>
+            <rect class="box2" x="460" y="15" width="135" height="50" rx="10"/><text x="527" y="37">4 Request for</text><text x="527" y="53">quotation (RFQ)</text>
+            <rect class="box2" x="610" y="15" width="135" height="50" rx="10"/><text x="677" y="37">5 Supplier</text><text x="677" y="53">selection</text>
+            <rect class="box3" x="610" y="150" width="135" height="50" rx="10"/><text x="677" y="172">6 Contract</text><text x="677" y="188">negotiation</text>
+            <rect class="box3" x="410" y="150" width="155" height="50" rx="10"/><text x="487" y="172">7 Purchase-order</text><text x="487" y="188">management</text>
+            <rect class="box4" x="210" y="150" width="155" height="50" rx="10"/><text x="287" y="172">8 Supplier perf.</text><text x="287" y="188">monitoring</text>
+            <rect class="box5" x="20" y="150" width="145" height="50" rx="10"/><text x="92" y="172">9 Risk</text><text x="92" y="188">management</text>
+          </g>
+          <path class="flow" d="M145,40 L160,40"/><path class="flow" d="M295,40 L310,40"/><path class="flow" d="M445,40 L460,40"/><path class="flow" d="M595,40 L610,40"/>
+          <path class="flow" d="M677,65 L677,150"/><path class="flow" d="M610,175 L565,175"/><path class="flow" d="M410,175 L365,175"/><path class="flow" d="M210,175 L165,175"/>
+          <path class="flow orange" d="M92,150 C92,110 77,95 77,65"/>
+          <text x="380" y="110" text-anchor="middle" font-size="12" class="muted">Feedback loop: monitoring &amp; risk data feed the next spend analysis</text>
+          <circle r="5" fill="var(--accent)"><animateMotion dur="8s" repeatCount="indefinite" path="M77,40 L677,40 L677,175 L92,175 L92,110 L77,65 Z"/></circle>
+        </svg>
+        <figcaption>The procurement / strategic-sourcing cycle. Product design is NOT one of these activities (QB A3) — it belongs to R&amp;D.</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table>
+        <tr><th>Activity</th><th>What happens</th><th>Analytics used</th></tr>
+        <tr><td><span class="term" data-def="Collecting, cleaning, classifying and analysing all purchase data to see who buys what, from whom and at what price.">Spend analysis</span></td><td>Where does our money go — by category, supplier, plant?</td><td>Spend cube, Pareto chart, heat map</td></tr>
+        <tr><td>Supplier identification</td><td>Find potential vendors through market research, trade fairs, portals (IndiaMART, GeM)</td><td>Supply-market research</td></tr>
+        <tr><td>Supplier evaluation &amp; qualification</td><td>Audit capability, quality systems (ISO 9001), finances</td><td>Scorecards, financial ratios</td></tr>
+        <tr><td><span class="term" data-def="Request for quotation — a formal invitation to suppliers to quote price and terms for a clearly specified item.">RFQ</span></td><td>Ask shortlisted suppliers for prices and terms</td><td>Bid comparison</td></tr>
+        <tr><td>Supplier selection</td><td>Choose one or more suppliers</td><td>Weighted scoring, TCO, decision matrix, optimisation</td></tr>
+        <tr><td>Contract negotiation</td><td>Price, volume, delivery, quality, penalties, rebates</td><td>Should-cost models, price trend analysis</td></tr>
+        <tr><td><span class="term" data-def="Purchase order — the legal document a buyer sends to a supplier stating item, quantity, price and delivery date.">PO</span> management</td><td>Raise, track and close purchase orders</td><td>PO cycle time, e-procurement</td></tr>
+        <tr><td>Supplier performance monitoring</td><td>Track delivery, quality, cost against contract</td><td>Dashboards, KPIs</td></tr>
+        <tr><td>Risk management</td><td>Identify and mitigate supply disruptions</td><td>Risk scoring, scenario analysis</td></tr>
+      </table></div>
+      <h4>Supplier evaluation criteria (class deck)</h4>
+      <div class="grid">
+        <div class="card"><div class="ico">💰</div><h4>Cost</h4><p>Purchase price, transport and associated expenses.</p></div>
+        <div class="card"><div class="ico">✅</div><h4>Quality</h4><p>Defect rate, compliance with specifications.</p></div>
+        <div class="card"><div class="ico">🚚</div><h4>Delivery</h4><p>Share of orders delivered on time and in full.</p></div>
+        <div class="card"><div class="ico">🏭</div><h4>Capacity</h4><p>Can they scale when our demand rises?</p></div>
+        <div class="card"><div class="ico">⏱</div><h4>Lead time</h4><p>Days from order to receipt — shorter means less safety stock.</p></div>
+        <div class="card"><div class="ico">🏦</div><h4>Financial stability</h4><p>Will they still exist next year?</p></div>
+        <div class="card"><div class="ico">💡</div><h4>Technology</h4><p>Innovation, digital integration (EDI, portals).</p></div>
+        <div class="card"><div class="ico">🌱</div><h4>Sustainability</h4><p>Carbon, labour practices, ESG compliance.</p></div>
+        <div class="card"><div class="ico">🌍</div><h4>Geographic risk</h4><p>Distance, politics, natural disasters.</p></div>
+        <div class="card"><div class="ico">🛡</div><h4>Resilience</h4><p>Ability to recover from disruptions; backup sites.</p></div>
+      </div>
+      <p><b>Analytical techniques</b> (class deck): <span class="term" data-def="Rate each supplier on several criteria, multiply each score by the criterion’s weight, and add up; the highest total wins.">weighted scoring</span>, <span class="term" data-def="Total cost of ownership: every cost of acquiring, using and disposing of an item over its life — not just the purchase price.">total-cost-of-ownership (TCO)</span> analysis, <span class="term" data-def="Grouping suppliers by importance and risk (e.g. Kraljic matrix) so each group gets a suitable strategy.">supplier segmentation</span>, decision matrices and optimisation models. A <span class="term" data-def="A report card rating a supplier on KPIs such as on-time delivery, defect rate, cost variance and responsiveness.">supplier scorecard</span> is the everyday tool for evaluating suppliers on performance metrics (QB A7).</p>
+      <div class="callout ppt"><span class="ct">Revision deck · Supplier comparison</span><p>A: ₹100/unit, 90% on-time. B: ₹105/unit, 99% on-time. If A’s delays cause heavy production losses, B’s higher price is offset by reliability — <b>choose B</b>. Strategic sourcing balances cost, quality, delivery reliability and risk.</p></div>
+
+      <div class="widget" id="scoreW"><div class="wt">Weighted supplier scoring (scores 1–10)</div>
+        <div class="inputs">
+          <label>Weight: cost <input type="number" step="0.05" data-k="wc" value="0.35"></label>
+          <label>Weight: quality <input type="number" step="0.05" data-k="wq" value="0.25"></label>
+          <label>Weight: delivery <input type="number" step="0.05" data-k="wd" value="0.25"></label>
+          <label>Weight: risk/stability <input type="number" step="0.05" data-k="wr" value="0.15"></label>
+          <label>A cost <input type="number" data-k="ac" value="9"></label><label>A quality <input type="number" data-k="aq" value="7"></label><label>A delivery <input type="number" data-k="ad" value="6"></label><label>A risk <input type="number" data-k="ar" value="6"></label>
+          <label>B cost <input type="number" data-k="bc" value="8"></label><label>B quality <input type="number" data-k="bq" value="9"></label><label>B delivery <input type="number" data-k="bd" value="9"></label><label>B risk <input type="number" data-k="br" value="8"></label>
+        </div><div class="out"></div></div>
+
+      <h4>Total cost of ownership (TCO)</h4>
+      <div class="formula-box">TCO = Purchase price + Acquisition costs (freight, duty, inspection) + Usage costs (quality failures, downtime, maintenance, energy) + End-of-life costs (disposal − salvage)</div>
+      <p>TCO includes <b>all costs over the product’s lifecycle</b> (QB A6). A ₹3,000 inkjet printer whose cartridges cost ₹1,500 a month has a higher TCO than a ₹12,000 ink-tank printer — the same logic decides between suppliers.</p>
+
+      <h4>Supplier segmentation — the Kraljic matrix</h4>
+      <figure class="diagram">
+        <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg">
+          <rect class="box3" x="80" y="20" width="200" height="120"/><text x="180" y="65" text-anchor="middle" font-size="14" font-weight="700">Bottleneck</text><text x="180" y="85" text-anchor="middle" font-size="11">secure supply, buffer stock,</text><text x="180" y="100" text-anchor="middle" font-size="11">find alternatives</text>
+          <rect class="box5" x="280" y="20" width="200" height="120"/><text x="380" y="65" text-anchor="middle" font-size="14" font-weight="700">Strategic</text><text x="380" y="85" text-anchor="middle" font-size="11">partnership, SRM, long-term</text><text x="380" y="100" text-anchor="middle" font-size="11">contracts (e.g. engines)</text>
+          <rect class="box2" x="80" y="140" width="200" height="120"/><text x="180" y="185" text-anchor="middle" font-size="14" font-weight="700">Routine / non-critical</text><text x="180" y="205" text-anchor="middle" font-size="11">automate, e-catalogues,</text><text x="180" y="220" text-anchor="middle" font-size="11">P-cards (stationery)</text>
+          <rect class="box" x="280" y="140" width="200" height="120"/><text x="380" y="185" text-anchor="middle" font-size="14" font-weight="700">Leverage</text><text x="380" y="205" text-anchor="middle" font-size="11">competitive bidding, volume</text><text x="380" y="220" text-anchor="middle" font-size="11">discounts (steel, packaging)</text>
+          <path class="line" d="M80,260 L490,260 M80,260 L80,10"/>
+          <text x="285" y="285" text-anchor="middle" font-size="12">Profit impact / spend →</text>
+          <text x="30" y="140" text-anchor="middle" font-size="12" transform="rotate(-90 30 140)">Supply risk →</text>
+        </svg>
+        <figcaption>Supplier segmentation categorises suppliers by risk and importance (QB A39) so each segment gets the right strategy.</figcaption>
+      </figure>
+
+      <h4>Other procurement ideas the QB tests</h4>
+      <div class="grid">
+        <div class="card"><div class="ico">🤝</div><h4>Supplier relationship management</h4><p><span class="term" data-def="Supplier relationship management: a structured way of collaborating with key suppliers to improve joint performance, not just cost.">SRM</span> aims to improve <b>collaboration and performance</b> (A4): joint planning, quarterly business reviews, supplier development. Toyota’s keiretsu suppliers are the classic case.</p></div>
+        <div class="card"><div class="ico">💻</div><h4>E-procurement</h4><p><span class="term" data-def="Doing requisition, approval, ordering, invoicing and payment electronically through a portal or ERP module.">E-procurement</span> gives <b>automated purchasing and transparency</b> (A5): online catalogues, auto-approvals, audit trails. Examples: SAP Ariba, Coupa, India’s GeM portal.</p></div>
+        <div class="card"><div class="ico">⚠️</div><h4>Procurement risk analysis</h4><p>Assess potential <b>disruptions in supply sources</b> (A8): probability × impact of supplier failure, single-sourcing, geopolitics, floods. Mitigate with dual sourcing, safety stock, contracts.</p></div>
+        <div class="card"><div class="ico">📦</div><h4>Vendor Managed Inventory</h4><p>In <span class="term" data-def="Vendor managed inventory: the supplier monitors the buyer’s stock and sales data and decides when and how much to replenish.">VMI</span> the <b>supplier manages the buyer’s inventory levels</b> (A10) using shared POS/stock data. P&amp;G–Walmart is the textbook case; in India, HUL manages stock for large modern-trade chains.</p></div>
+      </div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Your doodhwala who checks how many packets are left at your door and drops the right number each morning without you ordering — that is VMI. Choosing him over a cheaper but unreliable vendor is strategic sourcing.</p></div>
+      <div class="callout exam"><span class="ct">Exam tip</span><p>Whenever a question says “reduce cost <i>and</i> improve reliability”, answer with <b>TCO + weighted supplier scorecard</b> and show a small numerical comparison where the dearer supplier wins on total cost.</p></div>
+
+      <!-- 2.3 -->
+      <h3>2.3 Inventory modeling</h3>
+      <p><span class="term" data-def="Building mathematical rules that decide how much stock to order and when, balancing inventory cost against customer service.">Inventory modeling</span> determines the <b>quantity and timing of replenishment</b> while balancing inventory costs against customer-service requirements. Its main purpose: <b>determine optimal stock levels and reorder policies</b> (QB A11). Goal (class deck): <span class="highlight">reduce excess stock while maintaining the desired service level</span>.</p>
+      <div class="compare">
+        <div><h4>Types of inventory</h4><ul>
+          <li><b>Raw-material</b> — steel coils waiting at a Maruti plant</li>
+          <li><b><span class="term" data-def="Work-in-process: partly finished goods still moving through production.">Work-in-process (WIP)</span></b> — half-assembled cars on the line</li>
+          <li><b>Finished-goods</b> — cars in the stockyard</li>
+          <li><b><span class="term" data-def="Maintenance, repair and operating supplies: items that keep the plant running but are not part of the product (lubricants, spares, gloves).">MRO</span> inventory</b> — spare parts, lubricants, gloves</li>
+          <li><b><span class="term" data-def="Extra stock held above expected lead-time demand to protect against demand spikes and supplier delays.">Safety stock</span></b> — the buffer against uncertainty (QB A14)</li></ul></div>
+        <div><h4>Key inventory costs</h4><ul>
+          <li><b><span class="term" data-def="Fixed cost of placing one order or setting up one production run: paperwork, approval, transport booking, receiving, machine set-up.">Ordering cost (S)</span></b> — per order: paperwork, freight booking, receiving</li>
+          <li><b>Purchase cost</b> — unit price × quantity (matters with discounts)</li>
+          <li><b><span class="term" data-def="Cost of keeping one unit in stock for a year: capital tied up, storage, insurance, damage, obsolescence. Often 15–30% of item value.">Holding / carrying cost (H)</span></b> — per unit per year</li>
+          <li><b><span class="term" data-def="Cost of not having stock when needed: lost sales, back-order handling, lost goodwill, production stoppage.">Shortage cost</span></b> — lost sales, penalties, goodwill</li>
+          <li><b>Obsolescence cost</b> — stock that expires or goes out of fashion</li>
+          <li><b>Transportation cost</b></li>
+          <li><i>Not an inventory cost:</i> advertising (QB A12)</li></ul></div>
+      </div>
+
+      <h4>Economic Order Quantity (EOQ) — how much to order</h4>
+      <div class="formula-box">EOQ = √(2DS / H)</div>
+      <p><b>D</b> = annual demand (units/yr) · <b>S</b> = ordering cost per order (₹) · <b>H</b> = annual holding cost per unit (₹/unit/yr). Assumptions: constant known demand, fixed lead time, instantaneous replenishment, no shortages, no quantity discounts.</p>
+      <div class="formula-box">Total annual cost TC(Q) = (D/Q)·S + (Q/2)·H  [+ D·P purchase cost]</div>
+      <p>The <span class="term" data-def="Economic order quantity: the order size that minimises the sum of annual ordering cost and annual holding cost.">EOQ</span> minimises total inventory cost (QB A13). Big orders → few orders (low ordering cost) but high average stock Q/2 (high holding cost); small orders → the opposite. Differentiating TC and setting it to zero gives (D/Q)·S = (Q/2)·H — <b>the total-cost curve is minimised exactly where ordering cost equals holding cost</b> (QB A18). Number of orders per year = D/EOQ; time between orders = 365 ÷ (D/EOQ) days.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg">
+          <path class="line" d="M60,220 L480,220 M60,220 L60,30"/>
+          <polyline class="draw" fill="none" stroke="var(--brand-2)" stroke-width="2.5" points="93.3,210 126.7,200 160,190 193.3,180 260,160 326.7,140 393.3,120 460,100"/>
+          <polyline class="draw" fill="none" stroke="var(--accent)" stroke-width="2.5" points="93.3,60 126.7,140 160,166.7 193.3,180 260,193.3 326.7,200 393.3,204 460,206.7"/>
+          <polyline class="draw" fill="none" stroke="var(--brand)" stroke-width="3.5" points="93.3,50 126.7,120 160,136.7 193.3,140 260,133.3 326.7,120 393.3,104 460,86.7"/>
+          <path class="line" d="M193.3,140 L193.3,220" stroke-dasharray="4 4"/>
+          <circle cx="193.3" cy="140" r="6" fill="var(--danger)" class="pulse"/>
+          <text x="193" y="238" text-anchor="middle" font-size="12" font-weight="700">EOQ = Q*</text>
+          <text x="470" y="84" font-size="12" text-anchor="end" font-weight="700">Total cost</text>
+          <text x="470" y="96" font-size="11" text-anchor="end" fill="var(--brand-2)">Holding (Q/2)H</text>
+          <text x="470" y="200" font-size="11" text-anchor="end" fill="var(--accent)">Ordering (D/Q)S</text>
+          <text x="270" y="255" text-anchor="middle" font-size="12" class="muted">Order quantity Q →</text>
+          <text x="20" y="130" font-size="12" class="muted" transform="rotate(-90 20 130)">Annual cost ₹ →</text>
+          <text x="205" y="132" font-size="11">ordering = holding</text>
+        </svg>
+        <figcaption>EOQ cost curves: the U-shaped total cost bottoms out where the falling ordering-cost curve crosses the rising holding-cost line.</figcaption>
+      </figure>
+      <div class="widget" id="eoqW"><div class="wt">EOQ calculator (QB Part B Q1 defaults)</div>
+        <div class="inputs">
+          <label>Annual demand D <input type="number" data-k="D" value="10000"></label>
+          <label>Ordering cost S (₹/order) <input type="number" data-k="S" value="500"></label>
+          <label>Holding cost H (₹/unit/yr) <input type="number" step="0.5" data-k="H" value="2"></label>
+        </div><div class="out"></div></div>
+      <figure class="diagram"><svg id="eoqChart"></svg><figcaption>Live cost curves for the inputs above (ordering, holding and total cost at different Q).</figcaption></figure>
+      <div class="callout ppt"><span class="ct">Revision deck · EOQ examples</span><p>D = 10,000, S = ₹200, H = ₹5 → EOQ = √(2×10,000×200/5) = √8,00,000 ≈ <b>894 units</b>. Part 3 slide: D = 1,000, S = ₹200, H = ₹5 → √80,000 ≈ <b>283 units</b>. Try both in the calculator.</p></div>
+      <div class="callout warn"><span class="ct">Watch the arithmetic</span><p>For QB Part B Q1 (D = 10,000, S = ₹500, H = ₹2) the calculator gives <b>2,236 units</b>, not the 707 printed in the key — see <a href="#errata">Errata</a>.</p></div>
+
+      <h4>Reorder Point (ROP) &amp; safety stock — when to order</h4>
+      <div class="formula-box">ROP = d × L + SS        SS = Z × σ<sub>d</sub> × √L</div>
+      <p><b>d</b> = average demand per period (day) · <b>L</b> = lead time (same period units) · <b>SS</b> = safety stock · <b>Z</b> = service-level factor from the normal table (90% → 1.28, 95% → 1.65, 97.5% → 1.96, 99% → 2.33) · <b>σ<sub>d</sub></b> = standard deviation of daily demand. The <span class="term" data-def="Reorder point: the stock level at which a new order is placed so that it arrives before stock runs out.">reorder point</span> covers expected demand during the <span class="term" data-def="Time between placing an order and receiving it.">lead time</span>, plus a buffer for variability. <span class="term" data-def="Probability of not running out of stock during a replenishment cycle (cycle service level).">Service level</span> rises with Z — and so does holding cost.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg">
+          <path class="line" d="M60,210 L640,210 M60,210 L60,20"/>
+          <rect x="60" y="180" width="560" height="30" fill="var(--brand-2)" opacity=".15"/>
+          <text x="625" y="198" font-size="11" text-anchor="end">Safety stock SS</text>
+          <path d="M60,120 L630,120" stroke="var(--danger)" stroke-dasharray="6 5" stroke-width="2"/>
+          <text x="632" y="116" font-size="12" text-anchor="end" fill="var(--danger)" font-weight="700">ROP = dL + SS</text>
+          <path class="draw" fill="none" stroke="var(--brand)" stroke-width="3" d="M60,50 L210,180 L210,50 L360,180 L360,50 L510,180 L510,50 L620,145"/>
+          <g stroke="var(--accent)" stroke-dasharray="3 3"><path d="M141,120 L141,225"/><path d="M291,120 L291,225"/><path d="M441,120 L441,225"/></g>
+          <g font-size="11" text-anchor="middle"><text x="141" y="238">order placed</text><text x="291" y="238">order placed</text><text x="441" y="238">order placed</text></g>
+          <path d="M141,95 L210,95" stroke="var(--accent)" stroke-width="2"/><text x="175" y="90" font-size="11" text-anchor="middle">lead time L</text>
+          <path d="M215,50 L215,180" stroke="var(--violet)" stroke-width="2"/><text x="222" y="80" font-size="11">Q (= EOQ)</text>
+          <text x="35" y="120" font-size="11" class="muted" transform="rotate(-90 35 120)">Stock on hand</text>
+          <text x="350" y="20" font-size="12" text-anchor="middle" class="muted">time →</text>
+          <circle r="6" fill="var(--danger)"><animateMotion dur="6s" repeatCount="indefinite" path="M60,50 L210,180 L210,50 L360,180 L360,50 L510,180 L510,50 L620,145"/></circle>
+        </svg>
+        <figcaption>Sawtooth inventory in a continuous-review (Q, R) system: stock falls at rate d; when it hits the ROP an order of Q is placed; it arrives L days later just as stock reaches the safety-stock floor.</figcaption>
+      </figure>
+      <div class="widget" id="ropW"><div class="wt">ROP &amp; safety-stock calculator (QB Part B Q2 defaults)</div>
+        <div class="inputs">
+          <label>Avg daily demand d <input type="number" data-k="d" value="40"></label>
+          <label>Lead time L (days) <input type="number" data-k="L" value="5"></label>
+          <label>Std dev of daily demand σ<sub>d</sub> <input type="number" data-k="sd" value="0"></label>
+          <label>Service level <select data-k="z"><option value="1.28">90% (Z = 1.28)</option><option value="1.65" selected>95% (Z = 1.65)</option><option value="1.96">97.5% (Z = 1.96)</option><option value="2.33">99% (Z = 2.33)</option></select></label>
+        </div><div class="out"></div></div>
+      <div class="callout ppt"><span class="ct">Revision deck · Warehouse B</span><p>ROP = 40 units/day × 5 days = <b>200 units</b>, plus safety stock if variability is high. Moving 200 units from over-stocked Warehouse A to B covers B’s 300-unit demand without new purchases — redistribution + location-specific reorder points + real-time visibility.</p></div>
+
+      <h4>Continuous vs periodic review</h4>
+      <div class="compare">
+        <div><h4>Continuous review (Q-system)</h4><p>Stock is tracked after every transaction; when it hits ROP a <b>fixed quantity Q</b> (usually EOQ) is ordered. Hence also called the <span class="term" data-def="Continuous-review policy where the same order quantity Q is ordered whenever stock reaches the reorder point; the time between orders varies.">fixed order quantity system</span> (QB A15). Needs real-time tracking (barcodes/RFID, ERP). Good for A-items.</p></div>
+        <div><h4>Periodic review (P-system)</h4><p>Stock is checked at <b>fixed time intervals</b> T (QB A16) and an order is placed to bring stock up to a target level; quantity varies. Called the <span class="term" data-def="Periodic-review policy: review every T periods and order up to a target level; the quantity varies.">fixed order interval system</span>. Needs more safety stock (covers T + L). Good for C-items, grouped orders.</p></div>
+      </div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Continuous review: the college canteen counts samosa stock every hour and orders 200 the moment it drops below 50. Periodic review: the kirana owner goes to the wholesale mandi every Sunday and buys “whatever brings me back to full shelves”.</p></div>
+
+      <h4>ABC classification</h4>
+      <p><span class="term" data-def="Ranking inventory items by annual consumption value (annual demand × unit cost) into A (few items, most value), B and C (many items, little value).">ABC classification</span> is based on <b>annual consumption value</b> = annual usage × unit cost (QB A17) — an application of the <span class="term" data-def="The 80/20 rule: a small share of causes (items, suppliers) accounts for most of the effect (value, spend).">Pareto principle</span>.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg">
+          <path class="line" d="M60,210 L480,210 M60,210 L60,20"/>
+          <rect x="60" y="20" width="84" height="190" fill="var(--brand)" opacity=".12"/><rect x="144" y="20" width="126" height="190" fill="var(--accent)" opacity=".12"/><rect x="270" y="20" width="210" height="190" fill="var(--brand-2)" opacity=".12"/>
+          <path class="draw" fill="none" stroke="var(--brand)" stroke-width="3" d="M60,210 C80,110 110,70 144,58 C190,42 230,36 270,32 C340,26 420,23 480,21"/>
+          <text x="102" y="200" text-anchor="middle" font-size="14" font-weight="700">A</text><text x="207" y="200" text-anchor="middle" font-size="14" font-weight="700">B</text><text x="375" y="200" text-anchor="middle" font-size="14" font-weight="700">C</text>
+          <text x="102" y="110" text-anchor="middle" font-size="10">~20% items</text><text x="102" y="123" text-anchor="middle" font-size="10">~80% value</text>
+          <text x="207" y="110" text-anchor="middle" font-size="10">~30% items</text><text x="207" y="123" text-anchor="middle" font-size="10">~15% value</text>
+          <text x="375" y="110" text-anchor="middle" font-size="10">~50% items, ~5% value</text>
+          <text x="270" y="240" text-anchor="middle" font-size="12" class="muted">% of items (sorted by annual value) →</text>
+          <text x="25" y="120" font-size="11" class="muted" transform="rotate(-90 25 120)">cumulative % value</text>
+        </svg>
+        <figcaption>ABC (Pareto) curve: A-items get tight control and continuous review; C-items get simple periodic review.</figcaption>
+      </figure>
+
+      <h4>Quantity-discount (price-break) model</h4>
+      <p>When a supplier gives a lower price above a break quantity, total cost must include purchase cost: <b>TC = D·P + (D/Q)·S + (Q/2)·i·P</b>, where <i>i</i> = holding cost as % of price. Procedure: compute EOQ at each price; if it falls below that price’s minimum quantity, raise it to the minimum; compare total costs and pick the lowest. This is the <b>EOQ with price breaks</b> model (QB A19). Discounted price = P × (1 − discount%) — e.g. ₹50 × 0.9 = ₹45 (QB B3).</p>
+      <div class="widget" id="discW"><div class="wt">Quantity-discount calculator (two price bands)</div>
+        <div class="inputs">
+          <label>Annual demand D <input type="number" data-k="D" value="10000"></label>
+          <label>Ordering cost S (₹) <input type="number" data-k="S" value="500"></label>
+          <label>Holding % of price i <input type="number" data-k="i" value="20"></label>
+          <label>Base price P (₹) <input type="number" data-k="P" value="50"></label>
+          <label>Discount from qty <input type="number" data-k="Qb" value="1000"></label>
+          <label>Discount % <input type="number" data-k="disc" value="10"></label>
+        </div><div class="out"></div></div>
+
+      <h4>Single-period (newsvendor), EPQ and multi-echelon models</h4>
+      <div class="grid">
+        <div class="card"><div class="ico">📰</div><h4>Newsvendor / single-period</h4><p>For <b>perishable or seasonal products</b> (QB A20) ordered once per season — newspapers, flowers, Diwali sweets, monsoon umbrellas, Zara’s seasonal lines. Optimal service level = <span class="term" data-def="Cu/(Cu+Co): the probability of not running out that maximises expected profit in a single-period problem.">critical ratio</span> Cu/(Cu+Co), where Cu = underage cost (profit lost per unit short) and Co = overage cost (loss per unsold unit).</p></div>
+        <div class="card"><div class="ico">🏭</div><h4>EPQ (production lot size)</h4><p>When stock is produced gradually at rate p while demand d continues, inventory builds at <b>p − d</b> per day (QB B5: 600 − 500 = 100/day). EPQ = √(2DS / H(1 − d/p)); max stock = Q(1 − d/p).</p></div>
+        <div class="card"><div class="ico">🏬</div><h4>Multi-echelon model</h4><p>Optimises stock across several tiers (factory → CFA → distributor → retailer) together instead of each location separately, e.g. Asian Paints balancing plant, depot and dealer stock.</p></div>
+        <div class="card"><div class="ico">🔁</div><h4>Inventory turnover</h4><p>Turnover = annual demand (or COGS) ÷ average inventory (QB B7: 10,000/500 = 20). Days of inventory = 365 ÷ turnover. Higher is leaner.</p></div>
+      </div>
+      <div class="widget" id="nvW"><div class="wt">Newsvendor critical-ratio helper</div>
+        <div class="inputs">
+          <label>Selling price (₹) <input type="number" data-k="p" value="30"></label>
+          <label>Unit cost (₹) <input type="number" data-k="c" value="18"></label>
+          <label>Salvage value (₹) <input type="number" data-k="s" value="10"></label>
+          <label>Mean demand μ <input type="number" data-k="mu" value="500"></label>
+          <label>Demand std dev σ <input type="number" data-k="sig" value="100"></label>
+        </div><div class="out"></div></div>
+      <div class="callout exam"><span class="ct">Exam tip</span><p>EOQ answers <b>how much</b>; ROP answers <b>when</b>; safety stock answers <b>how much buffer</b>; newsvendor answers <b>how much for one season</b>. Write these four one-liners in any inventory answer.</p></div>
+
+      <!-- 2.4 -->
+      <h3>2.4 Aggregate planning &amp; resource allocation</h3>
+      <p><span class="term" data-def="Medium-term (about 3–18 months) plan of total production, workforce, inventory, overtime and subcontracting for product families, to match supply with forecast demand at least cost.">Aggregate planning</span> determines <b>overall production and workforce requirements over a medium-term horizon</b> (several months to a year; typically quoted as <b>3–18 months</b>, QB A22), balancing <b>demand ↔ production capacity ↔ workforce ↔ inventory ↔ cost</b>. It works on <i>aggregate</i> units (product families, e.g. “litres of paint” rather than each shade) and focuses on <b>matching supply and demand over the medium term</b> (QB A21).</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 120" xmlns="http://www.w3.org/2000/svg">
+          <g font-size="13" text-anchor="middle" font-weight="700">
+            <rect class="box" x="10" y="35" width="120" height="46" rx="10"/><text x="70" y="63">📈 Demand</text>
+            <rect class="box2" x="160" y="35" width="140" height="46" rx="10"/><text x="230" y="63">🏭 Capacity</text>
+            <rect class="box3" x="330" y="35" width="120" height="46" rx="10"/><text x="390" y="63">👷 Workforce</text>
+            <rect class="box4" x="480" y="35" width="120" height="46" rx="10"/><text x="540" y="63">📦 Inventory</text>
+            <rect class="box5" x="630" y="35" width="120" height="46" rx="10"/><text x="690" y="63">₹ Cost</text>
+          </g>
+          <g font-size="18" text-anchor="middle"><text x="145" y="64">↔</text><text x="315" y="64">↔</text><text x="465" y="64">↔</text><text x="615" y="64">↔</text></g>
+          <path class="flow" d="M70,30 C200,0 560,0 690,30"/><path class="flow rev" d="M70,86 C200,116 560,116 690,86"/>
+        </svg>
+        <figcaption>The five quantities aggregate planning must keep in balance (class deck 2.4).</figcaption>
+      </figure>
+      <div class="compare">
+        <div><h4>Major decisions</h4><ul><li>Production quantity</li><li>Workforce size</li><li>Hiring &amp; layoffs</li><li><span class="term" data-def="Working beyond regular hours, usually paid at a premium (e.g. 1.5× wage); a quick, short-term capacity lever.">Overtime</span></li><li><span class="term" data-def="Paying an outside firm to produce part of the demand.">Subcontracting</span></li><li>Inventory build-up</li><li><span class="term" data-def="Demand accepted now but delivered later; a shortage the customer agrees to wait for.">Backorders</span></li><li><span class="term" data-def="Actual output ÷ available capacity × 100.">Capacity utilisation</span></li></ul></div>
+        <div><h4>Inputs &amp; constraints</h4><ul><li><b>Forecasted demand</b> — the key input (QB A26)</li><li>Current workforce, inventory, backlog</li><li>Capacity: regular, overtime, subcontract limits — <b>production capacity is the most common constraint</b> (QB A30)</li><li>Costs: regular &amp; overtime wages, hiring, firing, holding, backorder, subcontracting</li><li>Policies: maximum overtime, minimum workforce, storage space</li></ul></div>
+      </div>
+      <h4>Common strategies (class deck)</h4>
+      <div class="tabs">
+        <div class="tab" data-title="Level">
+          <p><span class="term" data-def="Aggregate strategy that keeps production and workforce constant every period; inventory and backorders absorb demand swings.">Level strategy</span>: <b>production stays constant; inventory absorbs demand swings</b>. Constant output and workforce (QB A24). Stock is built in slack months and used in peak months.</p>
+          <p><span class="pill green">Stable jobs, high utilisation, easy scheduling</span> <span class="pill red">Holding cost, risk of shortages / obsolescence</span></p>
+          <p>Example: a Diwali sweet maker running the same output from September and stocking up; Hero MotoCorp building stock before the festive peak.</p></div>
+        <div class="tab" data-title="Chase">
+          <p><span class="term" data-def="Aggregate strategy that changes production each period to equal demand, by hiring/laying off, overtime or subcontracting; inventory stays low.">Chase strategy</span>: <b>production changes to match demand directly</b> — by hiring or layoffs (QB A23), overtime, part-timers or subcontracting.</p>
+          <p><span class="pill green">Low inventory, fits perishables and services</span> <span class="pill red">Hiring/firing cost, morale, training, idle capacity in troughs</span></p>
+          <p>Example: Amazon and Flipkart hiring lakhs of seasonal workers before Big Billion Days; Swiggy adding delivery partners on rainy evenings.</p></div>
+        <div class="tab" data-title="Mixed / Hybrid">
+          <p><span class="term" data-def="Aggregate strategy that combines level and chase levers: stable base output plus overtime, inventory, temporary staff and subcontracting.">Mixed (hybrid) strategy</span>: <b>combines chase and level</b> (QB A25) — workforce, inventory, overtime and subcontracting together. Most real firms use this.</p>
+          <p>Example: Asian Paints keeps steady base production, builds some stock before the festive repainting season, and adds overtime/contract manufacturers for the peak.</p></div>
+      </div>
+      <div class="callout ppt"><span class="ct">Revision deck · Level strategy example</span><p>Demand 1,000 / 1,200 / 800 against steady output of 1,000 leaves a <b>200-unit shortage in Month 2</b>. Remedy: pre-build, overtime or subcontracting.</p></div>
+      <div class="widget" id="aggW"><div class="wt">Aggregate plan — level vs chase cost comparison</div>
+        <div class="inputs">
+          <label>Monthly demand (comma-separated) <input type="text" data-k="dem" value="1000,1200,800" style="min-width:220px"></label>
+          <label>Starting output/month <input type="number" data-k="start" value="1000"></label>
+          <label>Hiring cost ₹/unit of extra rate <input type="number" data-k="hc" value="30"></label>
+          <label>Layoff cost ₹/unit of reduced rate <input type="number" data-k="fc" value="40"></label>
+          <label>Holding ₹/unit/month <input type="number" data-k="h" value="10"></label>
+          <label>Backorder ₹/unit/month <input type="number" data-k="b" value="50"></label>
+        </div><div class="out"></div></div>
+      <figure class="diagram"><svg id="aggChart"></svg><figcaption>Demand vs level output vs chase output for the widget inputs. Try 5000 × 6 months (QB B4) — a flat forecast makes level and chase identical.</figcaption></figure>
+
+      <h4>Resource allocation</h4>
+      <p><span class="term" data-def="Distributing limited resources (machines, labour, materials, capacity, budget, energy, warehouse space) among competing uses to best meet objectives.">Resource allocation</span> aims to <b>optimise the use of available resources to meet objectives</b> (QB A28). Resources to allocate (class deck): <span class="pill">Machines</span> <span class="pill">Labour</span> <span class="pill">Materials</span> <span class="pill">Capacity</span> <span class="pill">Budget</span> <span class="pill">Energy</span> <span class="pill">Warehouse</span>. They are optimised via <b>Linear Programming (LP), Mixed-Integer LP (MILP) and heuristic methods</b>; LP is used to <b>optimise constrained resources</b> (QB A29).</p>
+      <div class="widget" id="capW"><div class="wt">Capacity &amp; single-resource allocation (QB B8, B10)</div>
+        <div class="inputs">
+          <label>Output per day <input type="number" data-k="pd" value="1000"></label>
+          <label>Working days / month <input type="number" data-k="wd" value="25"></label>
+          <label>Hours available <input type="number" data-k="hrs" value="400"></label>
+          <label>Hours per product <input type="number" data-k="hp" value="8"></label>
+        </div><div class="out"></div></div>
+
+      <h4>From aggregate plan to MPS and MRP</h4>
+      <figure class="diagram">
+        <svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg">
+          <g font-size="12" text-anchor="middle">
+            <rect class="box" x="230" y="10" width="240" height="40" rx="10"/><text x="350" y="35" font-weight="700">Strategic / capacity plan (years)</text>
+            <rect class="box2" x="200" y="68" width="300" height="40" rx="10"/><text x="350" y="86" font-weight="700">Aggregate plan (3–18 months)</text><text x="350" y="101">product families · workforce · inventory</text>
+            <rect class="box3" x="170" y="126" width="360" height="40" rx="10"/><text x="350" y="144" font-weight="700">Master Production Schedule (MPS)</text><text x="350" y="159">specific end items · weekly</text>
+            <rect class="box4" x="140" y="184" width="420" height="40" rx="10"/><text x="350" y="202" font-weight="700">MRP → purchase &amp; shop orders → scheduling</text><text x="350" y="217">components · BOM · lead-time offsets · days</text>
+          </g>
+          <path class="flow" d="M350,50 L350,68"/><path class="flow" d="M350,108 L350,126"/><path class="flow" d="M350,166 L350,184"/>
+          <text x="600" y="90" font-size="11" class="muted">aggregate</text><text x="600" y="210" font-size="11" class="muted">detailed</text>
+          <path class="line" d="M590,95 L590,195"/>
+        </svg>
+        <figcaption>Planning hierarchy: the MPS is derived from the aggregate plan (QB A27) by disaggregation; MRP explodes the MPS into material requirements (QB A44).</figcaption>
+      </figure>
+      <p>The <span class="term" data-def="Master production schedule: how many of each specific end product will be made in each (usually weekly) period; disaggregated from the aggregate plan.">MPS</span> states how many of each end item to build each week. <span class="term" data-def="Material requirements planning: uses the MPS, bill of materials and stock records to calculate which components to order or make, how many and when.">MRP</span> then explodes it through the <span class="term" data-def="Bill of materials: the recipe listing every component and quantity needed to make one unit of a product.">bill of materials (BOM)</span>, nets against stock on hand and offsets by lead time — it is used for <b>scheduling and controlling inventory and production</b>. <span class="term" data-def="Checking that available production capability (machines, labour, shifts) is enough to meet forecast demand, and adjusting it if not.">Capacity planning</span> ensures that <b>production capability meets forecasted demand</b> (QB A45).</p>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>A wedding caterer: the aggregate plan says “we need 6 cooks and 3 tonnes of rice for the November wedding season”; the MPS says “Saturday: 800 plates of biryani, 500 of paneer”; MRP says “order 120 kg basmati and 40 kg paneer by Thursday”.</p></div>
+
+      <!-- 2.5 -->
+      <h3>2.5 Procurement analytics</h3>
+      <p><span class="term" data-def="Analysing purchasing and supplier data to find cost savings, supplier risks, purchasing patterns and performance improvements.">Procurement analytics</span> uses <b>purchasing and supplier data</b> to identify <b>cost-saving opportunities, supplier risks, purchasing patterns and performance improvements</b> (class deck 2.5). It primarily helps to <b>analyse spend and supplier performance</b> (QB A31) and its key benefit is <b>improved decision-making and cost efficiency</b> (QB A40).</p>
+      <div class="grid">
+        <div class="card"><div class="ico">📋</div><h4>Descriptive</h4><p>What did we spend, with whom? Spend cubes, dashboards.</p></div>
+        <div class="card"><div class="ico">🔍</div><h4>Diagnostic</h4><p>Why did costs rise / deliveries slip? Drill-down, root cause.</p></div>
+        <div class="card"><div class="ico">🔮</div><h4>Predictive</h4><p>Uses <b>historical data to forecast trends and risks</b> (QB A35) — price forecasts, supplier-failure scores.</p></div>
+        <div class="card"><div class="ico">🎯</div><h4>Prescriptive</h4><p>Recommends the best supplier mix and order quantity via optimisation.</p></div>
+      </div>
+      <div class="compare">
+        <div><h4>Important KPIs (class deck)</h4><ul>
+          <li><span class="term" data-def="Purchase price variance: (actual price − standard/budget price) × quantity. Positive = paid more than planned.">Purchase price variance (PPV)</span></li>
+          <li>Cost savings</li>
+          <li>Supplier lead time</li>
+          <li><span class="term" data-def="On-time delivery %: orders delivered on or before the promised date ÷ total orders × 100.">On-time delivery %</span></li>
+          <li><span class="term" data-def="Defective units received ÷ total units received × 100 (sometimes in parts per million, PPM).">Defect rate</span></li>
+          <li>Supplier utilisation</li>
+          <li><span class="term" data-def="Time from purchase requisition to PO release (or to goods receipt).">PO cycle time</span></li>
+          <li><span class="term" data-def="Degree to which purchases follow negotiated contract terms — prices, volumes, preferred suppliers.">Contract compliance</span></li>
+          <li>Spend by supplier / category</li>
+          <li><span class="term" data-def="Purchases made outside agreed contracts or approved suppliers, usually at higher prices.">Maverick spending</span></li></ul>
+          <p>QB A33: supplier lead time, defect rate and spend per category. QB A34: dashboards show on-time delivery, cost variance and quality.</p></div>
+        <div><h4>Analytics applications (class deck)</h4><ul>
+          <li>Supplier performance analysis</li><li>Price trend analysis</li><li>Demand-based purchasing</li><li>Supplier consolidation</li>
+          <li><span class="term" data-def="Mapping every purchase line to a standard category (e.g. UNSPSC) so spend can be compared and aggregated.">Spend classification</span></li><li>Supplier risk prediction</li><li>Contract analysis — compliance analytics measure <b>adherence to negotiated supplier terms</b> (QB A36)</li><li>Procurement cost optimisation</li>
+          <li>Fraud detection with <span class="term" data-def="Algorithms that flag data points that differ strongly from normal patterns, e.g. duplicate invoices or unusual prices.">anomaly detection</span> &amp; data mining (QB A37)</li></ul></div>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg">
+          <path class="line" d="M50,220 L620,220 M50,220 L50,20 M620,220 L620,20"/>
+          <g class="bar-anim">
+            <rect x="65" y="60" width="44" height="160" fill="var(--brand)"/><rect x="120" y="120" width="44" height="100" fill="var(--brand)"/><rect x="175" y="150" width="44" height="70" fill="var(--brand)"/>
+            <rect x="230" y="180" width="44" height="40" fill="var(--accent)"/><rect x="285" y="190" width="44" height="30" fill="var(--accent)"/><rect x="340" y="196" width="44" height="24" fill="var(--accent)"/>
+            <rect x="395" y="204" width="44" height="16" fill="var(--brand-2)"/><rect x="450" y="208" width="44" height="12" fill="var(--brand-2)"/><rect x="505" y="211" width="44" height="9" fill="var(--brand-2)"/><rect x="560" y="214" width="44" height="6" fill="var(--brand-2)"/>
+          </g>
+          <polyline class="draw" fill="none" stroke="var(--danger)" stroke-width="2.5" points="87,135 142,88 197,56 252,38 307,24 362,20 417,20 472,20 527,20 582,20"/>
+          <g font-size="10" text-anchor="middle"><text x="87" y="235">Steel</text><text x="142" y="235">Castings</text><text x="197" y="235">Electron.</text><text x="252" y="235">Packag.</text><text x="307" y="235">Logistics</text><text x="362" y="235">Chem.</text><text x="417" y="235">IT</text><text x="472" y="235">MRO</text><text x="527" y="235">Travel</text><text x="582" y="235">Office</text></g>
+          <text x="25" y="120" font-size="11" class="muted" transform="rotate(-90 25 120)">spend ₹</text>
+          <text x="610" y="15" font-size="11" text-anchor="end" fill="var(--danger)">cumulative % of spend</text>
+          <text x="330" y="255" font-size="11" text-anchor="middle" class="muted">categories sorted by spend — 3 categories ≈ 75% of spend → focus negotiation there</text>
+        </svg>
+        <figcaption>Pareto chart of spend — together with heat maps, the most effective visual in spend analysis (QB A38).</figcaption>
+      </figure>
+      <figure class="diagram">
+        <svg viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg">
+          <g font-size="11" text-anchor="middle">
+            <text x="150" y="20">North</text><text x="250" y="20">South</text><text x="350" y="20">East</text><text x="450" y="20">West</text>
+            <text x="60" y="58">Steel</text><text x="60" y="98">Packaging</text><text x="60" y="138">Electronics</text><text x="60" y="178">Logistics</text>
+          </g>
+          <g stroke="var(--bg, #fff)" stroke-width="2">
+            <rect x="100" y="30" width="100" height="40" fill="var(--danger)" opacity=".85"/><rect x="200" y="30" width="100" height="40" fill="var(--danger)" opacity=".55"/><rect x="300" y="30" width="100" height="40" fill="var(--accent)" opacity=".6"/><rect x="400" y="30" width="100" height="40" fill="var(--danger)" opacity=".7"/>
+            <rect x="100" y="70" width="100" height="40" fill="var(--accent)" opacity=".5"/><rect x="200" y="70" width="100" height="40" fill="var(--brand-2)" opacity=".5"/><rect x="300" y="70" width="100" height="40" fill="var(--brand-2)" opacity=".4"/><rect x="400" y="70" width="100" height="40" fill="var(--accent)" opacity=".6"/>
+            <rect x="100" y="110" width="100" height="40" fill="var(--danger)" opacity=".6"/><rect x="200" y="110" width="100" height="40" fill="var(--accent)" opacity=".5"/><rect x="300" y="110" width="100" height="40" fill="var(--brand-2)" opacity=".3"/><rect x="400" y="110" width="100" height="40" fill="var(--brand-2)" opacity=".4"/>
+            <rect x="100" y="150" width="100" height="40" fill="var(--brand-2)" opacity=".4"/><rect x="200" y="150" width="100" height="40" fill="var(--accent)" opacity=".7"/><rect x="300" y="150" width="100" height="40" fill="var(--brand-2)" opacity=".5"/><rect x="400" y="150" width="100" height="40" fill="var(--brand-2)" opacity=".3"/>
+          </g>
+          <circle class="blink" cx="150" cy="50" r="8" fill="none" stroke="var(--ink, #000)" stroke-width="2"/>
+        </svg>
+        <figcaption>Spend / risk heat map (category × region): red cells are where spend or supplier risk concentrates — the blinking cell is the first place to negotiate or dual-source.</figcaption>
+      </figure>
+      <div class="callout ppt"><span class="ct">Class deck &amp; revision deck examples</span><p><b>Same component from 10 suppliers:</b> analytics compares Supplier → Qty → Price → Quality → Delivery → Risk → <b>Total cost</b>, so selection is based on total cost, not unit price alone.<br><b>Price consolidation:</b> the same material is bought at ₹95–₹115 per unit; consolidating with a reliable supplier at ₹98 cuts cost. <b>On-time rate</b> = on-time orders ÷ total orders × 100 (95 of 100 = 95%). Other uses: spot bulk-buying opportunities, negotiate better contracts, detect unusual/unnecessary spending, forecast material needs.</p></div>
+      <div class="widget" id="kpiW"><div class="wt">Procurement &amp; inventory KPI calculator (QB B6, B7, B9)</div>
+        <div class="inputs">
+          <label>On-time orders <input type="number" data-k="ot" value="95"></label>
+          <label>Total orders <input type="number" data-k="to" value="100"></label>
+          <label>Actual price ₹ <input type="number" data-k="ap" value="106"></label>
+          <label>Standard price ₹ <input type="number" data-k="sp" value="100"></label>
+          <label>Quantity bought <input type="number" data-k="q" value="1000"></label>
+          <label>Annual spend ₹ <input type="number" data-k="spend" value="1000000"></label>
+          <label>Procurement cost % <input type="number" data-k="pc" value="5"></label>
+          <label>Annual demand <input type="number" data-k="ad" value="10000"></label>
+          <label>Average inventory <input type="number" data-k="ai" value="500"></label>
+        </div><div class="out"></div></div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Scroll through a year of your Swiggy orders: you discover you spend most on biryani (Pareto), pay anywhere from ₹220 to ₹320 for the same dish (price variation), and one restaurant is late every third time (on-time %). Switching to the reliable ₹240 place with a loyalty discount is procurement analytics.</p></div>
+
+      <!-- 2.6 -->
+      <h3>2.6 Production modeling</h3>
+      <p><span class="term" data-def="Mathematical or computer model of how demand, materials, machines, labour, capacity, production quantity and cost relate, used to plan and optimise manufacturing.">Production modeling</span> represents the relationship between <b>demand, materials, machines, labour, capacity, production quantity and cost</b> using mathematical or computational models. It helps in <b>planning and optimising manufacturing operations</b> (QB A41); its goal is to <b>minimise cost while meeting demand and capacity constraints</b> (QB A42).</p>
+      <div class="formula-box">Basic production cost model: Cost = Material + Labour + Machine + Inventory</div>
+      <div class="formula-box">LP: Maximise Σ PᵢXᵢ − Σ CᵢXᵢ   subject to   Σᵢ aᵢⱼXᵢ ≤ Rⱼ (each resource j),  Xᵢ ≥ 0</div>
+      <p><b>Xᵢ</b> = quantity of product i (<span class="term" data-def="The unknowns the model chooses, e.g. how many units of each product to make.">decision variables</span>) · <b>Pᵢ</b> = price (or profit) per unit · <b>Cᵢ</b> = variable cost per unit · <b>aᵢⱼ</b> = amount of resource j used by one unit of product i · <b>Rⱼ</b> = available amount of resource j. The expression being maximised is the <span class="term" data-def="The quantity an optimisation model maximises or minimises, such as profit or cost.">objective function</span>; the ≤ inequalities are <span class="term" data-def="Limits the solution must respect, e.g. machine hours, labour hours, demand.">constraints</span>; all feasible plans form the <span class="term" data-def="The set of all decision values that satisfy every constraint; in a 2-variable LP it is a polygon and the optimum is at a corner.">feasible region</span>.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🔢</div><h4>Production models determine</h4><p>Optimal production quantity · production scheduling · product mix · bottleneck identification · machine loading · capacity utilisation · workforce requirements · <span class="term" data-def="Choosing whether to manufacture a part in-house or buy it from a supplier, based on cost, capacity and strategy.">make-or-buy</span> decisions.</p></div>
+        <div class="card"><div class="ico">🧮</div><h4>LP / MILP</h4><p>Product mix, multi-plant allocation. MILP when quantities must be integers or a line/plant is switched on or off.</p></div>
+        <div class="card"><div class="ico">🎲</div><h4>Simulation</h4><p><span class="term" data-def="Imitating a real system on a computer to test what-if scenarios safely; includes discrete-event and Monte Carlo simulation and digital twins.">Simulation</span> tests scenarios <b>without disrupting actual operations</b> (QB A47) — like practising in the nets before a match.</p></div>
+        <div class="card"><div class="ico">📅</div><h4>Finite capacity scheduling</h4><p><span class="term" data-def="Scheduling that loads each machine only up to its real available hours, unlike classic MRP which assumes infinite capacity.">Finite capacity scheduling</span> considers <b>actual resource limitations</b> (QB A46), unlike infinite-capacity MRP.</p></div>
+      </div>
+      <h4>Types of production system (QB A43 — all of the above)</h4>
+      <figure class="diagram">
+        <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+          <path class="line" d="M40,160 L660,160"/><text x="40" y="185" font-size="11" class="muted">high variety, low volume</text><text x="660" y="185" font-size="11" text-anchor="end" class="muted">low variety, high volume</text>
+          <rect class="box3" x="40" y="30" width="180" height="100" rx="12"/><text x="130" y="58" text-anchor="middle" font-size="14" font-weight="700">🔧 Job shop</text><text x="130" y="80" text-anchor="middle" font-size="11">custom jobs, varied routes</text><text x="130" y="96" text-anchor="middle" font-size="11">tool room, tailor, printing press</text>
+          <rect class="box" x="260" y="30" width="180" height="100" rx="12"/><text x="350" y="58" text-anchor="middle" font-size="14" font-weight="700">🚗 Flow shop</text><text x="350" y="80" text-anchor="middle" font-size="11">same sequence for all</text><text x="350" y="96" text-anchor="middle" font-size="11">Maruti assembly line</text>
+          <rect class="box2" x="480" y="30" width="180" height="100" rx="12"/><text x="570" y="58" text-anchor="middle" font-size="14" font-weight="700">🛢 Continuous process</text><text x="570" y="80" text-anchor="middle" font-size="11">non-stop flow, 24×7</text><text x="570" y="96" text-anchor="middle" font-size="11">Reliance refinery, Tata Steel</text>
+          <circle r="5" fill="var(--accent)"><animateMotion dur="3s" repeatCount="indefinite" path="M290,145 L410,145"/></circle>
+          <circle r="5" fill="var(--brand-2)"><animateMotion dur="1.5s" repeatCount="indefinite" path="M500,145 L640,145"/></circle>
+          <circle r="5" fill="var(--violet)"><animateMotion dur="4s" repeatCount="indefinite" path="M60,145 L120,140 L90,150 L200,145"/></circle>
+        </svg>
+        <figcaption>Production system models along the volume–variety spectrum.</figcaption>
+      </figure>
+      <h4>Lean and bottleneck analysis</h4>
+      <p><span class="term" data-def="Toyota-originated philosophy of eliminating every activity that does not add value for the customer.">Lean production</span> focuses on <b>eliminating waste and improving efficiency</b> (QB A48). The 7 wastes: <span class="mnemonic">TIMWOOD</span> — Transport, Inventory, Motion, Waiting, Over-production, Over-processing, Defects. <span class="term" data-def="The process step with the lowest capacity; it limits the output of the whole system.">Bottleneck</span> analysis <b>identifies and improves constraints in the process flow</b> (QB A49): total output can never exceed the slowest step (Theory of Constraints).</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 700 150" xmlns="http://www.w3.org/2000/svg">
+          <g font-size="12" text-anchor="middle">
+            <rect class="box" x="20" y="40" width="130" height="60" rx="10"/><text x="85" y="66" font-weight="700">Cutting</text><text x="85" y="84">120 units/hr</text>
+            <rect class="box" x="200" y="40" width="130" height="60" rx="10"/><text x="265" y="66" font-weight="700">Welding</text><text x="265" y="84">100 units/hr</text>
+            <rect class="box5 pulse" x="380" y="40" width="130" height="60" rx="10"/><text x="445" y="66" font-weight="700">Painting ⚠</text><text x="445" y="84">60 units/hr</text>
+            <rect class="box" x="560" y="40" width="130" height="60" rx="10"/><text x="625" y="66" font-weight="700">Packing</text><text x="625" y="84">150 units/hr</text>
+          </g>
+          <path class="flow" d="M150,70 L200,70"/><path class="flow" d="M330,70 L380,70"/><path class="flow" d="M510,70 L560,70"/>
+          <g fill="var(--accent)"><circle cx="350" cy="115" r="5"/><circle cx="362" cy="115" r="5"/><circle cx="374" cy="115" r="5"/><circle cx="356" cy="127" r="5"/><circle cx="368" cy="127" r="5"/></g>
+          <text x="360" y="145" font-size="11" text-anchor="middle" class="muted">WIP piles up before the bottleneck</text>
+          <text x="350" y="25" font-size="12" text-anchor="middle" font-weight="700">System output = 60 units/hr (the slowest step)</text>
+        </svg>
+        <figcaption>Bottleneck: adding labour to cutting or packing achieves nothing; adding a second paint booth raises throughput.</figcaption>
+      </figure>
+      <div class="callout ppt"><span class="ct">Revision deck · Two-product LP</span><p><b>Min Z = 50x + 40y</b> s.t. 2x + y ≤ 300 (machine hrs), x + 2y ≤ 260 (labour hrs), x ≥ 100, y ≥ 80. Plan of 100 A and 80 B uses 280 machine hrs and 260 labour hrs → <b>₹8,200</b>. Production modeling aims to minimise manufacturing + transport cost, allocate scarce labour, machines and raw materials, and plan multiple products and plants to meet demand within capacity.</p></div>
+      <div class="widget" id="lpW"><div class="wt">Two-product LP solver (corner-point method)</div>
+        <div class="inputs">
+          <label>Objective <select data-k="sense"><option value="max" selected>Maximise</option><option value="min">Minimise</option></select></label>
+          <label>Coef. of x <input type="number" data-k="cx" value="30"></label>
+          <label>Coef. of y <input type="number" data-k="cy" value="20"></label>
+          <label>Machine: a·x <input type="number" data-k="a1" value="2"></label><label>+ b·y <input type="number" data-k="b1" value="1"></label><label>≤ <input type="number" data-k="r1" value="300"></label>
+          <label>Labour: a·x <input type="number" data-k="a2" value="1"></label><label>+ b·y <input type="number" data-k="b2" value="2"></label><label>≤ <input type="number" data-k="r2" value="260"></label>
+          <label>x ≥ <input type="number" data-k="mx" value="0"></label><label>y ≥ <input type="number" data-k="my" value="0"></label>
+        </div><div class="out"></div></div>
+      <figure class="diagram"><svg id="lpChart" viewBox="0 0 420 320"></svg><figcaption>Feasible region (shaded) and optimal corner (red). Set Minimise, coefficients 50 / 40, x ≥ 100, y ≥ 80 to reproduce the revision-deck answer ₹8,200.</figcaption></figure>
+      <div class="callout tip"><span class="ct">Integrated planning</span><p><span class="term" data-def="Planning procurement, production, inventory and logistics together on shared data (S&amp;OP / APS), instead of in departmental silos.">Integrated production and supply planning</span> models enable <b>coordination between manufacturing, procurement and logistics</b> (QB A50) — e.g. an APS/ERP plan in which a supplier delay automatically re-sequences production and transport.</p></div>
+
+      <!-- Synthesis -->
+      <h3>Synthesis — the overall supply planning analytics framework</h3>
+      <figure class="diagram">
+        <svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg">
+          <g font-size="12" text-anchor="middle" font-weight="700">
+            <rect class="box" x="40" y="10" width="220" height="28" rx="8"/><text x="150" y="29">Demand forecasting</text>
+            <rect class="box" x="70" y="44" width="220" height="28" rx="8"/><text x="180" y="63">Supply–demand analysis</text>
+            <rect class="box2" x="40" y="78" width="220" height="28" rx="8"/><text x="150" y="97">Procurement &amp; strategic sourcing</text>
+            <rect class="box2" x="70" y="112" width="220" height="28" rx="8"/><text x="180" y="131">Inventory modeling</text>
+            <rect class="box3" x="40" y="146" width="220" height="28" rx="8"/><text x="150" y="165">Aggregate planning</text>
+            <rect class="box3" x="70" y="180" width="220" height="28" rx="8"/><text x="180" y="199">Resource allocation</text>
+            <rect class="box4" x="40" y="214" width="220" height="28" rx="8"/><text x="150" y="233">Production modeling</text>
+            <rect class="box4" x="70" y="248" width="220" height="28" rx="8"/><text x="180" y="267">Procurement &amp; production decisions</text>
+            <rect class="box5" x="40" y="282" width="220" height="28" rx="8"/><text x="150" y="301">Performance monitoring &amp; analytics</text>
+          </g>
+          <path class="flow orange" d="M260,296 C420,296 420,24 260,24"/>
+          <text x="440" y="150" font-size="12">feedback loop</text>
+          <text x="440" y="168" font-size="11" class="muted">insight flows back into</text>
+          <text x="440" y="184" font-size="11" class="muted">forecasting and sourcing</text>
+          <circle r="6" fill="var(--accent)"><animateMotion dur="7s" repeatCount="indefinite" path="M150,24 L180,58 L150,92 L180,126 L150,160 L180,194 L150,228 L180,262 L150,296 C420,296 420,24 150,24"/></circle>
+        </svg>
+        <figcaption>Each stage feeds the next: forecasts shape sourcing and inventory, which set capacity and production plans; monitoring closes the loop (class deck synthesis).</figcaption>
+      </figure>
+      <div class="callout key"><span class="ct">Key learning outcomes (class deck)</span><p>By the end of Module 2 you should be able to: (1) analyse supply requirements; (2) evaluate suppliers; (3) develop inventory models; (4) formulate aggregate-planning decisions; (5) allocate limited resources; (6) apply procurement analytics; (7) develop mathematical production models for cost-effective supply-chain planning.</p></div>
+
+      <h3>Formula sheet</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>Quantity</th><th>Formula</th><th>QB use</th></tr>
+        <tr><td>Economic order quantity</td><td>EOQ = √(2DS/H)</td><td>B1, A13, A18</td></tr>
+        <tr><td>Total inventory cost</td><td>TC = (D/Q)S + (Q/2)H (+ DP)</td><td>A18, A19</td></tr>
+        <tr><td>Orders per year · cycle time</td><td>N = D/Q · T = 365/N days</td><td>C2</td></tr>
+        <tr><td>Reorder point</td><td>ROP = d × L + SS</td><td>B2, C2</td></tr>
+        <tr><td>Safety stock</td><td>SS = Z × σ<sub>d</sub> × √L</td><td>A14</td></tr>
+        <tr><td>Discounted price</td><td>P′ = P × (1 − discount%)</td><td>B3</td></tr>
+        <tr><td>Quantity-discount total cost</td><td>TC = DP + (D/Q)S + (Q/2)iP</td><td>A19</td></tr>
+        <tr><td>Newsvendor critical ratio</td><td>CR = Cu/(Cu + Co); Q* = μ + zσ</td><td>A20</td></tr>
+        <tr><td>Aggregate demand</td><td>Total = Σ monthly forecasts</td><td>B4</td></tr>
+        <tr><td>Inventory build-up rate · EPQ</td><td>p − d · EPQ = √(2DS/(H(1 − d/p)))</td><td>B5</td></tr>
+        <tr><td>Procurement expense</td><td>Spend × procurement-cost %</td><td>B6</td></tr>
+        <tr><td>Inventory turnover</td><td>Annual demand (COGS) ÷ average inventory</td><td>B7</td></tr>
+        <tr><td>Capacity</td><td>Output/day × working days</td><td>B8</td></tr>
+        <tr><td>Purchase cost</td><td>Unit price × quantity</td><td>B9</td></tr>
+        <tr><td>Max output (one resource)</td><td>X ≤ R ÷ a</td><td>B10</td></tr>
+        <tr><td>Production cost model</td><td>Material + Labour + Machine + Inventory</td><td>C5</td></tr>
+        <tr><td>LP</td><td>Max Σ(Pᵢ − Cᵢ)Xᵢ s.t. Σ aᵢⱼXᵢ ≤ Rⱼ, Xᵢ ≥ 0</td><td>A29, C5</td></tr>
+        <tr><td>On-time delivery %</td><td>On-time orders ÷ total orders × 100</td><td>C4</td></tr>
+        <tr><td>Purchase price variance</td><td>(Actual − standard price) × qty</td><td>C4</td></tr>
+        <tr><td>Weighted supplier score</td><td>Σ wₖ × scoreₖ</td><td>C1</td></tr>
+        <tr><td>Capacity utilisation</td><td>Actual output ÷ capacity × 100</td><td>C3</td></tr>
+      </table></div>
+      <div class="flips">
+        <div class="flip"><div class="front">EOQ answers…</div><div class="back">HOW MUCH to order: √(2DS/H)</div></div>
+        <div class="flip"><div class="front">ROP answers…</div><div class="back">WHEN to order: dL + SS</div></div>
+        <div class="flip"><div class="front">Level vs Chase</div><div class="back">Level: constant output, inventory absorbs swings. Chase: output follows demand.</div></div>
+        <div class="flip"><div class="front">Strategic sourcing</div><div class="back">Long-term value, TCO, quality, reliability, risk — not lowest price.</div></div>
+        <div class="flip"><div class="front">ABC basis</div><div class="back">Annual consumption value (usage × unit cost)</div></div>
+        <div class="flip"><div class="front">MPS comes from…</div><div class="back">The aggregate plan (disaggregated)</div></div>
+      </div>
+    </section>
+
+    <section id="partA">
+      <h2><span class="num">A</span> Part A · MCQs (50)</h2>
+      <p>All 50 MCQs exactly as printed, with the printed answer key. Click an option to see why it is right and why the others are wrong.</p>
+      <div class="quiz" data-set="partA" data-marks="1"></div>
+    </section>
+
+    <section id="partB">
+      <h2><span class="num">B</span> Part B · Numerical / applied (10)</h2>
+      <p>Every number re-computed. The explanation shows formula → substitution → arithmetic → units → interpretation. ⚠ Q1’s printed key is arithmetically wrong — read its explanation.</p>
+      <div class="quiz" data-set="partB" data-marks="2"></div>
+    </section>
+
+    <section id="partC">
+      <h2><span class="num">C</span> Part C · Descriptive (5)</h2>
+      <p>Instructor-style 5-mark answers built on the revision deck’s sketches (supplier A vs B, EOQ 894 / ROP 200, level plan 1,000/1,200/800, ₹95–₹115 consolidation, two-product LP ₹8,200) and expanded with tables, worked numbers, analogies and conclusions.</p>
+      <div class="quiz" data-set="partC" data-marks="5"></div>
+      <details class="acc"><summary>Printable view of all Part C answers</summary><div class="body">
+<!--PARTC_PRINT_START-->
+<h4>Q1. Explain the role of strategic sourcing in procurement. How can a company use supplier evaluation data to make sourcing decisions that reduce cost and improve supply reliability? Provide a short example.</h4>
+<h5>Introduction / definition</h5><p><b>Procurement</b> is the process of obtaining raw materials, components, equipment and services needed for operations. <b>Strategic sourcing</b> is the long-term, data-driven part of procurement: instead of simply buying from whoever quotes the lowest price, it chooses and develops suppliers by looking at <b>total cost, quality, delivery reliability, capacity, risk, technology, sustainability and the long-term relationship</b> (class deck 2.2).</p><h5>Role of strategic sourcing in procurement</h5><ul><li><b>Total-cost focus:</b> uses Total Cost of Ownership (TCO) — price + freight + inspection + defects + downtime + disposal — not unit price alone.</li><li><b>Supply reliability:</b> selects suppliers with proven on-time delivery and capacity, reducing stock-outs and line stoppages.</li><li><b>Risk management:</b> checks financial stability and geographic/geopolitical risk, and builds dual/alternative sources.</li><li><b>Supplier segmentation &amp; relationships:</b> partners with strategic suppliers, uses competitive bidding for commodity items (Kraljic matrix).</li><li><b>Alignment with business strategy:</b> sourcing decisions follow long-term demand forecasts and company goals (cost leadership, quality, green sourcing).</li><li><b>Process:</b> spend analysis → supplier identification → evaluation &amp; qualification → RFQ → selection → contract negotiation → PO management → performance monitoring → risk management.</li></ul><h5>Using supplier evaluation data</h5><p>Data from past POs, goods-receipt and quality records give KPIs such as on-time delivery %, defect rate, lead time and price variance. These feed (1) a <b>weighted scoring model / supplier scorecard</b>, (2) a <b>TCO comparison</b>, and (3) <b>optimisation models</b> that split volume across suppliers.</p><div class='tbl-wrap'><table><tr><th>Criterion (weight)</th><th>Supplier A</th><th>Supplier B</th></tr><tr><td>Cost (0.35)</td><td>9 → 3.15</td><td>8 → 2.80</td></tr><tr><td>Quality (0.25)</td><td>7 → 1.75</td><td>9 → 2.25</td></tr><tr><td>Delivery (0.25)</td><td>6 → 1.50</td><td>9 → 2.25</td></tr><tr><td>Risk/stability (0.15)</td><td>6 → 0.90</td><td>8 → 1.20</td></tr><tr><th>Weighted score</th><th>7.30</th><th>8.50 ✔</th></tr></table></div><h5>Short example (revision deck, worked out)</h5><p>Supplier A quotes ₹100/unit with 90% on-time delivery; Supplier B quotes ₹105/unit with 99% on-time delivery. Annual need 10,000 units in 52 weekly deliveries; each late delivery stops the line and costs ₹20,000; defects cost ₹50 each (A 3%, B 1%).</p><ul><li>A: price ₹10,00,000 + late 5.2 × ₹20,000 = ₹1,04,000 + defects 300 × ₹50 = ₹15,000 → <b>TCO ₹11,19,000</b></li><li>B: price ₹10,50,000 + late 0.52 × ₹20,000 = ₹10,400 + defects 100 × ₹50 = ₹5,000 → <b>TCO ₹10,65,400</b></li></ul><p>B is ₹53,600 cheaper in total and far more reliable — so <b>choose B</b>, even though its price is 5% higher. Many firms also keep A as a small second source to reduce dependence risk.</p><h5>Everyday analogy</h5><p>A college canteen buying milk: the vendor ₹2 cheaper per litre who misses one morning in ten forces the canteen to buy at retail prices and lose breakfast sales — the slightly costlier but punctual dairy is the better ‘strategic’ supplier.</p><h5>Conclusion</h5><p>Strategic sourcing turns procurement from price-haggling into a value decision. By converting supplier evaluation data into scorecards and TCO, firms such as Toyota and Tata Motors lower total cost and secure reliable, low-risk supply.</p>
+<div class="callout exam"><span class="ct">Key points examiners look for</span><ul><li>Definition of procurement and strategic sourcing (long-term, beyond lowest price)</li><li>Evaluation criteria: cost, quality, delivery, capacity, lead time, financial stability, technology, sustainability, risk</li><li>Strategic sourcing process steps (spend analysis → RFQ → selection → contract → monitoring)</li><li>Tools: weighted scoring / scorecard, TCO, supplier segmentation, optimisation</li><li>Worked example showing a higher-price supplier winning on total cost and reliability</li><li>Risk mitigation: dual sourcing, financial-stability checks</li><li>Conclusion linking data to lower cost + higher reliability</li></ul></div>
+<hr>
+<h4>Q2. Discuss the importance of inventory modeling in supply chain management. Explain the differences between EOQ (Economic Order Quantity) and Reorder Point (ROP) models, and give a simple numerical example for one.</h4>
+<h5>Introduction</h5><p><b>Inventory modeling</b> determines the <b>quantity and timing</b> of replenishment while balancing inventory costs against customer-service requirements (class deck 2.3). Inventory exists as raw material, work-in-process, finished goods, MRO items and safety stock.</p><h5>Importance of inventory modeling</h5><ul><li><b>Cost control:</b> balances ordering, purchase, holding, shortage, obsolescence and transport costs — holding cost alone is often 20–30% of item value per year.</li><li><b>Service level:</b> prevents stock-outs and lost sales by setting reorder points and safety stock.</li><li><b>Working capital:</b> reduces cash tied up in excess stock; improves inventory turnover.</li><li><b>Handles uncertainty:</b> safety-stock models buffer demand and lead-time variability.</li><li><b>Supports planning:</b> feeds MRP, procurement schedules and warehouse capacity planning.</li><li><b>Choice of model:</b> EOQ, ROP, safety stock, continuous review, periodic review, quantity discount, single-period (newsvendor) and multi-echelon models suit different situations.</li></ul><h5>EOQ vs ROP (revision deck)</h5><div class='tbl-wrap'><table><tr><th>Feature</th><th>EOQ model</th><th>Reorder Point (ROP)</th></tr><tr><td>Question answered</td><td><b>How much</b> to order</td><td><b>When</b> to order</td></tr><tr><td>Purpose / focus</td><td>Minimise ordering + holding cost</td><td>Maintain stock availability during lead time</td></tr><tr><td>Formula</td><td>EOQ = √(2DS/H)</td><td>ROP = d × L + SS</td></tr><tr><td>Key inputs</td><td>Annual demand D, ordering cost S, holding cost H</td><td>Daily demand d, lead time L, safety stock SS</td></tr><tr><td>Output</td><td>Order quantity (units per order)</td><td>Stock level that triggers an order</td></tr><tr><td>Uncertainty</td><td>Assumes constant demand</td><td>Can include variability via SS = Z·σ<sub>d</sub>·√L</td></tr></table></div><p>The two work together in a <b>continuous-review (Q, R) system</b>: when stock falls to ROP, order EOQ units.</p><h5>Numerical example</h5><p><b>EOQ:</b> D = 10,000 units, S = ₹200, H = ₹5 → EOQ = √(2 × 10,000 × 200 / 5) = √8,00,000 ≈ <b>894 units</b>. Orders/year = 10,000/894 ≈ 11.2 (one every ≈ 33 days). Ordering cost = 11.18 × 200 ≈ ₹2,236; holding cost = (894/2) × 5 ≈ ₹2,236; total ≈ ₹4,472 — the two costs are equal at the optimum.</p><p><b>ROP:</b> d = 40 units/day, L = 5 days → ROP = 40 × 5 = <b>200 units</b>. If daily demand has σ = 10 and we want 95% service (Z = 1.65): SS = 1.65 × 10 × √5 ≈ 37 → ROP ≈ 237 units.</p><h5>Everyday analogy</h5><p>Mom’s kitchen: EOQ is deciding to buy a 10 kg atta bag rather than 1 kg every two days (fewer trips vs storage space); ROP is the rule ‘when only two days of atta are left, call the kirana store’ because delivery takes two days.</p><h5>Conclusion</h5><p>Inventory models let firms like Walmart and Big Basket keep shelves full with minimum capital. EOQ fixes the economical batch size; ROP (with safety stock) fixes the trigger — together they minimise cost at the target service level.</p>
+<div class="callout exam"><span class="ct">Key points examiners look for</span><ul><li>Definition: quantity + timing of replenishment, cost vs service</li><li>Types of inventory and cost components</li><li>Importance: cost, service level, working capital, uncertainty, planning</li><li>EOQ formula, purpose (how much), inputs</li><li>ROP formula with safety stock, purpose (when)</li><li>Comparison table EOQ vs ROP</li><li>Correct numerical example (e.g. EOQ ≈ 894 or ROP = 200)</li><li>Combined use in continuous-review system / conclusion</li></ul></div>
+<hr>
+<h4>Q3. Explain how aggregate planning helps in balancing supply and demand in manufacturing. Describe one method (e.g., level, chase, hybrid) and illustrate how resource allocation decisions can impact production efficiency.</h4>
+<h5>Introduction</h5><p><b>Aggregate planning</b> determines overall production and workforce levels for product families over a <b>medium-term horizon (≈ 3–18 months)</b>, balancing <b>demand ↔ capacity ↔ workforce ↔ inventory ↔ cost</b> (class deck 2.4). Its output becomes the Master Production Schedule.</p><h5>How it balances supply and demand</h5><ul><li><b>Demand-side levers:</b> pricing, promotions, backorders, reservations to shift demand from peaks to troughs.</li><li><b>Supply-side levers:</b> production rate, workforce size, hiring &amp; layoffs, overtime/undertime, inventory build-up, subcontracting, part-time staff.</li><li><b>Inputs:</b> demand forecast, capacity, current workforce and inventory, costs (regular, overtime, hiring, firing, holding, backorder, subcontract).</li><li><b>Method:</b> spreadsheets (trial-and-error) or optimisation — LP, MILP and heuristics — to find the least-cost plan.</li></ul><h5>Strategies</h5><ul><li><b>Level:</b> constant production and workforce; inventory absorbs demand swings.</li><li><b>Chase:</b> production changes each period to match demand (hire/fire, overtime); little inventory.</li><li><b>Hybrid (mixed):</b> stable base + overtime, inventory, subcontracting for peaks.</li></ul><h5>Illustration — the level strategy (revision deck example, extended)</h5><p>Demand: Month 1 = 1,000, Month 2 = 1,200, Month 3 = 800 (total 3,000 → average 1,000). Level output = 1,000/month. Assume backorder cost ₹50/unit-month, hire cost ₹30/unit of added capacity, layoff ₹40/unit, overtime premium ₹20/unit.</p><div class='tbl-wrap'><table><tr><th>Month</th><th>Demand</th><th>Level output</th><th>End inventory</th><th>Chase output</th></tr><tr><td>1</td><td>1,000</td><td>1,000</td><td>0</td><td>1,000</td></tr><tr><td>2</td><td>1,200</td><td>1,000</td><td><b>−200 (shortage)</b></td><td>1,200 (hire +200)</td></tr><tr><td>3</td><td>800</td><td>1,000</td><td>0 (backlog cleared)</td><td>800 (lay off −400)</td></tr></table></div><ul><li><b>Level:</b> 200 units back-ordered for 1 month → ₹10,000 plus goodwill risk. Remedy: <b>pre-build</b> 200 units earlier, use <b>overtime</b>, or <b>subcontract</b>.</li><li><b>Chase:</b> hire 200 × ₹30 = ₹6,000 + lay off 400 × ₹40 = ₹16,000 → ₹22,000, plus morale and training issues.</li><li><b>Hybrid:</b> keep 1,000 regular, add 200 overtime in Month 2 (₹4,000); Month 3 slack used for maintenance/training → cheapest, ₹4,000.</li></ul><h5>Impact of resource allocation on efficiency</h5><p>If machines and labour are sized for the peak (1,200) as chase requires, utilisation in Month 3 is only 800/1,200 ≈ 67% — idle capacity raises unit cost. Level plans keep utilisation near 100% but carry inventory/backorder cost. Allocating flexible resources (overtime, cross-trained workers, subcontract) only where the peak occurs gives high utilisation <i>and</i> service — this is why LP-based allocation of machines, labour, materials, budget, energy and warehouse space improves efficiency.</p><h5>Everyday analogy</h5><p>A sweet shop before Diwali: making the same quantity every day from September and storing it (level), hiring extra halwais only in Diwali week (chase), or doing both a little (hybrid).</p><h5>Conclusion</h5><p>Aggregate planning converts a fluctuating forecast into a feasible, least-cost capacity plan; the right mix of level, chase and hybrid levers keeps service high while using resources efficiently.</p>
+<div class="callout exam"><span class="ct">Key points examiners look for</span><ul><li>Definition and medium-term horizon (3–18 months), product families</li><li>Balancing demand, capacity, workforce, inventory, cost; demand- and supply-side levers</li><li>Inputs and decision variables (production, workforce, hiring/layoff, overtime, inventory, backorders, subcontracting)</li><li>Clear description of one strategy (level/chase/hybrid) with pros/cons</li><li>Numerical illustration (e.g. 1,000/1,200/800 with 200-unit shortage)</li><li>Resource allocation impact on utilisation and cost; LP/MILP use</li><li>Conclusion / link to MPS</li></ul></div>
+<hr>
+<h4>Q4. Describe the concept of procurement analytics. How can data-driven insights from past purchase orders and supplier performance metrics improve procurement decisions? Give one example of a metric used in procurement analytics.</h4>
+<h5>Concept</h5><p><b>Procurement analytics</b> uses purchasing and supplier data — purchase orders, invoices, contracts, goods receipts, quality reports, market prices — to identify <b>cost-saving opportunities, supplier risks, purchasing patterns and performance improvements</b> (class deck 2.5). It spans four levels:</p><ul><li><b>Descriptive:</b> what did we spend, with whom (spend cubes, dashboards).</li><li><b>Diagnostic:</b> why did cost rise or deliveries slip (drill-down, root cause).</li><li><b>Predictive:</b> forecast prices, demand and supplier failure risk from history.</li><li><b>Prescriptive:</b> recommend the best supplier mix/order quantity (optimisation).</li></ul><h5>How insights from past POs and supplier metrics improve decisions</h5><ul><li><b>Spend classification &amp; consolidation:</b> Pareto analysis reveals that a few categories/suppliers hold most spend → negotiate volume deals.</li><li><b>Price trend analysis:</b> spot seasonal or rising prices → buy forward or lock in contracts; detect price variation for the same item.</li><li><b>Supplier performance analysis:</b> scorecards of OTD %, defect rate, lead time → reward good suppliers, develop or replace weak ones.</li><li><b>Supplier risk prediction:</b> models flag suppliers with deteriorating delivery or finances.</li><li><b>Demand-based purchasing:</b> link forecasts to POs to avoid over-buying.</li><li><b>Contract analysis &amp; compliance:</b> detect maverick (off-contract) spend and missed rebates.</li><li><b>Fraud/anomaly detection:</b> duplicate invoices, split POs, unusual vendors.</li><li><b>Procurement cost optimisation:</b> choose the optimal combination of suppliers on total cost — e.g. the same component sourced from 10 suppliers is compared on quantity, price, quality, delivery and risk.</li></ul><h5>Worked example (revision deck)</h5><p>Past POs show the same material bought at <b>₹95–₹115</b> per unit from several suppliers, average ≈ ₹106. Annual volume 20,000 units → spend ≈ ₹21,20,000. Consolidating with one reliable supplier at <b>₹98</b> → ₹19,60,000, a saving of about <b>₹1,60,000 (7.5%)</b>.</p><h5>Example metrics</h5><div class='tbl-wrap'><table><tr><th>Metric</th><th>Formula</th><th>Illustration</th></tr><tr><td><b>On-time delivery %</b></td><td>On-time orders ÷ total orders × 100</td><td>95 of 100 orders on time → 95%</td></tr><tr><td>Purchase price variance</td><td>(Actual price − standard price) × qty</td><td>(₹106 − ₹100) × 1,000 = ₹6,000 unfavourable</td></tr><tr><td>Defect rate</td><td>Defective units ÷ units received × 100</td><td>30 of 2,000 → 1.5%</td></tr><tr><td>PO cycle time</td><td>Days from requisition to PO release</td><td>Fell from 6 to 2 days after e-procurement</td></tr><tr><td>Contract compliance / maverick spend</td><td>Off-contract spend ÷ total spend</td><td>12% maverick → target &lt; 5%</td></tr></table></div><h5>Everyday analogy</h5><p>Looking at your Swiggy/Zomato order history: you discover you order biryani from five restaurants at very different prices and one is often late — so you pick the reliable one and use its loyalty discount. That is procurement analytics at home.</p><h5>Conclusion</h5><p>Procurement analytics moves buying from gut feel to evidence: lower cost, better supplier performance, less risk and higher compliance — as seen in firms like Unilever and Reliance that run spend-analytics dashboards across thousands of suppliers.</p>
+<div class="callout exam"><span class="ct">Key points examiners look for</span><ul><li>Definition: using purchase and supplier data for savings, risk, patterns, performance</li><li>Descriptive/diagnostic/predictive/prescriptive levels</li><li>Insights from past POs: spend classification, price trends, consolidation</li><li>Supplier performance: scorecards, OTD, defect rate, lead time</li><li>Risk prediction, contract compliance, fraud detection</li><li>At least one metric with formula and example (e.g. OTD % = 95/100 = 95%)</li><li>Example of savings (₹95–₹115 → ₹98)</li><li>Conclusion</li></ul></div>
+<hr>
+<h4>Q5. Explain how production modeling is used to optimize manufacturing operations. Provide an example of how production models can help determine production quantities across multiple products or plants while minimizing costs</h4>
+<h5>Introduction</h5><p><b>Production modeling</b> represents the relationship between <b>demand, materials, machines, labour, capacity, production quantity and cost</b> using mathematical or computational models (class deck 2.6). Basic cost model: <b>Cost = Material + Labour + Machine + Inventory</b>.</p><h5>What production models determine</h5><ul><li>Optimal production quantity and product mix</li><li>Production scheduling and machine loading</li><li>Capacity utilisation and workforce requirements</li><li>Bottleneck identification</li><li>Make-or-buy decisions</li></ul><h5>How they optimise operations</h5><ul><li><b>Linear programming (LP):</b> Maximise Σ P<sub>i</sub>X<sub>i</sub> − Σ C<sub>i</sub>X<sub>i</sub> subject to Σ a<sub>ij</sub>X<sub>i</sub> ≤ R<sub>j</sub>, X<sub>i</sub> ≥ 0 (X = quantity of product i, P = price/profit, C = variable cost, a = resource use, R = resource available).</li><li><b>Integer / MILP:</b> when quantities must be whole numbers or a plant/line is opened or not (fixed costs).</li><li><b>Simulation &amp; finite-capacity scheduling:</b> test what-if scenarios and respect real machine limits.</li><li><b>Multi-plant models:</b> allocate production among plants on production + transport cost and capacity.</li></ul><h5>Example 1 — two products, minimise cost (revision deck)</h5><p>Products A (x) and B (y). Cost per unit ₹50 and ₹40. Machine hours: 2x + y ≤ 300; labour hours: x + 2y ≤ 260; demand: x ≥ 100, y ≥ 80.</p><p><b>Min Z = 50x + 40y.</b> Because both costs are positive, the cheapest feasible plan produces exactly the minimum demand: x = 100, y = 80. Check: machine 2(100) + 80 = 280 ≤ 300 ✔ (93% used); labour 100 + 2(80) = 260 ≤ 260 ✔ (100% used — labour is the binding/bottleneck resource). <b>Z = 50 × 100 + 40 × 80 = ₹8,200.</b></p><h5>Example 2 — multiple plants</h5><p>A firm needs 1,000 units. Plant P1 (Pune) costs ₹40/unit (production + delivery), capacity 600; Plant P2 (Chennai) costs ₹45/unit, capacity 700.</p><p>Min Z = 40a + 45b s.t. a + b = 1,000, a ≤ 600, b ≤ 700, a, b ≥ 0.</p><div class='tbl-wrap'><table><tr><th>Plan</th><th>P1</th><th>P2</th><th>Cost</th></tr><tr><td>Optimal (fill cheaper plant first)</td><td>600</td><td>400</td><td><b>₹42,000</b></td></tr><tr><td>Even split</td><td>500</td><td>500</td><td>₹42,500</td></tr><tr><td>All possible at P2</td><td>300</td><td>700</td><td>₹43,500</td></tr></table></div><p>The model allocates the cheapest capacity first and shows the shadow price of P1 capacity is ₹5/unit — useful for a capacity-expansion decision.</p><h5>Everyday analogy</h5><p>A home baker with one oven (machine hours) and limited time (labour hours) decides how many cakes vs cookies to bake for weekend orders — production modeling is exactly that, at factory scale.</p><h5>Conclusion</h5><p>Production models (LP/MILP, simulation) let manufacturers such as Tata Steel, Asian Paints and Hindustan Unilever decide what to make, where and how much, meeting demand at minimum cost while exposing bottlenecks and spare capacity.</p>
+<div class="callout exam"><span class="ct">Key points examiners look for</span><ul><li>Definition: relationship among demand, materials, machines, labour, capacity, quantity, cost</li><li>Cost model Cost = Material + Labour + Machine + Inventory</li><li>Decisions: quantity, mix, scheduling, machine loading, utilisation, workforce, bottlenecks, make-or-buy</li><li>LP formulation with objective, constraints, decision variables explained</li><li>Worked multi-product example (Z = ₹8,200; labour binding)</li><li>Multi-plant allocation example with least-cost result</li><li>Mention MILP/simulation/finite capacity</li><li>Conclusion</li></ul></div>
+<!--PARTC_PRINT_END-->
+      </div></details>
+    </section>
+
+    <section id="errata">
+      <h2><span class="num">⚠</span> Errata &amp; ambiguities</h2>
+      <div class="callout warn"><span class="ct">Wrong answer key — Part B Q1 (EOQ)</span>
+        <p>Given D = 10,000, S = ₹500, H = ₹2, the key says (B) 707 units with the working “√(2×10,000×500/2) = √5,000,000 = 707”. But 2 × 10,000 × 500 / 2 = 50,00,000 and <b>√50,00,000 = 2,236</b>; 707² ≈ 5,00,000 (one zero fewer). <b>None of the options is correct.</b> 707 would follow only if H = ₹20 or S = ₹50. Check: at Q = 2,236 ordering cost = holding cost = ₹2,236 (balanced, as EOQ requires); at Q = 707 ordering ₹7,072 ≠ holding ₹707. Data file keeps the printed key (B) with this warning. Confirmed against the original PDF (the question text is the same there).</p></div>
+      <h3>Minor ambiguities (key accepted)</h3>
+      <ul>
+        <li><b>Part A Q22</b> — the QB says aggregate planning horizon is “3 to 18 months”; the class deck says “several months to a year”. Both describe the medium term; use 3–18 months for the MCQ.</li>
+        <li><b>Part A Q23</b> — the chase strategy also uses overtime, part-timers and subcontracting, not only hiring/layoffs; option (a) is still the best of the four.</li>
+        <li><b>Part A Q18</b> — “ordering cost equals holding cost at the minimum” holds for the basic EOQ model only; with quantity discounts the optimum may sit at a price break where the two are not equal.</li>
+        <li><b>Part B Q2</b> — ROP = 200 assumes zero safety stock (none is given). With demand variability the ROP would be 200 + SS.</li>
+        <li><b>Part B Q7</b> — turnover is normally COGS ÷ average inventory <i>value</i>; the QB uses units (demand ÷ average units). The answer (20) is the same if unit cost is constant.</li>
+        <li><b>Part C Q5</b> — the question text in the QB has no closing full stop/question mark (printed as-is); no content is missing.</li>
+      </ul>
+      <p>All other 49 Part A keys and 9 Part B keys were checked and are correct.</p>
+    </section>
+
+    <section id="glossary">
+      <h2><span class="num">📘</span> Glossary</h2>
+      <dl class="glossary">
+        <div><dt>ABC classification</dt><dd>Ranking items by annual consumption value into A (few items, most value), B and C (many items, little value). <span class="eg">A pharmacy watches insulin (A) daily, cotton swabs (C) monthly.</span></dd></div>
+        <div><dt>Aggregate planning</dt><dd>Medium-term (3–18 months) plan of total output, workforce, inventory, overtime and subcontracting for product families. <span class="eg">Asian Paints planning festive-season litres.</span></dd></div>
+        <div><dt>Annual consumption value</dt><dd>Annual demand × unit cost; the basis of ABC. <span class="eg">1,000 units × ₹500 = ₹5,00,000.</span></dd></div>
+        <div><dt>Anomaly detection</dt><dd>Algorithms that flag data points far from normal patterns. <span class="eg">Two invoices with the same amount and vendor on the same day.</span></dd></div>
+        <div><dt>Backorder</dt><dd>Demand accepted now but delivered later when stock arrives. <span class="eg">‘Out of stock — ships in 7 days’ on Amazon.</span></dd></div>
+        <div><dt>Bill of materials (BOM)</dt><dd>List of all components and quantities needed to make one unit. <span class="eg">A bicycle: 2 wheels, 1 frame, 1 chain…</span></dd></div>
+        <div><dt>Bottleneck</dt><dd>The slowest process step; it limits system output. <span class="eg">A single billing counter at a busy canteen.</span></dd></div>
+        <div><dt>Capacity planning</dt><dd>Ensuring production capability matches forecast demand. <span class="eg">Adding a second shift before Diwali.</span></dd></div>
+        <div><dt>Capacity utilisation</dt><dd>Actual output ÷ available capacity × 100. <span class="eg">800 of 1,200 possible units = 67%.</span></dd></div>
+        <div><dt>Chase strategy</dt><dd>Production follows demand each period via hiring/layoffs, overtime or subcontracting. <span class="eg">Seasonal hiring by Flipkart.</span></dd></div>
+        <div><dt>Constraint</dt><dd>A limit that any solution must respect in an optimisation model. <span class="eg">2x + y ≤ 300 machine hours.</span></dd></div>
+        <div><dt>Continuous review (Q-system)</dt><dd>Stock tracked constantly; fixed quantity Q ordered when stock hits the ROP; also called fixed order quantity system.</dd></div>
+        <div><dt>Contract compliance</dt><dd>Extent to which purchases follow negotiated supplier terms. <span class="eg">Buying at the contracted ₹98, not ₹110 elsewhere.</span></dd></div>
+        <div><dt>Critical ratio</dt><dd>Cu/(Cu + Co): optimal in-stock probability in the newsvendor model.</dd></div>
+        <div><dt>Decision variable</dt><dd>The unknown quantity an optimisation model chooses. <span class="eg">x = units of product A.</span></dd></div>
+        <div><dt>Defect rate</dt><dd>Defective units ÷ units received × 100.</dd></div>
+        <div><dt>E-procurement</dt><dd>Electronic requisition-to-payment purchasing through portals/ERP. <span class="eg">GeM, SAP Ariba.</span></dd></div>
+        <div><dt>Economic Order Quantity (EOQ)</dt><dd>Order size minimising ordering + holding cost: √(2DS/H).</dd></div>
+        <div><dt>EPQ (Economic Production Quantity)</dt><dd>EOQ variant for gradual in-house production: √(2DS/(H(1 − d/p))).</dd></div>
+        <div><dt>Feasible region</dt><dd>Set of all solutions satisfying every constraint; the LP optimum lies at a corner.</dd></div>
+        <div><dt>Finite capacity scheduling</dt><dd>Scheduling that respects real machine/labour limits, unlike infinite-capacity MRP.</dd></div>
+        <div><dt>Fixed order interval system</dt><dd>Another name for the periodic review (P) system.</dd></div>
+        <div><dt>Flow shop</dt><dd>Production system where all products follow the same sequence of operations. <span class="eg">Car assembly line.</span></dd></div>
+        <div><dt>Heat map</dt><dd>Colour-coded grid showing intensity (spend, risk) across two dimensions.</dd></div>
+        <div><dt>Holding (carrying) cost</dt><dd>Annual cost of keeping one unit in stock — capital, storage, insurance, damage.</dd></div>
+        <div><dt>Hybrid (mixed) strategy</dt><dd>Combination of level and chase levers in aggregate planning.</dd></div>
+        <div><dt>Integrated production &amp; supply planning</dt><dd>Planning procurement, manufacturing and logistics together (S&amp;OP/APS).</dd></div>
+        <div><dt>Inventory modeling</dt><dd>Mathematical rules for how much and when to replenish stock.</dd></div>
+        <div><dt>Inventory turnover</dt><dd>Annual demand (or COGS) ÷ average inventory; times stock is replaced per year.</dd></div>
+        <div><dt>Job shop</dt><dd>Low-volume, high-variety production with varied routes. <span class="eg">A tailoring shop.</span></dd></div>
+        <div><dt>Kraljic matrix</dt><dd>Supplier/category segmentation by profit impact and supply risk: strategic, leverage, bottleneck, routine.</dd></div>
+        <div><dt>Lead time</dt><dd>Time from placing an order to receiving it.</dd></div>
+        <div><dt>Lean production</dt><dd>Eliminating waste (TIMWOOD) to improve efficiency; from the Toyota Production System.</dd></div>
+        <div><dt>Level strategy</dt><dd>Constant production and workforce; inventory absorbs demand swings.</dd></div>
+        <div><dt>Linear programming (LP)</dt><dd>Optimising a linear objective subject to linear constraints.</dd></div>
+        <div><dt>Lot-for-lot</dt><dd>Ordering exactly the net requirement of each period (used in MRP).</dd></div>
+        <div><dt>Make-or-buy decision</dt><dd>Choosing between in-house production and buying from a supplier.</dd></div>
+        <div><dt>Master Production Schedule (MPS)</dt><dd>Weekly plan of specific end items, disaggregated from the aggregate plan.</dd></div>
+        <div><dt>Material Requirements Planning (MRP)</dt><dd>Explodes the MPS through the BOM to schedule component orders and production.</dd></div>
+        <div><dt>Maverick spending</dt><dd>Purchases made outside contracts or approved suppliers.</dd></div>
+        <div><dt>MILP</dt><dd>Mixed-integer LP — some variables integer or 0/1.</dd></div>
+        <div><dt>MRO inventory</dt><dd>Maintenance, repair and operating supplies.</dd></div>
+        <div><dt>Multi-echelon model</dt><dd>Optimises inventory across several supply-chain tiers together.</dd></div>
+        <div><dt>Newsvendor (single-period) model</dt><dd>One-time order quantity for perishable/seasonal goods using the critical ratio.</dd></div>
+        <div><dt>Objective function</dt><dd>What an optimisation model maximises or minimises (profit, cost).</dd></div>
+        <div><dt>On-time delivery %</dt><dd>On-time orders ÷ total orders × 100. <span class="eg">95/100 = 95%.</span></dd></div>
+        <div><dt>Ordering cost</dt><dd>Fixed cost per order or set-up (S).</dd></div>
+        <div><dt>Overtime</dt><dd>Work beyond regular hours at a wage premium.</dd></div>
+        <div><dt>Pareto chart / principle</dt><dd>Sorted bar chart with cumulative line; 80/20 rule.</dd></div>
+        <div><dt>Periodic review (P-system)</dt><dd>Stock reviewed at fixed intervals and topped up to a target; quantity varies.</dd></div>
+        <div><dt>PO cycle time</dt><dd>Time from requisition to purchase-order release.</dd></div>
+        <div><dt>Predictive procurement analytics</dt><dd>Using historical data to forecast prices, demand and supplier risks.</dd></div>
+        <div><dt>Procurement</dt><dd>Obtaining materials, components, equipment and services at the best cost and quality.</dd></div>
+        <div><dt>Procurement analytics</dt><dd>Analysing purchase and supplier data for savings, risk and performance.</dd></div>
+        <div><dt>Procurement risk analysis</dt><dd>Assessing potential disruptions in supply sources and planning mitigation.</dd></div>
+        <div><dt>Production modeling</dt><dd>Models linking demand, materials, machines, labour, capacity, quantity and cost.</dd></div>
+        <div><dt>Purchase order (PO)</dt><dd>Legal buying document stating item, quantity, price, delivery.</dd></div>
+        <div><dt>Purchase price variance (PPV)</dt><dd>(Actual − standard price) × quantity.</dd></div>
+        <div><dt>Quantity discount (price-break) model</dt><dd>EOQ extension that includes purchase cost when price falls with order size.</dd></div>
+        <div><dt>Reorder point (ROP)</dt><dd>Stock level that triggers a new order: d × L + SS.</dd></div>
+        <div><dt>Resource allocation</dt><dd>Distributing limited machines, labour, materials, budget, energy and space to best meet objectives.</dd></div>
+        <div><dt>RFQ</dt><dd>Request for quotation sent to suppliers.</dd></div>
+        <div><dt>Safety stock</dt><dd>Buffer stock against demand and supply uncertainty: Z × σ<sub>d</sub> × √L.</dd></div>
+        <div><dt>Service level</dt><dd>Probability of not stocking out in a replenishment cycle.</dd></div>
+        <div><dt>Shortage (stock-out) cost</dt><dd>Cost of lost sales, backorders, penalties and goodwill.</dd></div>
+        <div><dt>Simulation</dt><dd>Computer imitation of a system to test what-if scenarios without disrupting operations.</dd></div>
+        <div><dt>Spend analysis</dt><dd>Collecting, classifying and analysing purchase data to find savings.</dd></div>
+        <div><dt>Strategic sourcing</dt><dd>Long-term, data-driven supplier choice focused on total value and risk.</dd></div>
+        <div><dt>Subcontracting</dt><dd>Outsourcing part of production to another firm.</dd></div>
+        <div><dt>Supplier relationship management (SRM)</dt><dd>Structured collaboration with key suppliers to improve performance.</dd></div>
+        <div><dt>Supplier scorecard</dt><dd>Report card rating suppliers on KPIs.</dd></div>
+        <div><dt>Supplier segmentation</dt><dd>Grouping suppliers by risk and importance.</dd></div>
+        <div><dt>Supply planning analytics</dt><dd>Data, models, optimisation and forecasting for procurement, inventory and production decisions.</dd></div>
+        <div><dt>Total cost of ownership (TCO)</dt><dd>All lifecycle costs of an item: price + acquisition + usage + end-of-life.</dd></div>
+        <div><dt>Vendor Managed Inventory (VMI)</dt><dd>Supplier manages the buyer’s stock levels using shared data. <span class="eg">P&amp;G–Walmart.</span></dd></div>
+        <div><dt>Weighted scoring</dt><dd>Σ weight × score across criteria to rank suppliers.</dd></div>
+        <div><dt>Work-in-process (WIP)</dt><dd>Partly finished goods inside the production process.</dd></div>
+      </dl>
+    </section>
+  </main>
+</div>
+<div class="footer">Supply Chain Analytics · Question Bank Module 2 · built from the OLMDS609 question bank + Module 2 class deck + revision deck</div>
+<script src="data/qb-m2.js"></script>
+<script src="assets/app.js"></script>
+<script>
+window.onSCAReady = (function (prev) { return function () { if (prev) prev();
+  var f = function (x, d) { if (d === undefined) d = 2; if (isFinite(x) && Math.abs(x) < 0.5 * Math.pow(10, -d)) x = 0; return SCA.fmt(x + 0, d); };
+  function num(x) { var n = parseFloat(x); return isFinite(n) ? n : NaN; }
+  function ok() { for (var i = 0; i < arguments.length; i++) { if (!isFinite(arguments[i])) return false; } return true; }
+
+  /* weighted supplier scoring */
+  SCA.widget("scoreW", function (v) {
+    var w = [v.wc, v.wq, v.wd, v.wr], a = [v.ac, v.aq, v.ad, v.ar], b = [v.bc, v.bq, v.bd, v.br];
+    if (!ok.apply(null, w.concat(a, b))) return "Enter all weights and scores.";
+    var ws = w.reduce(function (s, x) { return s + x; }, 0);
+    if (ws <= 0) return "Weights must add up to more than 0.";
+    var sa = 0, sb = 0; for (var i = 0; i < 4; i++) { sa += w[i] * a[i]; sb += w[i] * b[i]; }
+    sa /= ws; sb /= ws;
+    var win = sa > sb ? "A" : (sb > sa ? "B" : "tie");
+    return "Supplier A = <b>" + f(sa, 2) + "</b> · Supplier B = <b>" + f(sb, 2) + "</b> → " + (win === "tie" ? "<span class='big'>Tie</span>" : "choose <span class='big'>Supplier " + win + "</span>") +
+      (Math.abs(ws - 1) > 1e-9 ? "<br><small>Weights summed to " + f(ws, 2) + "; scores were normalised by that total.</small>" : "");
+  });
+
+  /* EOQ */
+  SCA.widget("eoqW", function (v) {
+    if (!ok(v.D, v.S, v.H) || v.D <= 0 || v.S <= 0 || v.H <= 0) return "D, S and H must all be positive numbers.";
+    var q = Math.sqrt(2 * v.D * v.S / v.H), n = v.D / q, oc = n * v.S, hc = q / 2 * v.H;
+    var labels = [], so = [], sh = [], st = [];
+    for (var k = 1; k <= 12; k++) { var Q = q * k / 4; labels.push(f(Q, 0)); so.push(Math.round(v.D / Q * v.S)); sh.push(Math.round(Q / 2 * v.H)); st.push(Math.round(v.D / Q * v.S + Q / 2 * v.H)); }
+    SCA.chart("eoqChart", { labels: labels, series: [{ name: "Ordering", data: so }, { name: "Holding", data: sh }, { name: "Total", data: st }], yLabel: "₹ / year" });
+    return "EOQ = √(2 × " + f(v.D, 0) + " × " + f(v.S) + " / " + f(v.H) + ") = <span class='big'>" + f(q, 1) + "</span> units<br>Orders/year = " + f(n, 2) + " · every " + f(365 / n, 1) + " days<br>Ordering cost ₹" + f(oc, 0) + " = holding cost ₹" + f(hc, 0) + " → minimum total ₹" + f(oc + hc, 0);
+  });
+
+  /* ROP */
+  SCA.widget("ropW", function (v) {
+    var z = num(v.z);
+    if (!ok(v.d, v.L, v.sd, z) || v.d < 0 || v.L < 0 || v.sd < 0) return "Enter non-negative demand, lead time and standard deviation.";
+    var ltd = v.d * v.L, ss = z * v.sd * Math.sqrt(v.L);
+    return "Lead-time demand d×L = " + f(v.d) + " × " + f(v.L) + " = <b>" + f(ltd, 1) + "</b><br>Safety stock = " + f(z) + " × " + f(v.sd) + " × √" + f(v.L) + " = <b>" + f(ss, 1) + "</b><br>ROP = <span class='big'>" + f(ltd + ss, 1) + "</span> units" + (v.sd === 0 ? " <small>(σ = 0 → no safety stock, as in QB B2)</small>" : "");
+  });
+
+  /* quantity discount */
+  SCA.widget("discW", function (v) {
+    if (!ok(v.D, v.S, v.i, v.P, v.Qb, v.disc) || v.D <= 0 || v.S <= 0 || v.i <= 0 || v.P <= 0 || v.Qb < 1 || v.disc < 0 || v.disc >= 100) return "Enter positive values (discount between 0 and 99%).";
+    var P2 = v.P * (1 - v.disc / 100), H1 = v.i / 100 * v.P, H2 = v.i / 100 * P2;
+    var e1 = Math.sqrt(2 * v.D * v.S / H1), e2 = Math.sqrt(2 * v.D * v.S / H2);
+    var q1 = Math.max(1, Math.min(e1, v.Qb - 1)), q2 = Math.max(e2, v.Qb);
+    var tc = function (q, P, H) { return v.D * P + v.D / q * v.S + q / 2 * H; };
+    var t1 = tc(q1, v.P, H1), t2 = tc(q2, P2, H2), best = t2 < t1 ? 2 : 1;
+    return "Discounted price = ₹" + f(v.P) + " × (1 − " + f(v.disc) + "%) = <b>₹" + f(P2) + "</b><br>" +
+      "Band 1 (₹" + f(v.P) + "): EOQ " + f(e1, 0) + (e1 >= v.Qb ? " → capped at " + f(q1, 0) : "") + " · TC ₹" + f(t1, 0) + "<br>" +
+      "Band 2 (₹" + f(P2) + ", Q ≥ " + f(v.Qb, 0) + "): EOQ " + f(e2, 0) + (e2 < v.Qb ? " → raised to " + f(q2, 0) : "") + " · TC ₹" + f(t2, 0) + "<br>" +
+      "Best: <span class='big'>order " + f(best === 2 ? q2 : q1, 0) + " units</span> at ₹" + f(best === 2 ? P2 : v.P) + " (saves ₹" + f(Math.abs(t1 - t2), 0) + "/yr)";
+  });
+
+  /* newsvendor */
+  function invNorm(p) { // Abramowitz-Stegun 26.2.23
+    if (p <= 0 || p >= 1) return NaN;
+    var q = p < 0.5 ? p : 1 - p, t = Math.sqrt(-2 * Math.log(q));
+    var z = t - (2.515517 + 0.802853 * t + 0.010328 * t * t) / (1 + 1.432788 * t + 0.189269 * t * t + 0.001308 * t * t * t);
+    return p < 0.5 ? -z : z;
+  }
+  SCA.widget("nvW", function (v) {
+    if (!ok(v.p, v.c, v.s, v.mu, v.sig) || v.sig < 0) return "Enter all values.";
+    var cu = v.p - v.c, co = v.c - v.s;
+    if (cu <= 0 || co <= 0) return "Need price > cost > salvage value.";
+    var cr = cu / (cu + co), z = invNorm(cr), q = v.mu + z * v.sig;
+    return "Cu = " + f(v.p) + " − " + f(v.c) + " = ₹" + f(cu) + " · Co = " + f(v.c) + " − " + f(v.s) + " = ₹" + f(co) + "<br>Critical ratio = " + f(cr, 3) + " → z ≈ " + f(z, 2) + "<br>Order <span class='big'>" + f(Math.max(0, q), 0) + "</span> units for the season";
+  });
+
+  /* aggregate planning */
+  SCA.widget("aggW", function (v) {
+    var dem = String(v.dem || "").split(/[,\s]+/).map(num).filter(function (x) { return isFinite(x) && x >= 0; });
+    if (!dem.length) return "Enter monthly demand as numbers separated by commas.";
+    if (!ok(v.start, v.hc, v.fc, v.h, v.b)) return "Enter all cost values.";
+    var n = dem.length, tot = dem.reduce(function (s, x) { return s + x; }, 0), lvl = tot / n;
+    var inv = 0, lvlCost = 0, rows = "", chaseCost = 0, prev = v.start, levelSeries = [];
+    var dRate = lvl - v.start; lvlCost += dRate > 0 ? dRate * v.hc : -dRate * v.fc;
+    var lvlChange = lvlCost;
+    for (var i = 0; i < n; i++) {
+      inv += lvl - dem[i];
+      var c = inv >= 0 ? inv * v.h : -inv * v.b; lvlCost += c;
+      var diff = dem[i] - prev, cc = diff > 0 ? diff * v.hc : -diff * v.fc; chaseCost += cc; prev = dem[i];
+      levelSeries.push(Math.round(lvl));
+      rows += "<tr><td>M" + (i + 1) + "</td><td>" + f(dem[i], 0) + "</td><td>" + f(lvl, 0) + "</td><td>" + f(inv, 0) + (inv < 0 ? " (short)" : "") + "</td><td>₹" + f(c, 0) + "</td><td>" + (diff >= 0 ? "+" : "") + f(diff, 0) + "</td><td>₹" + f(cc, 0) + "</td></tr>";
+    }
+    var peak = Math.max.apply(null, dem), low = Math.min.apply(null, dem);
+    SCA.chart("aggChart", { labels: dem.map(function (_, i) { return "M" + (i + 1); }), series: [{ name: "Demand", data: dem }, { name: "Level output", data: levelSeries, dash: true }, { name: "Chase output", data: dem.slice() }], yLabel: "units" });
+    return "Total demand = <b>" + f(tot, 0) + "</b> · level rate = " + f(tot, 0) + " ÷ " + n + " = <b>" + f(lvl, 1) + "</b>/month" +
+      "<div class='tbl-wrap'><table><tr><th>Month</th><th>Demand</th><th>Level output</th><th>Level end inv.</th><th>Level hold/backorder cost</th><th>Chase rate change</th><th>Chase hire/layoff cost</th></tr>" + rows + "</table></div>" +
+      "Level total ₹" + f(lvlCost, 0) + (lvlChange ? " (incl. ₹" + f(lvlChange, 0) + " to move from the starting rate)" : "") + " · Chase total ₹" + f(chaseCost, 0) +
+      " → cheaper: <span class='big'>" + (lvlCost < chaseCost ? "Level" : (chaseCost < lvlCost ? "Chase" : "Tie")) + "</span>" +
+      (peak > 0 ? "<br><small>If chase capacity is sized for the peak (" + f(peak, 0) + "), utilisation in the lowest month is " + f(low / peak * 100, 0) + "%.</small>" : "");
+  });
+
+  /* capacity */
+  SCA.widget("capW", function (v) {
+    if (!ok(v.pd, v.wd, v.hrs, v.hp) || v.hp <= 0) return "Enter positive values (hours per product > 0).";
+    return "Monthly capacity = " + f(v.pd, 0) + " × " + f(v.wd, 0) + " = <span class='big'>" + f(v.pd * v.wd, 0) + "</span> units<br>Max products = " + f(v.hrs) + " ÷ " + f(v.hp) + " = <span class='big'>" + f(Math.floor(v.hrs / v.hp + 1e-9), 0) + "</span>";
+  });
+
+  /* KPIs */
+  SCA.widget("kpiW", function (v) {
+    var out = [];
+    out.push(v.to > 0 ? "On-time delivery = " + f(v.ot, 0) + " ÷ " + f(v.to, 0) + " × 100 = <b>" + f(v.ot / v.to * 100, 1) + "%</b>" : "On-time delivery: total orders must be > 0");
+    if (ok(v.ap, v.sp, v.q)) { var ppv = (v.ap - v.sp) * v.q; out.push("PPV = (" + f(v.ap) + " − " + f(v.sp) + ") × " + f(v.q, 0) + " = <b>₹" + f(ppv, 0) + "</b> " + (ppv > 0 ? "(unfavourable)" : ppv < 0 ? "(favourable)" : "")); }
+    if (ok(v.ap, v.q)) out.push("Purchase cost = ₹" + f(v.ap) + " × " + f(v.q, 0) + " = <b>₹" + f(v.ap * v.q, 0) + "</b>");
+    if (ok(v.spend, v.pc)) out.push("Procurement expense = " + f(v.pc) + "% × ₹" + f(v.spend, 0) + " = <b>₹" + f(v.spend * v.pc / 100, 0) + "</b>");
+    out.push(v.ai > 0 ? "Inventory turnover = " + f(v.ad, 0) + " ÷ " + f(v.ai, 0) + " = <b>" + f(v.ad / v.ai, 2) + " times</b> (≈ " + f(365 / (v.ad / v.ai), 1) + " days of stock)" : "Turnover: average inventory must be > 0");
+    return out.join("<br>");
+  });
+
+  /* two-product LP */
+  var lpSvg = document.getElementById("lpChart");
+  SCA.widget("lpW", function (v) {
+    var a1 = v.a1, b1 = v.b1, r1 = v.r1, a2 = v.a2, b2 = v.b2, r2 = v.r2, cx = v.cx, cy = v.cy;
+    var mx = Math.max(0, v.mx || 0), my = Math.max(0, v.my || 0), sense = String(v.sense);
+    if (!ok(a1, b1, r1, a2, b2, r2, cx, cy)) { lpSvg.innerHTML = ""; return "Fill in every coefficient."; }
+    if (a1 <= 0 || b1 <= 0 || a2 <= 0 || b2 <= 0 || r1 <= 0 || r2 <= 0) { lpSvg.innerHTML = ""; return "Use positive resource coefficients and capacities (keeps the region bounded)."; }
+    var L = [[a1, b1, r1], [a2, b2, r2], [1, 0, mx], [0, 1, my]], pts = [];
+    for (var i = 0; i < 4; i++) for (var j = i + 1; j < 4; j++) {
+      var det = L[i][0] * L[j][1] - L[i][1] * L[j][0]; if (Math.abs(det) < 1e-12) continue;
+      var x = (L[i][2] * L[j][1] - L[i][1] * L[j][2]) / det, y = (L[i][0] * L[j][2] - L[i][2] * L[j][0]) / det, e = 1e-7;
+      if (a1 * x + b1 * y <= r1 + e && a2 * x + b2 * y <= r2 + e && x >= mx - e && y >= my - e) {
+        if (!pts.some(function (p) { return Math.abs(p[0] - x) < 1e-6 && Math.abs(p[1] - y) < 1e-6; })) pts.push([x, y]);
+      }
+    }
+    if (!pts.length) { lpSvg.innerHTML = "<text x='210' y='160' text-anchor='middle' fill='var(--danger)' font-size='14'>Infeasible: minimum quantities exceed capacity</text>"; return "<b>Infeasible</b> — no plan satisfies all constraints."; }
+    var best = null, bz = 0;
+    pts.forEach(function (p) { var z = cx * p[0] + cy * p[1]; if (best === null || (sense === "min" ? z < bz : z > bz)) { best = p; bz = z; } });
+    // draw
+    var Xm = Math.max(r1 / a1, r2 / a2, mx) * 1.12, Ym = Math.max(r1 / b1, r2 / b2, my) * 1.12;
+    var X = function (x) { return 50 + x / Xm * 350; }, Y = function (y) { return 280 - y / Ym * 260; };
+    var cxp = pts.reduce(function (s, p) { return s + p[0]; }, 0) / pts.length, cyp = pts.reduce(function (s, p) { return s + p[1]; }, 0) / pts.length;
+    var sorted = pts.slice().sort(function (p, q) { return Math.atan2(p[1] - cyp, p[0] - cxp) - Math.atan2(q[1] - cyp, q[0] - cxp); });
+    var g = "<line x1='50' y1='280' x2='405' y2='280' stroke='var(--muted)'/><line x1='50' y1='280' x2='50' y2='15' stroke='var(--muted)'/>";
+    g += "<text x='400' y='298' font-size='12' text-anchor='end' fill='var(--ink)'>x (product A)</text><text x='54' y='14' font-size='12' fill='var(--ink)'>y (product B)</text>";
+    g += "<text x='50' y='298' font-size='10' text-anchor='middle' fill='var(--muted)'>0</text><text x='" + X(Xm / 1.12) + "' y='298' font-size='10' text-anchor='middle' fill='var(--muted)'>" + f(Xm / 1.12, 0) + "</text><text x='44' y='" + (Y(Ym / 1.12) + 4) + "' font-size='10' text-anchor='end' fill='var(--muted)'>" + f(Ym / 1.12, 0) + "</text>";
+    if (sorted.length >= 3) g += "<polygon points='" + sorted.map(function (p) { return X(p[0]) + "," + Y(p[1]); }).join(" ") + "' fill='var(--brand)' fill-opacity='0.18' stroke='var(--brand)'/>";
+    else if (sorted.length === 2) g += "<line x1='" + X(sorted[0][0]) + "' y1='" + Y(sorted[0][1]) + "' x2='" + X(sorted[1][0]) + "' y2='" + Y(sorted[1][1]) + "' stroke='var(--brand)' stroke-width='4'/>";
+    g += "<line x1='" + X(0) + "' y1='" + Y(r1 / b1) + "' x2='" + X(r1 / a1) + "' y2='" + Y(0) + "' stroke='var(--accent)' stroke-width='2'/><text x='" + (X(r1 / a1) + 4) + "' y='272' font-size='11' fill='var(--accent)'>machine</text>";
+    g += "<line x1='" + X(0) + "' y1='" + Y(r2 / b2) + "' x2='" + X(r2 / a2) + "' y2='" + Y(0) + "' stroke='var(--brand-2)' stroke-width='2'/><text x='" + (X(0) + 4) + "' y='" + (Y(r2 / b2) - 4) + "' font-size='11' fill='var(--brand-2)'>labour</text>";
+    if (mx > 0) g += "<line x1='" + X(mx) + "' y1='280' x2='" + X(mx) + "' y2='15' stroke='var(--violet)' stroke-dasharray='5 4'/>";
+    if (my > 0) g += "<line x1='50' y1='" + Y(my) + "' x2='405' y2='" + Y(my) + "' stroke='var(--violet)' stroke-dasharray='5 4'/>";
+    pts.forEach(function (p) { g += "<circle cx='" + X(p[0]) + "' cy='" + Y(p[1]) + "' r='4' fill='var(--brand)'/>"; });
+    g += "<circle cx='" + X(best[0]) + "' cy='" + Y(best[1]) + "' r='7' fill='var(--danger)'/><text x='" + (X(best[0]) + 10) + "' y='" + (Y(best[1]) - 8) + "' font-size='12' font-weight='700' fill='var(--ink)'>(" + f(best[0], 1) + ", " + f(best[1], 1) + ")</text>";
+    lpSvg.innerHTML = g;
+    var tbl = pts.map(function (p) { return "(" + f(p[0], 2) + ", " + f(p[1], 2) + ") → Z = " + f(cx * p[0] + cy * p[1], 2); }).join("<br>");
+    var u1 = (a1 * best[0] + b1 * best[1]) / r1 * 100, u2 = (a2 * best[0] + b2 * best[1]) / r2 * 100;
+    return "Corner points:<br>" + tbl + "<br>Optimal (" + sense + "): x = <b>" + f(best[0], 2) + "</b>, y = <b>" + f(best[1], 2) + "</b>, Z = <span class='big'>" + f(bz, 2) + "</span><br>Machine used " + f(u1, 1) + "% · labour used " + f(u2, 1) + "%";
+  });
+}; })(window.onSCAReady);
+</script>
+</body>
+</html>

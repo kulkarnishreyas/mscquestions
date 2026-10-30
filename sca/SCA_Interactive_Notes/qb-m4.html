@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QB Module 4 – Demand Fulfillment Analytics | Supply Chain Analytics</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="toc"></aside>
+  <main>
+    <header class="hero">
+      <div class="kicker">Question Bank · Module 4 · Supply Chain Analytics (OLMDS609)</div>
+      <h1>Module 4 – Demand Fulfillment Analytics · Question Bank, fully answered</h1>
+      <p>Every question of Module 4 of the instructor’s question bank – 50 MCQs (Part A), 10 numericals (Part B) and 5 descriptive questions (Part C) – in the original order, each with a worked answer and explanation. A complete concept primer (the whole Module 4 class deck rewritten in simple English, with diagrams and calculators) comes first, so you can learn the ideas and then test yourself. <i>“Getting the right product, to the right place, at the right time — at the right cost.”</i></p>
+      <div class="chips"><span>Demand Fulfillment</span><span>Price optimizing</span><span>Optimizing inventory levels in distribution network</span><span>Transportation modeling</span><span>Delayed differentiation</span><span>Mass customization</span><span>Predictive Analytics: Risk and Evaluation of Alternatives</span><span>Using Solver to solve transportation or distribution problems</span><span>Demand Uncertainty, Forecasting, and the Newsvendor Problem</span><span>Case studies</span></div>
+    </header>
+
+    <section id="how">
+      <h2><span class="num">🧭</span> How to use this page</h2>
+      <div class="grid">
+        <div class="card"><div class="ico">📘</div><h4>1 · Learn</h4><p>Read the <a href="#primer">Concept primer</a>. Hover/tap any <span class="term" data-def="Dotted words like this show a plain-English definition when you hover or tap them. All of them are also collected in the Glossary at the bottom.">dotted term</span> for a definition. Play with every calculator – change numbers and watch the answer move.</p></div>
+        <div class="card"><div class="ico">✍️</div><h4>2 · Try first</h4><p>In Part A and Part B click an option <b>before</b> looking – the page marks it and then shows the explanation. In Part C write your own outline, then press <b>Show model answer</b> and self-mark.</p></div>
+        <div class="card"><div class="ico">🔀</div><h4>3 · Shuffle &amp; retry</h4><p>Use <b>🔀 Shuffle</b> to break the order, <b>Retry wrong only</b> to repeat the ones you missed, <b>👁 Reveal all</b> for quick revision. Your best score is remembered in this browser.</p></div>
+        <div class="card"><div class="ico">⚠️</div><h4>4 · Check errata</h4><p>A few printed keys in this module are corrected inside the QB itself or are simply wrong (e.g. Part B Q6). They are flagged with ⚠ in the explanation and listed in <a href="#errata">Errata</a>.</p></div>
+      </div>
+      <div class="callout tip"><span class="ct">Which week pages cover Module 4?</span>
+        <p><a href="week04.html">Week 4</a> – demand forecasting (moving averages, exponential smoothing, forecast error) · <a href="week05.html">Week 5</a> – demand fulfilment, demand &amp; master planning, delayed differentiation · <a href="week06.html">Week 6</a> – inventory planning, safety stock, EOQ, newsvendor · <a href="week08.html">Week 8</a> – transport planning and the transportation problem.</p></div>
+      <div class="callout exam"><span class="ct">Exam pattern for this module</span>
+        <p>Part A = 1-mark recall/definition MCQs (50). Part B = 2-mark applied numericals (10) – always write formula → substitution → answer with units → one-line interpretation. Part C = 5-mark descriptive (5) – definition, structured points with headings, a table/diagram, a worked numerical example, a real-company example and a conclusion.</p></div>
+    </section>
+
+    <section id="primer">
+      <h2><span class="num">📘</span> Concept primer – Module 4 in full</h2>
+      <div class="callout ppt"><span class="ct">Class deck · Module 4 cover</span>
+        <p><b>Supply Chain Analytics Programme – Module 4: Demand Fulfillment Analytics.</b> Sub-title: <i>Price Optimization • Transportation Modeling • Forecasting • Newsvendor Problem.</i> Suggested duration: <b>12 hours</b>. Tagline: <i>Getting the right product, to the right place, at the right time — at the right cost.</i></p></div>
+
+      <h3>Module roadmap – the seven blocks</h3>
+      <p>The instructor’s deck splits the module into seven blocks. Read them as one story: we first <b>promise</b> demand (fulfilment), then use <b>price</b> and <b>inventory</b> to shape and cover it, <b>move</b> goods at least cost (transportation + Solver), keep products <b>generic as long as possible</b> (postponement), and handle <b>uncertainty</b> (predictive analytics, forecasting, newsvendor).</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <rect class="box pulse" x="270" y="170" width="220" height="60" rx="30"/>
+          <text x="380" y="196" text-anchor="middle" font-weight="700">Demand Fulfillment</text>
+          <text x="380" y="214" text-anchor="middle" font-weight="700">Analytics (Module 4)</text>
+          <path class="flow" d="M270,190 L200,70"/><path class="flow" d="M380,170 L380,90"/><path class="flow" d="M490,190 L560,70"/>
+          <path class="flow" d="M270,210 L170,210"/><path class="flow" d="M490,210 L590,210"/>
+          <path class="flow" d="M300,230 L220,330"/><path class="flow" d="M460,230 L540,330"/>
+          <rect class="box2" x="90" y="30" width="190" height="56" rx="10"/><text x="185" y="52" text-anchor="middle" font-weight="700">1 · Demand Fulfillment</text><text x="185" y="70" text-anchor="middle" class="muted">matching · service level · allocation</text>
+          <rect class="box3" x="290" y="20" width="180" height="70" rx="10"/><text x="380" y="44" text-anchor="middle" font-weight="700">2 · Price &amp; Inventory</text><text x="380" y="62" text-anchor="middle" class="muted">elasticity · multi-echelon</text><text x="380" y="78" text-anchor="middle" class="muted">safety stock · EOQ</text>
+          <rect class="box4" x="480" y="30" width="200" height="56" rx="10"/><text x="580" y="52" text-anchor="middle" font-weight="700">3 · Transport &amp; Distribution</text><text x="580" y="70" text-anchor="middle" class="muted">network optimization · Solver</text>
+          <rect class="box5" x="10" y="182" width="160" height="56" rx="10"/><text x="90" y="204" text-anchor="middle" font-weight="700">4 · Delayed</text><text x="90" y="222" text-anchor="middle" font-weight="700">Differentiation</text>
+          <rect class="box2" x="590" y="182" width="160" height="56" rx="10"/><text x="670" y="204" text-anchor="middle" font-weight="700">5 · Predictive</text><text x="670" y="222" text-anchor="middle" class="muted">risk · scenarios</text>
+          <rect class="box3" x="110" y="330" width="220" height="56" rx="10"/><text x="220" y="352" text-anchor="middle" font-weight="700">6 · Uncertainty &amp; Forecasting</text><text x="220" y="370" text-anchor="middle" class="muted">MA · WMA · ES · MAE/MSE/MAPE</text>
+          <rect class="box4" x="430" y="330" width="230" height="56" rx="10"/><text x="545" y="352" text-anchor="middle" font-weight="700">7 · Newsvendor &amp; Case Studies</text><text x="545" y="370" text-anchor="middle" class="muted">optimal Q under uncertainty</text>
+          <text x="380" y="270" text-anchor="middle" font-size="22" class="bob">🏭 → 🚚 → 🏬 → 🛒</text>
+        </svg>
+        <figcaption>The seven blocks of Module 4 (class deck agenda) radiating from the central goal – fulfil demand at the right time and the right cost.</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table>
+        <tr><th>#</th><th>Block (class deck)</th><th>What it covers</th><th>QB questions</th></tr>
+        <tr><td>1</td><td>Demand Fulfillment Analytics</td><td>Demand–supply matching, service level, order allocation</td><td>A1, A2, A26, A37, A44, A50; C1</td></tr>
+        <tr><td>2</td><td>Price Optimization &amp; Inventory Mgmt.</td><td>Pricing, elasticity, multi-echelon inventory</td><td>A3–A5, A20, A39, A40; B1, B3, B6, B7; C1, C2</td></tr>
+        <tr><td>3</td><td>Transportation &amp; Distribution Modeling</td><td>Network optimization using Solver</td><td>A6, A10, A11, A17, A22, A23, A25, A31, A33, A36, A43, A46, A49; B5, B8; C3</td></tr>
+        <tr><td>4</td><td>Delayed Differentiation</td><td>Postponement and mass customization</td><td>A7, A8, A24, A28, A34, A41; C4</td></tr>
+        <tr><td>5</td><td>Predictive Analytics &amp; Decision-Making</td><td>Risk analysis, scenario &amp; sensitivity</td><td>A9, A15, A16, A21, A27, A32, A38, A48; B10</td></tr>
+        <tr><td>6</td><td>Demand Uncertainty &amp; Forecasting</td><td>Forecasting methods and forecast error</td><td>A14, A19, A35, A45; B4, B9</td></tr>
+        <tr><td>7</td><td>Newsvendor Problem &amp; Case Studies</td><td>Optimal order quantity under uncertainty</td><td>A12, A13, A18, A29, A30, A42, A47; B2; C5</td></tr>
+      </table></div>
+
+      <h3>4.1 Demand fulfillment analytics – right time, quantity, cost</h3>
+      <p><span class="term" data-def="Using data, statistics and optimization to make sure customer demand is satisfied at the right time, in the right quantity and at the right cost.">Demand fulfillment analytics</span> uses <b>data, statistical methods and optimization</b> to ensure that customer demand is satisfied <b>at the right time, in the right quantity and at the right cost</b>. Fulfilment is the moment of truth of a supply chain – all the planning upstream is wasted if the customer’s order is late, short or too expensive to serve.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">⚖️</div><h4>Demand–supply matching</h4><p><span class="term" data-def="Aligning the stock and capacity you have (supply) with the orders customers place (demand), period by period and location by location.">Demand–supply matching</span> – aligning available supply (stock, production capacity, inbound shipments) with customer orders, by product, location and week.</p></div>
+        <div class="card"><div class="ico">📦</div><h4>Order fulfillment &amp; allocation</h4><p><span class="term" data-def="Deciding which source (warehouse, plant, store) serves which customer order, and how much of scarce stock each order or region gets.">Order allocation</span> – deciding <b>which source serves which order</b>; when stock is short, deciding who gets how much (e.g. by priority customers, margins, or fair share).</p></div>
+        <div class="card"><div class="ico">🎯</div><h4>Service level &amp; fill rate</h4><p>Measuring <b>how completely demand is met</b>: <span class="term" data-def="Cycle service level (CSL) – the probability that there is no stockout during a replenishment cycle. 95% CSL = in 95 of 100 cycles you never run out.">service level</span> and <span class="term" data-def="Fill rate – the fraction of customer demand (units) met immediately from stock on hand. Shipped from stock ÷ ordered.">fill rate</span>.</p></div>
+        <div class="card"><div class="ico">🚫</div><h4>Backorders, stockouts &amp; lost sales</h4><p>Consequences of unmet demand: a <span class="term" data-def="A stockout is a situation where demand exceeds the stock available, so some demand cannot be met from the shelf.">stockout</span> becomes either a <span class="term" data-def="Backorder – an order that cannot be filled now but the customer waits; it is filled when stock arrives. Revenue is delayed, often with penalty or expediting cost.">backorder</span> (customer waits) or a <span class="term" data-def="Lost sale – the customer does not wait and buys elsewhere; the margin and often the goodwill are lost.">lost sale</span> (customer leaves).</p></div>
+      </div>
+      <div class="callout ppt"><span class="ct">Class deck example</span>
+        <p>A retailer receives orders from several regions while inventory sits at multiple warehouses. Analytics determines <b>which warehouse should supply each region</b> – minimizing transportation cost while avoiding stockouts.</p></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <rect class="box" x="20" y="30" width="150" height="50" rx="8"/><text x="95" y="60" text-anchor="middle">🏬 Warehouse Pune</text>
+          <rect class="box" x="20" y="105" width="150" height="50" rx="8"/><text x="95" y="135" text-anchor="middle">🏬 Warehouse Delhi</text>
+          <rect class="box" x="20" y="180" width="150" height="50" rx="8"/><text x="95" y="210" text-anchor="middle">🏬 Warehouse Kolkata</text>
+          <rect class="box3" x="275" y="90" width="170" height="80" rx="10"/><text x="360" y="120" text-anchor="middle" font-weight="700">📊 Analytics engine</text><text x="360" y="138" text-anchor="middle" class="muted">stock · cost · service</text><text x="360" y="154" text-anchor="middle" class="muted">→ allocation plan</text>
+          <rect class="box2" x="550" y="20" width="150" height="44" rx="8"/><text x="625" y="47" text-anchor="middle">🛒 West orders</text>
+          <rect class="box2" x="550" y="80" width="150" height="44" rx="8"/><text x="625" y="107" text-anchor="middle">🛒 North orders</text>
+          <rect class="box2" x="550" y="140" width="150" height="44" rx="8"/><text x="625" y="167" text-anchor="middle">🛒 East orders</text>
+          <rect class="box2" x="550" y="200" width="150" height="44" rx="8"/><text x="625" y="227" text-anchor="middle">🛒 South orders</text>
+          <path class="flow" d="M170,55 L275,115"/><path class="flow" d="M170,130 L275,130"/><path class="flow" d="M170,205 L275,145"/>
+          <path class="flow orange" d="M445,110 L550,42"/><path class="flow orange" d="M445,122 L550,102"/><path class="flow orange" d="M445,140 L550,162"/><path class="flow orange" d="M445,155 L550,222"/>
+          <text font-size="16">🚚<animateMotion dur="5s" repeatCount="indefinite" path="M445,150 L540,222"/></text>
+          <text font-size="16">🚚<animateMotion dur="4s" repeatCount="indefinite" path="M445,112 L540,44"/></text>
+        </svg>
+        <figcaption>Demand fulfillment: stock at several warehouses (left) is matched to regional orders (right); the analytics engine chooses the source for each region (orange flows) to minimise cost without stockouts.</figcaption>
+      </figure>
+      <h4>Service level vs fill rate – two ways to measure “how well did we fulfil?”</h4>
+      <div class="compare">
+        <div><h4>Cycle service level (CSL)</h4><p>Probability of <b>no stockout in a replenishment cycle</b>. If in 20 cycles you ran out in 1, CSL = 19/20 = 95%. Set by safety stock: CSL = Φ(z) where z = SS/σ<sub>L</sub>.</p></div>
+        <div><h4>Fill rate (FR)</h4><p>Share of <b>units demanded</b> that were delivered from stock. If customers asked for 1,000 units and 980 were shipped immediately, FR = 98%. FR is usually higher than CSL because even a cycle with a stockout fills most units.</p></div>
+      </div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Your local kirana store: if out of 100 visits you find Maggi on the shelf in 95, that is like a 95% service level. If you wanted 10 packets and got 8, the fill rate for your visit was 80%. Swiggy Instamart and Blinkit dark stores track exactly these numbers hourly.</p></div>
+      <div class="callout example"><span class="ct">Real companies</span><p><b>Amazon</b> decides in milliseconds which fulfilment centre will ship your order (nearest one with stock, cheapest shipping, promised date). <b>Walmart</b> allocates scarce stock (e.g. during COVID) by store sales velocity. <b>Maruti Suzuki</b> allocates cars to dealers by booking backlog.</p></div>
+
+      <h3>4.2 Price optimization – finding the price that maximizes value</h3>
+      <p><span class="term" data-def="Using data on how customers respond to price to choose the selling price that maximises profit, revenue or market share.">Price optimization</span> determines the most appropriate selling price to maximize <b>profit, revenue or market share</b>, while accounting for customer demand and market conditions. In supply-chain terms, price is a <b>demand-shaping lever</b>: the price you set decides how much you must make, store and ship.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">1️⃣</div><h4>Price–demand relationship</h4><p>How changes in price shift customer demand. Usually a downward-sloping <span class="term" data-def="A mathematical relationship between price and quantity demanded, e.g. linear Q = a − bP or constant-elasticity Q = kP^E.">demand curve</span>, e.g. linear Q = a − bP.</p></div>
+        <div class="card"><div class="ico">2️⃣</div><h4>Demand elasticity</h4><p>Sensitivity of demand to a price change: <span class="term" data-def="Price elasticity of demand – the % change in quantity demanded divided by the % change in price. Usually negative.">price elasticity</span> E = %ΔQ / %ΔP.</p></div>
+        <div class="card"><div class="ico">3️⃣</div><h4>Dynamic &amp; promotional pricing</h4><p>Adjusting prices by time, channel or offer – <span class="term" data-def="Dynamic pricing – changing the price frequently in response to demand, time, inventory or competition (e.g. airline fares, Uber surge).">dynamic pricing</span>, <span class="term" data-def="Markdown – a permanent price reduction, usually to clear leftover seasonal stock.">markdowns</span>, festive offers.</p></div>
+        <div class="card"><div class="ico">4️⃣</div><h4>Pricing under uncertainty</h4><p><span class="term" data-def="Sensitivity analysis – checking how the answer (e.g. best price, profit) changes when an input (cost, elasticity, demand) changes.">Sensitivity analysis</span> of pricing decisions – what if customers respond more or less than estimated?</p></div>
+      </div>
+      <div class="callout ppt"><span class="ct">Class deck example</span><p>If reducing the price of a product increases demand significantly, analytics can identify the price that produces the <b>highest overall profit</b>.</p></div>
+      <h4>Elasticity – the formula and how to read it</h4>
+      <div class="formula-box">E = %ΔQ ÷ %ΔP = [(Q₂ − Q₁)/Q₁] ÷ [(P₂ − P₁)/P₁]     (midpoint / arc version: [(Q₂−Q₁)/((Q₁+Q₂)/2)] ÷ [(P₂−P₁)/((P₁+P₂)/2)])</div>
+      <p>Q₁, P₁ = original quantity and price; Q₂, P₂ = new quantity and price. E is normally negative (price up → demand down); we talk about its size |E|.</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>|E|</th><th>Name</th><th>Price cut does what to revenue?</th><th>Typical products</th></tr>
+        <tr><td>&gt; 1</td><td><span class="term" data-def="Elastic demand – |E| greater than 1; quantity changes proportionally more than price, so a price cut raises revenue.">Elastic</span></td><td>Revenue ↑</td><td>Branded snacks, apparel, flights for leisure, TVs during sale</td></tr>
+        <tr><td>= 1</td><td><span class="term" data-def="Unit elastic – |E| = 1; quantity changes by the same % as price, so revenue stays (about) the same.">Unit elastic</span></td><td>Revenue ≈ unchanged</td><td>QB Part B Q1 example</td></tr>
+        <tr><td>&lt; 1</td><td><span class="term" data-def="Inelastic demand – |E| less than 1; quantity hardly reacts to price, so a price rise raises revenue.">Inelastic</span></td><td>Revenue ↓ (raise price instead)</td><td>Salt, medicines, petrol, electricity</td></tr>
+      </table></div>
+      <h4>From elasticity to the profit-maximizing price</h4>
+      <p>With a linear demand curve Q = a − bP and constant unit cost c, profit is π(P) = (P − c)(a − bP) – an upside-down parabola. Setting dπ/dP = a − 2bP + bc = 0 gives:</p>
+      <div class="formula-box">P* = (a/b + c) / 2       Q* = a − bP*       Revenue-max price = a / (2b)</div>
+      <p>a = demand at zero price (market size), b = units lost per ₹1 price rise (slope), c = variable cost per unit. Notice the profit-max price is always <b>above</b> the revenue-max price when c &gt; 0: selling fewer units at a higher margin beats selling more at a thin margin.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <line class="line" x1="60" y1="240" x2="660" y2="240"/><line class="line" x1="60" y1="240" x2="60" y2="20"/>
+          <text x="650" y="258" text-anchor="end" class="muted">Price ₹ →</text><text x="66" y="30" class="muted">₹ profit / units</text>
+          <path class="line draw" d="M60,40 L560,240" stroke-dasharray="6 4"/>
+          <text x="80" y="54" class="muted">Demand Q = 2000 − 10P</text>
+          <path class="flow orange draw" d="M210,240 Q385,-40 560,240" fill="none"/>
+          <text x="380" y="70" text-anchor="middle">Profit hill π = (P − 60)(2000 − 10P)</text>
+          <line x1="385" y1="240" x2="385" y2="100" stroke="var(--accent)" stroke-dasharray="4 3"/>
+          <circle cx="385" cy="100" r="7" fill="var(--accent)" class="pulse"/>
+          <text x="393" y="118">P* = ₹130, Q = 700, π = ₹49,000</text>
+          <line x1="310" y1="240" x2="310" y2="140" stroke="var(--brand)" stroke-dasharray="3 3"/><text x="300" y="232" text-anchor="end" class="muted">₹100: revenue max</text>
+          <text x="210" y="256" text-anchor="middle" class="muted">c = ₹60</text><text x="560" y="256" text-anchor="middle" class="muted">₹200 (Q = 0)</text>
+        </svg>
+        <figcaption>The price–demand line (dashed) and the profit “hill”. Profit is zero at P = cost (₹60) and at P = ₹200 (no buyers); the top of the hill is the optimal price ₹130 – higher than the revenue-maximizing ₹100.</figcaption>
+      </figure>
+      <div class="widget" id="priceW"><div class="wt">Price–demand elasticity &amp; profit-maximizing price</div>
+        <div class="inputs">
+          <label>Old price P₁ (₹) <input type="number" data-k="P1" value="100"></label>
+          <label>Old demand Q₁ <input type="number" data-k="Q1" value="1000"></label>
+          <label>New price P₂ (₹) <input type="number" data-k="P2" value="120"></label>
+          <label>New demand Q₂ <input type="number" data-k="Q2" value="800"></label>
+          <label>Unit cost c (₹) <input type="range" min="0" max="180" data-k="c" value="60"> <span data-show="c"></span></label>
+          <label>Fixed cost F (₹) <input type="number" data-k="F" value="20000"></label>
+        </div><div class="out"></div>
+        <svg id="priceChart"></svg></div>
+      <div class="callout tip"><span class="ct">Break-even – the floor under any price</span><p>With fixed cost F, price P and variable cost v, break-even quantity Q<sub>BE</sub> = F / (P − v). QB Part B Q7: 20,000 / (250 − 150) = <b>200 units</b>. The widget above also shows the break-even quantity at the optimal price.</p></div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Think of a Diwali sweet shop. At ₹400/kg kaju katli sells 100 kg a day; at ₹360/kg it sells 130 kg. Analytics asks: which price gives the most <i>profit</i> after paying for cashews, sugar and staff – and can the kitchen even make 130 kg?</p></div>
+      <div class="callout example"><span class="ct">Real companies</span><p><b>IndiGo / Air India</b> change fares by days-to-departure and seats left (dynamic pricing). <b>Uber/Ola</b> surge pricing balances riders with drivers. <b>Walmart</b> uses Every-Day-Low-Price to keep demand smooth (fewer bullwhip spikes) while <b>Flipkart Big Billion Days</b> uses deep promotions that require months of inventory and logistics planning. <b>Zara</b> uses markdown optimization to clear end-of-season stock.</p></div>
+      <div class="callout exam"><span class="ct">Exam tips</span><p>(1) Use the simple % change from the old value unless “midpoint/arc” is asked – QB Part B Q1 gives −1.0. (2) Revenue-max ≠ profit-max. (3) For nonlinear profit functions, Excel Solver’s <b>GRG Nonlinear</b> engine is used (Part A Q22).</p></div>
+
+      <h3>4.3 Inventory optimization across distribution networks</h3>
+      <p><span class="term" data-def="Deciding how much stock to keep at each location of a supply network so that the service-level target is met at the lowest total inventory + logistics cost.">Inventory optimization</span> determines <b>how much stock should be maintained at different locations</b> in a distribution network, balancing inventory cost and customer service. The class deck lists six tools:</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🏗️</div><h4>1 · Multi-echelon inventory systems</h4><p>A <span class="term" data-def="Multi-echelon – a network with several tiers (echelons) of stocking points, e.g. plant → regional DC → local warehouse → store. Stock at one tier protects the tier below.">multi-echelon</span> network has stock at several tiers (plant → central DC → regional DC → store). Optimizing all tiers together avoids double buffering.</p></div>
+        <div class="card"><div class="ico">🛟</div><h4>2 · Safety stock determination</h4><p><span class="term" data-def="Safety stock (buffer stock) – extra inventory held to protect against demand and lead-time variability. SS = z × σ_d × √L.">Safety stock</span> SS = z·σ<sub>d</sub>·√L protects against variability in demand during the <span class="term" data-def="Lead time – the time between placing a replenishment order and receiving it.">lead time</span>.</p></div>
+        <div class="card"><div class="ico">⏰</div><h4>3 · Reorder points</h4><p><span class="term" data-def="Reorder point (ROP) – the inventory level at which a new order is placed: expected lead-time demand plus safety stock, ROP = d × L + SS.">Reorder point</span> ROP = d·L + SS: when stock falls to this level, place the next order.</p></div>
+        <div class="card"><div class="ico">📐</div><h4>4 · Economic Order Quantity (EOQ)</h4><p><span class="term" data-def="Economic Order Quantity – the order size that minimises total ordering + holding cost: EOQ = √(2DS/H).">EOQ</span> = √(2DS/H) – how much to order each time so that ordering cost + holding cost is minimum.</p></div>
+        <div class="card"><div class="ico">🏢</div><h4>5 · Centralized vs decentralized inventory</h4><p>Central stock pools demand variability (<span class="term" data-def="Risk pooling – combining the demand of several locations or products into one stock so that highs and lows cancel out; safety stock grows with √n instead of n.">risk pooling</span>) and needs less safety stock; decentralized stock is closer to customers (faster, cheaper last-mile).</p></div>
+        <div class="card"><div class="ico">🔀</div><h4>6 · Allocation among DCs</h4><p>Deciding how to split incoming stock between <span class="term" data-def="Distribution centre (DC) – a warehouse whose main job is to receive goods in bulk and quickly ship smaller quantities to stores or customers.">distribution centres</span> (fair share, by forecast, by service target) and when to rebalance (lateral transshipment).</p></div>
+      </div>
+      <div class="callout key"><span class="ct">Key objective (class deck)</span><p><b>Minimize total inventory and logistics costs while maintaining the required customer service level.</b></p></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <rect class="box4" x="20" y="100" width="120" height="50" rx="8"/><text x="80" y="122" text-anchor="middle">🏭 Plant</text><text x="80" y="140" text-anchor="middle" class="muted">echelon 1</text>
+          <rect class="box" x="230" y="40" width="130" height="50" rx="8"/><text x="295" y="62" text-anchor="middle">🏬 Central DC N</text><text x="295" y="80" text-anchor="middle" class="muted">echelon 2</text>
+          <rect class="box" x="230" y="160" width="130" height="50" rx="8"/><text x="295" y="182" text-anchor="middle">🏬 Central DC S</text><text x="295" y="200" text-anchor="middle" class="muted">echelon 2</text>
+          <rect class="box2" x="470" y="10" width="110" height="40" rx="8"/><text x="525" y="35" text-anchor="middle">🛒 Store 1</text>
+          <rect class="box2" x="470" y="70" width="110" height="40" rx="8"/><text x="525" y="95" text-anchor="middle">🛒 Store 2</text>
+          <rect class="box2" x="470" y="140" width="110" height="40" rx="8"/><text x="525" y="165" text-anchor="middle">🛒 Store 3</text>
+          <rect class="box2" x="470" y="200" width="110" height="40" rx="8"/><text x="525" y="225" text-anchor="middle">🛒 Store 4</text>
+          <path class="flow" d="M140,118 L230,65"/><path class="flow" d="M140,132 L230,185"/>
+          <path class="flow" d="M360,60 L470,30"/><path class="flow" d="M360,70 L470,90"/><path class="flow" d="M360,180 L470,160"/><path class="flow" d="M360,190 L470,220"/>
+          <path class="flow rev orange" d="M470,100 L470,140" />
+          <text x="600" y="128" class="muted">↕ lateral</text><text x="600" y="143" class="muted">transshipment</text>
+          <text x="620" y="40" font-size="11" class="muted">customers</text><text x="650" y="60" font-size="18" class="bob">🧑</text>
+        </svg>
+        <figcaption>A multi-echelon distribution network: plant → central DCs → stores. Safety stock can be held at any tier; optimizing the tiers jointly (not each on its own) lowers total stock for the same service. The orange arrow is rebalancing between stores.</figcaption>
+      </figure>
+      <h4>Safety stock, reorder point and service level</h4>
+      <div class="formula-box">SS = z × σ<sub>d</sub> × √L      ROP = d × L + SS      CSL = Φ(z)      Fill rate = 1 − σ<sub>L</sub>·L(z) / Q</div>
+      <p>d = average demand per day; σ<sub>d</sub> = standard deviation of daily demand; L = lead time (days); σ<sub>L</sub> = σ<sub>d</sub>√L = std. dev. of demand during the lead time; z = number of standard deviations of cover (1.28 → 90%, 1.65 → 95%, 2.05 → 98%, 2.33 → 99%); Φ = standard normal cumulative probability; L(z) = <span class="term" data-def="Standard normal loss function L(z) = φ(z) − z(1 − Φ(z)): the expected number of standard deviations by which demand exceeds the stock level. Used to compute expected shortage.">standard normal loss function</span>; Q = order quantity. <b>QB Part B Q6</b>: 1.65 × 10 × √5 = <b>36.9 ≈ 37 units</b> (the printed key of 70 is wrong – see Errata).</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <line class="line" x1="50" y1="220" x2="680" y2="220"/><line class="line" x1="50" y1="220" x2="50" y2="20"/>
+          <text x="675" y="238" text-anchor="end" class="muted">time →</text><text x="56" y="30" class="muted">stock on hand</text>
+          <line x1="50" y1="180" x2="680" y2="180" stroke="var(--danger)" stroke-dasharray="5 4"/><text x="675" y="175" text-anchor="end" fill="var(--danger)">Safety stock (SS)</text>
+          <line x1="50" y1="120" x2="680" y2="120" stroke="var(--accent)" stroke-dasharray="5 4"/><text x="675" y="115" text-anchor="end" fill="var(--accent)">Reorder point = d·L + SS</text>
+          <path class="flow draw" d="M50,40 L200,180 L200,40 L330,165 L330,40 L470,195 L470,40 L610,180 L610,40 L680,105" fill="none"/>
+          <circle cx="135" cy="120" r="5" fill="var(--accent)" class="blink"/><text x="140" y="108" font-size="11">order placed</text>
+          <line x1="135" y1="225" x2="200" y2="225" stroke="var(--brand)"/><text x="167" y="240" text-anchor="middle" font-size="11">lead time L</text>
+          <text x="470" y="212" text-anchor="middle" font-size="11" class="muted">high demand cycle dips into SS</text>
+          <text x="265" y="34" text-anchor="middle" font-size="11" class="muted">Q (EOQ) arrives</text>
+        </svg>
+        <figcaption>Sawtooth inventory pattern: stock falls with demand, an order is placed at the reorder point, it arrives one lead time later. Safety stock is the cushion used up only in high-demand cycles.</figcaption>
+      </figure>
+      <div class="widget" id="ssW"><div class="wt">Safety stock, service level &amp; fill rate calculator</div>
+        <div class="inputs">
+          <label>Avg daily demand d <input type="number" data-k="d" value="80"></label>
+          <label>Std. dev. of daily demand σ<sub>d</sub> <input type="number" data-k="sd" value="10"></label>
+          <label>Lead time L (days) <input type="number" data-k="L" value="5"></label>
+          <label>Target cycle service level % <input type="range" min="50" max="99.9" step="0.1" data-k="csl" value="95"> <span data-show="csl"></span></label>
+          <label>Order quantity Q (for fill rate) <input type="number" data-k="Q" value="400"></label>
+        </div><div class="out"></div></div>
+      <div class="widget" id="eoqW"><div class="wt">EOQ &amp; annual holding cost calculator</div>
+        <div class="inputs">
+          <label>Annual demand D (units) <input type="number" data-k="D" value="12000"></label>
+          <label>Ordering cost S (₹/order) <input type="number" data-k="S" value="1000"></label>
+          <label>Unit cost C (₹) <input type="number" data-k="C" value="200"></label>
+          <label>Holding cost rate i (%/yr) <input type="range" min="1" max="40" data-k="i" value="10"> <span data-show="i"></span></label>
+          <label>Safety stock (units) <input type="number" data-k="SS" value="0"></label>
+        </div><div class="out"></div></div>
+      <p class="kbd-hint">QB Part B Q3 check: annual holding cost = average inventory × unit cost × rate = 500 × ₹200 × 10% = ₹10,000. In the EOQ widget the defaults give EOQ ≈ 1,095 units, so average cycle stock ≈ Q/2 ≈ 548 units, costing ≈ 548 × ₹200 × 10% ≈ ₹10,950 a year – the same calculation as the QB question.</p>
+      <h4>Centralized vs decentralized inventory</h4>
+      <div class="compare">
+        <div><h4>Centralized (one big DC)</h4><ul><li>Pools variability → safety stock ∝ √n (much less total stock)</li><li>Lower facility overhead, better control</li><li>Longer distance to customers → higher outbound transport, slower delivery</li><li>Good for: slow movers, expensive items, spare parts</li></ul></div>
+        <div><h4>Decentralized (many local DCs)</h4><ul><li>Each location buffers its own variability → total SS ∝ n</li><li>Close to customers → fast, cheap last mile, higher service</li><li>More facilities, more total inventory</li><li>Good for: fast movers, bulky cheap items, same-day promise</li></ul></div>
+      </div>
+      <div class="formula-box">Decentralized total SS = n · z · σ      Centralized SS = z · σ · √n   (n independent locations with equal σ)</div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>A hostel with 4 floors: if each floor keeps its own spare buckets “just in case”, you need many buckets. If one store-room on the ground floor keeps them for everyone, fewer buckets cover the same emergencies – but you must walk downstairs. That is centralized vs decentralized inventory.</p></div>
+      <div class="callout example"><span class="ct">Real companies</span><p><b>Amazon</b> keeps fast movers in many city fulfilment centres and slow movers in a few large ones. <b>Maruti Suzuki</b> holds spare parts centrally with regional depots. <b>Big Basket</b> uses city DCs plus neighbourhood dark stores (a 2-echelon design).</p></div>
+
+      <h3>4.4 Transportation modeling – optimal movement of products</h3>
+      <p><span class="term" data-def="Transportation model – a linear programming model that decides how many units to ship from each source to each destination so total shipping cost is minimum, subject to supply and demand limits.">Transportation modeling</span> determines the <b>optimal movement of products</b> from suppliers or plants to warehouses and customers. It is a special case of <span class="term" data-def="Linear programming (LP) – optimization where the objective and all constraints are straight-line (linear) functions of the decision variables.">linear programming</span>.</p>
+      <div class="two-col">
+        <div>
+          <h4>Modeling topics (class deck)</h4>
+          <ul>
+            <li><b>Sources, destinations, supply &amp; demand</b> – <span class="term" data-def="Source – a point that supplies goods (plant, supplier, warehouse); its supply or capacity is the maximum it can send.">sources</span> have capacity S<sub>i</sub>; <span class="term" data-def="Destination – a point that needs goods (DC, store, customer); its demand D_j must be met.">destinations</span> have demand D<sub>j</sub>.</li>
+            <li><b>Transportation cost matrix</b> – a table of <span class="term" data-def="Unit transportation cost c_ij – the cost of moving one unit from source i to destination j.">c<sub>ij</sub></span>, the cost per unit on each route.</li>
+            <li><b>Balanced &amp; unbalanced problems</b> – <span class="term" data-def="Balanced transportation problem – total supply equals total demand.">balanced</span> if ΣS = ΣD; otherwise <span class="term" data-def="Unbalanced transportation problem – total supply is not equal to total demand; a dummy source or destination with zero cost is added to balance it.">unbalanced</span> → add a <span class="term" data-def="Dummy row/column – an imaginary source (if demand > supply) or destination (if supply > demand) with zero cost, used to balance a transportation table; units ‘shipped’ to/from it are idle capacity or unmet demand.">dummy</span> source/destination with zero cost.</li>
+            <li><b>Allocation between locations</b> – the decision variables x<sub>ij</sub> (units on each route).</li>
+            <li><b>Constraints</b> – supply (≤ capacity), demand (= or ≥ requirement), non-negativity, sometimes route capacity or integer loads.</li>
+            <li><b>What-if &amp; sensitivity analysis</b> – what if a lane cost rises, a plant closes, demand grows?</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Typical objective</h4>
+          <div class="formula-box">Minimize Z = Σ<sub>i</sub> Σ<sub>j</sub> c<sub>ij</sub> x<sub>ij</sub></div>
+          <p>c<sub>ij</sub> = transportation cost, source i → destination j; x<sub>ij</sub> = quantity transported.</p>
+          <div class="formula-box">Σ<sub>j</sub> x<sub>ij</sub> ≤ S<sub>i</sub> (each source)   Σ<sub>i</sub> x<sub>ij</sub> = D<sub>j</sub> (each destination)   x<sub>ij</sub> ≥ 0</div>
+        </div>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" font-size="13">
+          <circle class="box" cx="110" cy="50" r="28"/><text x="110" y="55" text-anchor="middle" font-weight="700">S1</text>
+          <circle class="box" cx="110" cy="130" r="28"/><text x="110" y="135" text-anchor="middle" font-weight="700">S2</text>
+          <circle class="box" cx="110" cy="210" r="28"/><text x="110" y="215" text-anchor="middle" font-weight="700">S3</text>
+          <circle class="box2" cx="530" cy="50" r="28"/><text x="530" y="55" text-anchor="middle" font-weight="700">D1</text>
+          <circle class="box2" cx="530" cy="130" r="28"/><text x="530" y="135" text-anchor="middle" font-weight="700">D2</text>
+          <circle class="box2" cx="530" cy="210" r="28"/><text x="530" y="215" text-anchor="middle" font-weight="700">D3</text>
+          <path class="line" d="M138,50 L502,130"/><path class="line" d="M138,50 L502,210"/><path class="line" d="M138,130 L502,50"/><path class="line" d="M138,130 L502,210"/><path class="line" d="M138,210 L502,50"/><path class="line" d="M138,210 L502,130"/>
+          <path class="flow" d="M138,50 L502,50"/><path class="flow" d="M138,130 L502,130"/><path class="flow" d="M138,210 L502,210"/>
+          <text x="320" y="44" text-anchor="middle" font-size="11">c₁₁ · x₁₁</text><text x="320" y="124" text-anchor="middle" font-size="11">c₂₂ · x₂₂</text><text x="320" y="204" text-anchor="middle" font-size="11">c₃₃ · x₃₃</text>
+          <text x="40" y="20" class="muted" font-size="11">Sources (supply Sᵢ)</text><text x="470" y="20" class="muted" font-size="11">Destinations (demand Dⱼ)</text>
+          <text font-size="16">🚚<animateMotion dur="4s" repeatCount="indefinite" path="M140,212 L500,132"/></text>
+          <text font-size="16">🚚<animateMotion dur="5s" repeatCount="indefinite" path="M140,52 L500,52"/></text>
+          <text x="320" y="252" text-anchor="middle" class="muted" font-size="11">every source can ship to every destination: 3 × 3 = 9 routes = 9 decision variables</text>
+        </svg>
+        <figcaption>Network view of a transportation problem (class deck): sources S1–S3, destinations D1–D3. Each arc carries a unit cost c<sub>ij</sub> and a decision x<sub>ij</sub>; the model picks the cheapest combination of flows.</figcaption>
+      </figure>
+      <h4>Classical solution methods (so you can explain what Solver does)</h4>
+      <div class="tbl-wrap"><table>
+        <tr><th>Stage</th><th>Method</th><th>Idea</th></tr>
+        <tr><td>Initial feasible solution</td><td><span class="term" data-def="North-West Corner method – start at the top-left cell of the transportation table and allocate as much as possible, moving right or down; ignores cost, so quick but usually expensive.">North-West Corner</span></td><td>Fill from the top-left cell, ignore cost. Fast, usually costly.</td></tr>
+        <tr><td>Initial feasible solution</td><td><span class="term" data-def="Least Cost method – allocate as much as possible to the cheapest remaining cell first.">Least Cost</span></td><td>Fill the cheapest cell first, then the next cheapest.</td></tr>
+        <tr><td>Initial feasible solution</td><td><span class="term" data-def="Vogel’s Approximation Method (VAM) – for each row/column compute the penalty = difference between its two lowest costs; allocate in the row/column with the largest penalty. Usually gives a near-optimal start.">Vogel’s Approximation (VAM)</span></td><td>Allocate where the “penalty” of not using the cheapest cell is largest – often near-optimal.</td></tr>
+        <tr><td>Optimality test</td><td><span class="term" data-def="MODI (Modified Distribution) method – computes dual values u_i and v_j to test whether any unused route would lower cost (improvement index); used with the stepping-stone loop to improve the solution.">MODI / Stepping-stone</span></td><td>Check every unused route; if using it lowers cost, shift units around a closed loop; repeat until no improvement.</td></tr>
+        <tr><td>Software</td><td>Excel Solver – Simplex LP</td><td>Solves the whole LP directly (section 4.7).</td></tr>
+      </table></div>
+      <div class="stepper" data-speed="2600">
+        <div class="step"><b>Example (used again in 4.7).</b> Factories F1, F2, F3 supply 350, 500, 400; warehouses W1–W4 need 450, 200, 300, 300. Total 1,250 = 1,250 → balanced. Costs (₹/unit): F1: 8, 6, 10, 9 · F2: 9, 12, 13, 7 · F3: 14, 9, 16, 5.</div>
+        <div class="step"><b>NW corner step 1:</b> cell F1–W1: min(350, 450) = 350. F1 is used up; W1 still needs 100.</div>
+        <div class="step"><b>Step 2:</b> F2–W1 = 100 (W1 done). F2 has 400 left. F2–W2 = 200 (W2 done). F2 has 200 left.</div>
+        <div class="step"><b>Step 3:</b> F2–W3 = 200 (F2 done; W3 needs 100). F3–W3 = 100 (W3 done). F3–W4 = 300 (all done).</div>
+        <div class="step"><b>NW cost</b> = 350×8 + 100×9 + 200×12 + 200×13 + 100×16 + 300×5 = 2,800 + 900 + 2,400 + 2,600 + 1,600 + 1,500 = <b>₹11,800</b>.</div>
+        <div class="step"><b>Optimal (Solver / MODI):</b> F1→W2 100, F1→W3 250, F2→W1 450, F2→W3 50, F3→W2 100, F3→W4 300 → cost = 600 + 2,500 + 4,050 + 650 + 900 + 1,500 = <b>₹10,200</b>, i.e. ₹1,600 (13.6%) cheaper. Average cost per unit = 10,200/1,250 = ₹8.16.</div>
+      </div>
+      <div class="callout tip"><span class="ct">QB link</span><p>Part B Q5: average cost per unit = total cost ÷ units = ₹50,000 ÷ 1,000 = <b>₹50</b>. Part B Q8: capacity 400 + 600 = 1,000 vs demand 900 → <b>100 units unused</b> → unbalanced, add a dummy destination of 100 units at zero cost.</p></div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Three college canteens (sources) and four hostel blocks (destinations) need dinner packets. Each canteen can cook only so many; each block needs a fixed number; delivery boys charge per packet by distance. The transportation model tells the mess manager which canteen should feed which block so that the total delivery bill is lowest.</p></div>
+      <div class="callout example"><span class="ct">Real companies</span><p><b>Hindustan Unilever</b> and <b>P&amp;G</b> run transportation/network optimization to decide plant-to-depot flows. <b>Indian Railways</b> coal rakes from mines to power plants is a textbook transportation problem. <b>Maersk</b> and <b>DHL</b> run larger versions (with transshipment hubs) to allocate containers and parcels.</p></div>
+
+      <h3>4.5 Delayed differentiation – postponement &amp; mass customization</h3>
+      <p><span class="term" data-def="Delayed differentiation / postponement – keeping a product generic for as long as possible and doing the variety-creating step (colour, label, configuration, packaging) only after the actual customer order is known.">Delayed differentiation (postponement)</span> is a supply-chain strategy in which <b>product customization is delayed until actual customer demand is known</b>. The opposite is <span class="term" data-def="Speculation – making finished, specific variants in advance based on forecasts (make-to-stock). The opposite of postponement.">speculation</span> (make every variant in advance on forecast).</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <rect class="box" x="20" y="60" width="190" height="80" rx="10"/><text x="115" y="88" text-anchor="middle" font-weight="700">⚪ Common Base Product</text><text x="115" y="106" text-anchor="middle" class="muted">manufactured in advance,</text><text x="115" y="122" text-anchor="middle" class="muted">generic (forecast-driven)</text>
+          <rect class="box3 pulse" x="265" y="60" width="190" height="80" rx="10"/><text x="360" y="88" text-anchor="middle" font-weight="700">📩 Customer Order Received</text><text x="360" y="108" text-anchor="middle" class="muted">demand becomes known</text>
+          <rect class="box2" x="510" y="60" width="190" height="80" rx="10"/><text x="605" y="88" text-anchor="middle" font-weight="700">🎨 Final Customization</text><text x="605" y="108" text-anchor="middle" class="muted">packaging · labeling ·</text><text x="605" y="124" text-anchor="middle" class="muted">configuration (order-driven)</text>
+          <path class="flow" d="M210,100 L265,100"/><path class="flow" d="M455,100 L510,100"/>
+          <line x1="360" y1="20" x2="360" y2="200" stroke="var(--danger)" stroke-dasharray="6 4"/>
+          <text x="355" y="34" text-anchor="end" fill="var(--danger)">PUSH (forecast) ◀</text><text x="365" y="34" fill="var(--danger)">▶ PULL (orders)</text>
+          <text x="360" y="190" text-anchor="middle" class="muted">push–pull boundary / decoupling point</text>
+          <text x="560" y="175" font-size="18">🔴🟢🔵🟡</text><text x="90" y="175" font-size="18">⚪⚪⚪⚪</text>
+        </svg>
+        <figcaption>Class-deck flow: common base product → customer order received → final customization. The red line is the push–pull boundary: everything to its left is made to forecast (generic), everything to its right is made to order (specific).</figcaption>
+      </figure>
+      <div class="callout ppt"><span class="ct">Class deck · benefits &amp; example</span>
+        <p>Benefits: <span class="pill green">Reduced inventory risk</span> <span class="pill green">Less finished-goods inventory</span> <span class="pill green">Flexible manufacturing &amp; distribution</span> <span class="pill green">Better fit to demand uncertainty</span></p>
+        <p><b>Example:</b> a company manufactures a common base product and postpones final packaging, labeling, or configuration until a specific customer order is received.</p></div>
+      <h4>Why does postponement cut inventory? Two reasons</h4>
+      <ol>
+        <li><b>Aggregate forecasts are more accurate</b> – forecasting total sweater demand is easier than forecasting red-medium sweaters. Errors of individual variants partly cancel.</li>
+        <li><b>Risk pooling of safety stock</b> – one generic stock serves every variant. With n variants each with σ, separate SS = n·z·σ but generic SS = z·σ·√n.</li>
+      </ol>
+      <div class="widget" id="poolW"><div class="wt">Postponement / risk-pooling calculator</div>
+        <div class="inputs">
+          <label>Number of variants (or locations) n <input type="range" min="1" max="20" data-k="n" value="4"> <span data-show="n"></span></label>
+          <label>Std. dev. of demand per variant σ <input type="number" data-k="sd" value="40"></label>
+          <label>Service level z <input type="number" step="0.01" data-k="z" value="1.65"></label>
+          <label>Correlation between variants ρ <input type="range" min="0" max="1" step="0.05" data-k="rho" value="0"> <span data-show="rho"></span></label>
+          <label>Unit value (₹) <input type="number" data-k="v" value="300"></label>
+          <label>Holding rate (%/yr) <input type="number" data-k="h" value="20"></label>
+        </div><div class="out"></div></div>
+      <h4>Mass customization</h4>
+      <p><span class="term" data-def="Mass customization – producing goods tailored to individual customers at close to mass-production cost and speed, usually via modular design, flexible processes and postponement.">Mass customization</span> provides <b>unique products for each customer efficiently</b>; it combines customization with <span class="term" data-def="Economies of scale – unit cost falls as volume rises because fixed costs are spread over more units.">economies of scale</span>. Enablers: <span class="term" data-def="Modular design – building products from standard interchangeable modules that can be combined in many ways (e.g. PC = CPU + RAM + SSD modules).">modular design</span>, flexible manufacturing, postponement, digital ordering (configurators), and short <span class="term" data-def="Order-to-delivery time (customer lead time) – the time from placing an order until it is received.">order-to-delivery</span> lead times.</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Approach</th><th>Variety</th><th>Unit cost</th><th>Example</th></tr>
+        <tr><td>Craft production</td><td>Very high</td><td>High</td><td>Tailor-made suit</td></tr>
+        <tr><td>Mass production</td><td>Low (one standard product)</td><td>Low</td><td>Ford Model T, Parle-G</td></tr>
+        <tr><td><b>Mass customization</b></td><td>High</td><td>Near mass-production</td><td>Dell build-to-order, Nike By You, Domino’s, Asian Paints tinting, Lenskart lenses</td></tr>
+      </table></div>
+      <div class="tabs">
+        <div class="tab" data-title="Benetton"><p><b>Benetton</b> knitted sweaters in undyed (grey) yarn and dyed finished garments only after seeing which colours were selling in the season – “dye after knit” postponement. Fewer unsold colours, fewer stockouts of hot colours.</p></div>
+        <div class="tab" data-title="HP DeskJet"><p><b>HP</b> shipped generic DeskJet printers to regional DCs and added the country-specific power supply, plug and manuals locally. Inventory fell sharply because one generic printer could serve any country.</p></div>
+        <div class="tab" data-title="Asian Paints"><p><b>Asian Paints</b> stocks a few base paints at dealers and tints them on the in-store machine to one of 1,800+ shades when you order. Without postponement, dealers would need to stock every shade in every pack size.</p></div>
+        <div class="tab" data-title="Dell"><p><b>Dell</b> keeps component modules (CPU, memory, storage) and assembles the PC only after the online order – classic mass customization with a pull process.</p></div>
+        <div class="tab" data-title="Zara"><p><b>Zara</b> buys part of its fabric undyed (“greige”) and dyes/cuts close to the season once trends are visible – postponement in fashion.</p></div>
+      </div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>A pani-puri wala keeps empty puris, potato and water separately and assembles each plate only when you say “teekha” or “meetha”. He never throws away pre-filled puris (no finished-goods inventory) yet serves everyone their own taste – postponement and mass customization on a street cart. Same with a Subway sandwich or Mom kneading dough in the morning but making parathas (aloo, gobi, plain) only when each family member says what they want.</p></div>
+      <div class="callout warn"><span class="ct">Costs / limits</span><p>Products and processes must be redesigned (common base, modules); the final step may cost more per unit when done in small batches at DCs/stores; the customer may wait a little longer; it works best when variants share a common base and demand for each variant is uncertain.</p></div>
+
+      <h3>4.6 Predictive analytics – risk analysis &amp; evaluation of alternatives</h3>
+      <p><span class="term" data-def="Predictive analytics – using historical and current data with statistical / machine-learning models to estimate future demand, risks, costs and outcomes.">Predictive analytics</span> uses <b>historical and current data to estimate future demand, risks, costs and business outcomes</b>. In this module it is used to compare alternative fulfilment strategies under risk.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <rect class="box" x="20" y="130" width="160" height="50" rx="8"/><text x="100" y="152" text-anchor="middle" font-weight="700">Descriptive</text><text x="100" y="170" text-anchor="middle" class="muted">What happened?</text>
+          <rect class="box2" x="190" y="95" width="160" height="50" rx="8"/><text x="270" y="117" text-anchor="middle" font-weight="700">Diagnostic</text><text x="270" y="135" text-anchor="middle" class="muted">Why did it happen?</text>
+          <rect class="box3" x="360" y="60" width="160" height="50" rx="8"/><text x="440" y="82" text-anchor="middle" font-weight="700">Predictive</text><text x="440" y="100" text-anchor="middle" class="muted">What will happen?</text>
+          <rect class="box4" x="530" y="25" width="170" height="50" rx="8"/><text x="615" y="47" text-anchor="middle" font-weight="700">Prescriptive</text><text x="615" y="65" text-anchor="middle" class="muted">What should we do?</text>
+          <path class="flow" d="M180,150 L190,125"/><path class="flow" d="M350,115 L360,90"/><path class="flow" d="M520,80 L530,55"/>
+          <text x="100" y="196" text-anchor="middle" class="muted" font-size="11">sales reports, dashboards</text>
+          <text x="440" y="130" text-anchor="middle" class="muted" font-size="11">forecasting, risk models, Monte Carlo</text>
+          <text x="615" y="95" text-anchor="middle" class="muted" font-size="11">Solver, newsvendor, price optimization</text>
+          <text x="660" y="160" font-size="22" class="bob">📈</text>
+        </svg>
+        <figcaption>The analytics ladder. Forecasting is <b>predictive</b> (QB A9, A38); Solver, the newsvendor model and price optimization are <b>prescriptive</b> (QB A16, A42) – they recommend an action.</figcaption>
+      </figure>
+      <div class="grid">
+        <div class="card"><div class="ico">1</div><h4>Demand prediction</h4><p>Estimating future customer demand – forecasts with an error band, not a single number.</p></div>
+        <div class="card"><div class="ico">2</div><h4>Supply-chain risk prediction</h4><p>Forecasting stockouts and delays – e.g. probability a supplier shipment is late, probability a DC stocks out next week.</p></div>
+        <div class="card"><div class="ico">3</div><h4>Probability-based decisions</h4><p>Risk identification &amp; assessment: likelihood × impact; decisions weighted by probabilities (<span class="term" data-def="Expected Monetary Value – the probability-weighted average payoff of a decision: EMV = Σ p × payoff.">EMV</span>).</p></div>
+        <div class="card"><div class="ico">4</div><h4>Scenario &amp; sensitivity analysis</h4><p>Evaluating alternative strategies under best / likely / worst <span class="term" data-def="Scenario analysis – evaluating a decision under a few complete, consistent ‘stories’ of the future (e.g. high, base, low demand).">scenarios</span>, and checking how sensitive the choice is to each input.</p></div>
+        <div class="card"><div class="ico">5</div><h4>Expected-cost / profit analysis</h4><p>Comparing outcomes across options – expected cost, expected service, and the spread (risk) of each.</p></div>
+      </div>
+      <div class="callout ppt"><span class="ct">Class deck example</span><p>A company can compare <b>three distribution strategies</b> and estimate the <b>expected cost, delivery performance and risk</b> associated with each alternative. Try it below.</p></div>
+      <h4>Tools for evaluating alternatives under risk</h4>
+      <ul>
+        <li><b><span class="term" data-def="Decision analysis – a structured way to choose among alternatives under uncertainty using payoff tables, probabilities, decision trees and criteria such as EMV.">Decision analysis</span></b> – payoff table (alternatives × scenarios), <span class="term" data-def="Decision tree – a diagram of decisions (squares), chance events (circles) with probabilities, and payoffs; solved by ‘rolling back’ expected values.">decision tree</span>, EMV = Σ p × payoff (QB A15, B10).</li>
+        <li><b>Risk measures</b> – range (best − worst), standard deviation of the payoff, probability of a loss or stockout, worst case.</li>
+        <li><b>Decision criteria</b> – EMV (risk-neutral), <span class="term" data-def="Maximin – a pessimistic rule: choose the alternative whose worst-case payoff is the best.">maximin</span> (pessimist), maximax (optimist), <span class="term" data-def="Minimax regret – choose the alternative whose largest regret (opportunity loss versus the best choice in each scenario) is smallest.">minimax regret</span>.</li>
+        <li><b><span class="term" data-def="Monte Carlo simulation – repeatedly drawing random values of uncertain inputs (demand, lead time) from their distributions and recalculating the outcome, to see the full distribution of results.">Monte Carlo simulation</span></b> – thousands of random demand/lead-time draws to get the full distribution of cost or profit (QB A27, A48). In Excel: =NORM.INV(RAND(), μ, σ) copied down 1,000 rows.</li>
+        <li><b>Sensitivity analysis</b> – vary one input at a time (Data Table, Solver sensitivity report) to see when the best choice changes.</li>
+      </ul>
+      <figure class="diagram">
+        <svg viewBox="0 0 700 230" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <rect class="box3" x="20" y="95" width="40" height="40"/><text x="40" y="150" text-anchor="middle" class="muted" font-size="11">decide</text>
+          <path class="line" d="M60,115 L200,55"/><path class="line" d="M60,115 L200,175"/>
+          <text x="110" y="70">Expand DC</text><text x="110" y="168">Do not expand</text>
+          <circle class="box" cx="220" cy="55" r="18"/><circle class="box" cx="220" cy="175" r="18"/>
+          <path class="flow" d="M238,55 L420,25"/><path class="flow" d="M238,55 L420,85"/><path class="flow" d="M238,175 L420,145"/><path class="flow" d="M238,175 L420,205"/>
+          <text x="300" y="30">High (0.6)</text><text x="300" y="88">Low (0.4)</text><text x="300" y="150">High (0.6)</text><text x="300" y="208">Low (0.4)</text>
+          <text x="430" y="30">₹80,000</text><text x="430" y="90">₹40,000</text><text x="430" y="150">₹55,000</text><text x="430" y="210">₹45,000</text>
+          <text x="530" y="60" fill="var(--accent)" font-weight="700">EMV = ₹64,000 ✔</text><text x="530" y="180">EMV = ₹51,000</text>
+          <text x="220" y="60" text-anchor="middle" font-size="10">○</text>
+        </svg>
+        <figcaption>A decision tree: square = decision, circles = chance events with probabilities. Rolling back: Expand → 0.6×80,000 + 0.4×40,000 = ₹64,000 (the QB Part B Q10 numbers); Don’t expand → 0.6×55,000 + 0.4×45,000 = ₹51,000. Choose the higher EMV, but note Expand is riskier (range ₹40k vs ₹10k).</figcaption>
+      </figure>
+      <div class="widget" id="emvW"><div class="wt">Compare 3 distribution strategies – EMV, risk &amp; regret</div>
+        <div class="inputs">
+          <label>P(High demand) <input type="range" min="0" max="1" step="0.05" data-k="pH" value="0.3"> <span data-show="pH"></span></label>
+          <label>P(Medium demand) <input type="range" min="0" max="1" step="0.05" data-k="pM" value="0.5"> <span data-show="pM"></span></label>
+          <label>A: central DC – cost if High (₹ lakh) <input type="number" data-k="a1" value="60"></label>
+          <label>A: Medium <input type="number" data-k="a2" value="50"></label>
+          <label>A: Low <input type="number" data-k="a3" value="45"></label>
+          <label>B: 3 regional DCs – High <input type="number" data-k="b1" value="52"></label>
+          <label>B: Medium <input type="number" data-k="b2" value="54"></label>
+          <label>B: Low <input type="number" data-k="b3" value="56"></label>
+          <label>C: 3PL outsourced – High <input type="number" data-k="c1" value="70"></label>
+          <label>C: Medium <input type="number" data-k="c2" value="50"></label>
+          <label>C: Low <input type="number" data-k="c3" value="38"></label>
+        </div><div class="out"></div></div>
+      <p class="kbd-hint">These are costs (lower is better). P(Low) = 1 − P(High) − P(Medium). The widget gives expected cost, standard deviation (risk), worst case and maximum regret for each strategy.</p>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Before a cricket match the captain compares batting first vs bowling first under “dew” or “no dew” scenarios with rough probabilities from the weather app – that is decision analysis. Running the match 1,000 times in a video game with random conditions is Monte Carlo simulation.</p></div>
+      <div class="callout example"><span class="ct">Real companies</span><p><b>Walmart</b> uses weather-based predictive models to pre-position stock before hurricanes. <b>Maersk</b> predicts port congestion and vessel delays. <b>Tata Steel</b> and <b>Reliance Retail</b> use scenario planning for capacity and network expansion decisions.</p></div>
+
+      <h3>4.7 Excel Solver – solving transportation &amp; distribution problems</h3>
+      <p><span class="term" data-def="Excel Solver – an Excel add-in that finds the values of decision cells that maximise or minimise an objective cell subject to constraints (optimization).">Excel Solver</span> is an optimization add-in (Data → Solver; enable via File → Options → Add-ins). It is a <b>prescriptive, optimization-modeling</b> tool (QB A10, A25).</p>
+      <div class="callout ppt"><span class="ct">Class deck · illustrative problem</span>
+        <p>A company has <b>3 factories and 4 warehouses</b>. Each factory has limited production capacity, and each warehouse has a specific demand. Transportation costs vary between locations. Students formulate the problem in Excel and use Solver to determine:</p>
+        <ul><li>✓ How much should be shipped from each factory?</li><li>✓ Which factory should supply each warehouse?</li><li>✓ What is the minimum transportation cost?</li><li>✓ Are all customer demands satisfied?</li></ul>
+        <p><b>Solver topics:</b> 1 Decision variables · 2 Objective function · 3 Supply &amp; demand constraints · 4 Cost minimization · 5 Integer &amp; binary variables · 6 Sensitivity analysis · 7 Interpreting Solver results.</p></div>
+      <div class="grid">
+        <div class="card"><div class="ico">1</div><h4>Decision variables</h4><p><span class="term" data-def="Decision variables – the unknown quantities the model chooses (e.g. units shipped on each route). In Solver: ‘By Changing Variable Cells’.">Decision variables</span> = the 12 shipment cells x<sub>ij</sub> (“By Changing Variable Cells”). QB A49.</p></div>
+        <div class="card"><div class="ico">2</div><h4>Objective function</h4><p><span class="term" data-def="Objective function – the single quantity to be maximised or minimised, e.g. total cost = SUMPRODUCT(cost, shipments). In Solver: ‘Set Objective’.">Objective</span> cell = SUMPRODUCT(cost range, shipment range); can be Max, Min or Value Of (QB A43).</p></div>
+        <div class="card"><div class="ico">3</div><h4>Supply &amp; demand constraints</h4><p><span class="term" data-def="Constraint – a limit the solution must respect, e.g. shipments from a factory ≤ its capacity; receipts at a warehouse = its demand.">Constraints</span>: row totals ≤ capacity; column totals = demand (QB A33).</p></div>
+        <div class="card"><div class="ico">4</div><h4>Cost minimization</h4><p>“To: Min”, engine <b>Simplex LP</b> because cost is linear in x<sub>ij</sub> (QB A17).</p></div>
+        <div class="card"><div class="ico">5</div><h4>Integer &amp; binary variables</h4><p>x<sub>ij</sub> int for whole pallets/trucks; <span class="term" data-def="Binary variable – a decision variable that can only be 0 or 1, used for yes/no choices such as open a warehouse or use a route.">binary</span> (0/1) for open/close a DC or use a lane (fixed charge).</p></div>
+        <div class="card"><div class="ico">6</div><h4>Sensitivity analysis</h4><p>Sensitivity Report: <span class="term" data-def="Shadow price – how much the objective would improve if a constraint’s right-hand side (e.g. a factory’s capacity) were increased by one unit.">shadow prices</span> of capacities, <span class="term" data-def="Reduced cost – for a route not used in the optimal solution, how much its unit cost must fall before it becomes worth using.">reduced costs</span> of unused routes, allowable increase/decrease.</p></div>
+        <div class="card"><div class="ico">7</div><h4>Interpreting results</h4><p>Read the allocation, minimum cost, check every constraint is satisfied (all demand met, no factory over capacity), note binding constraints (bottlenecks).</p></div>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <rect class="box" x="20" y="10" width="660" height="280" rx="10"/>
+          <text x="40" y="36" font-weight="700">Solver Parameters</text>
+          <text x="40" y="66">Set Objective:</text><rect class="box3" x="160" y="52" width="120" height="22" rx="4"/><text x="170" y="68">$G$13 (total cost)</text>
+          <text x="40" y="96">To:</text><text x="160" y="96">○ Max   ● Min   ○ Value Of</text>
+          <text x="40" y="126">By Changing Variable Cells:</text><rect class="box2" x="230" y="112" width="120" height="22" rx="4"/><text x="240" y="128">$B$9:$E$11</text>
+          <text x="40" y="156">Subject to the Constraints:</text>
+          <rect class="box4" x="60" y="166" width="330" height="62" rx="4"/>
+          <text x="70" y="184">$F$9:$F$11 &lt;= $F$3:$F$5   (supply)</text><text x="70" y="202">$B$12:$E$12 = $B$6:$E$6   (demand)</text><text x="70" y="220">$B$9:$E$11 = integer   (optional)</text>
+          <text x="40" y="252">☑ Make Unconstrained Variables Non-Negative</text>
+          <text x="40" y="276">Select a Solving Method:</text><rect class="box5" x="200" y="262" width="110" height="22" rx="4"/><text x="210" y="278">Simplex LP ▾</text>
+          <rect class="box2 pulse" x="560" y="250" width="90" height="28" rx="6"/><text x="605" y="269" text-anchor="middle" font-weight="700">Solve</text>
+          <text x="430" y="70" class="muted">① objective = SUMPRODUCT</text><text x="430" y="128" class="muted">② decision cells x_ij</text><text x="430" y="200" class="muted">③ constraints</text><text x="430" y="276" class="muted">④ engine</text>
+        </svg>
+        <figcaption>What the Solver Parameters dialog looks like for the transportation model: objective cell, Min, variable cells, constraints, non-negativity and the Simplex LP engine.</figcaption>
+      </figure>
+      <div class="stepper" data-speed="2600">
+        <div class="step"><b>Step 1 – Data.</b> Cost matrix in B3:E5, capacities in F3:F5, demands in B6:E6.</div>
+        <div class="step"><b>Step 2 – Decision grid.</b> Blank 3×4 grid B9:E11 for shipments (start with zeros).</div>
+        <div class="step"><b>Step 3 – Totals.</b> F9 =SUM(B9:E9) … (shipped by each factory); B12 =SUM(B9:B11) … (received by each warehouse).</div>
+        <div class="step"><b>Step 4 – Objective.</b> G13 =SUMPRODUCT(B3:E5, B9:E11).</div>
+        <div class="step"><b>Step 5 – Solver.</b> Set Objective G13, Min, By Changing B9:E11, add supply (≤) and demand (=) constraints, tick non-negative, choose Simplex LP.</div>
+        <div class="step"><b>Step 6 – Solve &amp; report.</b> Keep Solver solution, tick Answer + Sensitivity reports. Read the allocation, minimum cost and whether all demand is met.</div>
+        <div class="step"><b>Step 7 – What-if.</b> Change a cost or capacity and re-solve; or read the shadow price to see how much an extra unit of capacity at a factory is worth.</div>
+      </div>
+      <div class="widget" id="transW"><div class="wt">Transportation-problem cost calculator (optimal allocation, like Solver)</div>
+        <p class="kbd-hint">Edit any unit cost (₹/unit), factory capacity or warehouse demand. The optimal plan is recalculated instantly (exact min-cost solution). Unbalanced problems get a dummy row/column automatically.</p>
+        <div class="tbl-wrap"><table><tr><th>₹/unit</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>Capacity</th></tr>
+        <tr><td><b>F1</b></td><td><input type="number" data-k="c11" value="8" style="width:4.5em"></td><td><input type="number" data-k="c12" value="6" style="width:4.5em"></td><td><input type="number" data-k="c13" value="10" style="width:4.5em"></td><td><input type="number" data-k="c14" value="9" style="width:4.5em"></td><td><input type="number" data-k="s1" value="350" style="width:5.5em"></td></tr><tr><td><b>F2</b></td><td><input type="number" data-k="c21" value="9" style="width:4.5em"></td><td><input type="number" data-k="c22" value="12" style="width:4.5em"></td><td><input type="number" data-k="c23" value="13" style="width:4.5em"></td><td><input type="number" data-k="c24" value="7" style="width:4.5em"></td><td><input type="number" data-k="s2" value="500" style="width:5.5em"></td></tr><tr><td><b>F3</b></td><td><input type="number" data-k="c31" value="14" style="width:4.5em"></td><td><input type="number" data-k="c32" value="9" style="width:4.5em"></td><td><input type="number" data-k="c33" value="16" style="width:4.5em"></td><td><input type="number" data-k="c34" value="5" style="width:4.5em"></td><td><input type="number" data-k="s3" value="400" style="width:5.5em"></td></tr><tr><td><b>Demand</b></td><td><input type="number" data-k="d1" value="450" style="width:4.5em"></td><td><input type="number" data-k="d2" value="200" style="width:4.5em"></td><td><input type="number" data-k="d3" value="300" style="width:4.5em"></td><td><input type="number" data-k="d4" value="300" style="width:4.5em"></td><td class="muted">—</td></tr>
+        </table></div><div class="out"></div></div>
+      <div class="tbl-wrap"><table>
+        <tr><th>Solver engine</th><th>Use for</th><th>Example in this module</th></tr>
+        <tr><td><span class="term" data-def="Simplex LP – Solver’s engine for linear problems; fast and guarantees the global optimum.">Simplex LP</span></td><td>Linear objective and constraints</td><td>Transportation / distribution cost minimization</td></tr>
+        <tr><td><span class="term" data-def="GRG Nonlinear (Generalized Reduced Gradient) – Solver’s engine for smooth nonlinear problems; may find a local optimum.">GRG Nonlinear</span></td><td>Smooth nonlinear problems</td><td>Price optimization: profit = (P − c)(a − bP); EOQ-type cost curves</td></tr>
+        <tr><td><span class="term" data-def="Evolutionary – Solver’s genetic-algorithm engine for non-smooth problems (IF, MAX, VLOOKUP, discontinuities); slower, no optimality guarantee.">Evolutionary</span></td><td>Non-smooth / discontinuous models</td><td>Models with IF(), quantity-discount steps, simulation-based objectives</td></tr>
+      </table></div>
+      <div class="callout exam"><span class="ct">Exam tip</span><p>QB A22: for <b>nonlinear</b> problems both GRG Nonlinear and Evolutionary work → answer “Both A and C”. For linear transportation problems always say <b>Simplex LP</b>. Always name the three parts: decision variables, objective, constraints.</p></div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Solver is like Google Maps for a whole fleet: you tell it where trucks start (capacities), where they must arrive (demands) and the toll on each road (costs); it returns the cheapest plan for everyone at once.</p></div>
+
+
+      <h3>4.8 Demand uncertainty &amp; forecasting – methods and accuracy</h3>
+      <p>Demand is rarely known with certainty. <span class="term" data-def="Demand uncertainty – the fact that future demand is not known exactly; it is described by a forecast plus a measure of spread (σ, forecast error).">Demand uncertainty</span> can result in <b>excess inventory, stockouts, lost sales and increased operating costs</b>. <span class="term" data-def="Forecasting – estimating future demand from historical data, judgement and causal factors.">Forecasting</span> is the first defence: it tells production, purchasing and logistics what to plan for (QB A19).</p>
+      <div class="compare">
+        <div><h4>Forecasting methods (class deck)</h4>
+          <ul><li><b><span class="term" data-def="Simple moving average – the forecast is the plain average of the last n actual demands. Smooths noise but lags trends.">Moving Average</span></b> – averages recent periods to smooth fluctuations: F<sub>t+1</sub> = (D<sub>t</sub> + D<sub>t−1</sub> + … + D<sub>t−n+1</sub>)/n.</li>
+          <li><b><span class="term" data-def="Weighted moving average – like a moving average but recent periods get larger weights (weights add to 1).">Weighted Moving Average</span></b> – gives greater weight to recent observations: F<sub>t+1</sub> = Σ w<sub>k</sub>D<sub>t−k</sub>, Σw = 1.</li>
+          <li><b><span class="term" data-def="Simple exponential smoothing – new forecast = old forecast + α × (latest actual − old forecast); α between 0 and 1 controls how fast it reacts.">Exponential Smoothing</span></b> – continuously updates the forecast with new data: F<sub>t+1</sub> = αD<sub>t</sub> + (1−α)F<sub>t</sub>.</li></ul></div>
+        <div><h4>Forecast accuracy metrics (class deck)</h4>
+          <ul><li><b><span class="term" data-def="Mean Absolute Error (also called MAD, Mean Absolute Deviation) – the average size of forecast errors, ignoring sign, in units.">MAE</span></b> – Mean Absolute Error = Σ|A − F| / n (also called MAD).</li>
+          <li><b><span class="term" data-def="Mean Squared Error – the average of squared forecast errors; punishes large errors heavily. Its square root (RMSE) is in units and approximates σ of error.">MSE</span></b> – Mean Squared Error = Σ(A − F)² / n (penalises big misses).</li>
+          <li><b><span class="term" data-def="Mean Absolute Percentage Error – average of |A − F| / A × 100; a unit-free accuracy measure that lets you compare items of different sizes.">MAPE</span></b> – Mean Absolute Percentage Error = (100/n) Σ|A − F|/A.</li></ul></div>
+      </div>
+      <div class="callout ppt"><span class="ct">Class deck · also considered</span><p><b>Demand variability</b> (how much demand swings – measured by σ or the <span class="term" data-def="Coefficient of variation CV = σ / mean; a unit-free measure of how variable demand is. CV &gt; 1 means very erratic demand.">coefficient of variation</span>), <b>historical demand analysis</b> (trend, seasonality, outliers), <b><span class="term" data-def="Deterministic demand – demand known with certainty (e.g. a fixed contract). Stochastic demand – random demand described by a probability distribution.">deterministic vs stochastic</span> demand</b>. <b><span class="term" data-def="Forecast bias – a persistent tendency to over- or under-forecast; measured by the mean error Σ(A − F)/n. Zero for an unbiased forecast.">Forecast bias</span> and forecast errors directly impact inventory decisions</b> – over-forecasting builds excess stock; under-forecasting causes stockouts; error size (σ) sets safety stock.</p></div>
+      <div class="formula-box">Error e<sub>t</sub> = A<sub>t</sub> − F<sub>t</sub>   Bias = Σe/n   MAD = Σ|e|/n   MSE = Σe²/n   RMSE = √MSE   MAPE = (100/n)Σ|e|/A   Tracking signal = Σe / MAD   σ ≈ 1.25 × MAD</div>
+      <p>A = actual demand, F = forecast, n = number of periods. A <span class="term" data-def="Tracking signal – running sum of forecast errors divided by MAD; values outside about ±4 indicate a biased forecast that needs fixing.">tracking signal</span> outside ±4 flags a biased forecast. QB B4: |1000 − 1200|/1000 = <b>20%</b>. QB B9: (100 + 150 + 200)/3 = <b>150</b>.</p>
+      <div class="widget" id="fcW"><div class="wt">Forecasting methods: moving average, weighted MA, exponential smoothing</div>
+        <div class="inputs">
+          <label style="grid-column:1/-1">Demand history (comma-separated) <input type="text" data-k="series" value="100, 150, 200, 180, 210, 240, 220, 260"></label>
+          <label>MA periods n <input type="range" min="2" max="6" data-k="n" value="3"> <span data-show="n"></span></label>
+          <label>WMA weights (old → recent) <input type="text" data-k="w" value="1, 2, 3"></label>
+          <label>Smoothing α <input type="range" min="0.05" max="0.95" step="0.05" data-k="alpha" value="0.3"> <span data-show="alpha"></span></label>
+        </div><div class="out"></div>
+        <svg id="fcChart"></svg></div>
+      <div class="widget" id="errW"><div class="wt">Forecast error calculator (MAD / MSE / RMSE / MAPE / bias)</div>
+        <div class="inputs">
+          <label>Actual demand A (comma-separated) <input type="text" data-k="A" value="1000"></label>
+          <label>Forecast F (same count) <input type="text" data-k="F" value="1200"></label>
+        </div><div class="out"></div></div>
+      <p class="kbd-hint">Default values = QB Part B Q4. Try A = 120, 130, 110, 140 and F = 125, 125, 125, 125.</p>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>Mom estimates how much milk to buy: a moving average is “what we used in the last 3 days”; a weighted average trusts yesterday more; exponential smoothing nudges yesterday’s estimate a little towards what actually happened. If she keeps buying too much every day, that is <b>bias</b>; how much she misses by on average is <b>MAD</b>.</p></div>
+      <div class="callout example"><span class="ct">Real companies</span><p><b>Walmart</b> and <b>Reliance Retail</b> forecast at store-SKU-day level using smoothing and machine learning; <b>Amul</b> forecasts milk demand with strong festival seasonality; <b>Swiggy/Zomato</b> forecast orders per 30-minute slot to plan delivery partners. Forecast accuracy is tracked weekly by MAPE and bias.</p></div>
+
+      <h3>4.9 The Newsvendor problem – optimal order quantity under uncertain demand</h3>
+      <p>The <span class="term" data-def="Newsvendor (newsboy) model – a single-period inventory model: order once before an uncertain demand, balance the cost of ordering too much against the cost of ordering too little.">Newsvendor model</span> is a fundamental <b>single-period</b> inventory model for products with a <b>limited selling period, or that lose value after it</b>. One order is placed before the season; there is no second chance.</p>
+      <div class="compare">
+        <div><h4>Underage cost C<sub>u</sub></h4><p><span class="term" data-def="Underage (understock) cost Cu – the cost of having one unit too few: the lost margin (price − cost) plus any goodwill loss.">Underage cost</span> = cost of ordering <b>too little</b> – lost sales / unmet demand. C<sub>u</sub> = price − cost (+ goodwill penalty).</p></div>
+        <div><h4>Overage cost C<sub>o</sub></h4><p><span class="term" data-def="Overage (overstock) cost Co – the cost of having one unit too many at the end of the season: purchase cost − salvage value (+ disposal).">Overage cost</span> = cost of ordering <b>too much</b> – leftover, unsold inventory. C<sub>o</sub> = cost − <span class="term" data-def="Salvage value – what an unsold unit can be sold for after the season (clearance, scrap, return to supplier).">salvage value</span>.</p></div>
+      </div>
+      <div class="formula-box">Critical ratio CR = C<sub>u</sub> / (C<sub>u</sub> + C<sub>o</sub>) = P(D ≤ Q*)      Normal demand: Q* = μ + z·σ,  z = NORM.S.INV(CR)</div>
+      <p>Optimal order quantity is determined using the <b>demand distribution</b> and this <span class="term" data-def="Critical ratio – Cu/(Cu+Co); the optimal probability of NOT stocking out in a newsvendor problem. Order up to the quantity whose cumulative probability equals CR.">critical ratio</span>. <b>Why?</b> Add units one by one. The Q-th unit sells with probability P(D ≥ Q) (gain C<sub>u</sub>) and is left over with probability P(D &lt; Q) (loss C<sub>o</sub>). Keep adding while P(D ≥ Q)·C<sub>u</sub> ≥ P(D &lt; Q)·C<sub>o</sub>; the break-even point is P(D &lt; Q*) = C<sub>u</sub>/(C<sub>u</sub>+C<sub>o</sub>) – this is <span class="term" data-def="Marginal analysis – deciding by comparing the expected gain and expected loss of one more unit.">marginal analysis</span>.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" font-size="12">
+          <line class="line" x1="40" y1="220" x2="680" y2="220"/>
+          <path d="M40,219 C200,219 250,40 360,40 C470,40 520,219 680,219" fill="none" stroke="var(--brand)" stroke-width="2.5"/>
+          <path d="M40,219 C200,219 250,40 360,40 C380,40 392,44 402,50 L402,220 L40,220 Z" fill="var(--brand)" opacity="0.18"/>
+          <line x1="360" y1="40" x2="360" y2="220" stroke="var(--line)" stroke-dasharray="4 3"/><text x="360" y="238" text-anchor="middle">μ (mean)</text>
+          <line x1="402" y1="40" x2="402" y2="220" stroke="var(--accent)" stroke-width="2.5" class="pulse"/><text x="402" y="254" text-anchor="middle" fill="var(--accent)" font-weight="700">Q* = μ + zσ</text>
+          <text x="230" y="180" text-anchor="middle">area = CR = Cu/(Cu+Co)</text><text x="230" y="196" text-anchor="middle" class="muted">P(D ≤ Q*) – no stockout</text>
+          <text x="520" y="180" text-anchor="middle">area = 1 − CR</text><text x="520" y="196" text-anchor="middle" class="muted">P(D &gt; Q*) – stockout</text>
+          <text x="560" y="70">Cu &gt; Co → CR &gt; 0.5 → Q* &gt; μ</text><text x="560" y="90">Co &gt; Cu → CR &lt; 0.5 → Q* &lt; μ</text>
+          <text x="100" y="60" font-size="22" class="bob">📰</text>
+        </svg>
+        <figcaption>Normal demand curve. The optimal order Q* is placed so that the shaded area to its left equals the critical ratio. Here C<sub>u</sub> &gt; C<sub>o</sub>, so Q* lies to the right of the mean.</figcaption>
+      </figure>
+      <div class="callout ppt"><span class="ct">Class deck example &amp; applications</span><p>A retailer must decide how many units of a <b>seasonal product</b> to order before the season begins. Ordering too many creates leftover inventory; ordering too few results in lost sales. The Newsvendor model identifies the optimal order quantity that balances these risks. <b>Applications:</b> retail, fashion, newspapers, food, and other seasonal products.</p></div>
+      <div class="widget" id="nvW"><div class="wt">Newsvendor calculator – critical ratio, optimal Q, expected profit</div>
+        <div class="inputs">
+          <label>Selling price p (₹) <input type="number" data-k="p" value="25"></label>
+          <label>Unit cost c (₹) <input type="number" data-k="c" value="15"></label>
+          <label>Salvage value s (₹) <input type="number" data-k="s" value="0"></label>
+          <label>Goodwill loss per short unit (₹) <input type="number" data-k="g" value="0"></label>
+          <label>Mean demand μ <input type="number" data-k="mu" value="100"></label>
+          <label>Std. dev. σ <input type="number" data-k="sd" value="20"></label>
+        </div><div class="out"></div>
+        <svg id="nvChart"></svg>
+        <p><button type="button" class="btn small" id="mcBtn">🎲 Simulate 1,000 seasons at Q*</button> <button type="button" class="btn small ghost" id="mcReset">↺ Clear simulation</button></p>
+        <div id="mcOut" class="kbd-hint">Monte Carlo: press the button to draw 1,000 random demands from Normal(μ, σ) and see the actual spread of profit (QB A27, A48).</div></div>
+      <div class="callout analogy"><span class="ct">Everyday analogy</span><p>A flower seller outside a temple on Valentine’s Day buys roses at ₹20 and sells at ₹60; leftover roses are worth nothing next day. Missing a sale costs ₹40, a leftover costs ₹20 → CR = 40/60 = 0.67 → she should stock <i>more</i> than average demand. A newspaper boy with C<sub>u</sub> = ₹10 and C<sub>o</sub> = ₹15 (QB B2, CR = 0.4) should stock <i>less</i> than average.</p></div>
+      <div class="callout example"><span class="ct">Real companies</span><p><b>Zara</b> and <b>H&amp;M</b> (season buys), <b>Times of India</b> print runs, <b>Haldiram’s</b> Diwali gift boxes, bakeries like <b>Monginis</b>, <b>IndiGo</b> overbooking (a newsvendor in reverse), <b>Apple</b> deciding launch-day iPhone stock per store.</p></div>
+      <div class="callout warn"><span class="ct">Assumptions</span><p>Single period, one order; demand distribution known; unit costs and salvage known and linear; leftovers cannot be sold at full price later. If you can reorder during the season, use multi-period models (EOQ / ROP) instead.</p></div>
+
+      <h3>4.10 Applied learning – case studies &amp; applications</h3>
+      <p>The class deck closes with five applied case studies. Each is rewritten below with a small worked example you can reproduce in the exam.</p>
+      <details class="acc" open><summary>Case 1 · Retail inventory optimization – forecast demand, determine safety stock, optimize inventory across stores &amp; warehouses</summary><div class="body">
+        <p><b>Situation.</b> A grocery chain (think DMart or More) has 5 stores in Pune supplied by one city warehouse. Weekly demand for a detergent at each store: mean 200, σ = 50 (independent), replenishment lead time 1 week, target 95% service (z = 1.65), unit value ₹250, holding rate 20%/yr.</p>
+        <p><b>Step 1 – Forecast</b> each store’s weekly demand (exponential smoothing, track MAPE/bias). <b>Step 2 – Safety stock</b> if every store buffers itself: 5 × 1.65 × 50 = <b>412.5 units</b>. <b>Step 3 – Optimize across the network</b>: keep only a small cycle stock in stores and hold the safety stock at the warehouse with daily store replenishment: SS = 1.65 × 50 × √5 = <b>184.5 units</b>. Saving ≈ 228 units × ₹250 × 20% ≈ <b>₹11,400 a year for one SKU</b> – multiplied over 5,000 SKUs this is big money.</p>
+        <p><b>Lesson.</b> Forecasting + safety stock + positioning together, not separately, deliver the service target at minimum cost.</p></div></details>
+      <details class="acc"><summary>Case 2 · Transportation network optimization – allocate products from plants to distribution centres; minimize cost using Excel Solver</summary><div class="body">
+        <p><b>Situation.</b> The 3-factory, 4-warehouse problem of 4.4/4.7 (capacities 350/500/400, demands 450/200/300/300).</p>
+        <p><b>Result.</b> The rule-of-thumb North-West plan costs ₹11,800; Solver’s optimum (F1→W2 100, F1→W3 250, F2→W1 450, F2→W3 50, F3→W2 100, F3→W4 300) costs <b>₹10,200</b> – a 13.6% saving. All demand is met; all three factories are fully used (their capacity constraints are binding, so extra capacity has a positive shadow price).</p>
+        <p><b>Lesson.</b> Formulate (variables, objective, constraints) → solve with Simplex LP → interpret and run what-ifs (e.g. what if F3’s cost to W4 rises?). Try it in the calculator above.</p></div></details>
+      <details class="acc"><summary>Case 3 · Seasonal product – Newsvendor model: estimate uncertain demand and determine the optimal order quantity</summary><div class="body">
+        <p><b>Situation.</b> A Mumbai retailer orders monsoon umbrellas once in April. Cost ₹150, price ₹300, unsold umbrellas cleared in October at ₹100. Demand forecast ~ Normal(μ = 2,000, σ = 400).</p>
+        <p><b>Working.</b> C<sub>u</sub> = 300 − 150 = ₹150; C<sub>o</sub> = 150 − 100 = ₹50; CR = 150/200 = <b>0.75</b>; z = NORM.S.INV(0.75) = 0.674; Q* = 2,000 + 0.674 × 400 = <b>2,270 umbrellas</b>.</p>
+        <p><b>Lesson.</b> High margin + decent salvage → order well above the mean. Put these numbers in the newsvendor calculator to see expected profit and simulated risk.</p></div></details>
+      <details class="acc"><summary>Case 4 · Price optimization – compare alternative prices to identify the price that maximizes profit</summary><div class="body">
+        <p><b>Situation.</b> A D2C brand tests prices on its website. Estimated demand Q = 2,000 − 10P, unit cost ₹60.</p>
+        <div class="tbl-wrap"><table><tr><th>Price ₹</th><th>Demand</th><th>Revenue ₹</th><th>Profit ₹</th></tr>
+          <tr><td>100</td><td>1,000</td><td>1,00,000</td><td>40,000</td></tr><tr><td>120</td><td>800</td><td>96,000</td><td>48,000</td></tr>
+          <tr><td><b>130</b></td><td><b>700</b></td><td>91,000</td><td><b>49,000</b></td></tr><tr><td>150</td><td>500</td><td>75,000</td><td>45,000</td></tr></table></div>
+        <p><b>Lesson.</b> The best price for <i>profit</i> (₹130) is not the best for <i>revenue</i> (₹100). It also needs 300 fewer units to be made and shipped – pricing and supply decisions are linked.</p></div></details>
+      <details class="acc"><summary>Case 5 · Mass customization – compare traditional production with delayed differentiation strategies</summary><div class="body">
+        <p><b>Situation.</b> A paint maker sells 4 shades, each with weekly demand mean 100 L and σ = 40 L, 95% service.</p>
+        <div class="tbl-wrap"><table><tr><th></th><th>Traditional (make each shade to stock)</th><th>Delayed differentiation (stock white base, tint on order)</th></tr>
+          <tr><td>Forecast</td><td>4 separate, error-prone forecasts</td><td>1 aggregate forecast – more accurate</td></tr>
+          <tr><td>Safety stock</td><td>4 × 1.65 × 40 = 264 L</td><td>1.65 × 40 × √4 = 132 L (−50%)</td></tr>
+          <tr><td>Stockout of a popular shade</td><td>Likely while other shades pile up</td><td>Rare – any base litre becomes any shade</td></tr>
+          <tr><td>Extra cost</td><td>—</td><td>Tinting machines, slightly longer order time</td></tr></table></div>
+        <p><b>Lesson.</b> Postponement gives mass-customized variety with far less inventory (Asian Paints, Benetton, HP, Dell).</p></div></details>
+
+      <h3>Learning outcomes – from forecast to fulfillment</h3>
+      <div class="callout ppt"><span class="ct">Class deck · after this module students should be able to</span>
+        <ul><li>✓ Analyze demand fulfillment &amp; supply-chain performance</li><li>✓ Optimize prices and inventory levels</li><li>✓ Formulate transportation &amp; distribution problems</li><li>✓ Apply Excel Solver to logistics optimization</li><li>✓ Explain delayed differentiation &amp; mass customization</li><li>✓ Use predictive analytics for risk &amp; decisions</li><li>✓ Apply forecasting techniques to uncertain demand</li><li>✓ Solve Newsvendor problems for optimal order quantity</li></ul></div>
+
+      <h3>Formula sheet – Module 4</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>Topic</th><th>Formula</th><th>Symbols</th><th>QB</th></tr>
+        <tr><td>Price elasticity</td><td>E = [(Q₂−Q₁)/Q₁] ÷ [(P₂−P₁)/P₁]</td><td>Q quantity, P price</td><td>B1</td></tr>
+        <tr><td>Arc (midpoint) elasticity</td><td>E = [ΔQ/((Q₁+Q₂)/2)] ÷ [ΔP/((P₁+P₂)/2)]</td><td>—</td><td>B1 note</td></tr>
+        <tr><td>Profit-max price (linear demand)</td><td>P* = (a/b + c)/2; revenue-max P = a/2b</td><td>Q = a − bP, c unit cost</td><td>C2</td></tr>
+        <tr><td>Break-even quantity</td><td>Q<sub>BE</sub> = F / (P − v)</td><td>F fixed, v variable cost</td><td>B7</td></tr>
+        <tr><td>Annual holding cost</td><td>Avg inventory × unit cost × holding rate i</td><td>avg inv = Q/2 + SS</td><td>B3</td></tr>
+        <tr><td>EOQ</td><td>√(2DS/H)</td><td>D annual demand, S order cost, H = iC</td><td>—</td></tr>
+        <tr><td>Safety stock</td><td>SS = z·σ<sub>d</sub>·√L</td><td>z service factor, L lead time</td><td>B6</td></tr>
+        <tr><td>Reorder point</td><td>ROP = d·L + SS</td><td>d avg demand per period</td><td>B6</td></tr>
+        <tr><td>Fill rate</td><td>FR = 1 − σ<sub>L</sub>L(z)/Q</td><td>L(z) normal loss function</td><td>—</td></tr>
+        <tr><td>Risk pooling</td><td>SS<sub>central</sub> = z·σ·√n vs n·z·σ</td><td>n locations / variants</td><td>C1, C4</td></tr>
+        <tr><td>Transportation objective</td><td>Min Z = ΣΣ c<sub>ij</sub>x<sub>ij</sub>; Σ<sub>j</sub>x<sub>ij</sub> ≤ S<sub>i</sub>; Σ<sub>i</sub>x<sub>ij</sub> = D<sub>j</sub></td><td>x shipped, c unit cost</td><td>C3</td></tr>
+        <tr><td>Average transport cost</td><td>Total cost ÷ units shipped</td><td>—</td><td>B5</td></tr>
+        <tr><td>Unused capacity</td><td>ΣS − ΣD (dummy destination)</td><td>—</td><td>B8</td></tr>
+        <tr><td>Moving average</td><td>F<sub>t+1</sub> = (D<sub>t</sub>+…+D<sub>t−n+1</sub>)/n</td><td>n periods</td><td>B9</td></tr>
+        <tr><td>Exponential smoothing</td><td>F<sub>t+1</sub> = αD<sub>t</sub> + (1−α)F<sub>t</sub></td><td>0 &lt; α &lt; 1</td><td>—</td></tr>
+        <tr><td>Forecast errors</td><td>MAD = Σ|e|/n; MSE = Σe²/n; MAPE = (100/n)Σ|e|/A</td><td>e = A − F</td><td>B4</td></tr>
+        <tr><td>EMV</td><td>Σ p<sub>k</sub> × payoff<sub>k</sub></td><td>p probability</td><td>B10</td></tr>
+        <tr><td>Newsvendor</td><td>CR = C<sub>u</sub>/(C<sub>u</sub>+C<sub>o</sub>); Q* = μ + zσ</td><td>C<sub>u</sub> = p − c; C<sub>o</sub> = c − s</td><td>B2, C5</td></tr>
+      </table></div>
+    </section>
+
+    <section id="partA">
+      <h2><span class="num">A</span> Part A · MCQs (50)</h2>
+      <p>All 50 MCQs exactly as printed, with the printed key. Click an option to check yourself; the explanation shows why the right answer is right and why the others are not.</p>
+      <div class="quiz" data-set="partA" data-marks="1"></div>
+    </section>
+
+    <section id="partB">
+      <h2><span class="num">B</span> Part B · Numerical / applied (10)</h2>
+      <p>Every number has been re-computed. Questions where the QB prints a correction (Q2, Q9, Q10) use the QB’s own “✅ Correct Answer”. Q6 is flagged ⚠ – its printed key is arithmetically wrong.</p>
+      <div class="quiz" data-set="partB" data-marks="2"></div>
+    </section>
+
+    <section id="partC">
+      <h2><span class="num">C</span> Part C · Descriptive (5)</h2>
+      <p>Write your own outline first (definition → points → example/numerical → conclusion), then reveal the model answer and self-mark against the key points.</p>
+      <div class="quiz" data-set="partC" data-marks="5"></div>
+      <details class="acc"><summary>Printable view of all Part C answers</summary><div class="body">
+<h4>1. Explain the concept of demand fulfillment in supply chain management. How can optimizing inventory levels across a distribution network help meet service levels while minimizing costs? Provide a short example.</h4>
+<h5>Introduction – what is demand fulfillment?</h5>
+<p><b>Demand fulfillment</b> is the set of processes that turn a customer order into a delivered product – getting the <b>right product to the right place at the right time, in the right quantity and at the right cost</b>. <b>Demand fulfillment analytics</b> uses data, statistical methods and optimization to make these decisions. Its four building blocks (class deck) are:</p>
+<ul><li><b>Demand–supply matching</b> – aligning available stock and capacity with customer orders.</li>
+<li><b>Order fulfillment &amp; allocation</b> – deciding which warehouse/plant serves which order or region.</li>
+<li><b>Service level &amp; fill rate</b> – measuring how completely demand is met (cycle service level = P(no stockout in a cycle); fill rate = units shipped from stock ÷ units ordered).</li>
+<li><b>Backorders, stockouts &amp; lost sales</b> – the consequences of unmet demand (delayed revenue, lost revenue, lost goodwill).</li></ul>
+<h5>Why inventory optimization across the network matters</h5>
+<p>Inventory is the buffer that lets a firm fulfil demand instantly. Too little → stockouts and lost sales; too much → high <b>holding (carrying) cost</b> (capital, space, insurance, obsolescence, typically 15–25% of item value per year). Inventory optimization decides <b>how much stock to keep at each location</b> of a multi-echelon network (plant → DC → stores) using:</p>
+<ul><li><b>Safety stock</b> SS = z·σ<sub>d</sub>·√L – sized for the target service level (z = 1.65 for 95%).</li>
+<li><b>Reorder point</b> ROP = d·L + SS and <b>EOQ</b> = √(2DS/H) – when and how much to replenish.</li>
+<li><b>Centralized vs decentralized stock</b> – pooling demand in fewer locations reduces total safety stock (risk pooling).</li>
+<li><b>Allocation among DCs</b> – placing fast movers close to customers, slow movers centrally; rebalancing between DCs.</li></ul>
+<p>The objective is to <b>minimize total inventory + logistics cost subject to the required service level</b>.</p>
+<h5>Short numerical example (risk pooling)</h5>
+<p>An electronics retailer serves 3 regions. Weekly demand in each region has σ = 100 units, lead time = 1 week, target service level 95% (z = 1.65), item value ₹5,000, holding rate 20%/yr.</p>
+<table><tr><th>Design</th><th>Safety stock</th><th>Annual holding cost of SS</th></tr>
+<tr><td>3 regional warehouses</td><td>3 × 1.65 × 100 = 495 units</td><td>495 × 5,000 × 0.2 = ₹4,95,000</td></tr>
+<tr><td>1 central DC (σ = 100√3 = 173)</td><td>1.65 × 173 = 286 units</td><td>286 × 5,000 × 0.2 = ₹2,86,000</td></tr></table>
+<p>Same 95% service level, <b>209 fewer units and ₹2.09 lakh less holding cost</b> per year. The trade-off: the central DC is farther from customers, so outbound transport cost and delivery time rise – analytics compares both and may choose a hybrid (fast movers regional, slow movers central). Allocation analytics then decides which warehouse supplies each region so that transport cost is minimum and no region stocks out.</p>
+<h5>Everyday analogy</h5>
+<p>A family keeps one big stock of rice in the kitchen instead of a separate bag in every room – the total needed for ‘safety’ is much smaller, but someone must walk to the kitchen (transport).</p>
+<h5>Conclusion</h5>
+<p>Demand fulfillment links forecasting, inventory, allocation and transport. Optimizing inventory across the network – right safety stock, smart positioning and pooling – lets a firm hit its service-level target with the minimum total cost, as Amazon and Walmart do with their multi-tier fulfilment centres.</p>
+<div class="pts"><b>Key points examiners look for:</b><ul><li>Definition: right product, place, time, quantity and cost</li><li>Elements: demand–supply matching, order allocation, service level/fill rate, backorders/stockouts/lost sales</li><li>Trade-off: service level vs holding (carrying) cost</li><li>Tools: safety stock z·σ·√L, ROP, EOQ, multi-echelon placement</li><li>Centralized vs decentralized inventory and risk pooling (√n effect)</li><li>Worked example with numbers showing cost saved at same service level</li><li>Allocation of warehouses to regions to minimize transport cost while avoiding stockouts</li></ul></div>
+<hr>
+<h4>2. Discuss how price optimization can influence demand and profitability in a supply chain. Illustrate your answer with a simple numerical example showing the effect of changing price on demand.</h4>
+<h5>Introduction</h5>
+<p><b>Price optimization</b> determines the selling price that maximizes <b>profit, revenue or market share</b>, taking into account how customers respond to price and market conditions. In a supply chain, price is a <b>lever on demand</b>: it changes how much must be produced, stored and shipped, so it affects both the revenue line and the cost line.</p>
+<h5>Key concepts (class deck)</h5>
+<ul><li><b>Price–demand relationship</b> – usually downward sloping; a linear model is Q = a − bP.</li>
+<li><b>Price elasticity of demand</b> E = %ΔQ / %ΔP. |E| &gt; 1 elastic (price cut raises revenue), |E| &lt; 1 inelastic (price rise raises revenue), |E| = 1 unit elastic.</li>
+<li><b>Dynamic &amp; promotional pricing</b> – adjusting price by time, channel or offer (airline fares, Uber surge, Flipkart Big Billion Days).</li>
+<li><b>Pricing under uncertainty</b> – sensitivity analysis: how profit changes if demand response or cost differs from the estimate.</li></ul>
+<h5>Effect on the supply chain</h5>
+<ul><li><b>Demand shaping</b>: discounts in slack periods fill idle capacity; higher prices in peak periods ration scarce stock.</li>
+<li><b>Bullwhip risk</b>: deep, irregular promotions create order spikes (forward buying) – stable ‘every day low price’ (Walmart) smooths demand.</li>
+<li><b>Inventory clearance</b>: markdown optimization for seasonal goods (Zara, fashion) recovers value from leftovers.</li>
+<li><b>Profit, not volume</b>: the profit-maximizing price balances margin per unit against units sold.</li></ul>
+<h5>Numerical illustration</h5>
+<p>A retailer sells 1,000 units at ₹100 and 800 units at ₹120 (QB Part B Q1). Elasticity = (−200/1000)/(20/100) = <b>−1.0</b>. Fitting a straight line through the two points: b = 200/20 = 10, a = 1000 + 10×100 = 2000 → <b>Q = 2000 − 10P</b>. Unit cost c = ₹60.</p>
+<table><tr><th>Price ₹</th><th>Demand</th><th>Revenue ₹</th><th>Profit = (P−60)Q ₹</th></tr>
+<tr><td>90</td><td>1,100</td><td>99,000</td><td>33,000</td></tr>
+<tr><td>100</td><td>1,000</td><td>1,00,000</td><td>40,000</td></tr>
+<tr><td>120</td><td>800</td><td>96,000</td><td>48,000</td></tr>
+<tr><td><b>130</b></td><td><b>700</b></td><td>91,000</td><td><b>49,000 (max)</b></td></tr>
+<tr><td>150</td><td>500</td><td>75,000</td><td>45,000</td></tr></table>
+<p>Calculus check: Profit π = (P − c)(a − bP); dπ/dP = 0 gives <b>P* = (a/b + c)/2 = (200 + 60)/2 = ₹130</b>. Revenue is highest at P = a/2b = ₹100, but <b>profit</b> is highest at ₹130 – and at ₹130 the firm also needs to produce, store and ship 300 fewer units than at ₹100, lowering inventory and transport needs.</p>
+<h5>Everyday analogy</h5>
+<p>A college canteen raising samosa price from ₹15 to ₹20 sells fewer samosas but may earn more profit and waste less oil and dough – up to a point, after which students walk to the tea stall outside.</p>
+<h5>Conclusion</h5>
+<p>Price optimization uses elasticity models to find the price that maximizes profit while matching demand to supply capacity. Because price drives volume, pricing and supply-chain planning must be done together (Excel Solver with GRG Nonlinear can solve such problems).</p>
+<div class="pts"><b>Key points examiners look for:</b><ul><li>Definition: price that maximizes profit/revenue/market share given demand response</li><li>Price elasticity formula and elastic/inelastic interpretation</li><li>Price–demand model (e.g. Q = a − bP); dynamic, promotional pricing, pricing under uncertainty</li><li>Supply-chain impact: demand shaping, capacity use, bullwhip from promotions, markdowns</li><li>Numerical table showing demand, revenue and profit at several prices</li><li>Profit-maximizing price differs from revenue-maximizing price</li><li>Sensitivity analysis / Solver (GRG Nonlinear) for pricing</li></ul></div>
+<hr>
+<h4>3. Explain how transportation modeling can be used to minimize logistics costs. How can tools like Excel Solver be used to determine the optimal allocation of shipments between multiple warehouses and customers?</h4>
+<h5>Introduction</h5>
+<p><b>Transportation modeling</b> determines the optimal movement of products from <b>sources</b> (plants, suppliers, warehouses) to <b>destinations</b> (DCs, customers) so that total transportation cost is minimum while every supply limit and demand requirement is respected. It is a special <b>linear programming (LP)</b> model.</p>
+<h5>Model formulation</h5>
+<ul><li><b>Decision variables</b>: x<sub>ij</sub> = units shipped from source i to destination j.</li>
+<li><b>Objective</b>: Minimize Z = Σ<sub>i</sub>Σ<sub>j</sub> c<sub>ij</sub>x<sub>ij</sub> (c<sub>ij</sub> = cost per unit on route i→j, from the transportation cost matrix).</li>
+<li><b>Supply constraints</b>: Σ<sub>j</sub> x<sub>ij</sub> ≤ S<sub>i</sub> for each source.</li>
+<li><b>Demand constraints</b>: Σ<sub>i</sub> x<sub>ij</sub> = D<sub>j</sub> (or ≥) for each destination.</li>
+<li><b>Non-negativity</b> x<sub>ij</sub> ≥ 0 (integer if units are indivisible).</li>
+<li><b>Balanced</b> if ΣS = ΣD; otherwise <b>unbalanced</b> – add a dummy source/destination with zero cost.</li></ul>
+<h5>How it minimizes logistics cost</h5>
+<p>It systematically chooses cheap lanes, uses capacity where it is cheapest, shows which plants are bottlenecks (shadow prices), and supports <b>what-if / sensitivity analysis</b> (fuel price rise, closing a plant, a new DC).</p>
+<h5>Solving with Excel Solver – steps</h5>
+<ol><li>Enter the cost matrix (e.g. B3:E5), supplies and demands.</li>
+<li>Create a blank shipment grid of the same size (B9:E11) – the <b>decision variable cells</b>.</li>
+<li>Row totals =SUM(B9:E9) (shipped from each factory) and column totals (received by each warehouse).</li>
+<li>Objective cell: =SUMPRODUCT(B3:E5, B9:E11).</li>
+<li>Data → Solver: Set Objective = total cost, <b>To: Min</b>, By Changing B9:E11; constraints: row totals ≤ capacity, column totals = demand, (optional int); tick ‘Make unconstrained variables non-negative’; method <b>Simplex LP</b>.</li>
+<li>Solve → read the allocation, minimum cost, check all demands met; generate the <b>Sensitivity Report</b> (reduced costs, shadow prices).</li></ol>
+<h5>Worked example (class deck: 3 factories, 4 warehouses)</h5>
+<table><tr><th>Cost ₹/unit</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>Supply</th></tr>
+<tr><td>F1</td><td>8</td><td>6</td><td>10</td><td>9</td><td>350</td></tr>
+<tr><td>F2</td><td>9</td><td>12</td><td>13</td><td>7</td><td>500</td></tr>
+<tr><td>F3</td><td>14</td><td>9</td><td>16</td><td>5</td><td>400</td></tr>
+<tr><td>Demand</td><td>450</td><td>200</td><td>300</td><td>300</td><td>1250 = 1250</td></tr></table>
+<p>A naive North-West-corner plan costs ₹11,800. Solver’s optimum: <b>F1→W2 100, F1→W3 250, F2→W1 450, F2→W3 50, F3→W2 100, F3→W4 300</b>; cost = 600 + 2,500 + 4,050 + 650 + 900 + 1,500 = <b>₹10,200</b> (13.6% saving). Every warehouse gets exactly its demand and every factory is fully used. This answers the deck’s four questions: how much each factory ships, which factory supplies which warehouse, the minimum cost, and whether all demand is satisfied.</p>
+<h5>Everyday analogy</h5>
+<p>Like a Swiggy dispatcher assigning orders from several kitchens to customers so total rider-kilometres are least, without any kitchen cooking more than it can.</p>
+<h5>Conclusion</h5>
+<p>Transportation modeling converts a messy shipping decision into a clear LP; Excel Solver makes it solvable in minutes and adds integer/binary options and sensitivity analysis for network decisions.</p>
+<div class="pts"><b>Key points examiners look for:</b><ul><li>Definition: optimal flow from sources to destinations at minimum cost</li><li>Formulation: x_ij, Min Z = ΣΣ c_ij x_ij, supply ≤, demand =, non-negativity</li><li>Balanced vs unbalanced (dummy row/column)</li><li>Solver steps: decision cells, SUMPRODUCT objective, constraints, Simplex LP</li><li>Interpreting results and sensitivity report (shadow prices, reduced costs)</li><li>Worked numerical allocation with total cost</li><li>What-if analysis for network design</li></ul></div>
+<hr>
+<h4>4. Define delayed differentiation and mass customization in the context of supply chains. Explain how these strategies can improve service levels while controlling inventory costs, using an example scenario.</h4>
+<h5>Definitions</h5>
+<p><b>Delayed differentiation (postponement)</b> is a supply-chain strategy in which product customization is <b>delayed until actual customer demand is known</b>. A common, generic base product is made in advance; the final, variety-creating step (packaging, labelling, colouring, configuration) is done only after the order arrives.</p>
+<p><b>Mass customization</b> is the ability to provide <b>individually tailored products at near mass-production cost and speed</b> – it combines customization with economies of scale, typically using modular design, flexible processes and postponement.</p>
+<h5>How it works (class deck flow)</h5>
+<p><b>Common base product</b> (made to stock, generic) → <b>customer order received</b> (demand becomes known) → <b>final customization</b> (packaging, labelling, configuration). The point where the product becomes specific is the <b>push–pull boundary / decoupling point</b>: upstream is forecast-driven, downstream is order-driven.</p>
+<h5>Benefits</h5>
+<ul><li><b>Reduced inventory risk</b> – forecasting a generic product is far more accurate than forecasting each variant (aggregate forecasts are better).</li>
+<li><b>Less finished-goods inventory</b> – stock is held as undifferentiated items; safety stock is pooled across variants.</li>
+<li><b>Flexible manufacturing &amp; distribution</b> – the same base can be turned into whichever variant sells.</li>
+<li><b>Better fit to demand uncertainty</b> – fewer stockouts of popular variants and fewer leftovers of unpopular ones → higher service level.</li></ul>
+<h5>Example scenario (numerical)</h5>
+<p>A paint company sells 4 shades. Weekly demand for each shade: mean 100 litres, σ = 40, independent; lead time 1 week; 95% service (z = 1.65).</p>
+<table><tr><th>Strategy</th><th>Safety stock</th></tr>
+<tr><td>Make-to-stock 4 finished shades</td><td>4 × 1.65 × 40 = <b>264 litres</b></td></tr>
+<tr><td>Hold white base, tint at dealer (postponement)</td><td>1.65 × 40 × √4 = <b>132 litres</b></td></tr></table>
+<p>The same 95% service level needs <b>50% less safety stock</b>; and because any litre of base can become any shade, a sudden craze for one shade no longer causes a stockout. This is exactly what <b>Asian Paints</b> does with in-store tinting machines offering 1,800+ shades from a few bases. Cost of the strategy: tinting machines at dealers, slightly longer order-to-delivery time and possibly higher unit processing cost.</p>
+<h5>Other real examples</h5>
+<ul><li><b>Benetton</b> – knits undyed sweaters, dyes them after seeing which colours sell.</li>
+<li><b>HP DeskJet</b> – generic printer shipped to regional DCs; country-specific power supply and manuals added locally.</li>
+<li><b>Dell</b> – build-to-order PCs from standard modules (mass customization).</li>
+<li><b>Nike By You / Domino’s</b> – customer-designed products assembled from standard components.</li></ul>
+<h5>Everyday analogy</h5>
+<p>A pani-puri vendor fills each puri only when you order – the puris and fillings are stored generic, so he never wastes pre-filled puris and serves sweet or spicy exactly as you like.</p>
+<h5>Conclusion</h5>
+<p>Postponement and mass customization let firms offer wide variety and high service levels without a matching explosion in inventory – a key demand-fulfillment strategy when variety is high and demand for individual variants is uncertain.</p>
+<div class="pts"><b>Key points examiners look for:</b><ul><li>Definition of delayed differentiation / postponement (customize after demand known)</li><li>Definition of mass customization (customization + economies of scale)</li><li>Flow: common base → customer order → final customization; push–pull boundary</li><li>Benefits: reduced inventory risk, less finished goods, flexibility, better fit to uncertainty</li><li>Risk pooling: safety stock reduced by √n</li><li>Numerical or descriptive example scenario (paint tinting, Benetton, HP, Dell)</li><li>Costs / limitations: process redesign, slightly longer lead time</li></ul></div>
+<hr>
+<h4>5. Describe the Newsvendor model and its relevance in managing demand uncertainty. Explain how overstock and understock costs are balanced to determine the optimal order quantity, with a simple numerical illustration.</h4>
+<h5>Introduction</h5>
+<p>The <b>Newsvendor model</b> is a fundamental <b>single-period inventory model</b> for products that have a limited selling period or lose value after it – newspapers, fashion, flowers, food, festival items, seasonal goods. One order is placed <b>before</b> demand is known; there is no chance to reorder.</p>
+<h5>Relevance to demand uncertainty</h5>
+<p>Demand is random (described by a probability distribution, often normal with mean μ and std. dev. σ). Ordering too many leaves unsold stock; ordering too few loses sales. The model converts this uncertainty into a <b>prescriptive</b> decision – the order quantity that maximizes expected profit.</p>
+<h5>The two costs</h5>
+<ul><li><b>Underage (understock) cost C<sub>u</sub></b> – cost of ordering one unit too few = lost margin = price − cost (+ lost goodwill).</li>
+<li><b>Overage (overstock) cost C<sub>o</sub></b> – cost of ordering one unit too many = cost − salvage value (+ disposal).</li></ul>
+<h5>Balancing the costs – the critical ratio</h5>
+<p>Consider adding the Q-th unit. It is sold with probability P(D ≥ Q), earning C<sub>u</sub>; it is left over with probability P(D &lt; Q), losing C<sub>o</sub>. Keep adding units while expected gain ≥ expected loss. The optimum is reached when</p>
+<p><b>P(D ≤ Q*) = CR = C<sub>u</sub> / (C<sub>u</sub> + C<sub>o</sub>)</b>; for normal demand <b>Q* = μ + z·σ</b>, z = NORM.S.INV(CR).</p>
+<p>If C<sub>u</sub> &gt; C<sub>o</sub> (high margin, cheap leftovers) → CR &gt; 0.5 → order <b>more</b> than mean demand; if C<sub>o</sub> &gt; C<sub>u</sub> → order <b>less</b> than the mean.</p>
+<h5>Numerical illustration</h5>
+<p>A shop buys Diwali decorative lamps at ₹60, sells at ₹100; leftovers are sold after Diwali at ₹30. Demand ~ Normal(μ = 500, σ = 100).</p>
+<ul><li>C<sub>u</sub> = 100 − 60 = ₹40; C<sub>o</sub> = 60 − 30 = ₹30.</li>
+<li>CR = 40 / (40 + 30) = <b>0.571</b>.</li>
+<li>z = NORM.S.INV(0.571) ≈ <b>0.18</b>.</li>
+<li>Q* = 500 + 0.18 × 100 = <b>518 lamps</b>.</li>
+<li>Expected outcome (normal loss function): ≈ 31.5 lamps of lost sales, ≈ 49.5 lamps left over, expected profit ≈ ₹17,250.</li></ul>
+<p>Compare the QB newspaper case (cost ₹15, price ₹25, no salvage, μ = 100, σ = 20): C<sub>u</sub> = 10, C<sub>o</sub> = 15, CR = 0.4, z = −0.25, Q* ≈ 95 – <b>below</b> the mean because leftovers are costlier than missed sales.</p>
+<h5>Assumptions</h5>
+<ul><li>Single period, one order; demand distribution known; costs linear and known; no inventory carried to the next period (only salvage).</li></ul>
+<h5>Applications</h5>
+<p>Retail and fashion buying (Zara season orders), newspapers and magazines, bakeries and food, airline overbooking, hotel rooms, festival and monsoon products, capacity reservation.</p>
+<h5>Everyday analogy</h5>
+<p>Mom deciding how many chapatis to make for guests: too few and someone stays hungry (embarrassing → high C<sub>u</sub>), too many and leftovers go to tomorrow’s breakfast (low C<sub>o</sub>) – so she makes a few more than the expected number.</p>
+<h5>Conclusion</h5>
+<p>The newsvendor model is the simplest rigorous way to manage demand uncertainty: it balances understock and overstock costs through the critical ratio and gives an optimal, explainable order quantity.</p>
+<div class="pts"><b>Key points examiners look for:</b><ul><li>Definition: single-period model for perishable/seasonal goods under uncertain demand</li><li>Underage cost Cu = p − c; overage cost Co = c − s</li><li>Critical ratio CR = Cu/(Cu+Co) = P(D ≤ Q*); marginal analysis reasoning</li><li>Normal demand: Q* = μ + zσ</li><li>Order above mean if Cu > Co, below if Co > Cu</li><li>Full numerical illustration with CR, z and Q*</li><li>Assumptions and applications (retail, fashion, newspapers, food)</li></ul></div>
+<hr>
+      </div></details>
+    </section>
+
+    <section id="errata">
+      <h2><span class="num">⚠</span> Errata &amp; ambiguous keys</h2>
+      <div class="tbl-wrap"><table>
+        <tr><th>Q</th><th>Printed in QB</th><th>Verdict</th><th>Reasoning</th></tr>
+        <tr><td>B2 (Newsvendor CR)</td><td>“Answer: C (0.6)”, then “✅ Correct Answer: A (0.4)”</td><td><span class="pill green">Correction is right → A</span></td><td>C<sub>u</sub> = 25 − 15 = 10, C<sub>o</sub> = 15 − 0 = 15, CR = 10/25 = 0.4. The original 0.6 swaps C<sub>u</sub> and C<sub>o</sub>. Data file uses A.</td></tr>
+        <tr><td>B6 (Safety stock)</td><td>“Answer: B (70)”, explanation “1.65 × 10 × √5 ≈ 73.6 ≈ 70”</td><td><span class="pill red">Wrong – no option correct</span></td><td>1.65 × 10 × √5 = 16.5 × 2.236 = <b>36.9 ≈ 37 units</b>, not 73.6. Rounding 73.6 to 70 is also odd (75 would be closer). Kept a = B (printed key) with a ⚠ in the explanation; in the exam write the correct working (37 units, ROP = 437).</td></tr>
+        <tr><td>B9 (3-month MA)</td><td>“Answer: C (170)”, then “✅ Correct Answer: A (150)”</td><td><span class="pill green">Correction is right → A</span></td><td>(100 + 150 + 200)/3 = 150. A weighted MA with 1-2-3 weights gives 166.7 ≈ 170 – probably the source of the original C. Data file uses A.</td></tr>
+        <tr><td>B10 (EMV)</td><td>“Answer: C (60,000)”, then “✅ Correct Answer: D (₹64,000)”</td><td><span class="pill green">Correction is right → D</span></td><td>0.6 × 80,000 + 0.4 × 40,000 = 64,000. ₹60,000 is the unweighted average. Data file uses D.</td></tr>
+        <tr><td>B1 (Elasticity)</td><td>B (−1.0)</td><td><span class="pill orange">Ambiguous</span></td><td>Simple % change from the original point gives −1.0 (key). The midpoint (arc) formula gives −1.22 ≈ −1.2 = option C. Use the QB’s method unless “arc/midpoint” is specified.</td></tr>
+        <tr><td>B4 (MAPE)</td><td>C (20%)</td><td><span class="pill green">Correct</span>, minor note</td><td>MAPE divides by actual (200/1000 = 20%). Heading is misprinted “Forecasting Accurac”.</td></tr>
+        <tr><td>B7</td><td>B (200 units)</td><td><span class="pill green">Correct</span>, minor note</td><td>Labelled “Price Optimization (Profit)” but it is a break-even question.</td></tr>
+        <tr><td>A4</td><td>C (Elasticity modeling)</td><td><span class="pill orange">Slightly ambiguous</span></td><td>Elasticities are usually <i>estimated</i> with (log-log) linear regression, so A is defensible; the expected answer is C.</td></tr>
+        <tr><td>A30</td><td>B (ratio of underage cost to total cost)</td><td><span class="pill orange">Loose wording</span></td><td>“Total cost” here means C<sub>u</sub> + C<sub>o</sub>, not total purchase cost. Option A is wrong: CR = P(D ≤ Q*), whereas P(selling all units) = 1 − CR.</td></tr>
+        <tr><td>A47</td><td>A (Expected profit)</td><td><span class="pill orange">Equivalent alternative</span></td><td>Minimizing expected under/overage cost (“expected loss”, B) gives the same Q*; the key follows the profit-maximization form.</td></tr>
+      </table></div>
+      <p>No other problems found: all remaining Part A keys and Part B Q3, Q5, Q8 were re-checked and are correct.</p>
+    </section>
+
+    <section id="glossary">
+      <h2><span class="num">📖</span> Glossary</h2>
+      <dl class="glossary">
+        <div><dt>Arc (midpoint) elasticity</dt><dd>Elasticity computed with average quantity and average price as bases, so the answer is the same whichever direction the price moves. <span class="eg">100→120, 1000→800 gives −1.22</span></dd></div>
+        <div><dt>Backorder</dt><dd>Demand that cannot be met now but the customer waits for it to be filled later. <span class="eg">A car booking with a 6-week waiting period</span></dd></div>
+        <div><dt>Balanced transportation problem</dt><dd>Total supply equals total demand. <span class="eg">1,250 = 1,250 in the 3×4 example</span></dd></div>
+        <div><dt>Binary variable</dt><dd>A decision variable restricted to 0 or 1 for yes/no choices. <span class="eg">Open DC in Nagpur? 1 = yes</span></dd></div>
+        <div><dt>Break-even quantity</dt><dd>Units at which revenue equals total cost: F/(P − v). <span class="eg">20,000/(250 − 150) = 200</span></dd></div>
+        <div><dt>Bullwhip effect</dt><dd>Amplification of order variability as one moves upstream; promotions and batch ordering make it worse. <span class="eg">A small sale at stores becomes a huge spike at the factory</span></dd></div>
+        <div><dt>Centralized inventory</dt><dd>Holding stock in one (or few) locations to pool demand variability. <span class="eg">One national spare-parts DC</span></dd></div>
+        <div><dt>Coefficient of variation (CV)</dt><dd>σ ÷ mean; unit-free measure of demand variability. <span class="eg">σ 20 on mean 100 → CV 0.2</span></dd></div>
+        <div><dt>Constraint</dt><dd>A limit the solution must satisfy in an optimization model. <span class="eg">Shipments from F1 ≤ 350</span></dd></div>
+        <div><dt>Critical ratio (CR)</dt><dd>C<sub>u</sub>/(C<sub>u</sub>+C<sub>o</sub>); optimal probability of not stocking out in the newsvendor model. <span class="eg">10/25 = 0.4</span></dd></div>
+        <div><dt>Cycle service level (CSL)</dt><dd>Probability of no stockout during a replenishment cycle; = Φ(z). <span class="eg">z = 1.65 → 95%</span></dd></div>
+        <div><dt>Decentralized inventory</dt><dd>Each location holds its own stock close to customers. <span class="eg">Neighbourhood dark stores</span></dd></div>
+        <div><dt>Decision analysis</dt><dd>Structured choice among alternatives under uncertainty using payoffs, probabilities, trees and criteria such as EMV.</dd></div>
+        <div><dt>Decision tree</dt><dd>Diagram of decisions (squares), chance events (circles) and payoffs, solved by rolling back expected values.</dd></div>
+        <div><dt>Decision variables</dt><dd>Unknowns chosen by the model; Solver’s “By Changing Variable Cells”. <span class="eg">x<sub>ij</sub> units on each route</span></dd></div>
+        <div><dt>Delayed differentiation (postponement)</dt><dd>Keeping the product generic until the order is known, then customizing. <span class="eg">Asian Paints in-store tinting</span></dd></div>
+        <div><dt>Demand fulfillment</dt><dd>Satisfying customer demand at the right time, quantity, place and cost.</dd></div>
+        <div><dt>Demand fulfillment analytics</dt><dd>Data, statistics and optimization applied to fulfilment decisions (allocation, inventory, pricing, transport).</dd></div>
+        <div><dt>Demand–supply matching</dt><dd>Aligning available supply with customer orders by product, place and time.</dd></div>
+        <div><dt>Demand uncertainty</dt><dd>Future demand is random; described by a forecast plus spread (σ).</dd></div>
+        <div><dt>Descriptive / diagnostic / predictive / prescriptive analytics</dt><dd>What happened / why / what will happen / what should we do. <span class="eg">Sales report / root cause / forecast / Solver plan</span></dd></div>
+        <div><dt>Deterministic vs stochastic demand</dt><dd>Known with certainty vs random with a probability distribution.</dd></div>
+        <div><dt>Distribution centre (DC)</dt><dd>Warehouse focused on fast receiving and shipping to stores/customers.</dd></div>
+        <div><dt>Dummy source / destination</dt><dd>Zero-cost row/column added to balance an unbalanced transportation table. <span class="eg">Dummy demand 100 = idle capacity (B8)</span></dd></div>
+        <div><dt>Dynamic pricing</dt><dd>Changing prices frequently by demand, time, stock or competition. <span class="eg">Uber surge, airline fares</span></dd></div>
+        <div><dt>Economic Order Quantity (EOQ)</dt><dd>Order size minimizing ordering + holding cost: √(2DS/H).</dd></div>
+        <div><dt>Economies of scale</dt><dd>Unit cost falls as volume grows.</dd></div>
+        <div><dt>Elastic / inelastic demand</dt><dd>|E| &gt; 1: quantity reacts strongly to price; |E| &lt; 1: weakly. <span class="eg">Snacks elastic, salt inelastic</span></dd></div>
+        <div><dt>Evolutionary (Solver)</dt><dd>Genetic-algorithm engine for non-smooth models.</dd></div>
+        <div><dt>Expected Monetary Value (EMV)</dt><dd>Probability-weighted average payoff Σ p × payoff. <span class="eg">0.6×80k + 0.4×40k = ₹64k</span></dd></div>
+        <div><dt>Exponential smoothing</dt><dd>F<sub>t+1</sub> = αD<sub>t</sub> + (1−α)F<sub>t</sub>; weights decline exponentially with age.</dd></div>
+        <div><dt>Fill rate</dt><dd>Fraction of demand (units) met from stock immediately.</dd></div>
+        <div><dt>Forecast bias</dt><dd>Persistent over/under-forecasting; mean of (A − F).</dd></div>
+        <div><dt>Forecast error</dt><dd>Actual − forecast for a period.</dd></div>
+        <div><dt>GRG Nonlinear</dt><dd>Solver engine for smooth nonlinear problems. <span class="eg">Profit-max pricing</span></dd></div>
+        <div><dt>Holding (carrying) cost</dt><dd>Cost of keeping stock: capital, space, insurance, obsolescence; usually a % of value per year. <span class="eg">500 × ₹200 × 10% = ₹10,000</span></dd></div>
+        <div><dt>Lead time</dt><dd>Time from placing an order to receiving it.</dd></div>
+        <div><dt>Linear programming (LP)</dt><dd>Optimization with linear objective and constraints.</dd></div>
+        <div><dt>Lost sale</dt><dd>Unmet demand where the customer goes elsewhere.</dd></div>
+        <div><dt>MAD / MAE</dt><dd>Mean absolute (deviation) error, Σ|A − F|/n.</dd></div>
+        <div><dt>MAPE</dt><dd>Mean absolute percentage error, (100/n)Σ|A − F|/A. <span class="eg">B4: 20%</span></dd></div>
+        <div><dt>Marginal analysis</dt><dd>Comparing expected gain vs expected loss of one more unit; gives the newsvendor critical ratio.</dd></div>
+        <div><dt>Markdown</dt><dd>Price reduction to clear stock, often end of season.</dd></div>
+        <div><dt>Mass customization</dt><dd>Individually tailored products at near mass-production cost. <span class="eg">Dell, Nike By You</span></dd></div>
+        <div><dt>Maximin / minimax regret</dt><dd>Pessimistic rule (best worst case) / rule minimizing the largest opportunity loss.</dd></div>
+        <div><dt>MODI / stepping-stone</dt><dd>Classical optimality test and improvement method for transportation tables.</dd></div>
+        <div><dt>Modular design</dt><dd>Products built from interchangeable standard modules.</dd></div>
+        <div><dt>Monte Carlo simulation</dt><dd>Repeated random sampling of uncertain inputs to obtain the distribution of outcomes.</dd></div>
+        <div><dt>Moving average</dt><dd>Average of the last n actuals used as the next forecast. <span class="eg">(100+150+200)/3 = 150</span></dd></div>
+        <div><dt>MSE / RMSE</dt><dd>Mean squared error and its square root; punish large errors.</dd></div>
+        <div><dt>Multi-echelon inventory</dt><dd>Stock held at several tiers of a network, optimized jointly.</dd></div>
+        <div><dt>Newsvendor model</dt><dd>Single-period order decision under uncertain demand balancing overage and underage costs.</dd></div>
+        <div><dt>North-West Corner / Least Cost / VAM</dt><dd>Methods to find a starting feasible transportation plan (VAM usually best).</dd></div>
+        <div><dt>Objective function</dt><dd>The quantity to maximize or minimize (Solver’s “Set Objective”).</dd></div>
+        <div><dt>Order allocation</dt><dd>Deciding which source serves which order or region and how much each gets.</dd></div>
+        <div><dt>Overage cost (C<sub>o</sub>)</dt><dd>Loss per unit left over: cost − salvage.</dd></div>
+        <div><dt>Price elasticity of demand</dt><dd>%ΔQ ÷ %ΔP; sensitivity of demand to price.</dd></div>
+        <div><dt>Price optimization</dt><dd>Choosing price to maximize profit, revenue or share given demand response.</dd></div>
+        <div><dt>Push–pull boundary (decoupling point)</dt><dd>Point where forecast-driven (push) activity turns into order-driven (pull) activity.</dd></div>
+        <div><dt>Reduced cost</dt><dd>For an unused route, how much its cost must fall before it would be used.</dd></div>
+        <div><dt>Reorder point (ROP)</dt><dd>Stock level that triggers a new order: d·L + SS. <span class="eg">80×5 + 37 = 437</span></dd></div>
+        <div><dt>Risk evaluation</dt><dd>Assessing the possible variability of outcomes (spread, worst case, probability of bad events).</dd></div>
+        <div><dt>Risk pooling</dt><dd>Aggregating demand so variability partly cancels; safety stock grows with √n.</dd></div>
+        <div><dt>Safety stock</dt><dd>Buffer against demand/lead-time variability: z·σ<sub>d</sub>·√L.</dd></div>
+        <div><dt>Salvage value</dt><dd>Value recovered for each unsold unit after the season.</dd></div>
+        <div><dt>Scenario analysis</dt><dd>Evaluating decisions under a few consistent future “stories” (high/base/low).</dd></div>
+        <div><dt>Sensitivity analysis</dt><dd>How the optimal answer changes when an input changes.</dd></div>
+        <div><dt>Service level</dt><dd>Measure of how well demand is met – cycle service level or fill rate.</dd></div>
+        <div><dt>Shadow price</dt><dd>Improvement in the objective per extra unit of a constrained resource.</dd></div>
+        <div><dt>Simplex LP</dt><dd>Solver engine for linear problems; guarantees the global optimum.</dd></div>
+        <div><dt>Solver (Excel)</dt><dd>Excel add-in for optimization: objective, variable cells, constraints.</dd></div>
+        <div><dt>Speculation</dt><dd>Making finished variants in advance on forecast – opposite of postponement.</dd></div>
+        <div><dt>Standard normal loss function L(z)</dt><dd>φ(z) − z(1 − Φ(z)); expected shortage in σ units.</dd></div>
+        <div><dt>Stockout</dt><dd>Demand exceeds stock available.</dd></div>
+        <div><dt>Tracking signal</dt><dd>Σ(A − F) ÷ MAD; outside ±4 signals bias.</dd></div>
+        <div><dt>Transportation cost matrix</dt><dd>Table of unit costs c<sub>ij</sub> for every source–destination route.</dd></div>
+        <div><dt>Transportation model</dt><dd>LP that minimizes ΣΣ c<sub>ij</sub>x<sub>ij</sub> subject to supply and demand.</dd></div>
+        <div><dt>Unbalanced transportation problem</dt><dd>Total supply ≠ total demand; balanced with a dummy.</dd></div>
+        <div><dt>Underage cost (C<sub>u</sub>)</dt><dd>Loss per unit short: price − cost (+ goodwill).</dd></div>
+        <div><dt>Weighted moving average</dt><dd>Moving average with larger weights on recent periods.</dd></div>
+        <div><dt>z (service factor)</dt><dd>Number of standard deviations of safety cover; 1.65 ≈ 95%, 2.33 ≈ 99%.</dd></div>
+      </dl>
+    </section>
+  </main>
+</div>
+<div class="footer">Supply Chain Analytics · Question Bank Module 4 – Demand Fulfillment Analytics · built from the OLMDS609 question bank + Module 4 class deck</div>
+<script src="data/qb-m4.js"></script>
+<script src="assets/app.js"></script>
+<script>
+window.onSCAReady = (function (prev) { return function () { prev && prev();
+  /* ---------- shared maths ---------- */
+  var M = window.M4 = {};
+  M.ncdf = function (x) { var t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2); var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x / 2); return x >= 0 ? (1 + y) / 2 : (1 - y) / 2; };
+  M.npdf = function (x) { return Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI); };
+  M.ninv = function (p) {
+    var a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239], b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572], c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783], d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+    var pl = 0.02425, q, r;
+    if (p <= 0) return -Infinity; if (p >= 1) return Infinity;
+    if (p < pl) { q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    if (p > 1 - pl) { q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    q = p - 0.5; r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  };
+  M.loss = function (z) { return M.npdf(z) - z * (1 - M.ncdf(z)); };
+  var f = SCA.fmt;
+  var ok = function () { for (var i = 0; i < arguments.length; i++) if (!isFinite(arguments[i])) return false; return true; };
+
+  /* ---------- price elasticity & optimal price ---------- */
+  SCA.widget('priceW', function (v) {
+    if (!ok(v.P1, v.Q1, v.P2, v.Q2, v.c, v.F)) return 'Please fill every box with a number.';
+    if (v.P1 <= 0 || v.Q1 <= 0 || v.P2 === v.P1) return 'Enter two <b>different</b> positive prices and a positive starting demand.';
+    var E = ((v.Q2 - v.Q1) / v.Q1) / ((v.P2 - v.P1) / v.P1);
+    var Em = ((v.Q2 - v.Q1) / ((v.Q1 + v.Q2) / 2)) / ((v.P2 - v.P1) / ((v.P1 + v.P2) / 2));
+    var b = -(v.Q2 - v.Q1) / (v.P2 - v.P1), a = v.Q1 + b * v.P1;
+    var kind = Math.abs(E) > 1.0001 ? 'elastic (|E| &gt; 1)' : Math.abs(E) < 0.9999 ? 'inelastic (|E| &lt; 1)' : 'unit elastic (|E| = 1)';
+    var html = 'Elasticity (simple %) E = <span class="big">' + f(E, 3) + '</span> → ' + kind + ' · midpoint (arc) E = ' + f(Em, 3) + '<br>';
+    if (b <= 0) { SCA.chart('priceChart', { labels: ['P1', 'P2'], series: [{ name: 'Demand', data: [v.Q1, v.Q2] }] }); return html + 'Demand does not fall when price rises, so a linear demand curve cannot give a profit-maximizing price. Try Q₂ &lt; Q₁ with P₂ &gt; P₁.'; }
+    var Pmax = a / b, Pstar = (Pmax + v.c) / 2, Qstar = a - b * Pstar;
+    html += 'Fitted linear demand: <b>Q = ' + f(a, 1) + ' − ' + f(b, 3) + '·P</b> (zero demand at ₹' + f(Pmax, 1) + ')<br>';
+    if (v.c >= Pmax) { html += 'Unit cost ≥ the price at which demand vanishes – no price is profitable.'; }
+    else {
+      var prof = (Pstar - v.c) * Qstar - v.F;
+      var be = (Pstar - v.c) > 0 ? v.F / (Pstar - v.c) : Infinity;
+      html += 'Profit-maximizing price <b>P* = (a/b + c)/2 = ₹' + f(Pstar, 2) + '</b>, demand Q* = ' + f(Qstar, 0) + ' units, contribution = ₹' + f((Pstar - v.c) * Qstar, 0) + ', profit after fixed cost = <b>₹' + f(prof, 0) + '</b><br>';
+      html += 'Revenue-maximizing price = a/2b = ₹' + f(Pmax / 2, 2) + ' (revenue ₹' + f(a * a / (4 * b), 0) + ') · break-even at P* = F/(P*−c) = ' + f(be, 0) + ' units';
+    }
+    var labels = [], dem = [], pr = [], N = 16;
+    var p0 = Math.max(0, Math.min(v.c, Pmax));
+    for (var i = 0; i <= N; i++) { var P = p0 + (Pmax - p0) * i / N; labels.push('₹' + Math.round(P)); dem.push(Math.max(0, a - b * P)); pr.push((P - v.c) * Math.max(0, a - b * P)); }
+    var mp = Math.max.apply(null, pr), sc = mp > 0 && a > 0 ? Math.max(1, Math.round(mp / a)) : 1;
+    SCA.chart('priceChart', { labels: labels, series: [{ name: 'Contribution (P−c)·Q ₹', data: pr }, { name: 'Demand ×' + sc + ' units', data: dem.map(function (x) { return x * sc; }), dash: true }], yLabel: '₹ / scaled units' });
+    return html;
+  });
+
+  /* ---------- safety stock / service level / fill rate ---------- */
+  SCA.widget('ssW', function (v) {
+    if (!ok(v.d, v.sd, v.L, v.csl, v.Q) || v.L < 0 || v.sd < 0 || v.d < 0) return 'Enter non-negative numbers.';
+    if (v.Q <= 0) return 'Order quantity Q must be positive for the fill-rate calculation.';
+    var z = M.ninv(v.csl / 100), sL = v.sd * Math.sqrt(v.L), SS = z * sL, ROP = v.d * v.L + SS;
+    var esc = sL * M.loss(z), fr = 1 - esc / v.Q;
+    return 'z = NORM.S.INV(' + f(v.csl, 1) + '%) = <b>' + f(z, 3) + '</b> · σ<sub>L</sub> = σ<sub>d</sub>√L = ' + f(v.sd, 2) + ' × √' + f(v.L, 2) + ' = ' + f(sL, 2) + '<br>' +
+      'Safety stock = z·σ<sub>L</sub> = <span class="big">' + f(SS, 1) + '</span> units · Reorder point = d·L + SS = ' + f(v.d * v.L, 1) + ' + ' + f(SS, 1) + ' = <b>' + f(ROP, 1) + '</b> units<br>' +
+      'Expected shortage per cycle = σ<sub>L</sub>·L(z) = ' + f(esc, 2) + ' units → <b>fill rate ≈ ' + f(Math.max(0, fr) * 100, 2) + '%</b> (with Q = ' + f(v.Q, 0) + ')<br>' +
+      '<span class="kbd-hint">QB B6 uses z = 1.65 → SS = 1.65 × 10 × √5 = 36.9 units, not 70.</span>';
+  });
+
+  /* ---------- EOQ & holding cost ---------- */
+  SCA.widget('eoqW', function (v) {
+    if (!ok(v.D, v.S, v.C, v.i, v.SS) || v.D <= 0 || v.S <= 0 || v.C <= 0 || v.i <= 0) return 'Enter positive D, S, unit cost and holding rate.';
+    var H = v.C * v.i / 100, Q = Math.sqrt(2 * v.D * v.S / H), avg = Q / 2 + Math.max(0, v.SS);
+    var ord = v.D / Q * v.S, hold = (Q / 2) * H, ssc = Math.max(0, v.SS) * H;
+    return 'H = C × i = ₹' + f(H, 2) + '/unit/yr · <b>EOQ = √(2DS/H) = <span class="big">' + f(Q, 0) + '</span> units</b><br>' +
+      'Orders per year = D/EOQ = ' + f(v.D / Q, 2) + ' · ordering cost = ₹' + f(ord, 0) + ' · cycle-stock holding cost = (Q/2)·H = ₹' + f(hold, 0) + ' (equal at EOQ)<br>' +
+      'Average inventory = Q/2 + SS = ' + f(avg, 0) + ' units → <b>annual holding cost = avg inventory × C × i = ₹' + f(avg * H, 0) + '</b> (safety stock part ₹' + f(ssc, 0) + ')';
+  });
+
+  /* ---------- risk pooling / postponement ---------- */
+  SCA.widget('poolW', function (v) {
+    if (!ok(v.n, v.sd, v.z, v.rho, v.v, v.h) || v.n < 1 || v.sd < 0) return 'Enter valid numbers.';
+    var sep = v.n * v.z * v.sd;
+    var sdPool = v.sd * Math.sqrt(v.n + v.n * (v.n - 1) * v.rho);
+    var pool = v.z * sdPool, save = sep - pool;
+    return 'Separate finished variants: SS = n·z·σ = ' + f(v.n, 0) + ' × ' + f(v.z, 2) + ' × ' + f(v.sd, 1) + ' = <b>' + f(sep, 1) + '</b> units<br>' +
+      'Generic (postponed / pooled): σ<sub>pool</sub> = σ√(n + n(n−1)ρ) = ' + f(sdPool, 2) + ' → SS = <b>' + f(pool, 1) + '</b> units<br>' +
+      'Saving = <span class="big">' + f(save, 1) + '</span> units (' + f(sep > 0 ? save / sep * 100 : 0, 1) + '%) ≈ ₹' + f(save * v.v * v.h / 100, 0) + ' holding cost per year. ' +
+      '<span class="kbd-hint">Push ρ towards 1 – when variants move together, pooling gives no benefit.</span>';
+  });
+
+  /* ---------- EMV of three strategies ---------- */
+  SCA.widget('emvW', function (v) {
+    if (!ok(v.pH, v.pM)) return 'Enter probabilities.';
+    var pL = 1 - v.pH - v.pM;
+    if (pL < -1e-9) return 'P(High) + P(Medium) must not exceed 1 (P(Low) = 1 − both). Reduce one slider.';
+    pL = Math.max(0, pL);
+    var p = [v.pH, v.pM, pL];
+    var S = [['A · Central DC', [v.a1, v.a2, v.a3]], ['B · 3 regional DCs', [v.b1, v.b2, v.b3]], ['C · 3PL outsourced', [v.c1, v.c2, v.c3]]];
+    for (var k = 0; k < 3; k++) if (!ok.apply(null, S[k][1])) return 'Fill every cost box.';
+    var best = [0, 1, 2].map(function (j) { return Math.min(S[0][1][j], S[1][1][j], S[2][1][j]); });
+    var rows = S.map(function (s) { var x = s[1]; var e = p[0] * x[0] + p[1] * x[1] + p[2] * x[2]; var sd = Math.sqrt(p[0] * Math.pow(x[0] - e, 2) + p[1] * Math.pow(x[1] - e, 2) + p[2] * Math.pow(x[2] - e, 2)); var reg = Math.max(x[0] - best[0], x[1] - best[1], x[2] - best[2]); return { n: s[0], e: e, sd: sd, w: Math.max.apply(null, x), reg: reg }; });
+    var minE = Math.min.apply(null, rows.map(function (r) { return r.e; })), minW = Math.min.apply(null, rows.map(function (r) { return r.w; })), minR = Math.min.apply(null, rows.map(function (r) { return r.reg; }));
+    var t = '<div class="tbl-wrap"><table><tr><th>Strategy</th><th>Expected cost (₹ lakh)</th><th>Std. dev. (risk)</th><th>Worst case</th><th>Max regret</th></tr>';
+    rows.forEach(function (r) { t += '<tr><td>' + r.n + '</td><td>' + (r.e === minE ? '<b>' + f(r.e, 2) + ' ✔</b>' : f(r.e, 2)) + '</td><td>' + f(r.sd, 2) + '</td><td>' + (r.w === minW ? '<b>' + f(r.w, 1) + ' ✔</b>' : f(r.w, 1)) + '</td><td>' + (r.reg === minR ? '<b>' + f(r.reg, 1) + ' ✔</b>' : f(r.reg, 1)) + '</td></tr>'; });
+    return 'P(Low) = ' + f(pL, 2) + '. ✔ marks the best strategy by each criterion (lowest expected cost = EMV rule, lowest worst case = minimax for costs, lowest max regret = minimax regret).' + t + '</table></div>';
+  });
+}; })(window.onSCAReady);
+
+window.onSCAReady = (function (prev) { return function () { prev && prev();
+  var f = SCA.fmt;
+  /* exact min-cost transportation via successive shortest paths (Bellman-Ford) */
+  function solveTP(C, S, D) {
+    var m = S.length, n = D.length, s = S.slice(), d = D.slice(), Cm = C.map(function (r) { return r.slice(); });
+    var tS = s.reduce(function (a, b) { return a + b; }, 0), tD = d.reduce(function (a, b) { return a + b; }, 0), dummy = '';
+    if (tS > tD) { Cm.forEach(function (r) { r.push(0); }); d.push(tS - tD); dummy = 'col'; }
+    else if (tD > tS) { var z = []; for (var k = 0; k < n; k++) z.push(0); Cm.push(z); s.push(tD - tS); dummy = 'row'; }
+    var M = s.length, N = d.length, V = M + N + 2, src = 0, snk = V - 1, E = [];
+    function add(u, v, cap, cost, tag) { E.push({ u: u, v: v, cap: cap, cost: cost, tag: tag }); E.push({ u: v, v: u, cap: 0, cost: -cost, tag: null }); }
+    for (var i = 0; i < M; i++) add(src, 1 + i, s[i], 0, null);
+    for (var j = 0; j < N; j++) add(1 + M + j, snk, d[j], 0, null);
+    for (i = 0; i < M; i++) for (j = 0; j < N; j++) add(1 + i, 1 + M + j, 1e15, Cm[i][j], [i, j]);
+    var total = 0;
+    for (var it = 0; it < 500; it++) {
+      var dist = [], pe = []; for (k = 0; k < V; k++) { dist.push(Infinity); pe.push(-1); } dist[src] = 0;
+      for (k = 0; k < V; k++) { var ch = false; for (var e = 0; e < E.length; e++) { var ed = E[e]; if (ed.cap > 1e-9 && dist[ed.u] + ed.cost < dist[ed.v] - 1e-9) { dist[ed.v] = dist[ed.u] + ed.cost; pe[ed.v] = e; ch = true; } } if (!ch) break; }
+      if (dist[snk] === Infinity) break;
+      var fl = Infinity; for (var v = snk; v !== src; v = E[pe[v]].u) fl = Math.min(fl, E[pe[v]].cap);
+      for (v = snk; v !== src; v = E[pe[v]].u) { E[pe[v]].cap -= fl; E[pe[v] ^ 1].cap += fl; }
+      total += fl * dist[snk];
+    }
+    var x = []; for (i = 0; i < M; i++) { x.push([]); for (j = 0; j < N; j++) x[i].push(0); }
+    E.forEach(function (ed, id) { if (ed.tag) x[ed.tag[0]][ed.tag[1]] = E[id ^ 1].cap; });
+    return { x: x, total: total, dummy: dummy, s: s, d: d, C: Cm };
+  }
+  function nwCorner(C, s0, d0) { var s = s0.slice(), d = d0.slice(), i = 0, j = 0, cost = 0; while (i < s.length && j < d.length) { var q = Math.min(s[i], d[j]); cost += q * C[i][j]; s[i] -= q; d[j] -= q; if (s[i] <= 1e-9) i++; else j++; } return cost; }
+  SCA.widget('transW', function (v) {
+    var C = [], S = [], D = [], i, j;
+    for (i = 1; i <= 3; i++) { var r = []; for (j = 1; j <= 4; j++) r.push(v['c' + i + j]); C.push(r); S.push(v['s' + i]); }
+    for (j = 1; j <= 4; j++) D.push(v['d' + j]);
+    var all = [].concat.apply([], C).concat(S, D);
+    if (all.some(function (x) { return !isFinite(x) || x < 0; })) return 'Every cost, capacity and demand must be a non-negative number.';
+    var tS = S[0] + S[1] + S[2], tD = D[0] + D[1] + D[2] + D[3];
+    if (tS <= 0 || tD <= 0) return 'Total capacity and total demand must be positive.';
+    var R = solveTP(C, S, D), nw = nwCorner(R.C, R.s, R.d);
+    var cols = ['W1', 'W2', 'W3', 'W4'], rows = ['F1', 'F2', 'F3'];
+    if (R.dummy === 'col') cols.push('Dummy (idle)'); if (R.dummy === 'row') rows.push('Dummy (short)');
+    var t = '<div class="tbl-wrap"><table><tr><th>Ship</th>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '<th>Shipped</th></tr>';
+    var realCost = 0, shipped = 0;
+    R.x.forEach(function (row, a) { var rs = 0; t += '<tr><td><b>' + rows[a] + '</b></td>' + row.map(function (q, b) { rs += q; var real = a < 3 && b < 4; if (real) { realCost += q * C[a][b]; shipped += q; } return '<td>' + (q > 1e-9 ? '<b>' + f(q, 0) + '</b>' + (real ? ' <span class="muted">@' + C[a][b] + '</span>' : '') : '·') + '</td>'; }).join('') + '<td>' + f(rs, 0) + '</td></tr>'; });
+    t += '</table></div>';
+    var bal = tS === tD ? '<span class="pill green">Balanced: supply ' + f(tS, 0) + ' = demand ' + f(tD, 0) + '</span>' : tS > tD ? '<span class="pill orange">Unbalanced: supply ' + f(tS, 0) + ' &gt; demand ' + f(tD, 0) + ' → dummy warehouse of ' + f(tS - tD, 0) + ' (unused capacity)</span>' : '<span class="pill red">Unbalanced: demand ' + f(tD, 0) + ' &gt; supply ' + f(tS, 0) + ' → ' + f(tD - tS, 0) + ' units of demand cannot be met</span>';
+    return bal + t + 'Minimum total transportation cost = <span class="big">₹' + f(realCost, 0) + '</span> · units shipped = ' + f(shipped, 0) + ' · average cost per unit = ₹' + f(shipped ? realCost / shipped : 0, 2) +
+      '<br>North-West-corner starting plan would cost ₹' + f(nw, 0) + ' → optimization saves <b>₹' + f(nw - realCost, 0) + '</b>' + (nw > 0 ? ' (' + f((nw - realCost) / nw * 100, 1) + '%)' : '') + '.';
+  });
+}; })(window.onSCAReady);
+
+window.onSCAReady = (function (prev) { return function () { prev && prev();
+  var f = SCA.fmt, M = window.M4;
+  var nums = function (s) { return String(s || '').split(/[,;\s]+/).filter(function (x) { return x !== ''; }).map(Number); };
+  function metrics(A, F) { var n = 0, sa = 0, sq = 0, sp = 0, se = 0, np = 0; for (var i = 0; i < A.length; i++) { if (F[i] === null || F[i] === undefined) continue; var e = A[i] - F[i]; n++; se += e; sa += Math.abs(e); sq += e * e; if (A[i] !== 0) { sp += Math.abs(e) / Math.abs(A[i]); np++; } } return n ? { n: n, bias: se / n, mad: sa / n, mse: sq / n, mape: np ? sp / np * 100 : NaN, ts: sa ? se / (sa / n) : 0 } : null; }
+
+  /* ---------- forecasting methods ---------- */
+  SCA.widget('fcW', function (v) {
+    var D = nums(v.series), w = nums(v.w), n = Math.round(v.n), al = v.alpha;
+    if (D.length < 2 || D.some(function (x) { return !isFinite(x); })) return 'Enter at least two numeric demand values separated by commas.';
+    if (!w.length || w.some(function (x) { return !isFinite(x) || x < 0; })) return 'Enter non-negative WMA weights, e.g. 1, 2, 3.';
+    var sw = w.reduce(function (a, b) { return a + b; }, 0); if (sw <= 0) return 'WMA weights must not all be zero.';
+    var T = D.length, ma = [], wma = [], es = [], k = w.length, t, i;
+    for (t = 0; t <= T; t++) {
+      ma.push(t >= n ? D.slice(t - n, t).reduce(function (a, b) { return a + b; }, 0) / n : null);
+      if (t >= k) { var s = 0; for (i = 0; i < k; i++) s += w[i] * D[t - k + i]; wma.push(s / sw); } else wma.push(null);
+      es.push(t === 0 ? null : t === 1 ? D[0] : al * D[t - 1] + (1 - al) * es[t - 1]);
+    }
+    var mM = metrics(D, ma), mW = metrics(D, wma), mE = metrics(D, es);
+    var row = function (name, m, nx) { return '<tr><td>' + name + '</td><td><b>' + f(nx, 1) + '</b></td><td>' + (m ? f(m.mad, 2) : '—') + '</td><td>' + (m ? f(m.mse, 1) : '—') + '</td><td>' + (m ? f(m.mape, 2) + '%' : '—') + '</td><td>' + (m ? f(m.bias, 2) : '—') + '</td></tr>'; };
+    var labels = D.map(function (_, j) { return 'P' + (j + 1); }).concat(['P' + (T + 1)]);
+    SCA.chart('fcChart', { labels: labels, series: [{ name: 'Actual', data: D.concat([null]) }, { name: n + '-MA', data: ma, dash: true }, { name: 'WMA', data: wma, dash: true }, { name: 'ES α=' + al, data: es, dash: true }], yLabel: 'units' });
+    return 'Forecast for next period P' + (T + 1) + ' and accuracy over the history (errors only where a forecast exists):' +
+      '<div class="tbl-wrap"><table><tr><th>Method</th><th>Next forecast</th><th>MAD</th><th>MSE</th><th>MAPE</th><th>Bias (A−F)</th></tr>' +
+      row(n + '-period moving average', mM, ma[T]) + row('Weighted MA (weights ' + w.join(', ') + ')', mW, wma[T]) + row('Exponential smoothing α = ' + al + ' (F₂ = D₁)', mE, es[T]) + '</table></div>' +
+      '<span class="kbd-hint">With the first three values (100, 150, 200) a 3-MA gives 150 for period 4 (QB B9) and weights 1-2-3 give 166.7.</span>';
+  });
+
+  /* ---------- forecast error ---------- */
+  SCA.widget('errW', function (v) {
+    var A = nums(v.A), F = nums(v.F);
+    if (!A.length || A.length !== F.length) return 'Enter the same number of actual and forecast values.';
+    if (A.concat(F).some(function (x) { return !isFinite(x); })) return 'Only numbers, separated by commas.';
+    var m = metrics(A, F);
+    return 'n = ' + m.n + ' · MAD/MAE = <b>' + f(m.mad, 2) + '</b> · MSE = <b>' + f(m.mse, 2) + '</b> · RMSE = ' + f(Math.sqrt(m.mse), 2) + '<br>MAPE = <span class="big">' + (isFinite(m.mape) ? f(m.mape, 2) + '%' : 'n/a (actual = 0)') + '</span> · Bias (mean A − F) = ' + f(m.bias, 2) + (m.bias < 0 ? ' → over-forecasting' : m.bias > 0 ? ' → under-forecasting' : ' → unbiased') + ' · Tracking signal = ' + f(m.ts, 2);
+  });
+
+  /* ---------- newsvendor ---------- */
+  var nvState = null;
+  SCA.widget('nvW', function (v) {
+    nvState = null;
+    if ([v.p, v.c, v.s, v.g, v.mu, v.sd].some(function (x) { return !isFinite(x); })) return 'Fill every box with a number.';
+    if (!(v.p > v.c && v.c > v.s)) return 'Need price &gt; cost &gt; salvage value (otherwise there is nothing to balance).';
+    if (v.sd <= 0 || v.mu <= 0) return 'Mean and standard deviation must be positive.';
+    var cu = v.p - v.c + Math.max(0, v.g), co = v.c - v.s, cr = cu / (cu + co), z = M.ninv(cr), Q = v.mu + z * v.sd;
+    var prof = function (q) { var zz = (q - v.mu) / v.sd, ls = v.sd * M.loss(zz), sales = v.mu - ls, left = q - sales; return { pr: v.p * sales + v.s * left - v.c * q - Math.max(0, v.g) * ls, ls: ls, left: left, sales: sales }; };
+    var R = prof(Q);
+    nvState = { mu: v.mu, sd: v.sd, Q: Q, p: v.p, c: v.c, s: v.s, g: Math.max(0, v.g) };
+    var labels = [], data = [], lo = Math.max(0, v.mu - 3 * v.sd), hi = v.mu + 3 * v.sd;
+    for (var i = 0; i <= 12; i++) { var q = lo + (hi - lo) * i / 12; labels.push(Math.round(q)); data.push(prof(q).pr); }
+    SCA.chart('nvChart', { labels: labels, series: [{ name: 'Expected profit ₹ vs order quantity Q', data: data }], yLabel: '₹' });
+    return 'C<sub>u</sub> = p − c' + (v.g > 0 ? ' + goodwill' : '') + ' = ₹' + f(cu, 2) + ' · C<sub>o</sub> = c − s = ₹' + f(co, 2) + '<br>' +
+      'Critical ratio CR = C<sub>u</sub>/(C<sub>u</sub>+C<sub>o</sub>) = <span class="big">' + f(cr, 4) + '</span> → z = NORM.S.INV(CR) = ' + f(z, 3) + '<br>' +
+      '<b>Optimal order Q* = μ + zσ = ' + f(v.mu, 1) + ' + (' + f(z, 3) + ')(' + f(v.sd, 1) + ') = ' + f(Q, 1) + ' ≈ ' + Math.round(Q) + ' units</b> (' + (Q > v.mu ? 'above' : Q < v.mu ? 'below' : 'equal to') + ' mean demand)<br>' +
+      'Expected sales ' + f(R.sales, 1) + ' · expected leftovers ' + f(R.left, 1) + ' · expected lost sales ' + f(R.ls, 1) + ' · <b>expected profit ₹' + f(R.pr, 0) + '</b> · in-stock probability ' + f(cr * 100, 1) + '%';
+  });
+  var mcOut = document.getElementById('mcOut'), mcInit = mcOut ? mcOut.innerHTML : '';
+  var gauss = function () { var u = 0, w = 0; while (u === 0) u = Math.random(); while (w === 0) w = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * w); };
+  var mcBtn = document.getElementById('mcBtn');
+  if (mcBtn) mcBtn.addEventListener('click', function () {
+    if (!nvState) { mcOut.innerHTML = 'Fix the inputs above first.'; return; }
+    var s = nvState, Q = Math.round(s.Q), N = 1000, P = [], so = 0, sum = 0;
+    for (var i = 0; i < N; i++) { var d = Math.max(0, Math.round(s.mu + s.sd * gauss())), sold = Math.min(d, Q), pr = s.p * sold + s.s * (Q - sold) - s.c * Q - s.g * Math.max(0, d - Q); P.push(pr); sum += pr; if (d > Q) so++; }
+    P.sort(function (a, b) { return a - b; }); var mean = sum / N, sd = Math.sqrt(P.reduce(function (a, x) { return a + (x - mean) * (x - mean); }, 0) / N);
+    mcOut.innerHTML = '🎲 1,000 simulated seasons with Q = ' + Q + ': average profit <b>₹' + f(mean, 0) + '</b>, std. dev. ₹' + f(sd, 0) + ', worst 5% ≤ ₹' + f(P[49], 0) + ', best ₹' + f(P[N - 1], 0) + ', stockout in <b>' + f(so / N * 100, 1) + '%</b> of seasons. (Press again – each run differs slightly; that is sampling randomness.)';
+  });
+  var mcReset = document.getElementById('mcReset');
+  if (mcReset) mcReset.addEventListener('click', function () { mcOut.innerHTML = mcInit; });
+}; })(window.onSCAReady);
+
+</script>
+</body>
+</html>

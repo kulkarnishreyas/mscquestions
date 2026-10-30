@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supply Chain Analytics – Interactive Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .layout{grid-template-columns:minmax(0,1fr);max-width:1240px}
+  .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:18px}
+  .stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 14px}
+  .stat b{display:block;font-size:1.6rem}
+  .map td.on{background:var(--soft-green);text-align:center;font-weight:800;color:var(--ok)}
+  .map td.on2{background:var(--soft-blue);text-align:center;color:var(--brand)}
+  .map td,.map th{text-align:center;font-size:.85rem}
+  .map td:first-child,.map th:first-child{text-align:left}
+  .wk.qb .n{color:var(--violet)}
+</style>
+</head>
+<body>
+<div class="layout">
+  <main>
+    <header class="hero">
+      <div class="kicker">VIT · MSc Data Science · OLMDS609</div>
+      <h1>Supply Chain Analytics — Interactive Notes</h1>
+      <p>Week-by-week notes built from the standard VIT study material (Weeks 1–12) and your instructor's class decks, with every term explained, animated diagrams, live calculators, and a fully answered question bank.</p>
+      <div class="stat-row">
+        <div class="stat"><b id="stWeeks">12</b>weekly note pages</div>
+        <div class="stat"><b>7</b>question-bank modules, all answered</div>
+        <div class="stat"><b id="stQ">—</b>practice questions</div>
+        <div class="stat"><b id="stDone">0%</b>of sections studied</div>
+      </div>
+    </header>
+
+    <section id="how">
+      <h2><span class="num">🧭</span> How to use these notes</h2>
+      <div class="grid">
+        <div class="card"><div class="ico">📖</div><h4>1 · Read the week</h4><p>Each week follows the study-material videos in order. Hover or tap any <span class="term" data-def="Words with a dotted underline have a tooltip definition. Every term also appears in the glossary at the end of each page.">dotted term</span> to see its meaning.</p></div>
+        <div class="card"><div class="ico">🎞️</div><h4>2 · Play the diagrams</h4><p>Diagrams animate as you scroll. Step-by-step walkthroughs have <b>Next step</b> / <b>Auto-play</b> buttons, and flip cards turn over when you click them.</p></div>
+        <div class="card"><div class="ico">🧮</div><h4>3 · Try the calculators</h4><p>Change the inputs in any green calculator (EOQ, safety stock, forecasting, centre of gravity, AHP…). Results and charts update as you type.</p></div>
+        <div class="card"><div class="ico">✅</div><h4>4 · Test yourself</h4><p>Each week has 1-mark MCQs, 2-mark questions and probable 5-mark questions. Scores and "studied" ticks are saved in this browser.</p></div>
+        <div class="card"><div class="ico">🎯</div><h4>5 · Drill the question bank</h4><p>The QB pages answer every question in the instructor's bank (Parts A, B and C), with explanations, worked numericals and any answer-key errors flagged.</p></div>
+        <div class="card"><div class="ico">🖨️</div><h4>6 · Print for revision</h4><p>Use the 🖨️ button at the top of any page. The printed version opens every answer and step.</p></div>
+      </div>
+    </section>
+
+    <section id="flow">
+      <h2><span class="num">🔗</span> The course in one picture</h2>
+      <p class="lead">A supply chain moves <b>goods</b> downstream (supplier → customer), <b>information</b> upstream (orders, forecasts) and <b>money</b> back to the suppliers. Analytics sits on top of all three flows and turns the data they generate into decisions.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 900 290" xmlns="http://www.w3.org/2000/svg">
+          <g font-size="13" text-anchor="middle">
+            <rect class="box" x="15" y="95" width="120" height="60" rx="12"/><text x="75" y="122">⛏️ Supplier</text><text x="75" y="140" font-size="11" class="muted">W3 sourcing</text>
+            <rect class="box" x="195" y="95" width="120" height="60" rx="12"/><text x="255" y="122">🏭 Manufacturer</text><text x="255" y="140" font-size="11" class="muted">W5 planning · MRP</text>
+            <rect class="box" x="375" y="95" width="120" height="60" rx="12"/><text x="435" y="122">🏬 Warehouse/DC</text><text x="435" y="140" font-size="11" class="muted">W6 inventory · W9</text>
+            <rect class="box" x="555" y="95" width="120" height="60" rx="12"/><text x="615" y="122">🛒 Retailer</text><text x="615" y="140" font-size="11" class="muted">W4 forecasting</text>
+            <rect class="box" x="735" y="95" width="140" height="60" rx="12"/><text x="805" y="122">🧑 Customer</text><text x="805" y="140" font-size="11" class="muted">W8 last mile</text>
+            <path class="flow" d="M135,110 L195,110 M315,110 L375,110 M495,110 L555,110 M675,110 L735,110"/>
+            <path class="flow rev" d="M195,140 L135,140 M375,140 L315,140 M555,140 L495,140 M735,140 L675,140"/>
+            <circle r="7" fill="var(--accent)"><animateMotion dur="6s" repeatCount="indefinite" path="M75,88 L805,88"/></circle>
+            <text x="440" y="80" font-size="12" class="muted">📦 goods flow downstream →</text>
+            <circle r="6" fill="var(--brand-2)"><animateMotion dur="6s" repeatCount="indefinite" path="M805,170 L75,170"/></circle>
+            <text x="440" y="190" font-size="12" class="muted">← 🧾 orders / forecasts (information) and 💰 money flow upstream</text>
+            <rect class="box4" x="150" y="220" width="600" height="56" rx="14"/>
+            <text x="450" y="244" font-weight="700">📊 Supply chain analytics layer: descriptive → diagnostic → predictive → prescriptive</text>
+            <text x="450" y="264" font-size="11" class="muted">W2 APS/ERP · W7 KPIs, big data, IoT · W10 network design · W11 ML and optimisation · W12 AI, risk, sustainability</text>
+            <path class="flow orange" d="M450,220 L450,160"/>
+          </g>
+        </svg>
+        <figcaption>Goods move right, information and money move left, and the analytics layer reads every flow. The labels show which week covers each stage.</figcaption>
+      </figure>
+    </section>
+
+    <section id="weeks">
+      <h2><span class="num">📚</span> Weekly notes</h2>
+      <div class="weeks" id="weekGrid"></div>
+    </section>
+
+    <section id="qb">
+      <h2><span class="num">🎯</span> Question bank: every question answered</h2>
+      <p>The instructor's bank (OLMDS609-QB) has 7 modules. Each module has Part A (MCQs), Part B (numerical/applied) and Part C (descriptive, 5-mark) questions. Each page starts with a concept primer built from the class deck for that module.</p>
+      <div class="weeks" id="qbGrid"></div>
+    </section>
+
+    <section id="map">
+      <h2><span class="num">🗺</span> Where each QB module is taught</h2>
+      <p>The study material (12 weeks) and the instructor's syllabus (7 modules) group topics differently. Use this map to find the weeks to revise for each module. <span class="pill green">●</span> = main coverage, <span class="pill">○</span> = partial coverage.</p>
+      <div class="tbl-wrap"><table class="map" id="mapTbl"></table></div>
+    </section>
+
+    <section id="formulas">
+      <h2><span class="num">∑</span> Master formula sheet</h2>
+      <p>The formulas the numerical questions use most, all on one page. Each week page explains them fully and has a calculator for each.</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Concept</th><th>Formula</th><th>Symbols</th><th>Week / Module</th></tr>
+        <tr><td>Economic Order Quantity</td><td><code>EOQ = √(2DS / H)</code></td><td>D annual demand, S cost per order, H holding cost per unit per year</td><td>W6 · M2</td></tr>
+        <tr><td>Total inventory cost</td><td><code>TC = (D/Q)·S + (Q/2)·H (+ D·P)</code></td><td>Q order quantity, P unit price</td><td>W6 · M2</td></tr>
+        <tr><td>Reorder point</td><td><code>ROP = d × L + SS</code></td><td>d daily demand, L lead time (days), SS safety stock</td><td>W6 · M2</td></tr>
+        <tr><td>Safety stock</td><td><code>SS = z × σ<sub>d</sub> × √L</code></td><td>z service-level factor (90% → 1.28, 95% → 1.65, 99% → 2.33), σ<sub>d</sub> std dev of daily demand</td><td>W6 · M4</td></tr>
+        <tr><td>Newsvendor critical ratio</td><td><code>CR = Cu / (Cu + Co)</code>; <code>Q* = μ + z<sub>CR</sub>·σ</code></td><td>Cu = price − cost (understock), Co = cost − salvage (overstock)</td><td>W6 · M4</td></tr>
+        <tr><td>Moving average</td><td><code>F<sub>t+1</sub> = (A<sub>t</sub> + … + A<sub>t−n+1</sub>) / n</code></td><td>A actual demand, n window</td><td>W4 · M4</td></tr>
+        <tr><td>Exponential smoothing</td><td><code>F<sub>t+1</sub> = α·A<sub>t</sub> + (1−α)·F<sub>t</sub></code></td><td>α smoothing constant (0–1)</td><td>W4 · M4</td></tr>
+        <tr><td>Forecast errors</td><td><code>MAD = Σ|A−F|/n</code>, <code>MSE = Σ(A−F)²/n</code>, <code>MAPE = Σ|A−F|/A ×100/n</code></td><td>Bias = Σ(A−F)/n; tracking signal = Σ(A−F)/MAD</td><td>W4, W11 · M4</td></tr>
+        <tr><td>Centre of gravity</td><td><code>X* = Σ(x<sub>i</sub>·V<sub>i</sub>)/ΣV<sub>i</sub></code>, <code>Y* = Σ(y<sub>i</sub>·V<sub>i</sub>)/ΣV<sub>i</sub></code></td><td>(x,y) location of each demand point, V its volume</td><td>W10 · M3, M5</td></tr>
+        <tr><td>Location break-even</td><td><code>F<sub>A</sub> + v<sub>A</sub>·Q = F<sub>B</sub> + v<sub>B</sub>·Q</code> → <code>Q = (F<sub>A</sub>−F<sub>B</sub>)/(v<sub>B</sub>−v<sub>A</sub>)</code></td><td>F fixed cost, v variable cost per unit</td><td>W9, W10 · M3, M5</td></tr>
+        <tr><td>Expected monetary value</td><td><code>EMV = Σ p<sub>i</sub> × payoff<sub>i</sub></code></td><td>p probability of each outcome</td><td>W11 · M3</td></tr>
+        <tr><td>Make vs buy</td><td><code>Q* = F / (P<sub>buy</sub> − v<sub>make</sub>)</code></td><td>Make if volume exceeds Q*</td><td>W1 · M6</td></tr>
+        <tr><td>Transfer price (cost-plus)</td><td><code>TP = cost × (1 + markup %)</code></td><td>Also market-based or negotiated</td><td>M6</td></tr>
+        <tr><td>Capacity utilisation</td><td><code>Utilisation = actual output / design capacity × 100</code></td><td>Efficiency = actual / effective capacity</td><td>W3, W5</td></tr>
+        <tr><td>Inventory turnover</td><td><code>COGS / average inventory</code>; days of supply = 365 / turnover</td><td>COGS cost of goods sold</td><td>W6, W7</td></tr>
+        <tr><td>Fill rate / OTIF</td><td><code>units shipped on time / units ordered × 100</code></td><td>OTIF = On Time In Full</td><td>W7 · M4</td></tr>
+        <tr><td>DEA efficiency (1 input, 1 output)</td><td><code>E = (output/input) / max(output/input)</code></td><td>Efficient unit scores 1 (100%)</td><td>W12 · M7</td></tr>
+        <tr><td>AHP consistency</td><td><code>CI = (λ<sub>max</sub> − n)/(n − 1)</code>, <code>CR = CI / RI</code></td><td>Acceptable if CR &lt; 0.10 (RI for n=3 is 0.58)</td><td>W12 · M7</td></tr>
+      </table></div>
+    </section>
+
+    <section id="strategy">
+      <h2><span class="num">🏆</span> Exam strategy</h2>
+      <div class="compare">
+        <div><h4>1 and 2-mark questions</h4><ul><li>Learn the glossary of each week: many 1-mark questions are definitions.</li><li>Know the acronyms: APS, ERP, MRP, CPFR, DDSN, TMS, WMS, EOQ, ROP, OTIF, AHP, DEA, MCDM, LCA.</li><li>For numericals, write the formula, substitute values, then give the answer with units.</li></ul></div>
+        <div><h4>5-mark questions</h4><ul><li>Structure: definition, then 4–6 explained points, then an example or numerical, then a conclusion.</li><li>Draw a quick diagram (flow, curve, matrix). It earns marks and saves words.</li><li>Use an Indian or real company example (Amazon, Zara, Toyota, Walmart, Big Basket).</li><li>Part C of the QB shows the instructor's question style, so practise those first.</li></ul></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="footer">Built from the VIT MSc DS Supply Chain Analytics study material (W1–W12), the OLMDS609 class decks and question bank · progress is stored only in this browser</div>
+<script src="assets/app.js"></script>
+<script>
+window.onSCAReady = function () {
+  const WEEKS = [
+    ["week01.html", "Week 1", "Basics of Supply Chain Management", "Stages, role in economy, SCM importance, strategy, lean/agile, push/pull, outsourcing, automation, cybersecurity"],
+    ["week02.html", "Week 2", "Advanced Planning Systems (APS)", "APS concepts, benefits, functionalities, structure and modules, data quality, ERP–APS integration"],
+    ["week03.html", "Week 3", "Optimization in Supply Chain Analytics", "LP, IP, NLP, procurement and sourcing strategy, supplier selection, Excel Solver, production scheduling"],
+    ["week04.html", "Week 4", "Demand Forecasting", "Time series, decomposition, moving averages, exponential smoothing, Holt, Holt-Winters, ML, accuracy"],
+    ["week05.html", "Week 5", "Demand Planning, Master Planning & Fulfilment", "Delayed differentiation, CPFR, master and production planning, capacity, inventory planning, MRP"],
+    ["week06.html", "Week 6", "Inventory Planning and Control", "EOQ, safety stock, inventory costs, visibility, ABC analysis, cycle counting"],
+    ["week07.html", "Week 7", "Supply Chain Analytics Drivers", "Data-driven SCM, analytics types, KPIs, predictive and prescriptive analytics, big data, IoT"],
+    ["week08.html", "Week 8", "Transport and Collaborative Planning", "Transport plans, consolidation, mode choice, route optimisation, TMS, freight analytics, last mile"],
+    ["week09.html", "Week 9", "Warehouse Handling and Transportation", "Warehouse layout, transport cost analysis, LP, MIP, WMS, automation, robotics"],
+    ["week10.html", "Week 10", "Network Planning and Design", "Network planning, distribution network types, design techniques, software, resilience"],
+    ["week11.html", "Week 11", "Advanced Analytics Techniques", "Clustering, error metrics, optimisation algorithms, regression, scheduling, heuristics"],
+    ["week12.html", "Week 12", "Future Trends in SCA", "Emerging tech, AI vs ML, globalisation, risk, resilience, sustainability"],
+  ];
+  const QB = [
+    ["qb-m1.html", "Module 1", "Introduction to Supply Chain Analytics", "Functional data, collection and aggregation, analysis approaches, improvement strategies"],
+    ["qb-m2.html", "Module 2", "Supply Planning Analytics I", "Strategic sourcing, inventory modeling, aggregate planning, procurement analytics, production modeling"],
+    ["qb-m3.html", "Module 3", "Supply Planning Analytics II", "Prescriptive analytics, decision trees, high uncertainty, warehouse location, GRG and Evolutionary Solver"],
+    ["qb-m4.html", "Module 4", "Demand Fulfillment Analytics", "Price optimisation, distribution inventory, transportation model, postponement, newsvendor"],
+    ["qb-m5.html", "Module 5", "Supply Chain Network Design Analytics", "Centre of gravity, distance-based location, capacity, costs, three-echelon, multi-objective"],
+    ["qb-m6.html", "Module 6", "Integrated Supply Chain Analytics", "CPFR, DDSN, make or buy, total cost, transfer pricing, revenue and yield management"],
+    ["qb-m7.html", "Module 7", "Advanced Analytics in Supply Chain", "Big data, ML, LCA, AHP, DEA, MCDM, fuzzy logic"],
+  ];
+  const S = SCA.store;
+  let doneAll = 0, totAll = 0;
+  const card = (p, cls) => {
+    const done = S.get("sca:" + p[0] + ":done", {}); const tot = S.get("sca:" + p[0] + ":total", 0);
+    const nd = Object.values(done).filter(Boolean).length; doneAll += nd; totAll += tot;
+    const sc = S.get("sca:" + p[0] + ":scores", {});
+    const best = Object.entries(sc).map(([k, v]) => k + " " + v.best + "%").join(" · ");
+    const pct = tot ? Math.round((nd / tot) * 100) : 0;
+    return `<a class="wk ${cls}" href="${p[0]}"><div class="n">${p[1].toUpperCase()}</div><h3>${p[2]}</h3><p>${p[3]}</p>
+      <div class="prog"><i style="width:${pct}%"></i></div><div class="meta">${tot ? nd + "/" + tot + " sections studied" : "Not started"}${best ? " · best: " + best : ""}</div></a>`;
+  };
+  document.getElementById("weekGrid").innerHTML = WEEKS.map((w) => card(w, "")).join("");
+  document.getElementById("qbGrid").innerHTML = QB.map((w) => card(w, "qb")).join("");
+  document.getElementById("stDone").textContent = totAll ? Math.round((doneAll / totAll) * 100) + "%" : "0%";
+  // ~30 one-mark + ~30 two-mark + 5-mark per week, plus every question in the QB
+  document.getElementById("stQ").textContent = "1,200+";
+  // module → week coverage (2 = main, 1 = partial)
+  const M = {
+    "M1 Intro to SCA":            {1:2, 2:1, 7:2},
+    "M2 Supply Planning I":       {3:2, 5:2, 6:2},
+    "M3 Supply Planning II":      {3:2, 7:1, 9:2, 10:1, 11:1},
+    "M4 Demand Fulfillment":      {4:2, 5:2, 6:1, 8:2},
+    "M5 Network Design":          {9:1, 10:2},
+    "M6 Integrated SCA":          {1:1, 2:1, 5:2, 8:1, 12:1},
+    "M7 Advanced Analytics":      {4:1, 7:1, 11:2, 12:2},
+  };
+  let h = "<tr><th>QB module</th>" + WEEKS.map((w, i) => `<th><a href="${w[0]}">W${i + 1}</a></th>`).join("") + "<th>QB</th></tr>";
+  Object.entries(M).forEach(([m, cov], k) => {
+    h += `<tr><td>${m}</td>` + WEEKS.map((_, i) => { const c = cov[i + 1]; return c === 2 ? "<td class='on'>●</td>" : c === 1 ? "<td class='on2'>○</td>" : "<td></td>"; }).join("") + `<td><a href="qb-m${k + 1}.html">open</a></td></tr>`;
+  });
+  document.getElementById("mapTbl").innerHTML = h;
+};
+</script>
+</body>
+</html>

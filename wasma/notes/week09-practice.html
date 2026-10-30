@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9 Practice Questions — Social Spam and Privacy in Social Networks I · WSMA Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+<style>
+.ptab td, .ptab th { font-size: 14px; }
+.ansfig { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin: 10px 0; }
+.ansfig svg { display: block; margin: 0 auto; height: auto; }
+.ansfig .cap { font-size: 13px; color: var(--muted); text-align: center; margin-top: 4px; }
+</style>
+</head>
+<body data-week="9" data-page="practice">
+<div class="layout">
+  <aside class="sidebar"></aside>
+  <main class="qbank-scope">
+
+    <div class="hero">
+      <div class="eyebrow">Week 9 · Practice question bank</div>
+      <h1>Social Spam and Privacy in Social Networks — Part 1: Practice Questions</h1>
+      <p>30 one-mark, 30 two-mark and 15 five-mark questions on social spam, spammers' techniques, privacy in social networks, malicious behaviour and geospatial social data mining — every one solved. Answers follow the Week 9 study material; anything beyond it is labelled <span class="src" style="color:#fff;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3)">Extra context</span>.</p>
+      <div class="chips"><span>Part A · 1 mark × 30</span><span>Part B · 2 marks × 30</span><span>Part C · 5 marks × 15</span><span><a href="week09.html" style="color:#fff">← Week 9 notes</a></span></div>
+    </div>
+
+    <div class="qbank-tools">
+      <button class="btn" data-answers-toggle>Show all answers</button>
+      <span>1-mark score: <span class="quiz-score" id="quizScore"></span></span>
+    </div>
+
+    <!-- ===================== PART A ===================== -->
+    <h2 id="part-a"><span class="num">A</span>One-mark questions</h2>
+    <p class="lead">Click an option to check your answer; the explanation appears below it.</p>
+    <div class="qbank">
+    <h3 id="a-types">Social spam and its types</h3>
+      <div class="quiz" data-answer="d"><div class="q">Which of the following is NOT one of the aims of social spam given in the study material?</div>
+        <div class="opts"><button>Disrupting regular platform usage</button><button>Provoking users</button><button>Exploiting users' trust to spread malware or steal information</button><button>Improving the credibility of search engines</button></div>
+        <div class="why">The three aims are disrupt, provoke, exploit trust. Spam (especially SEO spam) <i>degrades</i> search-engine credibility.</div></div>
+      <div class="quiz" data-answer="a"><div class="q">The mass distribution of unsolicited messages, advertisements or promotions to a large group is called…</div>
+        <div class="opts"><button>Bulk messaging</button><button>Pretexting</button><button>Whaling</button><button>Doxxing</button></div>
+        <div class="why">Bulk messaging (1.1.1) floods feeds and notifications, masking content users want.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">"Spamdexing" refers to…</div>
+        <div class="opts"><button>Spam delivered by SMS</button><button>Indexing spam emails into folders</button><button>SEO spam that manipulates search rankings, e.g. by keyword stuffing</button><button>Fake product reviews</button></div>
+        <div class="why">SEO spam is also known as spamdexing (1.1.7).</div></div>
+      <div class="quiz" data-answer="b"><div class="q">According to the material, fabricated reviews are used to…</div>
+        <div class="opts"><button>Train spam filters</button><button>Manipulate product ratings, deceive consumers or damage competitors' reputations</button><button>Encrypt user data</button><button>Report hate speech</button></div>
+        <div class="why">Fake reviews (1.1.4), often from fake accounts or bots, distort the authenticity of user-generated content.</div></div>
+      <div class="quiz" data-answer="d"><div class="q">Which protection does the material recommend specifically against malware spam?</div>
+        <div class="opts"><button>Posting less often</button><button>Using hashtags</button><button>Deleting old accounts</button><button>Reliable antivirus software and email filtering tools</button></div>
+        <div class="why">1.1.11: malware spam targets system vulnerabilities; antivirus and email filtering help.</div></div>
+      <div class="quiz" data-answer="a"><div class="q">Fake fundraising appeals launched right after a widely reported cyclone are an example of…</div>
+        <div class="opts"><button>Current events scams</button><button>Watering hole attacks</button><button>SEO spam</button><button>Piggybacking</button></div>
+        <div class="why">Current events scams (1.1.10) exploit trending news to manipulate emotions and solicit donations or data.</div></div>
+
+    <h3 id="a-tech">Techniques employed by social spammers</h3>
+      <div class="quiz" data-answer="b"><div class="q">What distinguishes spear phishing from ordinary phishing?</div>
+        <div class="opts"><button>It is sent only by SMS</button><button>It is personalised using information gathered about specific individuals or organisations</button><button>It never contains links</button><button>It targets only celebrities</button></div>
+        <div class="why">1.2.3: targeted and highly personalised, which raises its success rate.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">Whaling attacks primarily target…</div>
+        <div class="opts"><button>Random internet users</button><button>New social media accounts</button><button>High-profile individuals such as executives or celebrities</button><button>Search engines</button></div>
+        <div class="why">1.2.4: whaling targets "big fish", usually with messages that appear to come from within the victim's organisation.</div></div>
+      <div class="quiz" data-answer="a"><div class="q">Smishing is phishing carried out through…</div>
+        <div class="opts"><button>SMS text messages</button><button>Smart TVs</button><button>Voice calls</button><button>Search engine results</button></div>
+        <div class="why">Smishing = SMS phishing; vishing = voice phishing (1.2.5).</div></div>
+      <div class="quiz" data-answer="d"><div class="q">Offering free downloads to trick victims into installing malware is…</div>
+        <div class="opts"><button>Pretexting</button><button>Whaling</button><button>Business Email Compromise</button><button>Baiting</button></div>
+        <div class="why">Baiting (1.2.6) exploits curiosity or the desire for free content.</div></div>
+      <div class="quiz" data-answer="b"><div class="q">Gaining physical access to a restricted area by following authorised personnel is called…</div>
+        <div class="opts"><button>Scareware</button><button>Piggybacking / tailgating</button><button>Quid pro quo</button><button>Watering hole</button></div>
+        <div class="why">1.2.7: physical social engineering; once inside, attackers collect information or compromise systems.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">Infecting websites frequently visited by the target audience is known as a…</div>
+        <div class="opts"><button>Romance scam</button><button>Spear phishing attack</button><button>Watering hole attack</button><button>Vishing attack</button></div>
+        <div class="why">1.2.13: visitors unknowingly download malware or are redirected to credential-stealing fakes.</div></div>
+
+    <h3 id="a-prev">Preventing and mitigating spam</h3>
+      <div class="quiz" data-answer="a"><div class="q">The material notes that hidden characters in messages are used mainly to evade…</div>
+        <div class="opts"><button>Email spam filters</button><button>Firewalls</button><button>Two-factor authentication</button><button>Consent Management Platforms</button></div>
+        <div class="why">1.3.1: hidden characters trick spam filters while remaining readable by humans.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">Firewalls, antivirus software and email filtering tools fall under which prevention measure?</div>
+        <div class="opts"><button>Training and awareness</button><button>Recognising fake websites</button><button>Implementing robust security measures</button><button>Account deletion</button></div>
+        <div class="why">1.3.4: organisations should implement strong security protocols including these tools.</div></div>
+      <div class="quiz" data-answer="d"><div class="q">Which measure lets organisations identify and respond to threats in real time?</div>
+        <div class="opts"><button>Keyword stuffing</button><button>Budgeting for compliance</button><button>Using public devices</button><button>Monitoring and reporting</button></div>
+        <div class="why">1.3.5: vigilant monitoring plus easy-to-use reporting systems.</div></div>
+
+    <h3 id="a-priv">Privacy in social networks</h3>
+      <div class="quiz" data-answer="b"><div class="q">Small data files stored on users' devices to track their behaviour across sites are…</div>
+        <div class="opts"><button>Digital footprints</button><button>Cookies</button><button>Geotags</button><button>Biometrics</button></div>
+        <div class="why">2.1: cookies. (Digital footprint is the broader record of online activities.)</div></div>
+      <div class="quiz" data-answer="d"><div class="q">Which is NOT one of the three uses of collected data listed in the material?</div>
+        <div class="opts"><button>Market analysis and consumer insights</button><button>Targeted advertising</button><button>Personalised services and recommendations</button><button>Manufacturing smartphones</button></div>
+        <div class="why">2.2 lists the first three.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">According to the material, the 2021 LinkedIn breach exposed data of about…</div>
+        <div class="opts"><button>7 million users</button><button>87 million users</button><button>700 million users</button><button>7 billion users</button></div>
+        <div class="why">2.3: 700 million. (LinkedIn said the data was scraped, not a system breach — but quote the material.) 87 million is the Cambridge Analytica figure.</div></div>
+      <div class="quiz" data-answer="a"><div class="q">Which industry standard do CMPs help comply with, according to the material?</div>
+        <div class="opts"><button>IAB TCF 2.0</button><button>ISO 9001</button><button>IEEE 802.11</button><button>HTTP/2</button></div>
+        <div class="why">2.5: IAB Transparency &amp; Consent Framework 2.0.</div></div>
+      <div class="quiz" data-answer="b"><div class="q">The CCPA grants privacy rights to residents of…</div>
+        <div class="opts"><button>The European Union</button><button>California</button><button>India</button><button>Canada</button></div>
+        <div class="why">California Consumer Privacy Act (2.7). GDPR covers the EU.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">The ethical principle concerned with using data to do good and avoid harm is…</div>
+        <div class="opts"><button>Autonomy</button><button>Justice</button><button>Beneficence</button><button>Transparency</button></div>
+        <div class="why">Beneficence = doing good. The four principles in 2.7: autonomy, beneficence, justice, transparency.</div></div>
+      <div class="quiz" data-answer="d"><div class="q">The material gives which examples of Privacy-Enhancing Technologies (PETs)?</div>
+        <div class="opts"><button>Cookies and trackers</button><button>Biometrics and quantum computing</button><button>Keyword stuffing and link farms</button><button>Encryption and decentralised networks</button></div>
+        <div class="why">2.8: PETs include encryption and decentralised networks. Quantum computing is listed as a challenge to encryption.</div></div>
+
+    <h3 id="a-mal">Social spam and malicious behaviour</h3>
+      <div class="quiz" data-answer="b"><div class="q">The material reports that in 2016 roughly how many Facebook profiles were compromised daily?</div>
+        <div class="opts"><button>6,000</button><button>600,000</button><button>6 million</button><button>60 million</button></div>
+        <div class="why">3.2: over 600,000 per day. (The original statistic was published by Facebook in 2011.)</div></div>
+      <div class="quiz" data-answer="a"><div class="q">Publishing someone's home address to harass them is…</div>
+        <div class="opts"><button>Doxxing</button><button>Baiting</button><button>Scareware</button><button>Whaling</button></div>
+        <div class="why">3.7: doxxing = sharing personal information to harass individuals.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">"Political agendas and company reputation" belong to which category of factors influencing malicious behaviour?</div>
+        <div class="opts"><button>Organisational</button><button>Technical</button><button>Environmental</button><button>Individual</button></div>
+        <div class="why">3.11: environmental factors are external influences such as political agendas and company reputation.</div></div>
+      <div class="quiz" data-answer="d"><div class="q">Which case study in the material demonstrated the effectiveness of spear phishing?</div>
+        <div class="opts"><button>Cambridge Analytica</button><button>Twitter's AI approach</button><button>Kerala floods</button><button>Sony Pictures hack</button></div>
+        <div class="why">3.12: Sony Pictures hack — spear phishing → financial losses and reputational damage.</div></div>
+
+    <h3 id="a-geo">Geospatial social data mining</h3>
+      <div class="quiz" data-answer="b"><div class="q">How does geospatial data mining differ from traditional data mining?</div>
+        <div class="opts"><button>It ignores data attributes</button><button>It incorporates the geographic (spatial) dimension</button><button>It works only on text</button><button>It does not need data</button></div>
+        <div class="why">4.1: traditional mining focuses on attributes without spatial context; geospatial mining adds geography.</div></div>
+      <div class="quiz" data-answer="a"><div class="q">Data describing the physical boundaries of buildings and properties is…</div>
+        <div class="opts"><button>Property data</button><button>Mobility data</button><button>Demographic data</button><button>Environmental data</button></div>
+        <div class="why">4.2 #2: property data — useful for urban planning and real-estate analysis.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">Which of these is NOT an application of geospatial data mining listed in the material?</div>
+        <div class="opts"><button>Disaster response and management</button><button>Public health monitoring</button><button>Compiler optimisation</button><button>Urban planning and development</button></div>
+        <div class="why">4.3 lists event detection, disaster response, public health, urban planning, business insights.</div></div>
+      <div class="quiz" data-answer="d"><div class="q">During the 2018 Kerala floods, which tools integrated social-media data with official reports?</div>
+        <div class="opts"><button>IAB TCF 2.0 and CMPs</button><button>Antivirus and firewalls</button><button>Spam filters</button><button>Google Crisis Map and local GIS platforms</button></div>
+        <div class="why">4.5 #1.</div></div>
+    </div>
+
+    <!-- ===================== PART B ===================== -->
+    <h2 id="part-b"><span class="num">B</span>Two-mark questions</h2>
+    <div class="qbank">
+    <h3 id="b-spam">Social spam &amp; techniques</h3>
+      <div class="qa"><div class="qq">Define social spam and state its aims. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Social spam is the broad spectrum of unwanted (unsolicited) content that floods social networking services and other online platforms — e.g. bulk messages, offensive language, deceptive links, fake reviews. Its aims are to <b>disrupt</b> regular platform usage, <b>provoke</b> users and, in some cases, <b>exploit their trust</b> for malicious purposes such as spreading malware or stealing personal information.</p>
+          <p class="marking">Marking: definition 1 · three aims 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Distinguish offensive language and hate speech as forms of social spam. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Offensive language</b> is used by spammers to provoke emotional responses, start conflicts or violate community standards. <b>Hate speech</b> is a <i>subset</i> of offensive language that specifically targets race, ethnicity, religion, gender identity and other personal characteristics. Platforms enforce policies against both, but spammers keep adapting (misspellings, coded words) to evade detection.</p>
+          <p class="marking">Marking: offensive language 1 · hate speech as targeted subset 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What is SEO spam (spamdexing)? Give an example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>SEO spam, or spamdexing, manipulates search-engine-optimisation techniques to artificially boost a spammer's website ranking, often with irrelevant or keyword-stuffed content. It degrades search-engine credibility and can lead users to harmful sites. <i>Example:</i> a page repeating "IRCTC refund customer care number" dozens of times so a fraudster's phone number tops the search results.</p>
+          <p class="marking">Marking: definition 1 · valid example 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Differentiate phishing and spear phishing. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Phishing</b> sends emails/messages that appear to come from a legitimate source (bank, government, service provider), usually urgent, to make users reveal credentials or financial details. It is generic and sent widely. <b>Spear phishing</b> is targeted: the scammer first gathers personal information about specific individuals or organisations, so the message is highly personalised, more credible and more likely to succeed.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Explain smishing and vishing with an example of each. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Smishing</b> is SMS phishing, e.g. "Your FASTag KYC is pending; update at fastag-kyc.in or your tag will be blocked today." <b>Vishing</b> is voice phishing over phone calls, e.g. a caller pretending to be from a bank's fraud team asking for your OTP. Both rely on urgency so the victim acts quickly.</p>
+          <p class="marking">Marking: each definition + example 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Compare baiting and quid pro quo attacks. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Baiting</b> offers something appealing such as free downloads to trick victims into downloading malware or visiting malicious websites, exploiting curiosity or the wish for free content. <b>Quid pro quo</b> offers something desirable, typically a <i>service</i> such as technical support, in exchange for sensitive information. Both promise a benefit, but baiting delivers malware while quid pro quo is an exchange for data.</p>
+          <p class="marking">Marking: 1 mark each (with the difference).</p></div></details></div>
+
+      <div class="qa"><div class="qq">What is Business Email Compromise (BEC)? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>In BEC, cybercriminals impersonate employees or business partners to trick an organisation into unauthorised transactions. They use spoofed emails or actually compromised email accounts. <i>Example:</i> a "vendor" email saying its bank account has changed and asking accounts staff to pay a pending invoice to the new account.</p>
+          <p class="marking">Marking: definition 1 · method/example 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">How do spammers bypass email spam filters, and how can filters respond? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>The material notes that cybercriminals keep developing tricks to get past filters, for example <b>hidden characters</b> in messages: the text stays readable to humans but no longer matches the filter's keyword patterns. <span class="src">Extra context</span> Filters respond by <b>normalising</b> text before checking it (stripping zero-width characters, mapping look-alike letters) and by using sender-reputation and machine-learning signals as well as keywords.</p>
+          <p class="marking">Marking: bypass technique 1 · countermeasure 1.</p></div></details></div>
+
+    <h3 id="b-priv">Privacy in social networks</h3>
+      <div class="qa"><div class="qq">List any four types of data collected by social networks. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Any four of: (1) digital footprints, the user's online activities and interactions; (2) cookies, small files tracking behaviour across sites; (3) profile information such as name, age and contact details; (4) engagement data, i.e. likes, shares and comments; (5) interests and location; (6) shared content and employment data; (7) attitudes and preferences such as opinions and beliefs.</p>
+          <p class="marking">Marking: ½ mark each for four correct types.</p></div></details></div>
+
+      <div class="qa"><div class="qq">How do companies utilise the data they collect? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>Market analysis and consumer insights:</b> understanding trends and predicting future behaviour. (2) <b>Targeted advertising:</b> building user profiles to deliver personalised ads, which increases engagement. (3) <b>Personalised services and recommendations:</b> suggesting relevant content, friends, groups and pages. Together these optimise engagement and boost advertising revenue.</p>
+          <p class="marking">Marking: three uses (≈⅔ each).</p></div></details></div>
+
+      <div class="qa"><div class="qq">Explain "location tracking" and "data breaches" as privacy risks. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Data breaches and hacking:</b> social platforms can be hacked, leading to identity theft and financial loss. The material cites the 2021 LinkedIn incident exposing data of about 700 million users. <b>Location tracking:</b> privacy settings may be less private than users believe, and location data can keep tracking users even when location services are disabled.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What is a Consent Management Platform? State two of its functions. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A CMP is a tool that manages users' consent to cookies and data collection on websites. Functions (any two): it <b>blocks and scans cookies</b> until users consent to the cookie and privacy policy; it <b>keeps a history of user consent</b> for compliance; it <b>integrates with CMSs</b> such as WordPress and Shopify; it provides <b>transparency and control</b>. It also supports withdrawing consent and IAB TCF 2.0.</p>
+          <p class="marking">Marking: definition 1 · two functions 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Compare GDPR and CCPA. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>GDPR</b> (General Data Protection Regulation) sets strict data-privacy standards in the <b>European Union</b>. It requires explicit user consent and grants rights to access, correct and delete personal data. The <b>CCPA</b> (California Consumer Privacy Act) gives <b>California residents</b> similar rights. <span class="src">Extra context</span> Strictly, GDPR has six lawful bases of which consent is one, and the CCPA centres on the right to know, delete and opt out of the sale of data.</p>
+          <p class="marking">Marking: GDPR 1 · CCPA 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Name the four ethical principles guiding data privacy. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Autonomy</b>: individuals control decisions about their own data. <b>Beneficence</b>: data should be used to do good and avoid harm. <b>Justice</b>: fair, non-discriminatory treatment. <b>Transparency</b>: being open about how data is collected and used.</p>
+          <p class="marking">Marking: ½ mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Why is two-factor authentication recommended as a privacy best practice? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>2FA adds an extra layer of security. A login needs a second proof, such as a one-time code on your phone, in addition to the password. Even if an attacker guesses or steals the password (e.g. from a breach or from public details like a pet's name), they cannot log in without the second factor. This protects against account compromise.</p>
+          <p class="marking">Marking: what 2FA is 1 · why it protects 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Give any four challenges organisations face in maintaining privacy. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Any four: tracking frequently changing data-protection laws across jurisdictions; budgeting for compliance (technology, security, training); visibility into how data is collected, used and shared; building collaborative relationships with privacy professionals; data access control and avoiding data hoarding; employee training and awareness. The growth of IoT devices adds further complexity.</p>
+          <p class="marking">Marking: ½ mark each.</p></div></details></div>
+
+    <h3 id="b-mal">Social spam &amp; malicious behaviour</h3>
+      <div class="qa"><div class="qq">Why are compromised accounts often more dangerous than fake profiles? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Attackers who hack a real account exploit the <b>existing trust</b> between that profile and its contacts. Friends believe and click content from a familiar account far more readily than from a stranger, so misinformation, scams and malicious links spread more effectively and cause reputation damage and financial loss. Countermeasures: strong passwords, 2FA and regular account monitoring.</p>
+          <p class="marking">Marking: trust exploitation 1 · consequence/countermeasure 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">How are online communities manipulated? Give one example from the material. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Malicious actors spread false information and orchestrate misleading campaigns to influence public opinion and disrupt societal stability. <i>Examples:</i> during COVID-19, false information about treatments and vaccines caused fear, uncertainty and harmful health behaviours; in elections, false information and targeted propaganda were used to sway voters and undermine democratic processes.</p>
+          <p class="marking">Marking: explanation 1 · example 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">A spam filter flags 25 messages, of which 20 are actually spam. The inbox contained 32 spam messages in total. Find the precision and recall. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>TP = 20, FP = 25 − 20 = 5, FN = 32 − 20 = 12. Precision = TP/(TP+FP) = 20/25 = <b>0.80</b>. Recall = TP/(TP+FN) = 20/32 = <b>0.625</b>. So the filter is usually right when it flags something, but it misses 37.5% of the spam. <span class="src">Extra context: standard evaluation metrics</span></p>
+          <p class="marking">Marking: precision 1 · recall 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What are the two types of insider threats? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>IT sabotage:</b> disgruntled employees delete critical files or otherwise disrupt systems. <b>Data theft:</b> stealing intellectual property or sensitive data for personal gain. Insider threats can be as damaging as external attacks because insiders already have access.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What is insider fraud, and how should organisations address it? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Insider fraud is unauthorised access to or modification of data for personal gain, e.g. using customers' payment information for unauthorised purchases. It is usually motivated by financial problems or revenge and typically occurs around the time employment ends. Organisations should apply strict access controls, monitor system activity and run regular audits.</p>
+          <p class="marking">Marking: definition/motive 1 · countermeasures 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Explain user activity monitoring and behaviour analytics. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>User activity monitoring</b> tracks users' interactions and behaviour on a platform to spot anomalies that indicate malicious activity. <b>Behaviour analytics</b> uses data analysis to learn what typical behaviour looks like for a user and flags deviations. <i>Example:</i> an account that normally posts 5 times a day suddenly sends 50 link messages in an hour.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">What did the Cambridge Analytica scandal highlight? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>It highlighted the <b>misuse of personal data to influence political outcomes</b> and therefore the need for data protection and privacy. <span class="src">Extra context</span> A personality-quiz app harvested data from its users and, through Facebook's then-permissive API, from their friends, reaching up to ~87 million profiles. The data was used for political micro-targeting, a clear example of third-party app risk.</p>
+          <p class="marking">Marking: core lesson 1 · explanation 1.</p></div></details></div>
+
+    <h3 id="b-geo">Geospatial social data mining</h3>
+      <div class="qa"><div class="qq">Define geospatial data mining. How does it differ from traditional data mining? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Geospatial data mining is the process of discovering patterns and extracting knowledge from geospatial (spatially referenced) data such as maps, satellite images and GPS coordinates. Traditional data mining looks only at data attributes, with no spatial context. Geospatial mining adds the geographic dimension, which gives insight into spatial relationships and trends.</p>
+          <p class="marking">Marking: definition 1 · difference 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Name the three spatial analysis techniques mentioned in the material, with one line on each. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Spatial clustering:</b> groups nearby points into hotspots (e.g. check-in clusters). <b>Spatial regression:</b> predicts a value from explanatory variables while accounting for location and neighbourhood effects. <b>Spatial interpolation:</b> estimates values at unmeasured locations from nearby measurements (e.g. AQI between sensors).</p>
+          <p class="marking">Marking: ≈⅔ mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Differentiate POI data and mobility data. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Points of Interest (POI) data</b> describes places where people gather, such as restaurants, parks and tourist attractions, and helps us understand activity patterns and preferences. <b>Mobility data</b> comes from anonymised GPS signals and shows how individuals move through the day, revealing travel habits and traffic patterns. In short, POI data is about <i>places</i> and mobility data is about <i>movement</i>.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Explain any two applications of geospatial data mining. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Any two, for example: <b>Disaster response</b>: geotagged posts identify affected areas and help prioritise rescue and allocate resources (Kerala floods 2018). <b>Public health monitoring</b>: geotagged mentions of symptoms reveal disease hotspots for targeted measures (COVID-19). Other valid answers: event detection, urban planning, business insights.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Explain any two challenges in geospatial data mining. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Any two, for example: <b>Privacy concerns</b>: location data reveals where people are and how they move, so it needs strong protection and anonymisation. <b>Data integration</b>: combining sources with different formats and scales (census wards, GPS points, satellite pixels) is complex. Others: data quality and reliability, scalability (real-time volume), contextual understanding.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Why does rounding geotag coordinates help protect privacy? What precision do 3 decimal places give? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><span class="src">Extra context</span> One degree of latitude is about 111 km, so each decimal place is 10× more precise. With 3 decimals the precision is about 111 m (a street), 2 decimals about 1.1 km (a neighbourhood) and 4 decimals about 11 m (a building). Rounding (geo-masking) blurs exact homes and workplaces into larger areas. This addresses the privacy challenge in 4.4 while still allowing area-level analysis.</p>
+          <p class="marking">Marking: reason 1 · correct precision 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">How did Zomato and Swiggy use geospatial data according to the material? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>They combined <b>geotagged social media posts with order data</b> to (1) optimise <b>marketing</b>, tailoring campaigns to specific locations and times, and (2) optimise <b>delivery logistics</b> through efficient routing and resource allocation. The results were higher sales and better customer satisfaction.</p>
+          <p class="marking">Marking: marketing 1 · logistics 1.</p></div></details></div>
+    </div>
+
+    <!-- ===================== PART C ===================== -->
+    <h2 id="part-c"><span class="num">C</span>Important five-mark questions</h2>
+    <p class="lead">Long answers: write structured points, draw the diagram where shown, and show full working for numericals.</p>
+    <div class="qbank">
+    <h3 id="c-spam">Social spam</h3>
+
+      <div class="qa long"><div class="qq">What is social spam? Explain its major types with suitable examples. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition (½).</b> Social spam is the broad spectrum of unwanted, unsolicited content that floods social networking services and other online platforms. It aims to disrupt normal use, provoke users and exploit their trust (spreading malware, stealing personal information).</p>
+          <div class="ansfig"><svg viewBox="0 0 640 200" width="640"><circle cx="320" cy="100" r="44" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="320" y="100" class="lbl">Social spam</text>
+            <g style="font-size:11.5px;font-weight:600"><g fill="none" stroke="var(--muted)"><path d="M276 100 H200"/><path d="M364 100 H440"/><path d="M290 70 L210 30"/><path d="M350 70 L430 30"/><path d="M290 130 L210 170"/><path d="M350 130 L430 170"/></g>
+            <text x="20" y="30">Bulk msgs · SEO spam</text><text x="440" y="30">Deceptive links · malware spam</text><text x="20" y="104">Offensive / hate speech</text><text x="444" y="104">Fake reviews · false profiles</text><text x="20" y="175">PII sharing · spam SMS/calls</text><text x="430" y="175">Tech-support · events scams</text></g></svg><div class="cap">The 11 types around the core concept</div></div>
+          <p><b>Types (4 marks — any eight well explained, or all eleven briefly):</b></p>
+          <ol>
+            <li><b>Bulk messaging:</b> mass distribution of messages/ads to large groups that floods feeds. <i>e.g.</i> the same "stock tips" message in 400 WhatsApp groups.</li>
+            <li><b>Offensive language &amp; hate speech:</b> provokes emotions and conflict; hate speech targets race, religion, gender identity etc.; spammers adapt to evade detection.</li>
+            <li><b>Deceptive links:</b> URLs disguised as legitimate offers that lead to phishing pages, malware or fraud. <i>e.g.</i> fake "India Post redelivery" link.</li>
+            <li><b>Fake reviews:</b> fabricated reviews (bots/fake accounts) that manipulate ratings or damage competitors.</li>
+            <li><b>False profiles:</b> fake or impersonating accounts used to spread spam, misinformation and phishing.</li>
+            <li><b>Unauthorised PII sharing:</b> exposing personal data without consent, which enables identity theft and fraud.</li>
+            <li><b>SEO spam (spamdexing):</b> keyword stuffing or irrelevant content to boost search ranking.</li>
+            <li><b>Spam SMS &amp; calls:</b> phishing links and fraudulent offers by text or phone.</li>
+            <li><b>Tech-support scams:</b> impersonating IT professionals or trusted firms and using urgency to get device access.</li>
+            <li><b>Current-events scams:</b> exploiting trending news (fake fundraisers) to get donations or data.</li>
+            <li><b>Malware spam:</b> spreading harmful software through spam messages; countered with antivirus and filters.</li>
+          </ol>
+          <p><b>Conclusion (½):</b> the types overlap (a fake profile may post deceptive links that deliver malware), so platforms combine filters, reporting and user education.</p>
+          <p class="marking">Marking: definition &amp; aims ½ · types with examples 4 · conclusion/diagram ½.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Explain the social-engineering techniques used by social spammers. Compare phishing, spear phishing, whaling, smishing and vishing. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Social engineering (1):</b> manipulating people rather than machines. Attackers build trust, often interact directly with victims and impersonate authoritative figures to extract confidential information. This differs from automated spam bots.</p>
+          <div class="ansfig"><svg viewBox="0 0 600 170" width="600"><circle cx="140" cy="85" r="78" fill="color-mix(in srgb, var(--c6) 12%, var(--surface))" stroke="var(--c6)" stroke-width="2"/><circle cx="140" cy="85" r="48" fill="color-mix(in srgb, var(--c5) 14%, var(--surface))" stroke="var(--c5)" stroke-width="2"/><circle cx="140" cy="85" r="20" fill="color-mix(in srgb, var(--c4) 22%, var(--surface))" stroke="var(--c4)" stroke-width="2"/>
+            <text x="140" y="16" class="lbl" style="font-size:11px">Phishing (all)</text><text x="140" y="46" class="lbl" style="font-size:10.5px">Spear</text><text x="140" y="85" class="lbl" style="font-size:10px">Whale</text>
+            <g style="font-size:12px;font-weight:600"><rect x="300" y="20" width="270" height="36" rx="8" fill="var(--surface)" stroke="var(--c6)"/><text x="435" y="38" class="lbl" style="font-size:12px">📧 Phishing — email/message</text><rect x="300" y="66" width="270" height="36" rx="8" fill="var(--surface)" stroke="var(--c2)"/><text x="435" y="84" class="lbl" style="font-size:12px">📱 Smishing — SMS</text><rect x="300" y="112" width="270" height="36" rx="8" fill="var(--surface)" stroke="var(--c3)"/><text x="435" y="130" class="lbl" style="font-size:12px">📞 Vishing — voice call</text></g></svg><div class="cap">By target (left) and by channel (right)</div></div>
+          <div class="table-wrap"><table class="ptab"><tr><th>Technique</th><th>Target</th><th>Channel</th><th>Key feature</th><th>Example</th></tr>
+            <tr><td>Phishing</td><td>Anyone (mass)</td><td>Email/message</td><td>Looks legitimate; urgent request for credentials/financial details</td><td>"KYC expiring, update here"</td></tr>
+            <tr><td>Spear phishing</td><td>Specific people/organisations</td><td>Email/message</td><td>Personalised using gathered information; more credible</td><td>Mail citing your manager and project</td></tr>
+            <tr><td>Whaling</td><td>Executives, celebrities</td><td>Email/message</td><td>Seems to come from within the victim's organisation; high-value</td><td>"Board chair" asks CEO for financials</td></tr>
+            <tr><td>Smishing</td><td>Phone users</td><td>SMS</td><td>Urgency + link/number</td><td>"FASTag blocked today"</td></tr>
+            <tr><td>Vishing</td><td>Phone users</td><td>Voice call</td><td>Urgency, impersonating bank/police</td><td>"Bank fraud team" asks for OTP</td></tr></table></div>
+          <p><b>Other techniques (1½, brief):</b> baiting (free downloads → malware), piggybacking/tailgating (physical following), pretexting (fabricated scenarios; the material's Snowden example), BEC (impersonating employees or partners → transactions), quid pro quo (service in exchange for information), romance scams (fake relationships), scareware (fake infection alarms), watering hole (infecting sites the targets frequent).</p>
+          <p class="marking">Marking: social engineering 1 · comparison of five phishing variants 2½ · other techniques 1½.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Case study: You are the trust-and-safety analyst at a new Indian short-video app flooded with "free recharge" spam comments from newly created accounts. Design a spam-detection and mitigation approach. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Pipeline (1½).</b> Collect comments, DMs and user reports → pre-process (normalise text, strip hidden characters, expand short links) → extract features → classifier score → action (block, hold for review, deliver) → feed reports back as new labels for retraining.</p>
+          <div class="ansfig"><svg viewBox="0 0 640 90" width="640"><g style="font-size:11.5px;font-weight:700">
+            <rect x="5" y="25" width="100" height="40" rx="8" fill="var(--surface)" stroke="var(--c1)"/><text x="55" y="45" class="lbl" style="font-size:11.5px">Collect</text>
+            <rect x="130" y="25" width="100" height="40" rx="8" fill="var(--surface)" stroke="var(--c6)"/><text x="180" y="45" class="lbl" style="font-size:11.5px">Normalise</text>
+            <rect x="255" y="25" width="100" height="40" rx="8" fill="var(--surface)" stroke="var(--c5)"/><text x="305" y="45" class="lbl" style="font-size:11.5px">Features</text>
+            <rect x="380" y="25" width="100" height="40" rx="8" fill="var(--surface)" stroke="var(--c3)"/><text x="430" y="45" class="lbl" style="font-size:11.5px">Classifier</text>
+            <rect x="505" y="25" width="130" height="40" rx="8" fill="var(--surface)" stroke="var(--c4)"/><text x="570" y="45" class="lbl" style="font-size:11.5px">Block / review / ok</text></g>
+            <g stroke="var(--muted)" stroke-width="2"><path d="M105 45 H130 M230 45 H255 M355 45 H380 M480 45 H505"/></g><path d="M570 65 C570 88 305 88 305 66" fill="none" stroke="var(--c5)" stroke-dasharray="4 3"/><text x="440" y="86" style="font-size:10px;fill:var(--c5)">reports → retrain</text></svg></div>
+          <p><b>2. Features (1½).</b> <i>Content:</i> links per comment, shortened URLs, words like "free/recharge/win", repetition. <i>Account:</i> age in days, follower/following ratio, profile completeness. <i>Behaviour:</i> comments per minute, % duplicate comments, bursts across many videos. <i>Network:</i> clusters of new accounts that interact only with each other (sybil pattern).</p>
+          <p><b>3. Evaluation (1).</b> Measure on a labelled sample using precision (avoid removing genuine comments) and recall (catch most spam). Tune the threshold toward high precision for automatic deletion, and send mid-range scores to human review.</p>
+          <p><b>4. Mitigation and prevention (1)</b>, following material 1.3: rate-limit new accounts; add a one-tap "Report spam"; monitor in real time; run user-awareness prompts ("never share OTP"); warn users before they follow suspicious links; retrain regularly because spammers adapt.</p>
+          <p class="marking">Marking: pipeline 1½ · features 1½ · evaluation 1 · mitigation 1. (Design is beyond the material; link points to 1.3 for full credit.)</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Numerical: On a test set of 200 messages (50 spam), Filter A flags 45 messages of which 40 are spam; Filter B flags 60 messages of which 48 are spam. Build both confusion matrices; compute precision, recall, accuracy and F1; recommend one for (i) an email inbox and (ii) a moderation queue reviewed by humans. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Confusion matrices (1½).</b></p>
+          <div class="table-wrap"><table class="ptab"><tr><th></th><th>TP</th><th>FP</th><th>FN</th><th>TN</th></tr>
+            <tr><td>Filter A</td><td>40</td><td>45 − 40 = 5</td><td>50 − 40 = 10</td><td>200 − 40 − 5 − 10 = 145</td></tr>
+            <tr><td>Filter B</td><td>48</td><td>60 − 48 = 12</td><td>50 − 48 = 2</td><td>200 − 48 − 12 − 2 = 138</td></tr></table></div>
+          <p><b>Metrics (2½).</b></p>
+          <ul>
+            <li>A: Precision = 40/45 = <b>0.889</b>; Recall = 40/50 = <b>0.800</b>; Accuracy = (40+145)/200 = <b>0.925</b>; F1 = 2(0.889)(0.800)/(0.889+0.800) = 1.422/1.689 = <b>0.842</b>.</li>
+            <li>B: Precision = 48/60 = <b>0.800</b>; Recall = 48/50 = <b>0.960</b>; Accuracy = (48+138)/200 = <b>0.930</b>; F1 = 2(0.800)(0.960)/(1.760) = 1.536/1.760 = <b>0.873</b>.</li>
+          </ul>
+          <p><b>Recommendation (1).</b> (i) <b>Email inbox → Filter A.</b> It has higher precision (only 5 genuine mails lost against B's 12), and false positives such as a missed interview letter are costly. (ii) <b>Human moderation queue → Filter B.</b> It has higher recall (catches 96% of spam), and humans can clear the extra false positives. Accuracy barely differs (0.925 vs 0.930), which shows why accuracy alone is not enough.</p>
+          <p class="marking">Marking: matrices 1½ · four metrics × 2 filters 2½ · justified recommendation 1. <span class="src">Extra context: standard metrics</span></p></div></details></div>
+
+    <h3 id="c-priv">Privacy in social networks</h3>
+      <div class="qa long"><div class="qq">Discuss the types of data collected by social networks, how the data is used, and the privacy risks that result. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Context (½).</b> Facebook, Instagram, TikTok and LinkedIn collect extensive data from posts, photos, check-ins and updates. This reveals habits and even political views, and the data may be shared with third parties.</p>
+          <p><b>Types of data (1½):</b> digital footprints · cookies · profile information · engagement data (likes, shares, comments) · interests &amp; location · shared content &amp; employment data · attitudes &amp; preferences.</p>
+          <p><b>Uses (1):</b> market analysis &amp; consumer insights (trends, predicting behaviour) · targeted advertising (profiles → personalised ads, micro-targeting) · personalised services &amp; recommendations (content, friends, groups, pages). Together these optimise engagement and ad revenue. Micro-targeting can also harm privacy and psychological health.</p>
+          <p><b>Risks (1½):</b> data breaches and hacking (identity theft, financial loss; LinkedIn 2021, ~700 M users per the material); harassment and cyberbullying; false information and malware (scammers use public information for phishing); location tracking, even when location services are disabled.</p>
+          <p><b>Mitigation (½):</b> review privacy settings regularly (Facebook: post visibility, app permissions, activity log), limit sharing, use 2FA.</p>
+          <p class="marking">Marking: context ½ · types 1½ · uses 1 · risks 1½ · mitigation ½.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Explain Consent Management Platforms and the legal and ethical framework for data privacy (GDPR, CCPA, ethical principles, DPAs). <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>CMPs (2½).</b> These tools manage website visitors' consent to cookies and data collection. Functions: (1) <b>block and scan cookies</b> until the user consents to the cookie and privacy policy; (2) <b>maintain consent history</b>, a record needed for compliance; (3) <b>integrate with CMSs</b> such as WordPress and Shopify; (4) provide <b>transparency and control</b>. Extra features: automatic cookie-list updates, cookie categorisation, withdrawal of consent, privacy-policy creation, and compliance with <b>IAB TCF 2.0</b>.</p>
+          <div class="ansfig"><svg viewBox="0 0 620 90" width="620"><g style="font-size:11.5px;font-weight:700"><rect x="5" y="25" width="110" height="40" rx="8" fill="var(--surface)" stroke="var(--c1)"/><text x="60" y="45" class="lbl" style="font-size:11.5px">User visits</text><rect x="140" y="25" width="140" height="40" rx="8" fill="var(--surface)" stroke="var(--c4)"/><text x="210" y="45" class="lbl" style="font-size:11.5px">Cookies blocked</text><rect x="305" y="25" width="140" height="40" rx="8" fill="var(--surface)" stroke="var(--c3)"/><text x="375" y="45" class="lbl" style="font-size:11.5px">Consent banner</text><rect x="470" y="25" width="145" height="40" rx="8" fill="var(--surface)" stroke="var(--c2)"/><text x="542" y="45" class="lbl" style="font-size:11.5px">Allowed + logged</text></g><g stroke="var(--muted)" stroke-width="2"><path d="M115 45 H140 M280 45 H305 M445 45 H470"/></g><text x="542" y="82" class="lbl" style="font-size:10px;font-weight:500">withdraw any time</text></svg></div>
+          <p><b>Laws (1½).</b> <b>GDPR</b> (EU) sets strict standards: explicit consent and rights to access, correct and delete data. <b>CCPA</b> gives similar rights to California residents. <b>Data Protection Authorities</b> are government bodies that oversee compliance, investigate complaints and enforce standards. <b>International cooperation</b> keeps protection consistent across borders. <span class="src">Extra context</span> GDPR strictly allows six lawful bases, with explicit consent needed for sensitive data; India's DPDP Act 2023 is the Indian equivalent.</p>
+          <p><b>Ethical principles (1):</b> autonomy, beneficence, justice, transparency, each with a one-line meaning.</p>
+          <p class="marking">Marking: CMP functions 2½ · laws/DPAs 1½ · ethics 1.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Privacy-attack scenario: A hospital releases the "anonymised" table below. Your neighbour Ravi (23, male, PIN 632019) is in it. (a) Identify identifiers, quasi-identifiers and the sensitive attribute. (b) Show how Ravi's disease can be learnt. (c) Find k for the released table. (d) Generalise it to make it 3-anonymous and check its diversity. <span class="marks">5 marks</span></div>
+        <div class="table-wrap"><table class="ptab"><tr><th>#</th><th>Age</th><th>PIN</th><th>Gender</th><th>Disease</th></tr>
+          <tr><td>1</td><td>21</td><td>632014</td><td>M</td><td>Flu</td></tr><tr><td>2</td><td>23</td><td>632019</td><td>M</td><td>Asthma</td></tr><tr><td>3</td><td>26</td><td>632011</td><td>F</td><td>Diabetes</td></tr>
+          <tr><td>4</td><td>34</td><td>600042</td><td>F</td><td>Flu</td></tr><tr><td>5</td><td>37</td><td>600045</td><td>F</td><td>Cancer</td></tr><tr><td>6</td><td>38</td><td>600041</td><td>M</td><td>Asthma</td></tr></table></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>(a) (1)</b> Direct identifiers such as name and phone have already been removed. <b>Quasi-identifiers:</b> Age, PIN, Gender, which can identify someone when combined. <b>Sensitive attribute:</b> Disease.</p>
+          <p><b>(b) Linkage attack (1).</b> Match the attacker's background knowledge (23, M, 632019) against the quasi-identifiers. Only row 2 matches, so Ravi has <b>Asthma</b>. Removing names did not make the data anonymous.</p>
+          <p><b>(c) (½)</b> Every (Age, PIN, Gender) combination is unique, so each equivalence class has size 1 and <b>k = 1</b>.</p>
+          <p><b>(d) Generalisation (2).</b> Age → 10-year bands; PIN → first 3 digits; Gender → suppressed (*).</p>
+          <div class="table-wrap"><table class="ptab"><tr><th>#</th><th>Age</th><th>PIN</th><th>Gender</th><th>Disease</th><th>Class</th></tr>
+            <tr><td>1</td><td>20–29</td><td>632***</td><td>*</td><td>Flu</td><td rowspan="3">E1 (size 3)</td></tr><tr><td>2</td><td>20–29</td><td>632***</td><td>*</td><td>Asthma</td></tr><tr><td>3</td><td>20–29</td><td>632***</td><td>*</td><td>Diabetes</td></tr>
+            <tr><td>4</td><td>30–39</td><td>600***</td><td>*</td><td>Flu</td><td rowspan="3">E2 (size 3)</td></tr><tr><td>5</td><td>30–39</td><td>600***</td><td>*</td><td>Cancer</td></tr><tr><td>6</td><td>30–39</td><td>600***</td><td>*</td><td>Asthma</td></tr></table></div>
+          <p>Smallest class = 3, so the table is <b>3-anonymous</b>. Gender has to be suppressed: if it is kept, (20–29, 632***, F) contains only row 3, which gives k = 1. <b>Diversity:</b> each class holds 3 different diseases (E1: Flu, Asthma, Diabetes; E2: Flu, Cancer, Asthma), so it is 3-diverse. The attacker now knows only that Ravi is in E1, with a 1-in-3 chance for each disease.</p>
+          <p><b>Trade-off (½):</b> more generalisation means more privacy but less analytical detail.</p>
+          <p class="marking">Marking: (a) 1 · (b) 1 · (c) ½ · (d) table + k + diversity 2 · trade-off ½. <span class="src">Extra context: k-anonymity is beyond the study material; it illustrates the "privacy risks" and anonymisation points of Sections 2 and 4.4.</span></p></div></details></div>
+
+    <h3 id="c-mal">Malicious behaviour</h3>
+      <div class="qa long"><div class="qq">Discuss social spam and malicious behaviour on social media: manipulation of online communities, compromised accounts and common examples, with case studies. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Introduction (½).</b> These are activities that disrupt, deceive or exploit users. Spammers exploit trending topics to insert malicious links into discussions and flood comment sections with misinformation, phishing and malware. The results include data breaches, financial loss and compromised personal information.</p>
+          <p><b>Manipulation of online communities (1).</b> False information and misleading campaigns are used to sway public opinion. COVID-19 misinformation about treatments and vaccines caused fear and harmful behaviour. In elections, propaganda was used to sway voters and undermine democracy.</p>
+          <p><b>Compromised accounts (1).</b> Attackers hack real accounts to exploit the trust contacts place in them. The material reports over 600,000 Facebook profiles compromised daily (2016). Effects: misinformation, reputation damage and financial loss. Defences: strong passwords, 2FA and monitoring. <i>(Note: the 600,000 figure originally comes from a Facebook disclosure in 2011.)</i></p>
+          <p><b>Common examples (1):</b> baiting (false promises) · scareware (fake alarms) · pretexting (crafted lies impersonating tech support or bank officials) · phishing and spear phishing (urgency; customised attacks).</p>
+          <p><b>Case studies (1½):</b> Facebook compromise 2016 (trusted connections used to spread malicious content) · Sony Pictures hack (spear phishing → financial and reputational damage) · Cambridge Analytica (personal data misused to influence politics) · Twitter's approach (AI to detect spam and harmful content).</p>
+          <p class="marking">Marking: intro ½ · manipulation 1 · compromised accounts 1 · examples 1 · cases 1½.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Explain insider threats and insider fraud. What factors influence malicious behaviour, and how can organisations combat it? <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Insider threats (1):</b> these can be as damaging as external attacks. <i>IT sabotage:</i> disgruntled employees delete critical files or cause disruption. <i>Data theft:</i> stealing intellectual property or sensitive data for personal gain.</p>
+          <p><b>Insider fraud (1):</b> unauthorised access to or modification of data for personal gain, e.g. using customer payment details. It is motivated by financial problems or revenge and usually happens around termination. Countermeasures: strict access controls, activity monitoring, regular audits.</p>
+          <div class="ansfig"><svg viewBox="0 0 560 150" width="560"><g style="font-size:12px;font-weight:700">
+            <rect x="10" y="10" width="260" height="60" rx="10" fill="color-mix(in srgb, var(--c1) 10%, var(--surface))" stroke="var(--c1)"/><text x="140" y="34" class="lbl" style="font-size:12px">Organisational</text><text x="140" y="54" class="lbl" style="font-size:10.5px;font-weight:500">culture, security policies</text>
+            <rect x="290" y="10" width="260" height="60" rx="10" fill="color-mix(in srgb, var(--c2) 10%, var(--surface))" stroke="var(--c2)"/><text x="420" y="34" class="lbl" style="font-size:12px">Technical</text><text x="420" y="54" class="lbl" style="font-size:10.5px;font-weight:500">cybersecurity solutions</text>
+            <rect x="10" y="80" width="260" height="60" rx="10" fill="color-mix(in srgb, var(--c3) 12%, var(--surface))" stroke="var(--c3)"/><text x="140" y="104" class="lbl" style="font-size:12px">Environmental</text><text x="140" y="124" class="lbl" style="font-size:10.5px;font-weight:500">political agendas, reputation</text>
+            <rect x="290" y="80" width="260" height="60" rx="10" fill="color-mix(in srgb, var(--c5) 10%, var(--surface))" stroke="var(--c5)"/><text x="420" y="104" class="lbl" style="font-size:12px">Individual</text><text x="420" y="124" class="lbl" style="font-size:10.5px;font-weight:500">motives, beliefs, finances, relationships</text></g></svg><div class="cap">Four families of factors</div></div>
+          <p><b>Factors (1½):</b> <i>organisational</i> (corporate culture and cybersecurity policies; a strong security culture teaches the consequences of attacks), <i>technical</i> (cybersecurity solutions detect and stop insider threats), <i>environmental</i> (political agendas, company reputation), <i>individual</i> (motivations, self-image, beliefs, psychological profile, personal or financial issues, relationships with the organisation and colleagues).</p>
+          <p><b>Combating (1½):</b> user activity monitoring · advanced algorithms and machine learning · incident investigations · access management (least privilege) · behaviour analytics. These require both human vigilance and technology.</p>
+          <p class="marking">Marking: threats 1 · fraud 1 · factors 1½ · combating 1½.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Numerical (anomaly detection): An account's logins per day over a 6-day baseline were 3, 5, 4, 6, 2, 4. Today it logged in 15 times; yesterday 6 times. Using a z-score threshold of 3, decide which day(s) to flag, and explain how such behaviour analytics fits into combating malicious behaviour. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Mean (1):</b> μ = (3+5+4+6+2+4)/6 = 24/6 = <b>4</b>.</p>
+          <p><b>Standard deviation (1½):</b> deviations −1, 1, 0, 2, −2, 0; squares 1, 1, 0, 4, 4, 0; sum = 10; σ = √(10/6) = √1.667 = <b>1.291</b> (population SD).</p>
+          <p><b>z-scores (1½):</b> today z = (15 − 4)/1.291 = 11/1.291 = <b>8.52</b> &gt; 3, so it is <b>flagged</b> as an anomaly (possible compromise or bot). Yesterday z = (6 − 4)/1.291 = <b>1.55</b> &lt; 3, which is normal.</p>
+          <p><b>Interpretation (1):</b> this is <b>behaviour analytics and user activity monitoring</b> (material 3.8). The system learns typical behaviour and flags deviations, then triggers incident investigation, forced password reset or 2FA challenge. A lower threshold catches more attacks but raises false alarms.</p>
+          <p class="marking">Marking: mean 1 · σ 1½ · z & decision 1½ · interpretation 1. (If the sample SD √(10/5) = 1.414 is used: z = 7.78 and 1.41; same decision, full marks.)</p></div></details></div>
+
+    <h3 id="c-geo">Geospatial social data mining</h3>
+      <div class="qa long"><div class="qq">What is geospatial social data mining? Explain its key elements and the sources of geospatial data on social media. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition (1):</b> an interdisciplinary field that integrates geographic information with social media analytics to extract insights. It combines location data from maps, satellite imagery and GPS to find patterns that inform decisions. Unlike traditional data mining, which looks at attributes without spatial context, it adds the geographic dimension.</p>
+          <p><b>Key elements (1½):</b> (1) <i>data sources</i> such as satellite imagery, GPS data and maps; (2) <i>data analysis</i> through spatial clustering, spatial regression and spatial interpolation; (3) <i>geographic context</i>, which explains how spatial factors influence the phenomenon.</p>
+          <div class="ansfig"><svg viewBox="0 0 520 190" width="520"><g style="font-size:11.5px;font-weight:700">
+            <polygon points="110,20 430,20 470,45 150,45" fill="color-mix(in srgb, var(--c1) 22%, var(--surface))" stroke="var(--c1)"/><text x="290" y="37" class="lbl" style="font-size:11px">POI</text>
+            <polygon points="110,50 430,50 470,75 150,75" fill="color-mix(in srgb, var(--muted) 18%, var(--surface))" stroke="var(--muted)"/><text x="290" y="67" class="lbl" style="font-size:11px">Property</text>
+            <polygon points="110,80 430,80 470,105 150,105" fill="color-mix(in srgb, var(--c6) 22%, var(--surface))" stroke="var(--c6)"/><text x="290" y="97" class="lbl" style="font-size:11px">Mobility</text>
+            <polygon points="110,110 430,110 470,135 150,135" fill="color-mix(in srgb, var(--c5) 22%, var(--surface))" stroke="var(--c5)"/><text x="290" y="127" class="lbl" style="font-size:11px">Demographic</text>
+            <polygon points="110,140 430,140 470,165 150,165" fill="color-mix(in srgb, var(--c2) 22%, var(--surface))" stroke="var(--c2)"/><text x="290" y="157" class="lbl" style="font-size:11px">Environmental</text>
+            <polygon points="110,170 430,170 470,188 150,188" fill="color-mix(in srgb, var(--c3) 28%, var(--surface))" stroke="var(--c3)"/><text x="290" y="182" class="lbl" style="font-size:10.5px">Streets &amp; imagery (base)</text></g></svg><div class="cap">Data sources stacked as GIS layers</div></div>
+          <p><b>Sources (2½):</b> (1) <b>POI data</b>: places people gather (restaurants, parks, attractions), showing activity patterns. (2) <b>Property data</b>: building and property boundaries, used in urban planning and real estate. (3) <b>Mobility data</b>: anonymised GPS showing daily movement, travel habits and traffic. (4) <b>Demographic data</b>: age, income and education by area, used in market research and targeted marketing. (5) <b>Environmental data</b>: weather and pollution, used for monitoring and disaster response. (6) <b>Streets and imagery data</b>: road networks and visual references, used in navigation and planning.</p>
+          <p class="marking">Marking: definition 1 · elements 1½ · six sources 2½ (diagram optional, adds clarity).</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Explain the applications and challenges of geospatial data mining, illustrating with Indian real-world examples. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Applications with examples (2½):</b></p>
+          <ul>
+            <li><b>Event detection and analysis:</b> real-time monitoring of large public events, their location, scale and how information spreads.</li>
+            <li><b>Disaster response:</b> Kerala floods 2018. Geotagged posts showed flooded areas, stranded people and damage; Google Crisis Map and GIS combined them with official reports to prioritise rescue.</li>
+            <li><b>Public health:</b> COVID-19. Geotagged posts, mobility data and symptom mentions located hotspots and guided localised lockdowns and vaccination drives, using heat maps and sentiment analysis.</li>
+            <li><b>Urban planning:</b> Pune. Geotagged data and IoT sensors on mobility and public-space use helped optimise transport networks and public spaces.</li>
+            <li><b>Business insights:</b> Zomato and Swiggy used geotagged posts and order data for location- and time-specific marketing and efficient delivery routing. Further examples: predictive policing in Bengaluru (crime hotspots) and Delhi air quality (sensors + posts, spatio-temporal GIS).</li>
+          </ul>
+          <p><b>Challenges (2½):</b> (1) <b>data quality and reliability</b>: inconsistent formats and accuracy, so standardisation is needed; (2) <b>privacy</b>: locations and movements are sensitive, so protection and anonymisation are needed; (3) <b>data integration</b>: sources differ in format and scale; (4) <b>scalability</b>: large real-time volumes need efficient storage and processing; (5) <b>contextual understanding</b>: interpret context and change over time (a stadium crowd is not an emergency).</p>
+          <p class="marking">Marking: five applications with examples 2½ · five challenges 2½. Bonus credit for noting bias risk in predictive policing.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Numerical (spatial interpolation): Three AQI sensors are at A(0, 0) = 100, B(4, 0) = 200 and C(0, 3) = 160 (coordinates in km). Estimate the AQI at P(2, 0) using inverse distance weighting with power p = 2. Explain why interpolation is useful in geospatial mining. <span class="marks">5 marks</span></div>
+        <figure><svg viewBox="0 0 360 235" width="360" aria-label="Sensor layout"><g stroke="var(--border)"><line x1="40" y1="200" x2="330" y2="200"/><line x1="40" y1="20" x2="40" y2="200"/></g>
+          <g style="font-size:11px;fill:var(--muted)"><text x="40" y="216" text-anchor="middle">0</text><text x="100" y="216" text-anchor="middle">1</text><text x="160" y="216" text-anchor="middle">2</text><text x="220" y="216" text-anchor="middle">3</text><text x="280" y="216" text-anchor="middle">4</text><text x="30" y="149" text-anchor="end">1</text><text x="30" y="94" text-anchor="end">2</text><text x="30" y="39" text-anchor="end">3</text><text x="300" y="230" style="font-size:10px">x (km)</text></g>
+          <g stroke="var(--muted)" stroke-dasharray="4 3"><line x1="160" y1="200" x2="40" y2="200"/><line x1="160" y1="200" x2="280" y2="200"/><line x1="160" y1="200" x2="40" y2="35"/></g>
+          <g style="font-size:11px;fill:var(--muted)"><text x="96" y="194">d=2</text><text x="212" y="194">d=2</text><text x="108" y="112">d=√13</text></g>
+          <rect x="30" y="190" width="20" height="20" rx="4" fill="var(--c3)"/><text x="46" y="182" style="font-size:12px;font-weight:700">A = 100</text>
+          <rect x="270" y="190" width="20" height="20" rx="4" fill="var(--c4)"/><text x="262" y="182" style="font-size:12px;font-weight:700">B = 200</text>
+          <rect x="30" y="25" width="20" height="20" rx="4" fill="var(--c4)"/><text x="58" y="40" style="font-size:12px;font-weight:700">C = 160</text>
+          <circle cx="160" cy="200" r="8" fill="var(--c1)"/><text x="160" y="182" text-anchor="middle" style="font-size:12px;font-weight:700">P = ?</text></svg>
+          <figcaption>Sensor layout: A(0,0), B(4,0), C(0,3), unknown point P(2,0); 1 grid unit = 1 km.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Formula (1):</b> ẑ(P) = Σ wᵢzᵢ / Σ wᵢ with wᵢ = 1/dᵢ².</p>
+          <p><b>Distances (1):</b> d_A = √((2−0)² + 0²) = 2; d_B = √((2−4)² + 0²) = 2; d_C = √((2−0)² + (0−3)²) = √13 = 3.606.</p>
+          <p><b>Weights (1):</b> w_A = 1/4 = 0.25; w_B = 1/4 = 0.25; w_C = 1/13 = 0.0769; Σw = 0.5769. Normalised: 0.433, 0.433, 0.133.</p>
+          <p><b>Estimate (1):</b> ẑ(P) = (0.25×100 + 0.25×200 + 0.0769×160)/0.5769 = (25 + 50 + 12.31)/0.5769 = 87.31/0.5769 ≈ <b>151.3</b>.</p>
+          <p><b>Why it matters (1):</b> sensors and geotagged posts are sparse. Interpolation, one of the three analysis techniques in 4.1, fills the gaps to produce a continuous pollution surface or heat map. That surface shows hotspots for targeted interventions, as in the Delhi air-quality example. Nearer sensors count more (Tobler's law).</p>
+          <p class="marking">Marking: formula 1 · distances 1 · weights 1 · estimate 1 · explanation 1. <span class="src">Extra context: IDW formula</span></p></div></details></div>
+
+      <div class="qa long"><div class="qq">Numerical (spatial clustering): Geotagged check-ins (km): A(1,1), B(1,2), C(2,1), D(2,2), E(6,6), F(6,7), G(7,6), H(4,4), I(3,2). Apply DBSCAN with ε = 1.5 and (a) minPts = 4, (b) minPts = 3 (a point counts itself). Identify core, border and noise points and the clusters in each case. <span class="marks">5 marks</span></div>
+        <figure><svg viewBox="0 0 340 325" width="340" aria-label="Check-in points"><g stroke="var(--border)"><line x1="30" y1="300" x2="330" y2="300"/><line x1="30" y1="15" x2="30" y2="300"/></g>
+          <g style="font-size:10px;fill:var(--muted)"><text x="70" y="316" text-anchor="middle">1</text><text x="110" y="316" text-anchor="middle">2</text><text x="150" y="316" text-anchor="middle">3</text><text x="190" y="316" text-anchor="middle">4</text><text x="230" y="316" text-anchor="middle">5</text><text x="270" y="316" text-anchor="middle">6</text><text x="310" y="316" text-anchor="middle">7</text><text x="22" y="266" text-anchor="end">1</text><text x="22" y="228" text-anchor="end">2</text><text x="22" y="190" text-anchor="end">3</text><text x="22" y="152" text-anchor="end">4</text><text x="22" y="114" text-anchor="end">5</text><text x="22" y="76" text-anchor="end">6</text><text x="22" y="38" text-anchor="end">7</text></g><circle cx="110" cy="224" r="60" fill="none" stroke="var(--c3)" stroke-dasharray="4 3"/><circle cx="70" cy="262" r="6" fill="var(--c1)"/><text x="78" y="256" style="font-size:11px;font-weight:700">A</text><circle cx="70" cy="224" r="6" fill="var(--c1)"/><text x="78" y="218" style="font-size:11px;font-weight:700">B</text><circle cx="110" cy="262" r="6" fill="var(--c1)"/><text x="118" y="256" style="font-size:11px;font-weight:700">C</text><circle cx="110" cy="224" r="6" fill="var(--c1)"/><text x="118" y="218" style="font-size:11px;font-weight:700">D</text><circle cx="270" cy="72" r="6" fill="var(--c2)"/><text x="278" y="66" style="font-size:11px;font-weight:700">E</text><circle cx="270" cy="34" r="6" fill="var(--c2)"/><text x="278" y="28" style="font-size:11px;font-weight:700">F</text><circle cx="310" cy="72" r="6" fill="var(--c2)"/><text x="318" y="66" style="font-size:11px;font-weight:700">G</text><circle cx="190" cy="148" r="6" fill="var(--muted)"/><text x="198" y="142" style="font-size:11px;font-weight:700">H</text><circle cx="150" cy="224" r="6" fill="var(--c1)"/><text x="158" y="218" style="font-size:11px;font-weight:700">I</text><text x="160" y="270" style="font-size:10px;fill:#b7791f">ε = 1.5 around D</text></svg>
+          <figcaption>Check-in locations (km). The dashed circle shows the ε = 1.5 neighbourhood of D. (Colours preview the minPts = 3 result.)</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Step 1: ε-neighbourhoods (distance ≤ 1.5) (1½).</b> Diagonal of a unit square = √2 = 1.414 ≤ 1.5; distance 2 or more is out of range.</p>
+          <div class="table-wrap"><table class="ptab"><tr><th>Point</th><th>Neighbours within 1.5 (incl. itself)</th><th>Count</th></tr>
+            <tr><td>A</td><td>A, B, C, D (D at √2)</td><td>4</td></tr><tr><td>B</td><td>A, B, C (√2), D</td><td>4</td></tr><tr><td>C</td><td>A, B (√2), C, D, I (√2)</td><td>5</td></tr><tr><td>D</td><td>A (√2), B, C, D, I (1)</td><td>5</td></tr>
+            <tr><td>I</td><td>C, D, I (B is 2 away)</td><td>3</td></tr><tr><td>E, F, G</td><td>E, F, G (F–G = √2)</td><td>3 each</td></tr><tr><td>H</td><td>H only (nearest I = √5 = 2.24)</td><td>1</td></tr></table></div>
+          <p><b>(a) minPts = 4 (1½).</b> Core points have count ≥ 4: <b>A, B, C, D</b>. I (count 3) is not core but lies within ε of core C and D, so it is a <b>border</b> point. E, F, G (count 3) are not core and have no core neighbour, so they are <b>noise</b>. H is <b>noise</b>. Result: <b>1 cluster {A, B, C, D, I}</b>; noise {E, F, G, H}.</p>
+          <p><b>(b) minPts = 3 (1½).</b> Core: A, B, C, D, I and E, F, G (all count ≥ 3). Result: <b>Cluster 1 = {A, B, C, D, I}</b>, <b>Cluster 2 = {E, F, G}</b>; H stays <b>noise</b>.</p>
+          <p><b>Interpretation (½):</b> minPts sets how "busy" a place must be to count as a hotspot. The small E-F-G group becomes a hotspot only with the looser setting, and H is a lone check-in in both cases.</p>
+          <p class="marking">Marking: neighbourhoods 1½ · case (a) 1½ · case (b) 1½ · interpretation ½. <span class="src">Extra context: DBSCAN implements the "spatial clustering" technique of 4.1</span></p></div></details></div>
+
+      <div class="qa long"><div class="qq">Location-privacy scenario: A student posts geotagged stories daily. Explain how an attacker could infer her home and routine, which threats from the material this creates, and how both she and the platform can mitigate them. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Inference (1½):</b> collect her geotags with timestamps. Posts made between 10 pm and 7 am cluster at one spot, which is probably home. Weekday daytime posts cluster at college. Recurring times (gym at 6 am, café on Saturdays) reveal her routine. <span class="src">Extra context</span> Research (de Montjoye et al., 2013) found 4 spatio-temporal points were enough to uniquely identify ~95% of people in a mobility dataset.</p>
+          <div class="ansfig"><svg viewBox="0 0 520 140" width="520"><rect x="0" y="0" width="520" height="140" rx="10" fill="var(--surface-2)"/>
+            <g fill="var(--c5)"><circle cx="80" cy="70" r="5"/><circle cx="86" cy="64" r="5"/><circle cx="76" cy="76" r="5"/><circle cx="84" cy="74" r="5"/></g><circle cx="81" cy="70" r="22" fill="none" stroke="var(--c5)" stroke-width="2"/><text x="81" y="110" class="lbl" style="font-size:11px">🏠 night posts</text>
+            <g fill="var(--c3)"><circle cx="300" cy="60" r="5"/><circle cx="306" cy="68" r="5"/><circle cx="294" cy="70" r="5"/><circle cx="302" cy="54" r="5"/></g><circle cx="300" cy="63" r="22" fill="none" stroke="var(--c3)" stroke-width="2"/><text x="300" y="104" class="lbl" style="font-size:11px">🎓 weekday 9–5</text>
+            <circle cx="450" cy="40" r="5" fill="var(--c2)"/><text x="450" y="24" class="lbl" style="font-size:11px">☕ Sat</text>
+            <path d="M81 70 L300 63 L450 40" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/></svg><div class="cap">Clusters of timestamped geotags reveal home and routine</div></div>
+          <p><b>Threats (1½):</b> stalking and physical-safety risk from check-ins revealing routines (3.4, 3.6) · doxxing if her address is published (3.7) · identity theft and tailored phishing using the extra personal context (3.4) · location tracking that may continue even with services disabled (2.3).</p>
+          <p><b>User mitigation (1):</b> disable geolocation when not needed, post stories <i>after</i> leaving a place, restrict the audience (friends/close friends rather than public), review privacy settings and app permissions, and remove photo location metadata.</p>
+          <p><b>Platform mitigation (1):</b> anonymisation techniques (4.4), geo-masking such as rounding coordinates to 2 decimals (~1.1 km) or snapping to the neighbourhood, privacy-preserving defaults, clear consent for location (CMPs, GDPR-style consent), and access controls on location data.</p>
+          <p class="marking">Marking: inference 1½ · threats 1½ · user measures 1 · platform measures 1.</p></div></details></div>
+    </div>
+
+    <div class="pager"></div>
+    <footer class="note">Based on: VIT MSc Data Science · Web &amp; Social Media Analytics (Dr. B. Chandra Mohan) · Week 9 study material "Social Spam and Privacy in Social Networks: Part 1" (Social Spam; Privacy in Social Networks; Social Spam and Malicious Behaviour; Geospatial Social Data Mining). No class slides this week. Items marked "Extra context" (evaluation metrics, k-anonymity, z-scores, IDW, DBSCAN, de Montjoye 2013, DPDP Act) go beyond the material. Source discrepancies flagged in answers: the "600,000 per day" Facebook figure (originally 2011), "2021 LinkedIn breach" (LinkedIn called it scraping), "GDPR requires explicit consent" (six lawful bases), romance scams vs honey traps. Companion notes: <a href="week09.html">week09.html</a>.</footer>
+  </main>
+</div>
+</body>
+</html>

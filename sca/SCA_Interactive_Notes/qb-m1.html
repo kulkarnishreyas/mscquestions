@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QB Module 1 – Introduction to Supply Chain Analytics | Supply Chain Analytics</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="toc"></aside>
+  <main>
+    <header class="hero">
+      <div class="kicker">Question Bank · Module 1 · Supply Chain Analytics (OLMDS609)</div>
+      <h1>Module 1 – Introduction to Supply Chain Analytics · Question Bank, fully answered</h1>
+      <p>Every one of the 65 questions of Module 1 in the instructor’s question bank — 50 MCQs (Part A), 10 numericals (Part B) and 5 descriptive questions (Part C) — answered in the original order and numbering, with a full explanation for every option, step-by-step working for every number, and exam-ready long answers. A concept primer built from the instructor’s Module 1 class deck and the Part 1 revision deck comes first, so you can learn the ideas before testing yourself.</p>
+      <div class="chips">
+        <span>Understanding functional activities / data-set relevance to logistics &amp; SCM</span>
+        <span>Strategies for data collection and aggregation</span>
+        <span>Approaches to analysis of functional data</span>
+        <span>Integrating results of functional analyses to understand logistics &amp; SC performance</span>
+        <span>Developing improvement strategies based on results of data analyses</span>
+      </div>
+    </header>
+
+    <section id="how">
+      <h2><span class="num">🧭</span> How to use this page</h2>
+      <div class="grid">
+        <div class="card"><div class="ico">📖</div><h4>1 · Learn</h4><p>Read the <a href="#primer">Concept primer</a>. Hover over any <span class="term" data-def="Words with a dotted underline have a pop-up definition. Hover (or tap) to read it.">dotted term</span> for a plain-English definition. Use the calculators to re-do every Part B number yourself.</p></div>
+        <div class="card"><div class="ico">✍️</div><h4>2 · Try first</h4><p>In <a href="#partA">Part A</a> and <a href="#partB">Part B</a> click an option <i>before</i> peeking. The card turns green/red and shows why every option is right or wrong.</p></div>
+        <div class="card"><div class="ico">🔀</div><h4>3 · Shuffle &amp; retry</h4><p>Use <b>🔀 Shuffle</b> to break the memorised order (the original QB number stays at the start of each question), and <b>Retry wrong only</b> to drill your mistakes. Your best score is saved in this browser.</p></div>
+        <div class="card"><div class="ico">📝</div><h4>4 · Write long answers</h4><p>For <a href="#partC">Part C</a>, write your own outline, then press <b>Show model answer</b> and self-mark with the examiner’s key points. A printable copy of all Part C answers sits below the quiz.</p></div>
+      </div>
+      <div class="callout tip"><span class="ct">Week pages that cover this module</span>
+        <p><a href="week01.html">Week 1 – SCM basics</a> (what a supply chain is, flows, functions, bullwhip effect) ·
+        <a href="week07.html">Week 7 – Analytics drivers</a> (descriptive → prescriptive analytics, KPIs, big data, IoT) ·
+        <a href="week02.html">Week 2 – APS &amp; ERP</a> (ERP / APS data integration, systems of record).</p></div>
+      <div class="callout exam"><span class="ct">Exam pattern for this module</span>
+        <p>Part A MCQs are recall questions — the right option is almost always the one that is <b>data-driven, integrated, real-time and holistic</b>; distractors are silly (birthdays, Photoshop) or describe silo thinking. Part B numericals are one-line percentage / product / sum calculations — watch the <b>denominator</b>. Part C answers follow the instructor’s revision deck almost word for word: <b>three strategies (ERP, IoT/RFID, partner sharing)</b>, <b>descriptive + diagnostic</b>, <b>collect → standardise → analyse &amp; link → improve &amp; monitor</b>, and <b>redistribute + ROP + visibility</b>.</p></div>
+    </section>
+
+    <section id="primer">
+      <h2><span class="num">📚</span> Concept primer</h2>
+      <p class="lead">Everything Module 1 teaches, rewritten in plain English: all slides of the instructor’s Module 1 deck <span class="src">Class deck</span>, all of Part 1 of the revision deck <span class="src">Revision deck</span>, plus every extra idea the 65 questions test (types of analytics, big data, bullwhip effect, ERP/IoT/RFID, KPIs, ABC, root-cause analysis, benchmarking, JIT, scenario analysis…).</p>
+
+      <h3 id="p-overview">Module overview — four building blocks</h3>
+      <div class="callout ppt"><span class="ct">From the instructor’s class deck — “Four Building Blocks”</span>
+        <p>Module 1 moves <b>from raw functional data to concrete supply chain improvement</b> — the foundations of analytical thinking in logistics and supply chain management.</p>
+        <ol>
+          <li><b>Functional Data Relevance</b> — understanding functional activities and data-set relevance to logistics and supply chain management.</li>
+          <li><b>Data Collection &amp; Aggregation</b> — strategies for collecting and aggregating data across functional areas.</li>
+          <li><b>Functional Data Analysis</b> — approaches to analysis of functional data, integrating results across functions to understand performance.</li>
+          <li><b>Improvement Strategies</b> — developing improvement strategies based on the results of data analyses.</li>
+        </ol>
+        <p>Module summary slide: <b>Functional Data → Collection &amp; Aggregation → Functional Analysis → Improvement Strategy</b>. “This module establishes the analytical foundation the rest of the course builds on — from planning and demand analytics through advanced, integrated supply chain analytics.”</p>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg">
+          <rect class="box" x="10" y="55" width="160" height="90" rx="14"/>
+          <text x="90" y="88" text-anchor="middle" font-size="26">🗂️</text>
+          <text x="90" y="113" text-anchor="middle" font-size="14" font-weight="700">01 Functional</text>
+          <text x="90" y="131" text-anchor="middle" font-size="14" font-weight="700">Data Relevance</text>
+          <rect class="box2" x="205" y="55" width="160" height="90" rx="14"/>
+          <text x="285" y="88" text-anchor="middle" font-size="26">🧺</text>
+          <text x="285" y="113" text-anchor="middle" font-size="14" font-weight="700">02 Collection &amp;</text>
+          <text x="285" y="131" text-anchor="middle" font-size="14" font-weight="700">Aggregation</text>
+          <rect class="box3" x="400" y="55" width="160" height="90" rx="14"/>
+          <text x="480" y="88" text-anchor="middle" font-size="26">🔬</text>
+          <text x="480" y="113" text-anchor="middle" font-size="14" font-weight="700">03 Functional</text>
+          <text x="480" y="131" text-anchor="middle" font-size="14" font-weight="700">Data Analysis</text>
+          <rect class="box4" x="595" y="55" width="160" height="90" rx="14"/>
+          <text x="675" y="88" text-anchor="middle" font-size="26">🚀</text>
+          <text x="675" y="113" text-anchor="middle" font-size="14" font-weight="700">04 Improvement</text>
+          <text x="675" y="131" text-anchor="middle" font-size="14" font-weight="700">Strategies</text>
+          <path class="flow" d="M170,100 L205,100"/><path class="flow" d="M365,100 L400,100"/><path class="flow" d="M560,100 L595,100"/>
+          <path class="flow orange" d="M675,150 C675,200 90,200 90,150"/>
+          <text x="380" y="195" text-anchor="middle" class="muted" font-size="12">monitor results → feed new data back (continuous improvement loop)</text>
+          <text x="380" y="30" text-anchor="middle" font-size="13" class="muted">raw operational data  ➜  evidence  ➜  insight  ➜  action</text>
+          <circle r="7" fill="var(--accent)"><animateMotion dur="5s" repeatCount="indefinite" path="M90,100 L675,100"/></circle>
+        </svg>
+        <figcaption>The four building blocks of Module 1 as a pipeline. A “data packet” travels from relevant functional data to an improvement strategy; results are then monitored and fed back.</figcaption>
+      </figure>
+
+      <h3 id="p-what">What is supply chain analytics? (Part A Q1–Q10)</h3>
+      <p>A <span class="term" data-def="The network of organisations, people, activities, information and resources that moves a product from raw material to the final customer — suppliers, factories, warehouses, transporters, retailers.">supply chain</span> moves <b>goods</b> forward (supplier → factory → warehouse → shop → customer), and <b>information</b> and <b>money</b> backward and forward. <span class="term" data-def="Use of data, statistics, models and IT tools to understand and improve supply chain decisions — from reporting what happened to recommending what to do.">Supply chain analytics (SCA)</span> is the use of data and analytical methods to understand how this chain performs and to <b>improve decision-making through data-driven insights</b> (Q1).</p>
+      <ul>
+        <li><b>Key components (Q2):</b> <i>data collection</i> (getting the data), <i>predictive modelling</i> (forecasting/optimising with it) and <i>data visualisation</i> (showing it so people can act) — all three are needed.</li>
+        <li><b>Benefits (Q3, Q10):</b> greater <span class="term" data-def="Being able to see, at any moment, where stock, orders and shipments are across the whole chain — like tracking a parcel on Amazon.">supply chain visibility</span>/transparency, lower costs, higher service levels, better forecasting accuracy, optimised logistics. <i>Not</i> a benefit: <span class="term" data-def="The same data stored in several places; leads to conflicting versions and wasted storage. Integration aims to remove it.">data redundancy</span>.</li>
+        <li><b>Typical framework (Q8):</b> data gathering → analysis → decision-making (then monitoring).</li>
+        <li><b>Technology (Q6):</b> advanced SCA is most associated with <span class="term" data-def="Computer systems that learn from data to perform tasks that normally need human intelligence — forecasting, recognising patterns, recommending actions.">Artificial Intelligence (AI)</span> and <span class="term" data-def="A branch of AI in which algorithms learn patterns from historical data to make predictions without being explicitly programmed with rules.">machine learning</span> — not paper, manual spreadsheets, or “radio waves” (which only carry RFID signals).</li>
+        <li><b>Big data (Q7):</b> <span class="term" data-def="Data sets so large, fast-arriving and varied (Volume, Velocity, Variety, Veracity, Value) that ordinary tools cannot store or analyse them easily.">big data</span> means large and complex datasets from <b>multiple sources</b> — GPS pings, POS sales, sensor readings, weather, social media — not “large shipments”.</li>
+        <li><b>Ultimate objective (Q50):</b> optimise performance and support strategic decision-making — analytics supports people, it does not replace them.</li>
+      </ul>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg">
+          <rect class="box" x="10" y="70" width="120" height="60" rx="10"/><text x="70" y="98" text-anchor="middle" font-size="22">⛏️</text><text x="70" y="120" text-anchor="middle" font-size="12">Supplier</text>
+          <rect class="box" x="165" y="70" width="120" height="60" rx="10"/><text x="225" y="98" text-anchor="middle" font-size="22">🏭</text><text x="225" y="120" text-anchor="middle" font-size="12">Manufacturer</text>
+          <rect class="box" x="320" y="70" width="120" height="60" rx="10"/><text x="380" y="98" text-anchor="middle" font-size="22">🏬</text><text x="380" y="120" text-anchor="middle" font-size="12">Distributor / DC</text>
+          <rect class="box" x="475" y="70" width="120" height="60" rx="10"/><text x="535" y="98" text-anchor="middle" font-size="22">🛒</text><text x="535" y="120" text-anchor="middle" font-size="12">Retailer</text>
+          <rect class="box2" x="630" y="70" width="120" height="60" rx="10"/><text x="690" y="98" text-anchor="middle" font-size="22">🧑</text><text x="690" y="120" text-anchor="middle" font-size="12">Customer</text>
+          <path class="flow" d="M70,60 C200,20 560,20 690,60"/><text x="380" y="22" text-anchor="middle" font-size="12">📦 goods (forward)</text>
+          <path class="flow rev" d="M70,140 C200,180 560,180 690,140"/><text x="380" y="192" text-anchor="middle" font-size="12">💬 information (orders, POS, forecasts) &amp; ₹ money (backward)</text>
+          <text x="40" y="22" font-size="20">🚚<animateMotion dur="6s" repeatCount="indefinite" path="M30,40 L640,40"/></text>
+        </svg>
+        <figcaption>The three flows of a supply chain. Every arrow generates data — which is exactly what supply chain analytics works on.</figcaption>
+      </figure>
+
+      <h4>The four types of analytics (Q4, Q5, Q31–Q33)</h4>
+      <div class="tbl-wrap"><table>
+        <tr><th>Type</th><th>Question answered</th><th>Typical methods</th><th>Supply chain example</th></tr>
+        <tr><td><span class="term" data-def="Analytics that summarises what already happened using totals, averages, percentages, charts and dashboards.">Descriptive</span></td><td>What happened?</td><td>Totals, averages, %, dashboards, reports</td><td>On-time fulfilment last quarter = 82%</td></tr>
+        <tr><td><span class="term" data-def="Analytics that explains why something happened, using drill-down, correlation, comparison and root-cause analysis.">Diagnostic</span></td><td>Why did it happen?</td><td>Drill-down, correlation, comparison, root-cause analysis</td><td>Late orders cluster on routes with breakdown-prone trucks</td></tr>
+        <tr><td><span class="term" data-def="Analytics that forecasts what is likely to happen, using historical data and statistical or machine-learning models.">Predictive</span></td><td>What will happen?</td><td>Time series, regression, machine learning (based on <b>historical data + statistical models</b>)</td><td>Diwali demand for sweets boxes will be 2.4× normal</td></tr>
+        <tr><td><span class="term" data-def="Analytics that recommends the best action, using optimisation, simulation and decision models.">Prescriptive</span></td><td>What should we do?</td><td>Optimisation (LP, EOQ), simulation, decision trees</td><td>Order 894 units each time; reroute truck 7 via NH-48</td></tr>
+      </table></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+          <line class="line" x1="40" y1="230" x2="680" y2="230"/><line class="line" x1="40" y1="230" x2="40" y2="20"/>
+          <text x="360" y="252" text-anchor="middle" class="muted" font-size="12">difficulty / sophistication →</text>
+          <text x="18" y="125" class="muted" font-size="12" transform="rotate(-90 18 125)" text-anchor="middle">business value →</text>
+          <rect class="box" x="60" y="170" width="140" height="55" rx="8"/><text x="130" y="194" text-anchor="middle" font-weight="700" font-size="13">Descriptive</text><text x="130" y="213" text-anchor="middle" font-size="11">What happened?</text>
+          <rect class="box2" x="215" y="125" width="140" height="55" rx="8"/><text x="285" y="149" text-anchor="middle" font-weight="700" font-size="13">Diagnostic</text><text x="285" y="168" text-anchor="middle" font-size="11">Why did it happen?</text>
+          <rect class="box3" x="370" y="80" width="140" height="55" rx="8"/><text x="440" y="104" text-anchor="middle" font-weight="700" font-size="13">Predictive</text><text x="440" y="123" text-anchor="middle" font-size="11">What will happen?</text>
+          <rect class="box4" x="525" y="35" width="140" height="55" rx="8"/><text x="595" y="59" text-anchor="middle" font-weight="700" font-size="13">Prescriptive</text><text x="595" y="78" text-anchor="middle" font-size="11">What should we do?</text>
+          <text x="610" y="25" font-size="20" class="bob">🏆</text>
+          <circle r="6" fill="var(--accent)"><animateMotion dur="4s" repeatCount="indefinite" path="M130,165 L285,120 L440,75 L595,30"/></circle>
+        </svg>
+        <figcaption>The analytics ladder: each step adds value and needs more sophisticated data and models. Q4 = predictive, Q5 = prescriptive, Q31 = descriptive, Q32 = diagnostic.</figcaption>
+      </figure>
+      <div class="callout analogy"><span class="ct">Everyday analogy — the cricket team</span>
+        <p>The scoreboard (“we lost by 20 runs”) is <b>descriptive</b>. The analyst replay showing three dropped catches is <b>diagnostic</b>. The pitch report saying “this pitch will help spinners” is <b>predictive</b>. The captain’s decision “play two spinners and bowl first” is <b>prescriptive</b>.</p></div>
+
+      <h4>The bullwhip effect (Q9)</h4>
+      <p>The <span class="term" data-def="The amplification of order variability as orders move upstream from customer to retailer to distributor to manufacturer to supplier — small changes in consumer demand become huge swings at the factory.">bullwhip effect</span> is the way small changes in customer demand become bigger and bigger swings in orders as you move upstream. Causes: each stage forecasts from the orders it receives (not real customer demand), order batching, price promotions, and rationing/shortage gaming. It is minimised by <b>data analytics and forecasting</b> on shared end-customer data — e.g. P&amp;G and Walmart sharing <span class="term" data-def="Point of sale — the checkout scanner data showing exactly what customers bought, when and where.">POS</span> data for Pampers diapers — not by intuition, manual checks or adding suppliers.</p>
+      <figure class="diagram">
+        <svg id="bullwhipChart"></svg>
+        <figcaption>Orders placed by each stage over 12 weeks (illustrative). Customer demand barely moves (95–105), but the factory’s orders swing between about 40 and 165 — the whip cracks harder at the far end.</figcaption>
+      </figure>
+      <div class="callout example"><span class="ct">Real company example</span><p>During the 2020 lockdowns, a small jump in home-cooking demand turned into panic-buying of atta and edible oil at retailers, then huge distributor orders, then factory over-production — followed by excess stock months later. Companies that tracked actual sell-out (POS) data instead of distributor orders reacted far more calmly.</p></div>
+
+      <h3 id="p-t1">Topic 1 · Functional activities &amp; data relevance <span class="src">Class deck</span></h3>
+      <div class="callout ppt"><span class="ct">Class deck — “Why it matters”</span>
+        <p>Every logistics and supply chain function — <b>procurement, production, warehousing, transportation and customer service</b> — generates its own data. Understanding which of that data is genuinely relevant to performance is the starting point of supply chain analytics.</p>
+        <ul><li>Map data sets to the functional activity that produces them</li><li>Distinguish signal from noise within operational data</li><li>Assess relevance before committing to deeper analysis</li></ul></div>
+      <div class="callout ppt"><span class="ct">Revision deck — “Functional activities and datasets turn operations into evidence”</span>
+        <ul><li><b>Core activities</b> – procurement, inventory, warehousing, transportation and order fulfilment.</li>
+        <li><b>Datasets</b> – show how each activity performs and where costs or delays arise.</li>
+        <li><b>Outcome</b> – evidence-based decisions instead of assumptions.</li>
+        <li><b>Transportation dataset — “late route”:</b> delivery dates, distances, fuel costs and times reveal one route that is repeatedly late. The company revises the schedule or picks a more efficient route.</li></ul></div>
+      <p><span class="term" data-def="The core operational tasks of a supply chain: procurement, production, inventory control, warehousing, transportation, order fulfilment and customer service.">Functional activities</span> are the jobs the supply chain does; <span class="term" data-def="Data generated by the core logistics and supply chain functions — inventory, transportation, warehousing, procurement, production and order data.">functional data</span> is the record those jobs leave behind (Q11). <span class="term" data-def="Whether a dataset actually describes and explains the performance of the activity being analysed. Relevant data = signal; irrelevant data = noise.">Data relevance</span> means picking the data that genuinely explains performance — it ensures <b>accurate and meaningful analysis</b> (Q17). <span class="term" data-def="Signal = the part of the data that carries real information about performance; noise = random or irrelevant variation that hides it.">Signal vs noise</span>: a stock ledger is signal for an inventory problem; the warehouse’s noise levels are noise.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg">
+          <rect class="box4" x="300" y="130" width="160" height="70" rx="35"/><text x="380" y="160" text-anchor="middle" font-size="20">🧠</text><text x="380" y="185" text-anchor="middle" font-weight="700" font-size="13">Analytics hub</text>
+          <rect class="box" x="10" y="10" width="220" height="56" rx="10"/><text x="20" y="33" font-size="13" font-weight="700">🛍️ Procurement</text><text x="20" y="53" font-size="11" class="muted">prices, lead times, on-time %, defects</text>
+          <rect class="box" x="10" y="137" width="220" height="56" rx="10"/><text x="20" y="160" font-size="13" font-weight="700">🏭 Production</text><text x="20" y="180" font-size="11" class="muted">output, capacity, downtime, scrap</text>
+          <rect class="box" x="10" y="264" width="220" height="56" rx="10"/><text x="20" y="287" font-size="13" font-weight="700">📦 Inventory</text><text x="20" y="307" font-size="11" class="muted">SKU stock, reorder levels, demand</text>
+          <rect class="box2" x="530" y="10" width="220" height="56" rx="10"/><text x="540" y="33" font-size="13" font-weight="700">🏬 Warehousing</text><text x="540" y="53" font-size="11" class="muted">space use, order accuracy, picking rate</text>
+          <rect class="box2" x="530" y="137" width="220" height="56" rx="10"/><text x="540" y="160" font-size="13" font-weight="700">🚚 Transportation</text><text x="540" y="180" font-size="11" class="muted">GPS trips, distance, fuel, delivery dates</text>
+          <rect class="box2" x="530" y="264" width="220" height="56" rx="10"/><text x="540" y="287" font-size="13" font-weight="700">🧑‍💼 Customer service</text><text x="540" y="307" font-size="11" class="muted">fill rate, complaints, returns</text>
+          <path class="flow" d="M230,38 L300,150"/><path class="flow" d="M230,165 L300,165"/><path class="flow" d="M230,292 L300,180"/>
+          <path class="flow rev" d="M530,38 L460,150"/><path class="flow rev" d="M530,165 L460,165"/><path class="flow rev" d="M530,292 L460,180"/>
+          <circle r="5" fill="var(--accent)"><animateMotion dur="2.2s" repeatCount="indefinite" path="M230,38 L300,150"/></circle>
+          <circle r="5" fill="var(--accent)"><animateMotion dur="2.6s" repeatCount="indefinite" path="M530,165 L460,165"/></circle>
+          <circle r="5" fill="var(--accent)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M230,292 L300,180"/></circle>
+          <circle r="5" fill="var(--accent)"><animateMotion dur="2s" repeatCount="indefinite" path="M530,292 L460,180"/></circle>
+        </svg>
+        <figcaption>Every function “emits” its own dataset. The first job of analytics is to map each dataset to its activity and keep only what is relevant.</figcaption>
+      </figure>
+      <div class="tbl-wrap"><table>
+        <tr><th>Function</th><th>Relevant dataset (signal)</th><th>Key KPI</th><th>QB link</th></tr>
+        <tr><td>Demand / sales</td><td>Historical sales, POS data, market surveys</td><td>Forecast accuracy</td><td>Q13</td></tr>
+        <tr><td>Procurement</td><td>Supplier quality, cost, delivery time; lead times</td><td>On-time %, defect rate, lead-time variability</td><td>Q16, Q19</td></tr>
+        <tr><td>Inventory</td><td>SKUs, on-hand stock, reorder levels</td><td>Inventory turnover, stockout rate</td><td>Q12, Q25</td></tr>
+        <tr><td>Warehousing</td><td>Storage utilisation, order accuracy, picking efficiency</td><td>Order accuracy %, lines picked/hour</td><td>Q15</td></tr>
+        <tr><td>Transportation</td><td>Vehicle tracking (GPS), route data, fuel, delivery dates</td><td>On-time delivery rate, cost per unit</td><td>Q14, Q35</td></tr>
+        <tr><td>Finance</td><td>Freight invoices, purchase prices, holding cost</td><td>Total landed cost, cost per unit</td><td>Q18</td></tr>
+      </table></div>
+      <ul>
+        <li><span class="term" data-def="Time between placing an order and receiving it. Its average sets how early you must order; its variability shows supplier reliability.">Lead time</span> data (Q19) shows <b>supplier reliability</b>: a supplier promising 7 days but delivering anywhere from 5 to 15 days is unreliable and forces extra safety stock.</li>
+        <li><span class="term" data-def="Rating suppliers on Quality (defects, compliance), Cost (price + transport + other expenses), Delivery (on-time %, lead time) and Risk (financial stability, alternative sources).">Supplier performance analysis</span> (Q16) evaluates <b>quality, cost and delivery time</b> (QCD) — plus risk, as the revision deck adds.</li>
+        <li><b>Data accuracy</b> (Q20) directly drives forecasting and decision quality — <span class="term" data-def="Garbage in, garbage out: if the input data is wrong, every output and decision built on it will also be wrong.">GIGO</span>.</li>
+      </ul>
+      <div class="callout analogy"><span class="ct">Everyday analogy — mom’s kitchen pantry</span><p>To decide what to buy from the kirana store, mom checks the <b>pantry</b> (inventory data), remembers <b>how fast</b> the family eats rice (demand data) and how long the shopkeeper takes to deliver (lead time). She does not look at the TV schedule — that data is irrelevant. That is data relevance in one line.</p></div>
+      <div class="callout exam"><span class="ct">Exam tip</span><p>In Part A, if an option is about marketing, HR, payroll, birthdays or office design, it is a distractor. The right option names an operational dataset: inventory, transport, warehouse, supplier, lead time, SKU, reorder level.</p></div>
+
+      <h3 id="p-t2">Topic 2 · Strategies for data collection &amp; aggregation <span class="src">Class deck</span></h3>
+      <p><span class="term" data-def="Capturing data at the points where supply chain events happen — from systems, sensors, partners, surveys and manual logs — so it can be analysed.">Data collection</span> aims to <b>gather actionable information for decision-making</b> (Q21). <span class="term" data-def="Summarising/rolling up detailed data from multiple sources into totals or averages at the level needed for a decision, giving a unified view.">Data aggregation</span> means <b>summarising data from multiple sources for unified analysis</b> (Q24). <span class="term" data-def="Combining data from different systems and sources into one consistent, unified view (single version of the truth).">Data integration</span> is <b>merging different datasets into a single view</b> (Q29).</p>
+      <div class="callout ppt"><span class="ct">Class deck — the 4-step collection &amp; aggregation strategy</span>
+        <ol>
+          <li><b>Identify sources</b> — locate <span class="term" data-def="The authoritative system where a given piece of data is originally created and maintained (e.g. ERP for orders, WMS for bin stock).">systems of record</span> across functions — ERP, WMS, TMS and manual logs.</li>
+          <li><b>Standardize formats</b> — reconcile units, timeframes and definitions before combining data sets.</li>
+          <li><b>Aggregate thoughtfully</b> — roll up transactional data to the level needed for decision-making without losing meaning.</li>
+          <li><b>Validate &amp; govern</b> — check completeness and accuracy, and assign ownership for ongoing data quality.</li>
+        </ol></div>
+      <div class="stepper" data-speed="2600">
+        <div class="step"><b>Step 1 – Identify sources.</b> A Tata Consumer analyst lists where data lives: orders and invoices in <b>ERP</b> (SAP), bin-level stock in the <b>WMS</b>, trips and freight in the <b>TMS</b>, and a few Excel logs kept by depot managers.</div>
+        <div class="step"><b>Step 2 – Standardize formats.</b> ERP records tea in <i>kg</i>, the WMS in <i>cases of 24 packs</i>; the TMS uses dd/mm dates, a partner file uses mm/dd; one system says “SKU-0101”, another “101”. All converted to one unit (kg), one date format and one product master.</div>
+        <div class="step"><b>Step 3 – Aggregate thoughtfully.</b> 40 lakh daily invoice lines are rolled up to <i>weekly sales per SKU per region</i> — the level at which the replenishment decision is taken. Rolling up to “national monthly total” would lose regional peaks (losing meaning).</div>
+        <div class="step"><b>Step 4 – Validate &amp; govern.</b> Check completeness (all 42 depots reported?), accuracy (stock never negative?), remove duplicates, and name a data owner for each master table so quality stays high.</div>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg">
+          <rect class="box" x="10" y="10" width="130" height="38" rx="8"/><text x="75" y="34" text-anchor="middle" font-size="12">🗄️ ERP</text>
+          <rect class="box" x="10" y="58" width="130" height="38" rx="8"/><text x="75" y="82" text-anchor="middle" font-size="12">🏬 WMS</text>
+          <rect class="box" x="10" y="106" width="130" height="38" rx="8"/><text x="75" y="130" text-anchor="middle" font-size="12">🚚 TMS / GPS</text>
+          <rect class="box" x="10" y="154" width="130" height="38" rx="8"/><text x="75" y="178" text-anchor="middle" font-size="12">📡 IoT / RFID</text>
+          <rect class="box" x="10" y="202" width="130" height="38" rx="8"/><text x="75" y="226" text-anchor="middle" font-size="12">🤝 Partner files</text>
+          <rect class="box" x="10" y="250" width="130" height="38" rx="8"/><text x="75" y="274" text-anchor="middle" font-size="12">📝 Manual logs</text>
+          <path class="flow" d="M140,29 L200,150"/><path class="flow" d="M140,77 L200,150"/><path class="flow" d="M140,125 L200,150"/><path class="flow" d="M140,173 L200,150"/><path class="flow" d="M140,221 L200,150"/><path class="flow" d="M140,269 L200,150"/>
+          <rect class="box3" x="200" y="115" width="130" height="70" rx="10"/><text x="265" y="145" text-anchor="middle" font-size="13" font-weight="700">Standardize</text><text x="265" y="165" text-anchor="middle" font-size="10" class="muted">units · dates · IDs</text>
+          <rect class="box3" x="360" y="115" width="130" height="70" rx="10"/><text x="425" y="145" text-anchor="middle" font-size="13" font-weight="700">Aggregate</text><text x="425" y="165" text-anchor="middle" font-size="10" class="muted">roll up to decision level</text>
+          <rect class="box3" x="520" y="115" width="110" height="70" rx="10"/><text x="575" y="145" text-anchor="middle" font-size="13" font-weight="700">Validate</text><text x="575" y="165" text-anchor="middle" font-size="10" class="muted">&amp; govern</text>
+          <rect class="box2" x="660" y="100" width="110" height="100" rx="12"/><text x="715" y="140" text-anchor="middle" font-size="26">📊</text><text x="715" y="168" text-anchor="middle" font-size="12" font-weight="700">1 dashboard</text><text x="715" y="185" text-anchor="middle" font-size="10" class="muted">single view</text>
+          <path class="flow" d="M330,150 L360,150"/><path class="flow" d="M490,150 L520,150"/><path class="flow" d="M630,150 L660,150"/>
+          <circle r="5" fill="var(--accent)"><animateMotion dur="4s" repeatCount="indefinite" path="M140,269 L200,150 L660,150"/></circle>
+          <circle r="5" fill="var(--brand-2)"><animateMotion dur="4s" begin="1.3s" repeatCount="indefinite" path="M140,29 L200,150 L660,150"/></circle>
+        </svg>
+        <figcaption>Collection &amp; aggregation pipeline: many systems of record → standardize → aggregate → validate &amp; govern → one trustworthy dashboard.</figcaption>
+      </figure>
+
+      <h4>The three collection strategies <span class="src">Revision deck</span></h4>
+      <div class="tbl-wrap"><table>
+        <tr><th>Strategy</th><th>Description</th><th>Advantage</th><th>Challenge</th></tr>
+        <tr><td><span class="term" data-def="Enterprise Resource Planning — one integrated software system/database for purchasing, sales, inventory, production, finance and HR (e.g. SAP, Oracle).">ERP systems</span></td><td>Integrated purchasing, sales, inventory and production data</td><td>Central information, better coordination</td><td>High cost, integration difficulty</td></tr>
+        <tr><td><span class="term" data-def="Internet of Things — physical devices (GPS trackers, temperature loggers, smart shelves) with sensors that automatically send data over the internet.">IoT sensors</span> &amp; <span class="term" data-def="Radio Frequency Identification — tags read by radio waves without line of sight, used to track goods movement and location automatically (like FASTag at tolls).">RFID</span></td><td>Real-time location, temperature and stock movement</td><td>Visibility, faster response</td><td>Equipment cost, connectivity, security</td></tr>
+        <tr><td><span class="term" data-def="Exchanging operational data (stock, forecasts, shipment status) with suppliers, 3PL warehouses and carriers through EDI, portals or APIs.">Partner data sharing</span></td><td>Data from suppliers, warehouses and carriers</td><td>End-to-end visibility</td><td>Format, quality and confidentiality issues</td></tr>
+      </table></div>
+      <div class="callout ppt"><span class="ct">Revision deck — “Aggregation in practice: 1 dashboard”</span><p>Sales, warehouse inventory and supplier deliveries are combined. First <b>standardize units, remove duplicates, correct errors, and align dates and product IDs</b>.</p></div>
+      <div class="compare">
+        <div><h4>Real-time collection</h4><p>Captured continuously as events happen: <b>GPS tracking of delivery vehicles</b> (Q22), RFID gate reads (Q27), IoT temperature loggers (Q26), barcode/POS scans. Like watching your Swiggy rider move on the map.</p></div>
+        <div><h4>Periodic (batch) collection</h4><p>Captured at intervals: monthly manual inventory counts, quarterly sales reports, annual audits. Cheaper but stale — by the time you read it, the situation has changed.</p></div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="ico">🗄️</div><h4>ERP vs others (Q23)</h4><p><b>ERP</b> integrates data across multiple supply chain functions. <span class="term" data-def="Customer Relationship Management — software for sales, marketing and customer service data (e.g. Salesforce). Covers only the customer-facing function.">CRM</span> covers only customers; <span class="term" data-def="Content Management System — software to manage website content (e.g. WordPress). Not a supply chain system.">CMS</span> manages web content; <span class="term" data-def="Learning Management System — software for online courses and training. Not a supply chain system.">LMS</span> manages training.</p></div>
+        <div class="card"><div class="ico">🏬</div><h4>WMS &amp; TMS</h4><p>A <span class="term" data-def="Warehouse Management System — software that tracks stock by bin/location and directs receiving, put-away, picking, packing and dispatch.">WMS</span> runs the warehouse (bins, picking); a <span class="term" data-def="Transportation Management System — software that plans loads and routes, selects carriers, tracks shipments and audits freight bills.">TMS</span> runs transport (routes, carriers, freight). Both are systems of record that feed analytics.</p></div>
+        <div class="card"><div class="ico">🏷️</div><h4>SKU &amp; reorder level (Q25)</h4><p>Inventory analytics is done per <span class="term" data-def="Stock-Keeping Unit — a unique code for each distinct item variant (e.g. Amul butter 500 g is one SKU, 100 g another).">SKU</span> using on-hand stock and the <span class="term" data-def="The stock level at which a new replenishment order is triggered (also called reorder point, ROP).">reorder level</span>.</p></div>
+        <div class="card"><div class="ico">✅</div><h4>Data quality (Q28)</h4><p><span class="term" data-def="Fitness of data for use, judged by accuracy, timeliness, completeness, consistency, validity and uniqueness.">Data quality</span> = <b>accuracy</b> (correct), <b>timeliness</b> (current), <b>completeness</b> (nothing missing) + consistency, validity, uniqueness (no duplicates). Quantity alone ≠ quality.</p></div>
+        <div class="card"><div class="ico">🧩</div><h4>Aggregation challenge (Q30)</h4><p><b>Inconsistent data formats</b> (kg vs cases, dd/mm vs mm/dd, “SKU-101” vs “101”), plus <span class="term" data-def="Data locked inside one department or system, not shared with others — like grain stored in separate, unconnected silos.">data silos</span>, duplicates and missing values.</p></div>
+        <div class="card"><div class="ico">📡</div><h4>IoT &amp; RFID (Q26, Q27)</h4><p>IoT = real-time collection and monitoring (cold-chain temperature, truck location). RFID = tracking goods movement and location without scanning each item by hand.</p></div>
+      </div>
+      <div class="callout analogy"><span class="ct">Everyday analogy — the class WhatsApp group</span><p>Five friends report how many samosas they want: “2”, “a couple”, “3 plates”, “1 dozen for my room”, “same as Ravi”. Before the canteen order can be <b>aggregated</b>, someone must <b>standardise</b> (everything in pieces), remove duplicates (Ravi counted twice) and validate. That is exactly the data-aggregation job.</p></div>
+      <div class="callout example"><span class="ct">Company examples</span><p><b>Walmart</b> pioneered RFID on pallets for stock accuracy; <b>Zara</b> tags every garment with RFID; <b>Maersk</b> uses IoT “remote container management” to track reefer temperature live; <b>Reliance Retail</b> runs SAP ERP across thousands of stores; <b>Walmart Retail Link</b> shares store-level sales with suppliers (partner data sharing).</p></div>
+      <div class="widget" id="aggW"><div class="wt">Aggregation calculator (Part B Q7 &amp; Q9)</div>
+        <div class="inputs">
+          <label>Values from each source (comma-separated) <input type="text" data-k="list" value="100, 150, 200, 250, 300"></label>
+          <label>OR: number of identical sites <input type="number" data-k="n" value="8"></label>
+          <label>… each holding (units) <input type="number" data-k="each" value="12000"></label>
+        </div><div class="out"></div></div>
+
+      <h3 id="p-t3">Topic 3 · Approaches to analysis of functional data <span class="src">Class deck</span></h3>
+      <div class="callout ppt"><span class="ct">Class deck — “Approaches to Analysis of Functional Data”</span>
+        <p><i>Integrating results of functional analyses to better understand logistics and supply chain performance.</i></p></div>
+      <div class="compare">
+        <div><h4>Analyze within functions</h4><ul><li>Examine each functional data set on its own terms</li><li>Apply <span class="term" data-def="Basic summary numbers — mean, median, total, percentage, range, standard deviation — that describe a dataset.">descriptive statistics</span> to establish <span class="term" data-def="The current, measured level of performance against which any future change is compared.">baselines</span></li><li>Surface patterns, <span class="term" data-def="Data points that are unusually far from the rest — e.g. one delivery taking 9 days when all others take 2.">outliers</span>, and <span class="term" data-def="The difference between actual performance and the target or benchmark (e.g. 82% actual vs 95% target = 13-point gap).">performance gaps</span></li></ul></div>
+        <div><h4>Integrate across functions</h4><ul><li>Connect procurement, production, and logistics findings</li><li>Build a cross-functional view of end-to-end performance</li><li>Identify <span class="term" data-def="A situation where improving one measure worsens another — e.g. fewer warehouses cut storage cost but raise transport cost and delivery time.">trade-offs</span> and interdependencies between functions</li></ul></div>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg">
+          <text x="170" y="22" text-anchor="middle" font-weight="700" font-size="14">Within functions (silos)</text>
+          <rect class="box" x="20" y="40" width="90" height="150" rx="8"/><text x="65" y="70" text-anchor="middle" font-size="20">🛍️</text><text x="65" y="95" text-anchor="middle" font-size="11">Procurement</text><text x="65" y="130" text-anchor="middle" font-size="11" class="muted">20% late</text>
+          <rect class="box" x="125" y="40" width="90" height="150" rx="8"/><text x="170" y="70" text-anchor="middle" font-size="20">📦</text><text x="170" y="95" text-anchor="middle" font-size="11">Inventory</text><text x="170" y="130" text-anchor="middle" font-size="11" class="muted">B short 200</text>
+          <rect class="box" x="230" y="40" width="90" height="150" rx="8"/><text x="275" y="70" text-anchor="middle" font-size="20">🚚</text><text x="275" y="95" text-anchor="middle" font-size="11">Transport</text><text x="275" y="130" text-anchor="middle" font-size="11" class="muted">3-day transfer</text>
+          <text x="170" y="215" text-anchor="middle" font-size="11" class="muted">each looks “only a small problem”</text>
+          <path class="flow orange" d="M340,115 L410,115"/><text x="375" y="105" text-anchor="middle" font-size="18">➜</text>
+          <text x="580" y="22" text-anchor="middle" font-weight="700" font-size="14">Across functions (integrated)</text>
+          <circle class="box2" cx="580" cy="125" r="85"/>
+          <text x="580" y="95" text-anchor="middle" font-size="22">🛍️📦🚚</text>
+          <text x="580" y="125" text-anchor="middle" font-size="12" font-weight="700">Stockout at B =</text>
+          <text x="580" y="143" text-anchor="middle" font-size="11">late supply + poor allocation</text>
+          <text x="580" y="159" text-anchor="middle" font-size="11">+ slow transfers</text>
+          <circle cx="580" cy="125" r="92" fill="none" stroke="var(--brand-2)" stroke-width="2" stroke-dasharray="8 8" class="spin"/>
+        </svg>
+        <figcaption>Analysing within functions gives baselines and local gaps; integrating across functions reveals the real cross-functional cause and the trade-offs.</figcaption>
+      </figure>
+
+      <h4>Descriptive shows what happened; diagnostic explains why <span class="src">Revision deck</span></h4>
+      <ul>
+        <li><b>Descriptive</b> – summarises history with averages, totals, percentages and dashboards.</li>
+        <li><b>Diagnostic</b> – drill-down, correlation, comparison and root-cause analysis.</li>
+        <li><b>Together</b> – identify performance gaps, then their underlying causes.</li>
+      </ul>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg">
+          <text x="170" y="22" text-anchor="middle" font-weight="700" font-size="13">Descriptive: on-time fulfilment</text>
+          <line class="line" x1="60" y1="220" x2="300" y2="220"/>
+          <rect x="90" y="56" width="70" height="164" fill="var(--soft-blue)" stroke="var(--brand)" class="bar-anim"/><text x="125" y="48" text-anchor="middle" font-size="13" font-weight="700">95%</text><text x="125" y="240" text-anchor="middle" font-size="12">Target</text>
+          <rect x="200" y="78" width="70" height="142" fill="var(--soft-orange)" stroke="var(--accent)" class="bar-anim"/><text x="235" y="70" text-anchor="middle" font-size="13" font-weight="700">82%</text><text x="235" y="240" text-anchor="middle" font-size="12">Actual</text>
+          <line x1="165" y1="56" x2="290" y2="56" stroke="var(--danger)" stroke-dasharray="4 4"/>
+          <text x="300" y="72" font-size="13" fill="var(--danger)" font-weight="700" class="blink">13-pt gap</text>
+          <path class="flow orange" d="M380,130 L430,130"/>
+          <text x="590" y="22" text-anchor="middle" font-weight="700" font-size="13">Diagnostic: drill down by route</text>
+          <rect class="box2" x="450" y="40" width="290" height="38" rx="6"/><text x="460" y="64" font-size="12">Routes R1, R2, R4 — on time 94–96% ✔</text>
+          <rect class="box5" x="450" y="88" width="290" height="38" rx="6"/><text x="460" y="112" font-size="12">Routes R3, R5 — on time 61% ✘ (late cluster)</text>
+          <rect class="box3" x="450" y="136" width="290" height="38" rx="6"/><text x="460" y="160" font-size="12">Same trucks: 4× more breakdowns</text>
+          <rect class="box4" x="450" y="184" width="290" height="38" rx="6"/><text x="460" y="208" font-size="12" font-weight="700">Root cause: weak preventive maintenance</text>
+          <path class="line" d="M595,78 L595,88 M595,126 L595,136 M595,174 L595,184"/>
+        </svg>
+        <figcaption>Revision-deck example: on-time fulfilment is 82% vs a 95% target (descriptive). Delays cluster on routes with frequent breakdowns, pointing to weak preventive maintenance (diagnostic).</figcaption>
+      </figure>
+
+      <h4>Analytical techniques the questions test (Q34–Q40)</h4>
+      <div class="tbl-wrap"><table>
+        <tr><th>Technique</th><th>What it does</th><th>Supply chain use</th></tr>
+        <tr><td><span class="term" data-def="A statistical method that fits an equation linking an outcome (e.g. demand) to one or more drivers (e.g. price, ad spend, distance).">Regression analysis</span> (Q34)</td><td>Fits an equation, e.g. Demand = a + b × Price</td><td>Forecasting demand and cost trends (freight cost vs distance)</td></tr>
+        <tr><td><span class="term" data-def="Data recorded at regular time intervals (daily, weekly, monthly). Time-series analysis separates trend, seasonality, cycle and noise to forecast.">Time series analysis</span> (Q38)</td><td>Splits history into trend + seasonality + noise</td><td>Demand forecasting (umbrellas every monsoon)</td></tr>
+        <tr><td><span class="term" data-def="Pareto-based classification: A items (~20% of SKUs, ~80% of value) get tight control; B items moderate; C items (~50% of SKUs, ~5% of value) loose control.">ABC analysis</span> (Q36)</td><td>Ranks items by annual consumption value</td><td>Prioritising inventory control effort</td></tr>
+        <tr><td><span class="term" data-def="Mapping each step of a process with its time and capacity to find delays, waste and the bottleneck.">Process flow analysis</span> (Q37)</td><td>Maps steps, times, capacities</td><td>Finding the <span class="term" data-def="The slowest step (lowest capacity) in a process; it limits the output of the whole process.">bottleneck</span> in receiving → pick → pack → dispatch</td></tr>
+        <tr><td><span class="term" data-def="Structured methods (5 Whys, fishbone/Ishikawa diagram, Pareto of causes) to find the underlying cause of a problem rather than its symptom.">Root cause analysis (RCA)</span> (Q40)</td><td>5 Whys, fishbone diagram</td><td>Underlying causes of disruptions and delays</td></tr>
+        <tr><td><span class="term" data-def="Key Performance Indicator — a measurable value showing how well a process meets its objective (e.g. on-time delivery rate).">KPI</span> tracking (Q35)</td><td>Measures performance against target</td><td>On-time delivery rate for transport</td></tr>
+        <tr><td><span class="term" data-def="Business-intelligence software (Tableau, Power BI, Qlik) that turns data into interactive charts and dashboards.">Visualisation tools</span> (Q39)</td><td>Charts, maps, dashboards</td><td><b>Tableau</b>, Power BI (not Photoshop, Paint, Blender)</td></tr>
+      </table></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+          <line class="line" x1="60" y1="240" x2="600" y2="240"/><line class="line" x1="60" y1="240" x2="60" y2="30"/>
+          <text x="330" y="270" text-anchor="middle" class="muted" font-size="12">% of SKUs (ranked by annual ₹ value) →</text>
+          <text x="22" y="135" class="muted" font-size="12" transform="rotate(-90 22 135)" text-anchor="middle">cumulative % of value</text>
+          <rect x="60" y="30" width="108" height="210" fill="var(--soft-red)" opacity=".6"/><rect x="168" y="30" width="162" height="210" fill="var(--soft-orange)" opacity=".6"/><rect x="330" y="30" width="270" height="210" fill="var(--soft-green)" opacity=".6"/>
+          <path class="draw" d="M60,240 C90,120 130,80 168,72 S280,46 330,40 S520,31 600,30" stroke="var(--brand)" stroke-width="3" fill="none"/>
+          <text x="114" y="60" text-anchor="middle" font-weight="700">A</text><text x="114" y="200" text-anchor="middle" font-size="11">20% SKUs</text><text x="114" y="216" text-anchor="middle" font-size="11">≈80% value</text>
+          <text x="249" y="60" text-anchor="middle" font-weight="700">B</text><text x="249" y="200" text-anchor="middle" font-size="11">30% SKUs</text><text x="249" y="216" text-anchor="middle" font-size="11">≈15% value</text>
+          <text x="465" y="60" text-anchor="middle" font-weight="700">C</text><text x="465" y="200" text-anchor="middle" font-size="11">50% SKUs</text><text x="465" y="216" text-anchor="middle" font-size="11">≈5% value</text>
+        </svg>
+        <figcaption>ABC (Pareto) curve: a few A items carry most of the value, so they get the tightest control (Q36). “ABC” is about value, never alphabetical order.</figcaption>
+      </figure>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg">
+          <path class="line" d="M40,125 L620,125" stroke-width="3"/>
+          <rect class="box5" x="620" y="95" width="130" height="60" rx="10"/><text x="685" y="121" text-anchor="middle" font-size="12" font-weight="700">Late</text><text x="685" y="139" text-anchor="middle" font-size="12" font-weight="700">deliveries</text>
+          <path class="line" d="M120,40 L200,125 M300,40 L380,125 M480,40 L560,125 M120,210 L200,125 M300,210 L380,125 M480,210 L560,125"/>
+          <text x="110" y="32" text-anchor="middle" font-size="12" font-weight="700">🔧 Machines</text><text x="290" y="32" text-anchor="middle" font-size="12" font-weight="700">📋 Methods</text><text x="470" y="32" text-anchor="middle" font-size="12" font-weight="700">🧑 Manpower</text>
+          <text x="110" y="232" text-anchor="middle" font-size="12" font-weight="700">📦 Materials</text><text x="290" y="232" text-anchor="middle" font-size="12" font-weight="700">📏 Measurement</text><text x="470" y="232" text-anchor="middle" font-size="12" font-weight="700">🌧️ Environment</text>
+          <text x="165" y="72" font-size="10" class="muted">no preventive service</text><text x="345" y="72" font-size="10" class="muted">fixed dispatch slot</text><text x="525" y="72" font-size="10" class="muted">driver shortage</text>
+          <text x="165" y="185" font-size="10" class="muted">late supplier lots</text><text x="345" y="185" font-size="10" class="muted">GPS gaps</text><text x="525" y="185" font-size="10" class="muted">monsoon, traffic</text>
+          <circle cx="165" cy="80" r="16" fill="none" stroke="var(--danger)" stroke-width="2" class="pulse"/>
+        </svg>
+        <figcaption>Fishbone (Ishikawa) diagram — a root-cause analysis tool (Q40). The circled cause, missing preventive maintenance, is the one the revision deck’s diagnostic example finds.</figcaption>
+      </figure>
+      <div class="callout tip"><span class="ct">5 Whys in action</span><p>Why was the order late? → truck broke down. Why? → engine overheated. Why? → coolant leak not caught. Why? → no service for 9 months. Why? → no preventive-maintenance schedule. <b>Root cause</b>: missing maintenance policy — fix that, not the single truck.</p></div>
+
+      <h3 id="p-integrate">Integrating results of functional analyses <span class="src">Revision deck</span></h3>
+      <p>Integrating functional analyses gives a <span class="term" data-def="Seeing the whole system end to end, not just one part — the opposite of silo thinking.">holistic view</span> of performance (Q41) and supports <span class="term" data-def="One common set of KPI definitions and numbers shared by all functions and partners — a single version of the truth.">unified performance metrics</span> (Q42).</p>
+      <div class="callout ppt"><span class="ct">Revision deck — “Integrating functional analyses reveals cross-functional causes”</span>
+        <ol><li><b>Collect</b> – data from each functional department.</li>
+        <li><b>Standardize</b> – product codes, periods, units and measures.</li>
+        <li><b>Analyze &amp; link</b> – study each function, then find relationships between them.</li>
+        <li><b>Improve &amp; monitor</b> – coordinate actions and track their impact.</li></ol>
+        <p><b>Numerical example — “Stockout at B”:</b> 20% of supplier orders arrive late. Warehouse A holds 1,000 excess units while B has 100 against demand of 300. Transfers take 3 days. Fix: supplier scheduling, redistribution, faster transfers.</p></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg">
+          <rect class="box" x="10" y="20" width="150" height="80" rx="10"/><text x="85" y="50" text-anchor="middle" font-size="22">⛏️</text><text x="85" y="72" text-anchor="middle" font-size="12" font-weight="700">Supplier</text><text x="85" y="90" text-anchor="middle" font-size="11" fill="var(--danger)">20% orders late</text>
+          <rect class="box2" x="250" y="150" width="190" height="90" rx="10"/><text x="345" y="178" text-anchor="middle" font-size="13" font-weight="700">🏬 Warehouse A</text><text x="345" y="200" text-anchor="middle" font-size="12">1,000 excess units</text><text x="345" y="220" text-anchor="middle" font-size="11" class="muted">after transfer: 800 excess</text>
+          <rect class="box5" x="560" y="150" width="190" height="90" rx="10"/><text x="655" y="178" text-anchor="middle" font-size="13" font-weight="700">🏬 Warehouse B</text><text x="655" y="200" text-anchor="middle" font-size="12">100 on hand vs 300 demand</text><text x="655" y="220" text-anchor="middle" font-size="11" class="muted">after transfer: 300 = demand ✔</text>
+          <path class="flow" d="M160,60 C300,60 345,90 345,150"/><path class="flow" d="M160,60 C500,40 655,90 655,150"/>
+          <path class="flow orange" d="M440,195 L560,195"/><text x="500" y="185" text-anchor="middle" font-size="11" font-weight="700">200 units</text><text x="500" y="215" text-anchor="middle" font-size="10" class="muted">3 days → target 1 day</text>
+          <text font-size="20">🚚<animateMotion dur="3s" repeatCount="indefinite" path="M440,200 L540,200"/></text>
+          <rect class="box4" x="450" y="20" width="300" height="80" rx="10"/><text x="600" y="45" text-anchor="middle" font-size="12" font-weight="700">Integrated diagnosis</text><text x="600" y="65" text-anchor="middle" font-size="11">late supply + poor allocation + slow transfer</text><text x="600" y="85" text-anchor="middle" font-size="11">fix: scheduling · redistribution · faster transfers</text>
+        </svg>
+        <figcaption>The revision-deck “Stockout at B” scenario. No single function’s report explains the stockout; linking procurement, inventory and transport data does.</figcaption>
+      </figure>
+      <div class="callout analogy"><span class="ct">Everyday analogy — the joint family</span><p>One house has 5 kg extra sugar while the other runs out every week because the milkman (supplier) is late and the cousin who brings things over (transfer) comes only every 3 days. Only when the whole family compares notes does the real fix appear.</p></div>
+
+      <h3 id="p-t4">Topic 4 · Developing improvement strategies <span class="src">Class deck</span></h3>
+      <p>Improvement strategies are best developed from <b>data-driven insights and analysis results</b> (Q43) — not personal preference, trial and error or random experimentation.</p>
+      <div class="callout ppt"><span class="ct">Class deck — “Developing Improvement Strategies, based on the results of data analyses”</span>
+        <ol><li><b>Prioritize findings</b> — rank performance gaps by business impact and feasibility of change.</li>
+        <li><b>Design interventions</b> — translate analytical insight into concrete process or policy changes.</li>
+        <li><b>Pilot &amp; measure</b> — test improvements at small scale and track results against the baseline.</li>
+        <li><b>Scale &amp; institutionalize</b> — roll out proven changes and embed them into standard operating practice.</li></ol></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="170" cy="145" r="105" fill="none" stroke="var(--line)" stroke-width="2"/>
+          <rect class="box" x="110" y="15" width="120" height="44" rx="10"/><text x="170" y="34" text-anchor="middle" font-size="12" font-weight="700">1 Prioritize</text><text x="170" y="50" text-anchor="middle" font-size="10" class="muted">impact × feasibility</text>
+          <rect class="box2" x="220" y="123" width="120" height="44" rx="10"/><text x="280" y="142" text-anchor="middle" font-size="12" font-weight="700">2 Design</text><text x="280" y="158" text-anchor="middle" font-size="10" class="muted">process/policy change</text>
+          <rect class="box3" x="110" y="231" width="120" height="44" rx="10"/><text x="170" y="250" text-anchor="middle" font-size="12" font-weight="700">3 Pilot &amp; measure</text><text x="170" y="266" text-anchor="middle" font-size="10" class="muted">vs baseline</text>
+          <rect class="box4" x="0" y="123" width="120" height="44" rx="10"/><text x="60" y="142" text-anchor="middle" font-size="12" font-weight="700">4 Scale</text><text x="60" y="158" text-anchor="middle" font-size="10" class="muted">embed in SOP</text>
+          <circle r="7" fill="var(--accent)"><animateMotion dur="6s" repeatCount="indefinite" path="M170,40 A105,105 0 1,1 169.9,40"/></circle>
+          <text x="560" y="20" text-anchor="middle" font-weight="700" font-size="13">Prioritisation matrix</text>
+          <line class="line" x1="400" y1="260" x2="740" y2="260"/><line class="line" x1="400" y1="260" x2="400" y2="35"/>
+          <text x="570" y="282" text-anchor="middle" font-size="11" class="muted">feasibility of change →</text>
+          <text x="390" y="150" font-size="11" class="muted" transform="rotate(-90 390 150)" text-anchor="middle">business impact →</text>
+          <rect class="box2" x="572" y="40" width="165" height="105" rx="6"/><text x="655" y="80" text-anchor="middle" font-size="12" font-weight="700">Quick wins — DO FIRST</text><text x="655" y="100" text-anchor="middle" font-size="10">redistribute stock A→B</text>
+          <rect class="box3" x="404" y="40" width="165" height="105" rx="6"/><text x="487" y="80" text-anchor="middle" font-size="12" font-weight="700">Major projects</text><text x="487" y="100" text-anchor="middle" font-size="10">new ERP, network redesign</text>
+          <rect class="box" x="572" y="150" width="165" height="105" rx="6"/><text x="655" y="195" text-anchor="middle" font-size="12" font-weight="700">Fill-ins</text><text x="655" y="215" text-anchor="middle" font-size="10">relabel bins</text>
+          <rect class="box5" x="404" y="150" width="165" height="105" rx="6"/><text x="487" y="195" text-anchor="middle" font-size="12" font-weight="700">Avoid / later</text><text x="487" y="215" text-anchor="middle" font-size="10">costly, low payoff</text>
+        </svg>
+        <figcaption>Left: the deck’s four-step improvement cycle (it repeats — continuous improvement). Right: “rank performance gaps by business impact and feasibility of change”.</figcaption>
+      </figure>
+      <div class="grid">
+        <div class="card"><div class="ico">📏</div><h4>Benchmarking (Q44)</h4><p><span class="term" data-def="Comparing your performance metrics with industry standards or best-in-class companies to find gaps and learn better practices.">Benchmarking</span> = comparing your metrics with <b>industry standards</b> or best-in-class firms (e.g. SCOR metrics, Gartner Top-25 leaders like Unilever). Not copying competitors’ data.</p></div>
+        <div class="card"><div class="ico">🔁</div><h4>Continuous improvement (Q45)</h4><p><span class="term" data-def="An ongoing effort (Kaizen) to improve processes in small steps, driven by regular measurement and feedback, often via the PDCA cycle.">Continuous improvement</span> relies on <b>regular performance monitoring and data feedback loops</b> — the <span class="term" data-def="Plan–Do–Check–Act: plan a change, try it, check results against the baseline, act to standardise or adjust. Then repeat.">PDCA cycle</span> (Plan-Do-Check-Act), Toyota’s Kaizen.</p></div>
+        <div class="card"><div class="ico">⏱️</div><h4>Just-in-time (Q46)</h4><p><span class="term" data-def="Just-in-time: materials arrive exactly when needed for production, minimising inventory and waste (pioneered by Toyota).">JIT</span> inventory (Toyota; Maruti Suzuki’s vendor park at Manesar) is a classic improvement initiative: less stock, less waste, faster flow.</p></div>
+        <div class="card"><div class="ico">📊</div><h4>Dashboards (Q47)</h4><p>A <span class="term" data-def="A one-screen visual display of key KPIs, trends and alerts, refreshed from source systems — like a car dashboard.">performance dashboard</span> helps managers <b>monitor KPIs and visualise trends</b>; it reads from ERP, it does not replace it.</p></div>
+        <div class="card"><div class="ico">🤝</div><h4>Collaboration (Q48)</h4><p><b>Data sharing and integration platforms</b> — supplier portals, <span class="term" data-def="Electronic Data Interchange — standard computer-to-computer exchange of business documents such as purchase orders and invoices between partners.">EDI</span>, <span class="term" data-def="Collaborative Planning, Forecasting and Replenishment — partners jointly build one forecast and replenishment plan from shared data.">CPFR</span>, <span class="term" data-def="Vendor-Managed Inventory — the supplier monitors the customer’s stock data and decides when and how much to replenish.">VMI</span> — enhance partner collaboration.</p></div>
+        <div class="card"><div class="ico">🎲</div><h4>Scenario analysis (Q49)</h4><p><span class="term" data-def="Evaluating how a decision or strategy performs under several possible futures (e.g. low, normal, high demand; port strike) instead of a single forecast.">Scenario analysis</span> evaluates the impact of different strategies under varied conditions — “what if demand is 500, 1,000 or 1,500?”</p></div>
+      </div>
+
+      <h4>Stockouts amid excess stock — three remedies <span class="src">Revision deck</span></h4>
+      <div class="callout ppt"><span class="ct">Revision deck — “Stockouts amid excess stock call for redistribution, forecasting and visibility”</span>
+        <ul><li><b>Redistribute inventory</b> – use stock, forecasts and transfer lead times; respect safety stock, cost and timing.</li>
+        <li><b>Improve forecasting and reorder policy</b> – set location-specific reorder points and safety stock.</li>
+        <li><b>Real-time visibility</b> – central system showing stock across all warehouses.</li>
+        <li><b>Warehouse B, ROP = 200:</b> daily demand 40 units × lead time 5 days = 200 units, plus safety stock if variability is high. Moving 200 units from A to B covers the 300-unit demand without new purchases.</li></ul></div>
+      <div class="formula-box">ROP = d × L + SS &nbsp;&nbsp;·&nbsp;&nbsp; SS = z × σ<sub>d</sub> × √L</div>
+      <p><b>d</b> = average daily demand (units/day); <b>L</b> = lead time (days); <b>SS</b> = <span class="term" data-def="Extra stock held as a buffer against uncertainty in demand or lead time, so that variation does not cause a stockout.">safety stock</span>; <b>z</b> = service-level factor (1.65 for 95%, 2.33 for 99%); <b>σ<sub>d</sub></b> = standard deviation of daily demand. The <span class="term" data-def="Reorder point — the inventory level at which a new order must be placed so that stock lasts through the lead time.">reorder point (ROP)</span> tells <i>when</i> to order.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg">
+          <line class="line" x1="50" y1="220" x2="680" y2="220"/><line class="line" x1="50" y1="220" x2="50" y2="20"/>
+          <text x="365" y="242" text-anchor="middle" class="muted" font-size="11">time (days) →</text><text x="20" y="120" class="muted" font-size="11" transform="rotate(-90 20 120)" text-anchor="middle">stock on hand</text>
+          <line x1="50" y1="140" x2="680" y2="140" stroke="var(--accent)" stroke-dasharray="6 5"/><text x="685" y="137" font-size="11" fill="var(--accent)" text-anchor="end">ROP = 200 (+SS)</text>
+          <line x1="50" y1="200" x2="680" y2="200" stroke="var(--brand-2)" stroke-dasharray="3 4"/><text x="685" y="196" font-size="11" fill="var(--brand-2)" text-anchor="end">safety stock</text>
+          <path class="draw" d="M50,40 L210,200 L210,40 L370,200 L370,40 L530,200 L530,40 L680,190" stroke="var(--brand)" stroke-width="2.5" fill="none"/>
+          <circle cx="130" cy="140" r="6" fill="var(--accent)" class="pulse"/><circle cx="290" cy="140" r="6" fill="var(--accent)" class="pulse"/><circle cx="450" cy="140" r="6" fill="var(--accent)" class="pulse"/>
+          <text x="130" y="128" text-anchor="middle" font-size="10">order!</text><text x="170" y="175" text-anchor="middle" font-size="10" class="muted">L = 5 days</text>
+        </svg>
+        <figcaption>Saw-tooth inventory: stock falls at 40 units/day; when it touches the ROP (200 units + safety stock) an order is placed, which arrives 5 days later just as stock reaches the safety-stock floor.</figcaption>
+      </figure>
+      <div class="widget" id="ropW"><div class="wt">Reorder point &amp; redistribution calculator (Part C Q5)</div>
+        <div class="inputs">
+          <label>Daily demand at B, d <input type="number" data-k="d" value="40"></label>
+          <label>Lead time L (days) <input type="number" data-k="L" value="5"></label>
+          <label>Std dev of daily demand σ <input type="number" data-k="sd" value="0"></label>
+          <label>Service level z <select data-k="z"><option value="1.28">90% (1.28)</option><option value="1.65" selected>95% (1.65)</option><option value="2.33">99% (2.33)</option></select></label>
+          <label>Stock at B <input type="number" data-k="b" value="100"></label>
+          <label>Demand to cover at B <input type="number" data-k="need" value="300"></label>
+          <label>Excess stock at A <input type="number" data-k="a" value="1000"></label>
+        </div><div class="out"></div></div>
+
+      <h3 id="p-summary">Module 1 summary — from data to improvement <span class="src">Class deck</span></h3>
+      <div class="flips">
+        <div class="flip"><div class="front">Functional Data</div><div class="back">Each function (procurement, production, warehousing, transport, customer service) generates data; keep what is relevant (signal), drop noise.</div></div>
+        <div class="flip"><div class="front">Collection &amp; Aggregation</div><div class="back">Identify sources → standardize → aggregate thoughtfully → validate &amp; govern. Strategies: ERP, IoT/RFID, partner sharing.</div></div>
+        <div class="flip"><div class="front">Functional Analysis</div><div class="back">Within functions (descriptive baselines, gaps) + across functions (links, trade-offs). Descriptive = what; diagnostic = why.</div></div>
+        <div class="flip"><div class="front">Improvement Strategy</div><div class="back">Prioritize → design → pilot &amp; measure → scale &amp; institutionalize; monitor continuously.</div></div>
+      </div>
+
+      <h3 id="p-calc">Part B formulas &amp; calculators</h3>
+      <p>All ten Part B numericals use just six simple formulas. Re-do each one here and change the numbers to practise.</p>
+      <div class="widget" id="flowW"><div class="wt">Inventory balance (Part B Q1)</div>
+        <div class="inputs">
+          <label>Units received per month <input type="number" data-k="inn" value="5000"></label>
+          <label>Units shipped per month <input type="number" data-k="out" value="4800"></label>
+          <label>Months <input type="range" min="1" max="12" data-k="m" value="1"> <span data-show="m"></span></label>
+        </div><div class="out"></div></div>
+      <div class="widget" id="ltW"><div class="wt">Lead-time demand / cycle stock (Part B Q2)</div>
+        <div class="inputs">
+          <label>Daily demand d <input type="number" data-k="d" value="50"></label>
+          <label>Lead time L (days) <input type="number" data-k="L" value="10"></label>
+          <label>Order lot size Q (optional) <input type="number" data-k="Q" value="500"></label>
+        </div><div class="out"></div></div>
+      <div class="widget" id="cpuW"><div class="wt">Cost per unit (Part B Q3)</div>
+        <div class="inputs">
+          <label>Total cost (₹) <input type="number" data-k="c" value="250000"></label>
+          <label>Units delivered <input type="number" data-k="u" value="10000"></label>
+        </div><div class="out"></div></div>
+      <div class="widget" id="feW"><div class="wt">Forecast error % (Part B Q4)</div>
+        <div class="inputs">
+          <label>Forecast F <input type="number" data-k="F" value="1200"></label>
+          <label>Actual A <input type="number" data-k="A" value="1000"></label>
+        </div><div class="out"></div></div>
+      <div class="widget" id="rateW"><div class="wt">Rate → count (Part B Q5 &amp; Q8)</div>
+        <div class="inputs">
+          <label>Total shipments / orders <input type="number" data-k="N" value="200"></label>
+          <label>Success rate % (on-time / fulfilled) <input type="range" min="50" max="100" step="0.5" data-k="r" value="95"> <span data-show="r"></span></label>
+        </div><div class="out"></div></div>
+      <div class="widget" id="pctW"><div class="wt">% change and percentage points (Part B Q6 &amp; Q10)</div>
+        <div class="inputs">
+          <label>Old value <input type="number" data-k="o" value="1200000"></label>
+          <label>New value <input type="number" data-k="n" value="960000"></label>
+        </div><div class="out"></div></div>
+      <div class="callout warn"><span class="ct">Denominator traps</span><p>% reduction divides by the <b>old</b> value (2,40,000 ÷ 12,00,000 = 20%, not ÷ 9,60,000 = 25%). Forecast error divides by the <b>actual</b> (200 ÷ 1,000 = 20%, not ÷ 1,200 = 16.7%). A change between two percentages (92% → 97%) is <b>5 percentage points</b>; the relative change is 5.43%.</p></div>
+
+      <h3 id="p-formulas">Formula sheet</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>Quantity</th><th>Formula</th><th>QB use</th><th>Worked value</th></tr>
+        <tr><td>Change in inventory</td><td>Inflow − Outflow</td><td>B1</td><td>5,000 − 4,800 = 200 units/month</td></tr>
+        <tr><td>Lead-time demand (QB “cycle stock”)</td><td>d × L</td><td>B2, C5</td><td>50 × 10 = 500; 40 × 5 = 200</td></tr>
+        <tr><td>Average cycle stock (textbook)</td><td>Q ÷ 2</td><td>B2 note</td><td>500 ÷ 2 = 250</td></tr>
+        <tr><td>Cost per unit</td><td>Total cost ÷ Units</td><td>B3</td><td>2,50,000 ÷ 10,000 = ₹25</td></tr>
+        <tr><td>Forecast error %</td><td>(F − A) ÷ A × 100</td><td>B4</td><td>(1,200 − 1,000) ÷ 1,000 = 20%</td></tr>
+        <tr><td>Count from a rate</td><td>Total × rate</td><td>B5, B8</td><td>200 × 5% = 10; 4,000 × 5% = 200</td></tr>
+        <tr><td>% reduction / change</td><td>(Old − New) ÷ Old × 100</td><td>B6</td><td>2,40,000 ÷ 12,00,000 = 20%</td></tr>
+        <tr><td>Percentage-point change</td><td>New % − Old %</td><td>B10</td><td>97 − 92 = 5 pp</td></tr>
+        <tr><td>Aggregate total</td><td>Σ values, or n × each</td><td>B7, B9</td><td>100+150+200+250+300 = 1,000 (QB key says 900 ✘); 8 × 12,000 = 96,000</td></tr>
+        <tr><td>On-time / fulfilment rate</td><td>On-time ÷ Total × 100</td><td>A35, C3</td><td>8,200 ÷ 10,000 = 82%</td></tr>
+        <tr><td>Reorder point</td><td>d × L + SS</td><td>C5</td><td>40 × 5 + SS = 200 + SS</td></tr>
+        <tr><td>Safety stock</td><td>z × σ<sub>d</sub> × √L</td><td>C5</td><td>1.65 × 10 × √5 ≈ 37</td></tr>
+        <tr><td>Redistribution needed</td><td>Demand − Stock at short site</td><td>C4, C5</td><td>300 − 100 = 200 units from A</td></tr>
+      </table></div>
+    </section>
+
+    <section id="partA">
+      <h2><span class="num">A</span> Part A · MCQs (50)</h2>
+      <p class="lead">All 50 multiple-choice questions exactly as printed, in QB order. The highlighted answer is the QB key; the explanation tells you why it is right and why the other options are wrong. Groups: Q1–10 SCA basics · Q11–20 functional data · Q21–30 collection &amp; aggregation · Q31–40 analysis approaches · Q41–50 integration &amp; improvement.</p>
+      <div class="quiz" data-set="partA" data-marks="1"></div>
+    </section>
+
+    <section id="partB">
+      <h2><span class="num">B</span> Part B · Numerical / applied (10)</h2>
+      <p class="lead">All 10 numericals, re-computed. Each explanation shows formula → substitution → arithmetic → units → one-line interpretation. Use the <a href="#p-calc">calculators in the primer</a> to change the numbers.</p>
+      <div class="quiz" data-set="partB" data-marks="2"></div>
+    </section>
+
+    <section id="partC">
+      <h2><span class="num">C</span> Part C · Descriptive (5)</h2>
+      <p class="lead">Instructor-style 5-mark answers built on the revision deck’s Part 1 slides, expanded with numbers, tables and analogies. Write your own outline first, then compare.</p>
+      <div class="quiz" data-set="partC" data-marks="5"></div>
+      <details class="acc"><summary>Printable view of all Part C answers</summary><div class="body">
+<!--PARTC-PRINT-START-->
+<div class="qprint"><h4>Q1. Explain how understanding functional activities and the relevance of datasets can help improve logistics and supply chain decision-making. Give one example of a dataset and how it supports a specific functional activity.</h4><h5>Introduction</h5><p><b>Supply chain analytics</b> is the use of data and analytical methods to improve supply chain decisions. Every supply chain is made of <b>functional activities</b> — procurement, production, inventory management, warehousing, transportation and order fulfilment / customer service. Each activity produces its own data: purchase orders, production logs, stock records, picking records, GPS trips, order and complaint records. The class deck calls understanding <i>which</i> of this data is genuinely relevant to performance ‘the starting point of supply chain analytics’.</p><h5>How understanding functions and data relevance improves decisions</h5><ol><li><b>Maps each decision to the right evidence.</b> Once we know which function produces which dataset, we know where to look: supplier delays → procurement data; late deliveries → transport data; stockouts → inventory data.</li><li><b>Separates signal from noise.</b> Operational systems generate huge volumes of data. Relevance checking keeps what actually explains performance (lead time, fill rate) and drops what does not (e.g. warehouse noise levels for a forecasting problem).</li><li><b>Defines the right KPIs.</b> Each function gets measurable indicators — on-time delivery for transport, order accuracy for warehousing, quality-cost-delivery for suppliers.</li><li><b>Replaces assumptions with evidence.</b> The revision deck’s key outcome: ‘evidence-based decisions instead of assumptions’. Datasets show how each activity performs and <i>where costs or delays arise</i>.</li><li><b>Saves effort and money.</b> Relevance is assessed <i>before</i> committing to deeper analysis, so analysts don’t waste time cleaning data that will never be used.</li><li><b>Reveals cross-functional links.</b> Knowing how datasets relate (supplier lead time ↔ inventory level ↔ customer service) lets managers see trade-offs instead of optimising one silo.</li></ol><table><tr><th>Functional activity</th><th>Relevant dataset</th><th>Decision supported</th></tr><tr><td>Procurement</td><td>Prices, supplier lead times, on-time %, defect rates</td><td>Supplier selection, contract negotiation</td></tr><tr><td>Inventory</td><td>SKU stock levels, reorder levels, demand history</td><td>When and how much to reorder</td></tr><tr><td>Warehousing</td><td>Space utilisation, picking times, order accuracy</td><td>Layout, staffing, slotting</td></tr><tr><td>Transportation</td><td>GPS trips, distances, fuel cost, delivery dates</td><td>Route and carrier choice, scheduling</td></tr><tr><td>Customer service</td><td>Order fill rate, complaints, returns</td><td>Service-level targets, stock placement</td></tr></table><h5>Example — transportation dataset</h5><p>A distributor collects a <b>transportation dataset</b> containing delivery dates (promised vs actual), route distances, fuel costs and travel times for every trip. Descriptive analysis shows overall on-time delivery is 90%, but grouping by route reveals that <b>Route R3 is repeatedly late</b> — on time in only 70% of 200 trips (60 late trips), with fuel cost per km 15% higher than other routes. The data therefore supports the <b>transportation-planning</b> activity: the company <b>revises the dispatch schedule</b> (leave before peak traffic) or <b>chooses a more efficient alternative route</b>, then tracks the same dataset to confirm on-time delivery rises.</p><h5>Everyday analogy</h5><p>A doctor does not order every test for every patient; for a fever she checks temperature and blood count, not an eye test. Similarly, a supply chain manager must pick the dataset that matches the function being diagnosed.</p><h5>Conclusion</h5><p>Understanding functional activities tells us <i>where</i> data comes from; judging dataset relevance tells us <i>which</i> data matters. Together they turn raw operational records into evidence for better, faster, cheaper supply chain decisions — the foundation for the collection, analysis and improvement steps that follow.</p><p><b>Key points examiners look for:</b></p><ul><li>Defines supply chain analytics and lists the functional activities (procurement, production/inventory, warehousing, transportation, customer service)</li><li>Each function generates its own data; relevance = data that actually explains performance</li><li>Signal vs noise; assess relevance before deep analysis</li><li>Right KPIs per function; evidence-based decisions instead of assumptions</li><li>Cross-functional links/trade-offs become visible</li><li>Concrete dataset example (e.g. transport data: delivery dates, distances, fuel cost, times → late route revised)</li><li>Conclusion linking data relevance to better decisions</li></ul></div><hr>
+<div class="qprint"><h4>Q2. Discuss at least three strategies for collecting and aggregating data in a supply chain context. Highlight the advantages and potential challenges associated with each strategy.</h4><h5>Introduction</h5><p><b>Data collection</b> is capturing data from the places where supply chain events happen; <b>data aggregation</b> is combining and summarising that data from many sources into a unified view at the level needed for decisions. Good collection and aggregation give managers one reliable picture of the supply chain.</p><h5>Strategy 1 — ERP systems (Enterprise Resource Planning)</h5><p>An ERP (e.g. SAP, Oracle) stores <b>integrated purchasing, sales, inventory, production and finance data</b> in one database, so a sales order automatically updates stock and accounts.</p><ul><li><span class='pill green'>Advantage</span> Central information — a single source of truth; better coordination among departments; standard reports.</li><li><span class='pill red'>Challenge</span> High cost of licences and implementation; integration difficulty with legacy systems and partners; long roll-out and training.</li></ul><h5>Strategy 2 — IoT sensors and RFID</h5><p>GPS trackers, temperature loggers, RFID tags and smart shelves capture <b>real-time location, temperature and stock movement</b> automatically.</p><ul><li><span class='pill green'>Advantage</span> Real-time visibility and faster response (e.g. a vaccine shipment alarm when temperature rises); no manual entry errors.</li><li><span class='pill red'>Challenge</span> Equipment cost (tags, readers, sensors); connectivity gaps on highways or in remote areas; data security and huge data volumes.</li></ul><h5>Strategy 3 — Partner data sharing</h5><p>Suppliers, warehouses (3PLs) and carriers share data through EDI, portals or APIs — e.g. Walmart’s Retail Link shares store sales with suppliers.</p><ul><li><span class='pill green'>Advantage</span> End-to-end visibility beyond the firm’s own walls; supports collaborative forecasting and reduces the bullwhip effect.</li><li><span class='pill red'>Challenge</span> Different formats and quality across partners; confidentiality and trust concerns about sharing sensitive data.</li></ul><h5>(Additional) Strategy 4 — Transactional and manual sources</h5><p>POS scanners, barcode scans, market surveys and manual logs. <span class='pill green'>Advantage</span> cheap and widely available; <span class='pill red'>Challenge</span> delays and human errors in manual entry.</p><table><tr><th>Strategy</th><th>What it collects</th><th>Advantage</th><th>Challenge</th></tr><tr><td>ERP</td><td>Purchasing, sales, inventory, production</td><td>Central info, coordination</td><td>Cost, integration difficulty</td></tr><tr><td>IoT & RFID</td><td>Location, temperature, stock movement</td><td>Visibility, fast response</td><td>Equipment cost, connectivity, security</td></tr><tr><td>Partner sharing</td><td>Supplier, warehouse, carrier data</td><td>End-to-end visibility</td><td>Format, quality, confidentiality</td></tr></table><h5>How aggregation is done in practice</h5><p>Following the class deck: (1) <b>Identify sources</b> — ERP, WMS, TMS, manual logs; (2) <b>Standardise formats</b> — units, timeframes, definitions; (3) <b>Aggregate thoughtfully</b> — roll up transactions to the decision level without losing meaning; (4) <b>Validate and govern</b> — check completeness and accuracy and assign data owners. Example: sales, warehouse inventory and supplier deliveries are combined into <b>one dashboard</b> after standardising units, removing duplicates, correcting errors and aligning dates and product IDs. Five regions reporting 100, 150, 200, 250 and 300 units aggregate to 1,000 units (100 + 150 + 200 + 250 + 300) only after confirming they all report weekly, in units (not cases).</p><h5>Everyday analogy</h5><p>Planning a family wedding: one shared Google Sheet (ERP), live location of the caterer’s van (IoT) and the decorator sending his checklist (partner sharing). The sheet only works if everyone writes quantities the same way.</p><h5>Conclusion</h5><p>ERP gives an integrated internal backbone, IoT/RFID give real-time physical visibility, and partner sharing extends visibility across the chain. Each has costs and risks, so firms combine them and invest in standardisation and data governance to aggregate the data into a trustworthy single view.</p><p><b>Key points examiners look for:</b></p><ul><li>Define data collection and data aggregation</li><li>Strategy 1: ERP — integrated data; advantage central info/coordination; challenge cost/integration</li><li>Strategy 2: IoT sensors & RFID — real-time; advantage visibility/fast response; challenge equipment cost, connectivity, security</li><li>Strategy 3: Partner data sharing — advantage end-to-end visibility; challenge format, quality, confidentiality</li><li>Aggregation steps: identify sources → standardise → aggregate → validate & govern</li><li>Practical example: one dashboard after removing duplicates, aligning dates/IDs/units</li><li>Balanced conclusion</li></ul></div><hr>
+<div class="qprint"><h4>Q3. Describe two approaches to analyzing functional data in logistics and supply chain management. Illustrate your answer with an example of how each approach can identify performance gaps.</h4><h5>Introduction</h5><p>Once functional data is collected, it must be analysed to find <b>performance gaps</b> — the difference between actual performance and a target or benchmark. Two complementary approaches emphasised in the revision deck are <b>descriptive analytics</b> (what happened) and <b>diagnostic analytics</b> (why it happened). Used together, they first <i>identify</i> a gap and then <i>explain</i> its underlying cause.</p><h5>Approach 1 — Descriptive analytics</h5><ul><li><b>Purpose:</b> summarise historical performance and establish a baseline.</li><li><b>Tools:</b> averages, totals, percentages, trends, KPI dashboards (Tableau / Power BI), charts.</li><li><b>Typical KPIs:</b> on-time fulfilment %, order accuracy, inventory turnover, cost per unit, fill rate.</li></ul><p><b>Example (warehouse):</b> Last quarter the warehouse shipped 10,000 orders and 8,200 were on time. On-time fulfilment = 8,200 ÷ 10,000 × 100 = <b>82%</b> against a <b>95% target</b>. Descriptive analysis reveals a <b>13-percentage-point gap</b> (1,300 orders below target). It tells us <i>that</i> there is a problem and how big it is.</p><h5>Approach 2 — Diagnostic analytics</h5><ul><li><b>Purpose:</b> explain <i>why</i> the gap exists.</li><li><b>Tools:</b> drill-down (by route, shift, SKU, supplier), correlation, comparison across groups, root-cause analysis (5 Whys, fishbone diagram, Pareto of causes).</li></ul><p><b>Example (fleet):</b> Drilling the late orders down by route shows they <b>cluster on routes whose trucks have frequent breakdowns</b>; breakdowns correlate strongly with vehicles that missed scheduled servicing. The root cause is <b>weak preventive maintenance</b>, not warehouse picking. The improvement is therefore a maintenance schedule, not more pickers.</p><table><tr><th></th><th>Descriptive</th><th>Diagnostic</th></tr><tr><td>Question</td><td>What happened?</td><td>Why did it happen?</td></tr><tr><td>Methods</td><td>Averages, totals, %, dashboards</td><td>Drill-down, correlation, comparison, RCA</td></tr><tr><td>Output</td><td>Size of the gap (82% vs 95%)</td><td>Cause of the gap (poor maintenance)</td></tr></table><h5>Related framing in the class deck</h5><p>The Module 1 deck also describes analysis in two layers: <b>analyse within functions</b> (examine each dataset on its own terms, apply descriptive statistics for baselines, surface patterns, outliers and gaps) and <b>integrate across functions</b> (connect procurement, production and logistics findings, build an end-to-end view, identify trade-offs). Within-function analysis is mostly descriptive; cross-function integration is often how the diagnostic ‘why’ is found — e.g. the transport delay above is really a maintenance (asset-management) issue.</p><h5>Everyday analogy</h5><p>A thermometer showing 102°F is descriptive — you have a fever (the gap). The doctor’s blood test finding an infection is diagnostic — the cause. You need both before choosing the medicine.</p><h5>Conclusion</h5><p>Descriptive analytics measures performance and spots the gap; diagnostic analytics traces it to its root cause. Together they turn functional data into a precise problem statement, on which predictive and prescriptive analytics and improvement strategies can then be built.</p><p><b>Key points examiners look for:</b></p><ul><li>Define performance gap (actual vs target/benchmark)</li><li>Approach 1: Descriptive analytics — summarises history using averages, totals, %, dashboards</li><li>Descriptive example with numbers (82% on-time vs 95% target = 13-point gap)</li><li>Approach 2: Diagnostic analytics — drill-down, correlation, comparison, root-cause analysis</li><li>Diagnostic example (delays cluster on routes with breakdowns → weak preventive maintenance)</li><li>Comparison table; within-function vs across-function framing</li><li>Conclusion: identify gap, then cause, then act</li></ul></div><hr>
+<div class="qprint"><h4>Q4. Explain the process of integrating results from different functional analyses (e.g., procurement, inventory, transportation) to provide a holistic understanding of supply chain performance. Support your answer with a brief numerical or scenario-based example.</h4><h5>Introduction</h5><p>Each function can analyse its own data, but a supply chain problem rarely has a single-function cause. <b>Integrating functional analyses</b> means linking the results of procurement, inventory, warehousing and transportation analyses so managers see <b>end-to-end (holistic) performance</b>, cross-functional causes and trade-offs between functions.</p><h5>The integration process (revision deck)</h5><ol><li><b>Collect</b> data from each functional department — purchase orders and supplier deliveries (procurement), stock by location (inventory), transfer and delivery times (transportation).</li><li><b>Standardise</b> product codes, time periods, units and measures, so ‘SKU-17, week 32, units’ means the same in every dataset.</li><li><b>Analyse and link</b> — study each function separately, then look for relationships between them (does late supply coincide with stockouts? does long transfer time worsen them?).</li><li><b>Improve and monitor</b> — coordinate actions across functions and track their impact on shared KPIs (fill rate, cost, on-time delivery) through a common dashboard.</li></ol><h5>Scenario-based numerical example</h5><table><tr><th>Functional analysis</th><th>Finding on its own</th></tr><tr><td>Procurement</td><td>20% of supplier orders arrive late (e.g. 10 of 50 orders).</td></tr><tr><td>Inventory</td><td>Warehouse A holds 1,000 excess units; Warehouse B has only 100 units against demand of 300 → shortfall of 300 − 100 = 200 units.</td></tr><tr><td>Transportation</td><td>Transfers between warehouses take 3 days.</td></tr></table><p>Viewed separately, each department sees a modest problem. <b>Integrated</b>, the picture is clear: B’s stockout is caused by <b>late supplier deliveries</b> combined with <b>poor allocation</b> of stock between warehouses and <b>slow transfers</b> — while the company actually owns enough stock in total (1,000 + 100 = 1,100 units versus combined need).</p><p><b>Coordinated fix:</b> (i) supplier scheduling — agree firm delivery slots and penalties to cut the 20% late rate; (ii) redistribution — transfer 200 units from A to B, so B has 100 + 200 = 300 units = demand, and A still has 800 excess units; (iii) faster transfers — e.g. a 1-day milk-run instead of 3 days. If the margin is ₹150 per unit, preventing the 200-unit stockout protects 200 × ₹150 = <b>₹30,000</b> of profit without buying a single new unit.</p><h5>Benefits of integration</h5><ul><li>Finds cross-functional root causes that silo analysis misses.</li><li>Exposes trade-offs (cheaper supplier vs more stockouts; fewer warehouses vs longer delivery).</li><li>Creates unified KPIs and one version of the truth.</li><li>Leads to coordinated, not conflicting, actions.</li></ul><h5>Everyday analogy</h5><p>A cricket team losing matches: batting stats, bowling stats and fielding stats each look ‘okay’, but combined they show that dropped catches (fielding) let opponents score the runs that bowlers are blamed for. Only the integrated scorecard shows the real problem.</p><h5>Conclusion</h5><p>Integration follows collect → standardise → analyse and link → improve and monitor. It converts separate functional reports into a holistic diagnosis, as the warehouse example shows: one stockout, three contributing functions, and one coordinated solution.</p><p><b>Key points examiners look for:</b></p><ul><li>Meaning of integration and holistic / end-to-end view</li><li>Step 1 Collect data from each function</li><li>Step 2 Standardise codes, periods, units, measures</li><li>Step 3 Analyse each function, then link relationships between them</li><li>Step 4 Improve and monitor with coordinated actions and shared KPIs</li><li>Numerical scenario: 20% late supplier orders; A 1,000 excess, B 100 vs 300; 3-day transfers</li><li>Coordinated fix: supplier scheduling + redistribution (200 units) + faster transfers</li><li>Benefits: cross-functional root cause, trade-offs, unified metrics</li></ul></div><hr>
+<div class="qprint"><h4>Q5. Suppose a warehouse experiences high stockouts despite high inventory levels in other locations. Using data analysis results, propose at least two improvement strategies to optimize inventory management and reduce stockouts.</h4><h5>Introduction — what the data is telling us</h5><p>Stockouts at one warehouse while others hold surplus is an <b>inventory imbalance</b> (a distribution problem), not a shortage of total stock. Data analysis — stock by location, demand by location, transfer lead times — shows the stock is in the wrong place at the wrong time. Example data: Warehouse A has 1,000 excess units; Warehouse B has 100 units against demand of 300; B’s daily demand is 40 units and replenishment lead time is 5 days.</p><h5>Strategy 1 — Redistribute inventory (lateral transshipment)</h5><ul><li>Use current stock, forecasts and transfer lead times at each site to move surplus from overstocked to understocked warehouses.</li><li>Respect each site’s own <b>safety stock</b>, the transfer <b>cost</b> and <b>timing</b> (stock must arrive before B runs out).</li><li><b>Numerical:</b> moving 200 units from A to B gives B 100 + 200 = 300 units, covering the 300-unit demand <b>without any new purchase</b>; A keeps 800 units — still well above its needs.</li></ul><h5>Strategy 2 — Improve forecasting and set location-specific reorder policy</h5><ul><li>Forecast demand <b>per warehouse</b> (not just company-wide) using time-series data, seasonality and promotions.</li><li>Set a <b>reorder point (ROP)</b> and <b>safety stock</b> for each location: ROP = daily demand × lead time + safety stock.</li><li><b>Numerical:</b> for B, ROP = 40 units/day × 5 days = <b>200 units</b>, plus safety stock if demand is variable. With σ<sub>d</sub> = 10 units/day and 95% service (z = 1.65): SS = 1.65 × 10 × √5 ≈ 37 units → ROP ≈ 237 units. B should reorder as soon as stock falls to about 237 — it was waiting until it ran out.</li></ul><h5>Strategy 3 — Real-time inventory visibility</h5><ul><li>A <b>central system</b> (ERP/WMS with dashboards, RFID/barcode updates) showing stock across all warehouses in real time.</li><li>Alerts when any site falls below ROP and automatically suggests which site can transfer stock.</li><li>Prevents ‘we didn’t know A had stock’ situations; supports inventory pooling across locations.</li></ul><h5>Supporting strategies</h5><ul><li><b>ABC analysis</b> — tight, frequent review for A-class items that cause the costliest stockouts.</li><li><b>Supplier scheduling</b> — reduce late deliveries (lead-time variability) so less safety stock is needed.</li><li><b>Pilot and measure</b> — trial the new ROP at B for one month, compare stockout rate with the baseline, then scale to all sites (deck: prioritise → design → pilot & measure → scale & institutionalise).</li></ul><table><tr><th>Strategy</th><th>Data used</th><th>Expected result</th></tr><tr><td>Redistribution</td><td>Stock & demand by site, transfer time</td><td>Immediate stockout relief, no new purchase</td></tr><tr><td>Forecast + location ROP/SS</td><td>Demand history, lead time, variability</td><td>Timely reorders, fewer future stockouts</td></tr><tr><td>Real-time visibility</td><td>Live stock from ERP/WMS/RFID</td><td>Early warning, pooled inventory</td></tr></table><h5>Everyday analogy</h5><p>Your kitchen has no sugar but your neighbour’s house (same family) has 5 kg extra. Instead of buying more, you borrow (redistribute), you note how fast sugar is used and buy before it finishes (reorder point), and you keep a shared family list of what is in each house (visibility).</p><h5>Conclusion</h5><p>Because the data shows an imbalance rather than a shortage, the fix is smarter placement and timing of existing stock: redistribute now, set location-specific ROP and safety stock for the future, and give everyone real-time visibility so the imbalance does not recur — reducing stockouts and excess inventory at the same time.</p><p><b>Key points examiners look for:</b></p><ul><li>Diagnoses the problem as an inventory imbalance/distribution issue (not total shortage), using data</li><li>Strategy 1: Redistribute inventory using stock, forecasts, transfer lead times; respect safety stock, cost, timing</li><li>Numerical: move 200 units A → B covers 300 demand without new purchase</li><li>Strategy 2: Better forecasting + location-specific reorder point and safety stock</li><li>ROP = 40 × 5 = 200 units (+ safety stock if variability is high)</li><li>Strategy 3: Real-time visibility through a central system across warehouses</li><li>Supporting ideas: ABC, supplier reliability, pilot & measure</li><li>Conclusion</li></ul></div><hr>
+<!--PARTC-PRINT-END-->
+      </div></details>
+    </section>
+
+    <section id="errata">
+      <h2><span class="num">⚠</span> Errata &amp; ambiguous keys</h2>
+      <p>All 65 printed keys were checked and every number re-computed. 61 are clearly correct. <b>One key is wrong</b> (Part B Q7) and three more are worth a note. As per the page convention the quiz still highlights the printed key, but the explanation flags it with ⚠.</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Question</th><th>Printed key</th><th>Issue</th><th>Verdict</th></tr>
+        <tr><td><b>Part B Q7</b> — five regions report 100, 150, 200, 250, 300; total demand?</td><td>(b) 900 units</td><td>100 + 150 + 200 + 250 + 300 = <b>1,000</b> (5 × average 200). The printed explanation line itself says “= 900”, an addition slip.</td><td><span class="pill red">Key wrong</span> Correct answer is <b>(c) 1,000 units</b>.</td></tr>
+        <tr><td><b>Part B Q2</b> — lead time 10 days, demand 50/day, “average cycle stock”</td><td>(c) 500 units, via d × L</td><td>d × L = 500 is the <b>lead-time demand</b> (also the average pipeline/in-transit stock, and the ROP when there is no safety stock). In standard texts (Chopra &amp; Meindl) <b>average cycle stock = Q/2</b>. If the firm orders a lot of 500 each cycle, average cycle stock = 250 units — which is option (a).</td><td><span class="pill orange">Terminology error</span> Keep (c) as the QB’s intended answer (it asks for d × L); write “lead-time demand = d × L = 500” and mention Q/2 if space allows.</td></tr>
+        <tr><td><b>Part B Q10</b> — order accuracy 92% → 97%, “improvement percentage”</td><td>(c) 5%</td><td>97 − 92 = 5 <b>percentage points</b>. The relative improvement is 5 ÷ 92 × 100 = 5.43% (not an option). Error rate fell from 8% to 3% (a 62.5% cut).</td><td><span class="pill orange">Ambiguous wording</span> Key (c) is correct if read as percentage points — the only matching option.</td></tr>
+        <tr><td><b>Part B Q4</b> — forecast 1,200, actual 1,000</td><td>(c) 20%</td><td>Correct with the QB’s convention (F − A)/A. Some texts define error = A − F, giving −20% (an over-forecast). Dividing by the forecast (16.7%) is wrong.</td><td><span class="pill green">Key correct</span> Sign-convention note only.</td></tr>
+      </table></div>
+      <p>Minor wording points (no key change): Part A Q6 lists “Radio waves” as a distractor — RFID does use radio waves, but only as a data-capture carrier, so AI remains the best answer for “advanced analytics”. Part A Q2/Q3 use “All of the above”, which is correct because every listed item is individually true.</p>
+    </section>
+
+    <section id="glossary">
+      <h2><span class="num">🔤</span> Glossary</h2>
+      <dl class="glossary">
+        <div><dt>ABC analysis</dt><dd>Classifying inventory by annual consumption value: A ≈ 20% of SKUs / 80% of value (tight control), B middle, C ≈ 50% of SKUs / 5% of value (loose control). <span class="eg">A pharmacy watches insulin (A) daily, cotton swabs (C) monthly.</span></dd></div>
+        <div><dt>Actionable information</dt><dd>Information clear and relevant enough that a manager can act on it directly. <span class="eg">“Route R3 is late 30% of the time” → change R3’s schedule.</span></dd></div>
+        <div><dt>Aggregation (data)</dt><dd>Summarising detailed data from many sources into totals/averages at the level needed for a decision. <span class="eg">Five regions’ 100+150+200+250+300 = 1,000 units.</span></dd></div>
+        <div><dt>Artificial Intelligence (AI)</dt><dd>Systems that learn from data to forecast, recognise patterns and recommend actions. <span class="eg">Amazon’s demand forecasting.</span></dd></div>
+        <div><dt>Baseline</dt><dd>The current measured level of performance against which improvements are judged. <span class="eg">On-time 82% before the pilot.</span></dd></div>
+        <div><dt>Batch (periodic) data</dt><dd>Data captured at intervals (monthly counts, quarterly reports) rather than continuously.</dd></div>
+        <div><dt>Benchmarking</dt><dd>Comparing your KPIs with industry standards or best-in-class firms to find gaps. <span class="eg">Your inventory turns 6 vs industry 10.</span></dd></div>
+        <div><dt>Big data</dt><dd>Large, fast, varied and complex datasets from multiple sources (Volume, Velocity, Variety, Veracity, Value).</dd></div>
+        <div><dt>Bottleneck</dt><dd>The slowest/lowest-capacity step that limits the whole process. <span class="eg">One packing station for five pickers.</span></dd></div>
+        <div><dt>Bullwhip effect</dt><dd>Amplification of order variability moving upstream from customer to supplier; reduced by sharing demand data and better forecasting.</dd></div>
+        <div><dt>CMS</dt><dd>Content Management System — manages website content; not a supply chain system.</dd></div>
+        <div><dt>Continuous improvement</dt><dd>Ongoing, data-driven, step-by-step improvement through regular monitoring and feedback loops (Kaizen, PDCA).</dd></div>
+        <div><dt>Cost per unit</dt><dd>Total cost ÷ units handled/delivered. <span class="eg">₹2,50,000 ÷ 10,000 = ₹25.</span></dd></div>
+        <div><dt>CPFR</dt><dd>Collaborative Planning, Forecasting and Replenishment — partners build one shared forecast and plan.</dd></div>
+        <div><dt>CRM</dt><dd>Customer Relationship Management software — sales and service data for customers only.</dd></div>
+        <div><dt>Cycle stock</dt><dd>Inventory that exists because goods are ordered in lots; average cycle stock = Q/2. (The QB uses d × L for it — see Errata.)</dd></div>
+        <div><dt>Dashboard</dt><dd>One-screen visual of key KPIs and trends, refreshed from source systems.</dd></div>
+        <div><dt>Data collection</dt><dd>Capturing data where supply chain events happen to gather actionable information for decisions.</dd></div>
+        <div><dt>Data governance</dt><dd>Rules, roles and ownership that keep data accurate, complete and consistent over time (deck step 4: validate &amp; govern).</dd></div>
+        <div><dt>Data integration</dt><dd>Merging datasets from different systems into a single unified view.</dd></div>
+        <div><dt>Data quality</dt><dd>Fitness of data for use: accuracy, timeliness, completeness (+ consistency, validity, uniqueness).</dd></div>
+        <div><dt>Data redundancy</dt><dd>The same data stored in several places, causing conflicts; a problem, not a benefit.</dd></div>
+        <div><dt>Data relevance</dt><dd>Whether a dataset genuinely explains the performance of the activity being analysed.</dd></div>
+        <div><dt>Data silo</dt><dd>Data locked within one department or system and not shared.</dd></div>
+        <div><dt>Descriptive analytics</dt><dd>Summarises what happened — averages, totals, percentages, dashboards.</dd></div>
+        <div><dt>Descriptive statistics</dt><dd>Mean, median, total, percentage, range, standard deviation used to describe data and set baselines.</dd></div>
+        <div><dt>Diagnostic analytics</dt><dd>Explains why it happened — drill-down, correlation, comparison, root-cause analysis.</dd></div>
+        <div><dt>Drill-down</dt><dd>Breaking an aggregate figure into finer groups (by route, SKU, shift) to locate where a problem sits.</dd></div>
+        <div><dt>EDI</dt><dd>Electronic Data Interchange — standard computer-to-computer exchange of orders, invoices, ASNs between partners.</dd></div>
+        <div><dt>ERP</dt><dd>Enterprise Resource Planning — integrated system for purchasing, sales, inventory, production and finance (SAP, Oracle).</dd></div>
+        <div><dt>Fishbone (Ishikawa) diagram</dt><dd>RCA chart grouping possible causes under Machines, Methods, Manpower, Materials, Measurement, Environment.</dd></div>
+        <div><dt>Forecast error %</dt><dd>(Forecast − Actual) ÷ Actual × 100. <span class="eg">(1,200 − 1,000)/1,000 = 20% over-forecast.</span></dd></div>
+        <div><dt>Functional activities</dt><dd>Core supply chain tasks: procurement, production, inventory, warehousing, transportation, order fulfilment, customer service.</dd></div>
+        <div><dt>Functional data</dt><dd>Data generated by those functions — inventory, transport, warehousing, procurement records.</dd></div>
+        <div><dt>GIGO</dt><dd>Garbage in, garbage out — inaccurate input data produces inaccurate decisions.</dd></div>
+        <div><dt>GPS tracking</dt><dd>Satellite-based real-time location of vehicles; a key transport dataset.</dd></div>
+        <div><dt>Holistic view</dt><dd>End-to-end view of performance across all functions and partners.</dd></div>
+        <div><dt>IoT</dt><dd>Internet of Things — connected sensors/devices that collect and transmit data automatically in real time.</dd></div>
+        <div><dt>Just-in-time (JIT)</dt><dd>Receiving materials exactly when needed to minimise inventory and waste (Toyota).</dd></div>
+        <div><dt>Kaizen</dt><dd>Japanese for “change for the better” — continuous small improvements.</dd></div>
+        <div><dt>KPI</dt><dd>Key Performance Indicator — measurable value of how well an objective is met. <span class="eg">On-time delivery rate.</span></dd></div>
+        <div><dt>Lateral transshipment (redistribution)</dt><dd>Moving stock between locations at the same level (warehouse A → warehouse B) to fix imbalances.</dd></div>
+        <div><dt>Lead time</dt><dd>Time from placing an order to receiving it; its variability indicates supplier reliability.</dd></div>
+        <div><dt>Lead-time demand</dt><dd>Demand expected during the lead time = d × L. <span class="eg">40 × 5 = 200 units.</span></dd></div>
+        <div><dt>LMS</dt><dd>Learning Management System — training/course software; not a supply chain system.</dd></div>
+        <div><dt>Machine learning</dt><dd>Algorithms that learn patterns from historical data to make predictions.</dd></div>
+        <div><dt>MAPE</dt><dd>Mean Absolute Percentage Error — average of |A − F| ÷ A × 100 over many periods.</dd></div>
+        <div><dt>On-time delivery (OTD) rate</dt><dd>Deliveries on time ÷ total deliveries × 100; key transport KPI.</dd></div>
+        <div><dt>Order accuracy</dt><dd>% of orders shipped with the right items and quantities; key warehouse KPI.</dd></div>
+        <div><dt>Order fulfilment rate (fill rate)</dt><dd>% of orders (or units) delivered completely from stock. <span class="eg">95% of 4,000 → 200 unfulfilled.</span></dd></div>
+        <div><dt>Outlier</dt><dd>A data point far from the rest; may signal an error or a special event.</dd></div>
+        <div><dt>Partner data sharing</dt><dd>Exchanging data with suppliers, warehouses and carriers for end-to-end visibility.</dd></div>
+        <div><dt>PDCA</dt><dd>Plan–Do–Check–Act improvement cycle.</dd></div>
+        <div><dt>Percentage point (pp)</dt><dd>The arithmetic difference between two percentages. <span class="eg">92% → 97% = 5 pp (relative +5.43%).</span></dd></div>
+        <div><dt>Performance gap</dt><dd>Difference between actual performance and target/benchmark. <span class="eg">95% − 82% = 13 points.</span></dd></div>
+        <div><dt>Pilot</dt><dd>Small-scale trial of an improvement, measured against the baseline before scaling up.</dd></div>
+        <div><dt>Pipeline (in-transit) stock</dt><dd>Inventory on the way between stages; average = demand rate × transit/lead time.</dd></div>
+        <div><dt>POS data</dt><dd>Point-of-sale (checkout) data showing real customer purchases.</dd></div>
+        <div><dt>Predictive analytics</dt><dd>Forecasts what will happen using historical data and statistical/ML models.</dd></div>
+        <div><dt>Prescriptive analytics</dt><dd>Recommends what action to take using optimisation, simulation and decision models.</dd></div>
+        <div><dt>Process flow analysis</dt><dd>Mapping process steps, times and capacities to find bottlenecks.</dd></div>
+        <div><dt>Regression analysis</dt><dd>Fitting an equation linking an outcome to drivers; used to forecast demand and cost trends.</dd></div>
+        <div><dt>Reorder point (ROP) / reorder level</dt><dd>Stock level that triggers a new order: d × L + safety stock.</dd></div>
+        <div><dt>RFID</dt><dd>Radio Frequency Identification — tags read by radio, tracking goods movement and location without line of sight.</dd></div>
+        <div><dt>Root cause analysis (RCA)</dt><dd>Finding the underlying cause of a problem (5 Whys, fishbone) rather than treating symptoms.</dd></div>
+        <div><dt>Safety stock</dt><dd>Buffer stock against demand/lead-time uncertainty: z × σ<sub>d</sub> × √L.</dd></div>
+        <div><dt>Scenario analysis</dt><dd>Evaluating strategies under several possible futures (low/normal/high demand, disruptions).</dd></div>
+        <div><dt>Service level (z)</dt><dd>Probability of not stocking out in a cycle; z = 1.65 for 95%, 2.33 for 99%.</dd></div>
+        <div><dt>Signal vs noise</dt><dd>Signal = data carrying real information on performance; noise = irrelevant/random variation.</dd></div>
+        <div><dt>SKU</dt><dd>Stock-Keeping Unit — unique code for each distinct item variant.</dd></div>
+        <div><dt>Standardization (data)</dt><dd>Reconciling units, timeframes, codes and definitions so datasets can be combined.</dd></div>
+        <div><dt>Supplier performance analysis</dt><dd>Evaluating suppliers on quality, cost, delivery time (and risk).</dd></div>
+        <div><dt>Supply chain</dt><dd>Network of suppliers, manufacturers, warehouses, transporters and retailers moving goods, information and money to the customer.</dd></div>
+        <div><dt>Supply chain analytics</dt><dd>Using data and analytical methods to improve supply chain decisions and performance.</dd></div>
+        <div><dt>Supply chain visibility</dt><dd>Knowing where stock, orders and shipments are across the chain at any time.</dd></div>
+        <div><dt>System of record</dt><dd>The authoritative system where a data item is created and maintained (ERP, WMS, TMS).</dd></div>
+        <div><dt>Tableau</dt><dd>Data-visualisation / BI tool for interactive dashboards (similar: Power BI, Qlik).</dd></div>
+        <div><dt>Time series analysis</dt><dd>Analysing data recorded at regular intervals (trend, seasonality, noise) to forecast demand.</dd></div>
+        <div><dt>TMS</dt><dd>Transportation Management System — plans routes and loads, selects carriers, tracks shipments.</dd></div>
+        <div><dt>Trade-off</dt><dd>Improving one measure worsens another. <span class="eg">Cheaper supplier but more late deliveries.</span></dd></div>
+        <div><dt>Unified performance metrics</dt><dd>One shared set of KPI definitions and numbers across functions — a single version of the truth.</dd></div>
+        <div><dt>VMI</dt><dd>Vendor-Managed Inventory — supplier monitors customer stock and decides replenishment.</dd></div>
+        <div><dt>WMS</dt><dd>Warehouse Management System — tracks stock by bin and directs receiving, picking, packing and dispatch.</dd></div>
+      </dl>
+    </section>
+  </main>
+</div>
+<div class="footer">Supply Chain Analytics · Question Bank Module 1 · built from the OLMDS609 question bank + Module 1 class deck + revision deck (Part 1)</div>
+<script src="data/qb-m1.js"></script>
+<script src="assets/app.js"></script>
+<script>
+window.onSCAReady = (function (prev) { return function () { prev && prev();
+  var f = SCA.fmt;
+  SCA.chart("bullwhipChart", {
+    labels: ["W1","W2","W3","W4","W5","W6","W7","W8","W9","W10","W11","W12"],
+    series: [
+      { name: "Customer demand", data: [100,102,98,105,100,97,103,100,99,104,101,100] },
+      { name: "Retailer orders", data: [100,108,90,118,100,86,114,100,94,116,102,98] },
+      { name: "Distributor orders", data: [100,120,75,140,98,70,135,100,82,138,104,92] },
+      { name: "Factory orders", data: [100,140,50,165,95,42,160,100,60,162,108,85], dash: true }
+    ], yLabel: "units ordered" });
+
+  SCA.widget("aggW", function (v) {
+    var nums = String(v.list).split(/[,;\s]+/).filter(function (t) { return t !== ""; }).map(Number).filter(function (x) { return isFinite(x); });
+    if (!nums.length) return "Type some numbers separated by commas.";
+    var sum = nums.reduce(function (a, b) { return a + b; }, 0);
+    var avg = nums.length ? sum / nums.length : 0;
+    return "List: " + nums.map(function (x) { return f(x, 2); }).join(" + ") + " = <span class='big'>" + f(sum, 2) + "</span> units (" + nums.length + " sources, average " + f(avg, 2) + ")" +
+      (isFinite(v.n * v.each) ? "<br>Identical sites: " + f(v.n, 0) + " × " + f(v.each, 0) + " = <b>" + f(v.n * v.each, 0) + "</b> units" : "") +
+      "<br><span class='kbd-hint'>Before adding: same unit, same period, no duplicates — otherwise the total is meaningless.</span>";
+  });
+
+  SCA.widget("ropW", function (v) {
+    if (![v.d, v.L, v.sd, v.b, v.need, v.a].every(isFinite)) return "Fill in every box.";
+    var z = parseFloat(v.z), ltd = v.d * v.L, ss = z * v.sd * Math.sqrt(Math.max(0, v.L)), rop = ltd + ss;
+    var short = Math.max(0, v.need - v.b), move = Math.min(short, v.a);
+    return "Lead-time demand = d × L = " + f(v.d, 2) + " × " + f(v.L, 2) + " = <b>" + f(ltd, 1) + "</b> units" +
+      "<br>Safety stock = z × σ × √L = " + z + " × " + f(v.sd, 2) + " × √" + f(v.L, 2) + " = <b>" + f(ss, 1) + "</b> units" +
+      "<br>Reorder point = <span class='big'>" + f(rop, 0) + "</span> units" +
+      "<br>Shortfall at B = " + f(v.need, 0) + " − " + f(v.b, 0) + " = <b>" + f(short, 0) + "</b>; transfer <b>" + f(move, 0) + "</b> units from A → A keeps " + f(v.a - move, 0) + " excess" +
+      (move < short ? " <span class='pill red'>A cannot cover it all — buy " + f(short - move, 0) + "</span>" : " <span class='pill green'>covered without new purchase</span>");
+  });
+
+  SCA.widget("flowW", function (v) {
+    if (!isFinite(v.inn) || !isFinite(v.out)) return "Enter both flows.";
+    var ch = v.inn - v.out;
+    return "Change = Inflow − Outflow = " + f(v.inn, 0) + " − " + f(v.out, 0) + " = <span class='big'>" + f(ch, 0) + "</span> units/month" +
+      "<br>After " + v.m + " month(s): " + (ch >= 0 ? "+" : "") + f(ch * v.m, 0) + " units " + (ch > 0 ? "(stock building up)" : ch < 0 ? "(stock depleting)" : "(balanced)");
+  });
+
+  SCA.widget("ltW", function (v) {
+    if (![v.d, v.L, v.Q].every(isFinite)) return "Fill in every box.";
+    return "Lead-time demand (QB answer) = d × L = " + f(v.d, 2) + " × " + f(v.L, 2) + " = <span class='big'>" + f(v.d * v.L, 0) + "</span> units" +
+      "<br>Textbook average cycle stock = Q ÷ 2 = " + f(v.Q, 0) + " ÷ 2 = <b>" + f(v.Q / 2, 0) + "</b> units" +
+      "<br>Orders per year (365-day) ≈ " + f(v.d * 365 / (v.Q || 1), 1);
+  });
+
+  SCA.widget("cpuW", function (v) {
+    if (!v.u) return "Enter a non-zero number of units.";
+    return "Cost per unit = ₹" + f(v.c, 0) + " ÷ " + f(v.u, 0) + " = <span class='big'>₹" + f(v.c / v.u, 2) + "</span> per unit";
+  });
+
+  SCA.widget("feW", function (v) {
+    if (!v.A || !v.F) return "Enter non-zero forecast and actual values.";
+    var e = (v.F - v.A) / v.A * 100;
+    return "Error % = (F − A) ÷ A × 100 = (" + f(v.F, 0) + " − " + f(v.A, 0) + ") ÷ " + f(v.A, 0) + " × 100 = <span class='big'>" + f(e, 2) + "%</span> " +
+      (e > 0 ? "<span class='pill orange'>over-forecast</span>" : e < 0 ? "<span class='pill red'>under-forecast</span>" : "<span class='pill green'>perfect</span>") +
+      "<br>Absolute % error = " + f(Math.abs(e), 2) + "% · Wrong denominator (÷F) would give " + f((v.F - v.A) / v.F * 100, 2) + "%";
+  });
+
+  SCA.widget("rateW", function (v) {
+    if (!isFinite(v.N) || !isFinite(v.r)) return "Enter the total and the rate.";
+    var bad = v.N * (100 - v.r) / 100;
+    return "Failed / delayed = " + f(v.N, 0) + " × " + f(100 - v.r, 2) + "% = <span class='big'>" + f(bad, 1) + "</span>" +
+      "<br>Successful = " + f(v.N, 0) + " × " + f(v.r, 2) + "% = <b>" + f(v.N - bad, 1) + "</b>";
+  });
+
+  SCA.widget("pctW", function (v) {
+    if (!v.o || !v.n) return "Enter non-zero old and new values.";
+    var rel = (v.n - v.o) / v.o * 100;
+    return "% change = (New − Old) ÷ Old × 100 = (" + f(v.n, 2) + " − " + f(v.o, 2) + ") ÷ " + f(v.o, 2) + " × 100 = <span class='big'>" + f(rel, 2) + "%</span> " + (rel < 0 ? "(a reduction of " + f(-rel, 2) + "%)" : "(an increase)") +
+      (v.o <= 100 && v.n <= 100 ? "<br>Both look like percentages, so the change is also <b>" + f(v.n - v.o, 2) + " percentage points</b>" : "<br><span class='kbd-hint'>Tip: type 92 and 97 to see percentage points vs relative % (Part B Q10).</span>") +
+      "<br><span class='kbd-hint'>Trap: dividing by the new value gives " + f((v.n - v.o) / v.n * 100, 2) + "%.</span>";
+  });
+};})(window.onSCAReady);
+</script>
+</body>
+</html>

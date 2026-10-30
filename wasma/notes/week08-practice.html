@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 8 Practice Questions — Influence and Homophily, Behaviour Analytics: Part 2 · WSMA Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+<style>
+.w8p-ans-fig { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin: 10px 0; }
+.w8p-ans-fig svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.w8p-ans-fig .cap { font-size: 13px; color: var(--muted); text-align: center; margin-top: 6px; }
+.qa .body table { font-size: 14px; }
+.qa .body td.n, .qa .body th.n { text-align: right; font-family: var(--mono); }
+</style>
+</head>
+<body data-week="8" data-page="practice">
+<div class="layout">
+  <aside class="sidebar"></aside>
+  <main class="qbank-scope">
+
+    <div class="hero">
+      <div class="eyebrow">Week 8 · Practice question bank</div>
+      <h1>Influence and Homophily, Behaviour Analytics: Part 2 · Practice Questions</h1>
+      <p>30 one-mark, 30 two-mark and 13 five-mark questions on homophily, the shuffle / edge-reversal / randomisation tests, behaviour analytics, Granger causality, threshold and cascade models, link prediction and collective behaviour. Every question has a full solution, and all numbers were checked in Python.</p>
+      <div class="chips"><span>Part A · 1 mark × 30</span><span>Part B · 2 marks × 30</span><span>Part C · 5 marks × 13</span><span>Notes: week08.html</span></div>
+    </div>
+
+    <div class="qbank-tools">
+      <button class="btn" data-answers-toggle>Show all answers</button>
+      <span>1-mark score: <span class="quiz-score" id="quizScore"></span></span>
+      <a class="btn" href="week08.html">📖 Back to the Week 8 notes</a>
+    </div>
+
+    <!-- ============ PART A ============ -->
+    <h2 id="part-a"><span class="num">A</span>One-mark questions</h2>
+    <p class="lead">Click an option to check your answer. The explanation appears below it.</p>
+    <div class="qbank">
+      <h3 id="a-homophily">Homophily: definition, types, measurement and modelling</h3>
+      <div class="quiz" data-answer="c">
+        <div class="q">The phrase that best captures homophily is…</div>
+        <div class="opts"><button>"Opposites attract"</button><button>"The rich get richer"</button><button>"Birds of a feather flock together"</button><button>"Six degrees of separation"</button></div>
+        <div class="why">Homophily is the tendency to bond with similar others. The slides' core principle is "similarity breeds connection". "Rich get richer" is preferential attachment, and six degrees is the small-world idea.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">Homophily is described on the slides as which kind of effect?</div>
+        <div class="opts"><button>Socialisation effect</button><button>Selection effect</button><button>Network effect</button><button>Confounding effect</button></div>
+        <div class="why">Homophily = selection: people select ties to those already similar. Influence = socialisation.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Two people bond because they share the same political beliefs. This is…</div>
+        <div class="opts"><button>Status homophily</button><button>Induced homophily</button><button>Choice homophily</button><button>Value homophily</button></div>
+        <div class="why">Value homophily is similarity in beliefs, opinions and values. Status homophily covers education, income and profession.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">An assortativity coefficient r = −0.4 indicates a network that is…</div>
+        <div class="opts"><button>Disassortative (heterophilous)</button><button>Strongly homophilous</button><button>Random</button><button>Perfectly assortative</button></div>
+        <div class="why">r &gt; 0 is assortative or homophilous, r ≈ 0 is weak association, and r &lt; 0 is disassortative or heterophilous.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">80 of a network's 100 edges join same-attribute nodes. The slides' simple homophily index H is…</div>
+        <div class="opts"><button>0.20</button><button>−0.60</button><button>0.80</button><button>1.25</button></div>
+        <div class="why">H = same-attribute edges / total edges = 80/100 = 0.80. (−0.60 is the E-I index for the same data.)</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">An E-I index of +1 means…</div>
+        <div class="opts"><button>All ties are internal (complete homophily)</button><button>All ties are external (complete heterophily)</button><button>Internal and external ties are equal</button><button>The network has no edges</button></div>
+        <div class="why">E-I = (E − I)/(E + I). It equals +1 when I = 0, i.e., every tie crosses group boundaries.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">For an ordinal attribute such as age, the study material measures the homophily index as…</div>
+        <div class="opts"><button>The change in Pearson correlation, ρ(T₂) − ρ(T₁)</button><button>The number of triangles</button><button>The E-I index at T₁</button><button>The modularity at a single time point</button></div>
+        <div class="why">Nominal attributes use (normalised) modularity Q; ordinal attributes use the Pearson correlation across edges. H is the change between two snapshots.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">In the homophily model (ICM variant), once a node has been activated…</div>
+        <div class="opts"><button>it is activated again in every time step</button><button>it deletes all its edges</button><button>its tolerance θ is set to 0</button><button>it cannot be activated again</button></div>
+        <div class="why">Each node gets one turn: it connects to all nodes with similarity above its tolerance θ<sub>v</sub> and is never activated again.</div>
+      </div>
+
+      <h3 id="a-tests">Distinguishing influence and homophily</h3>
+      <div class="quiz" data-answer="c">
+        <div class="q">"Connection → behavioural change → similarity" describes…</div>
+        <div class="opts"><button>Homophily</button><button>Confounding</button><button>Influence</button><button>Preferential attachment</button></div>
+        <div class="why">The slides' key causal direction: influence runs connection → behavioural change → similarity, while homophily runs similarity → connection.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">Which test can distinguish <i>both</i> influence and homophily?</div>
+        <div class="opts"><button>Shuffle test</button><button>Randomisation test</button><button>Edge-reversal test</button><button>Granger test</button></div>
+        <div class="why">The shuffle and edge-reversal tests detect influence only. The randomisation test measures an influence gain and a homophily gain separately.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">If the social correlation stays the same after activation times are shuffled, we conclude…</div>
+        <div class="opts"><button>No significant influence</button><button>Strong influence</button><button>Strong homophily is proven</button><button>The network is directed</button></div>
+        <div class="why">Influence depends on timing (friends first, you later). If shuffling times doesn't change the correlation, timing didn't matter, so influence is not significant.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">The edge-reversal test is standardly credited to…</div>
+        <div class="opts"><button>Granger</button><button>Anagnostopoulos, Kumar &amp; Mahdian</button><button>La Fond &amp; Neville</button><button>Christakis &amp; Fowler</button></div>
+        <div class="why">Christakis &amp; Fowler (2007, the obesity-spread study). The study material prints "Krivitsky and Fowler", which is a slip.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">In the randomisation test, the homophily gain is…</div>
+        <div class="opts"><button>A(G<sub>t</sub>, X<sub>t+1</sub>) − A(G<sub>t</sub>, X<sub>t</sub>)</button><button>A(G<sub>t+1</sub>, X<sub>t+1</sub>) − A(G<sub>t+1</sub>, X<sub>t</sub>)</button><button>A(G<sub>t+1</sub>, X<sub>t</sub>) − A(G<sub>t</sub>, X<sub>t</sub>)</button><button>A(G<sub>t</sub>, X<sub>t</sub>) − A(G<sub>t+1</sub>, X<sub>t</sub>)</button></div>
+        <div class="why">Homophily changes edges, so use the new graph with the old attributes, minus the baseline.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In the homophily significance test, random graphs are generated by swapping edges so that…</div>
+        <div class="opts"><button>all nodes get the same degree</button><button>each node's degree (the degree distribution) is preserved</button><button>the graph becomes complete</button><button>attributes are shuffled</button></div>
+        <div class="why">Degree-preserving swaps (A–B, C–D → A–D, C–B) mean any difference is due to who links to whom, not to degree changes.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">At the 5% significance level, H₀ (no influence) is rejected when…</div>
+        <div class="opts"><button>p &lt; 0.05</button><button>p &gt; 0.05</button><button>p = 0.5</button><button>the gain is negative</button></div>
+        <div class="why">The slides: if p &lt; 0.05, reject H₀ at the 5% level. Even then, significance doesn't automatically prove causal influence.</div>
+      </div>
+      
+      <h3 id="a-individual">Behaviour analytics: individual behaviour, Granger, threshold &amp; cascade models</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">Joining a subreddit is which category of individual behaviour (study material)?</div>
+        <div class="opts"><button>User–user</button><button>User–community</button><button>User–entity</button><button>Collective</button></div>
+        <div class="why">Joining or leaving communities and group discussions are user–community behaviour.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">In a decision tree predicting community joining, the most important feature is the one that appears…</div>
+        <div class="opts"><button>at the deepest leaf</button><button>most often in the data</button><button>highest in the tree (near the root)</button><button>last in alphabetical order</button></div>
+        <div class="why">The study material: the higher a feature appears in the decision tree, the more significant it is.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">As the number of friends already in a community grows, the probability of joining…</div>
+        <div class="opts"><button>rises, then levels off (diminishing returns)</button><button>falls steadily</button><button>stays constant</button><button>rises without limit</button></div>
+        <div class="why">More friends means a higher chance of joining, up to a threshold. Beyond it, extra friends add little.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">The first step of the study material's behaviour analysis methodology is…</div>
+        <div class="opts"><button>Evaluation strategy</button><button>Feature–behaviour association</button><button>Feature identification</button><button>Observable behaviour</button></div>
+        <div class="why">Order: observable behaviour → feature identification → feature–behaviour association → evaluation strategy.</div>
+      </div>
+            <div class="quiz" data-answer="c">
+        <div class="q">"X Granger-causes Y" means…</div>
+        <div class="opts"><button>X definitely produces Y physically</button><button>X and Y are correlated at the same time</button><button>past values of X significantly improve the prediction of Y</button><button>Y's past predicts X</button></div>
+        <div class="why">It is predictive causality: the full model (Y's lags plus X's lags) has a significantly smaller error than the restricted model (Y's lags only).</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">With threshold T = 0.25, a user with 12 friends adopts once at least…</div>
+        <div class="opts"><button>3 friends have adopted</button><button>4 friends have adopted</button><button>2 friends have adopted</button><button>6 friends have adopted</button></div>
+        <div class="why">Active/total ≥ 0.25 → active ≥ 0.25 × 12 = 3.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">In cascade models, which matters more according to the study material?</div>
+        <div class="opts"><button>The receiver's threshold</button><button>The community size</button><button>The number of theatres</button><button>The sender's influence</button></div>
+        <div class="why">Cascade models are sender-centric ("the sender's influence is more important than the receiver's response"). Threshold models are receiver-centric.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">A cascade: A → B, A → C, C → D, C → E, E → F. What is its depth?</div>
+        <div class="opts"><button>2</button><button>3</button><button>5</button><button>6</button></div>
+        <div class="why">The longest propagation path is A → C → E → F, which has 3 hops. (Size = 6, maximum width = 2.)</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">N(x) = {a, b, c} and N(y) = {b, c, d, e}. The Jaccard similarity of x and y is…</div>
+        <div class="opts"><button>2/3</button><button>2/4</button><button>2/5</button><button>5/2</button></div>
+        <div class="why">Intersection {b, c} = 2. Union {a, b, c, d, e} = 5. Jaccard = 2/5 = 0.4.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">deg(x) = 4 and deg(y) = 6. The preferential attachment score σ(x, y) is…</div>
+        <div class="opts"><button>24</button><button>10</button><button>2</button><button>0.67</button></div>
+        <div class="why">PA = |N(x)| × |N(y)| = 4 × 6 = 24.</div>
+      </div>
+
+      <h3 id="a-collective">Link prediction evaluation and collective behaviour</h3>
+      <div class="quiz" data-answer="d">
+        <div class="q">The "Cats Measure" in the study material should read…</div>
+        <div class="opts"><button>Jaccard measure</button><button>Hitting time</button><button>Adamic–Adar</button><button>Katz measure</button></div>
+        <div class="why">The Katz measure counts paths of each length l, weighted by β<sup>l</sup>, so longer paths count less.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">10 links were predicted, 6 of them formed, and 20 new links formed in total. Recall is…</div>
+        <div class="opts"><button>0.60</button><button>0.30</button><button>0.50</button><button>0.20</button></div>
+        <div class="why">Recall = TP/(TP + FN) = 6/20 = 0.30. Precision would be 6/10 = 0.60.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">The concept of collective behaviour was first introduced by…</div>
+        <div class="opts"><button>Clive Granger</button><button>Thomas Schelling</button><button>Robert Park</button><button>Lada Adamic</button></div>
+        <div class="why">The study material credits the sociologist Robert Park.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">A user still has a Site A account but has stopped acting on it, while staying active on Site B. This is…</div>
+        <div class="opts"><button>Attention migration</button><button>Site migration</button><button>Homophily</button><button>Preferential attachment</button></div>
+        <div class="why">Inactive on A (still a member) and active on B is attention migration. Site migration means no longer being a member of A.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In the box-office prediction study, the social-media model was compared against (and beat)…</div>
+        <div class="opts"><button>IMDb ratings</button><button>The Hollywood Stock Exchange</button><button>Rotten Tomatoes</button><button>Google Trends</button></div>
+        <div class="why">Tweet-rate-based linear regression forecasts were more accurate than the Hollywood Stock Exchange prediction market.</div>
+      </div>
+    </div>
+
+    <!-- ============ PART B ============ -->
+    <h2 id="part-b"><span class="num">B</span>Two-mark questions</h2>
+    <p class="lead">Answer in 2–5 sentences or a short calculation. Click "Show answer" to compare with the model answer.</p>
+    <div class="qbank">
+      <h3 id="b-homophily">Homophily</h3>
+      <div class="qa">
+        <div class="qq">Define homophily and give one social-media example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Homophily is the tendency of individuals to associate and form ties with others who are similar to them in attributes such as age, education, interests or beliefs ("similarity breeds connection"). Formally, P(E<sub>ij</sub> = 1 | X<sub>i</sub> = X<sub>j</sub>) &gt; P(E<sub>ij</sub> = 1 | X<sub>i</sub> ≠ X<sub>j</sub>). Example: cricket fans on X mostly follow and retweet other cricket fans.</p>
+          <p class="marking">Marking: definition 1 · relevant example 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Differentiate homophily and social influence. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Homophily</b> (selection): people connect <i>because</i> they are already similar (similarity → connection). Attributes stay fixed and new edges form. <b>Influence</b> (socialisation): connected people <i>become</i> similar because one changes the other (connection → behavioural change → similarity). Edges stay fixed and attributes change.</p>
+          <p class="marking">Marking: 1 mark each for a correct description of homophily and of influence (direction or what changes).</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Distinguish status homophily from value homophily. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Status homophily</b> is similarity in socially ranked characteristics such as education, income or profession (e.g., CAs networking with CAs). <b>Value homophily</b> is similarity in internal states such as beliefs, opinions and values (e.g., people with the same political views following each other).</p>
+          <p class="marking">Marking: 1 mark each, with example.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">What is induced homophily? How does it differ from choice homophily? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Induced homophily</b> is similarity created by a shared environment such as a college or workplace: classmates are alike because the institution put them together. <b>Choice homophily</b> comes from personal preference: people actively pick friends with the same hobbies, sports, movies or music.</p>
+          <p class="marking">Marking: induced 1 · contrast with choice 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">List any four factors that drive homophily (study material). <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) Demographic characteristics: race, ethnicity, gender. (2) Social class and network position. (3) Beliefs and attitudes. (4) Age, religion and education. The slides add geography, profession, culture and language, interests and personality, and online behaviour. Algorithms that recommend similar people further reinforce homophily.</p>
+          <p class="marking">Marking: ½ mark per factor (any four valid factors).</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">What is assortativity? When is a network called disassortative? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Assortativity is the tendency of nodes to connect to other nodes with similar attributes, measured by the assortativity coefficient r ∈ [−1, +1]. A network is <b>disassortative</b> (heterophilous) when r &lt; 0, i.e., nodes tend to connect to <i>dissimilar</i> nodes (e.g., mentor–mentee networks).</p>
+          <p class="marking">Marking: definition 1 · disassortative condition 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">A department's members have 65 internal and 35 external ties. Compute the E-I index and interpret it. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>E-I = (E − I)/(E + I) = (35 − 65)/(35 + 65) = −30/100 = <b>−0.30</b>. It is negative, so ties are mostly internal: the department is moderately homophilous (−1 = fully internal, +1 = fully external).</p>
+          <p class="marking">Marking: formula and value 1 · interpretation 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Write the homophily index for nominal and for ordinal attributes. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Nominal: H = Q<sub>norm</sub>(T′) − Q<sub>norm</sub>(T), the change in normalised modularity (assortativity) between snapshots T and T′ &gt; T. Ordinal: H = ρ(T₂) − ρ(T₁), the change in Pearson correlation of the attribute across edges. A positive H means assortativity increased because similar nodes connected.</p>
+          <p class="marking">Marking: 1 mark each. (The study material prints the nominal form as "Q(T′) − Q(T) / Q(T′)". If you use it, add brackets and state that it measures the change in assortativity.)</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">What is the tolerance value θ<sub>v</sub> in the homophily model? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>θ<sub>v</sub> is the minimum similarity node v requires before it forms an edge. When v is activated, an edge (v, u) is added only if sim(v, u) &gt; θ<sub>v</sub>. It can be randomly generated or predefined for each node. A high θ makes a node "picky" (few, very similar ties), and a low θ lets it connect to more diverse nodes.</p>
+          <p class="marking">Marking: meaning 1 · role in the edge rule 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">How do the class slides test a real network for homophily? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Compute the similarity S(i, j) for every connected pair and take the mean. Generate random non-connected pairs and compute their mean similarity. If the connected-pair similarity is greater than the random-pair similarity (and a statistical test confirms the gap), there is evidence of homophily. Otherwise the evidence is weak or absent.</p>
+          <p class="marking">Marking: procedure 1 · decision rule 1.</p>
+        </div></details>
+      </div>
+
+      <h3 id="b-tests">Distinguishing influence and homophily</h3>
+      <div class="qa">
+        <div class="qq">Why doesn't similar behaviour among friends prove social influence? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>The same similarity can arise from homophily (they befriended each other because they were already alike) or from confounding external factors (same city, same event, same environment), as well as from selection bias. Observed similarity = homophily + influence + external factors, so strong evidence must show that the behaviour changed <i>after</i> the interaction.</p>
+          <p class="marking">Marking: alternative explanations 1 · need for temporal evidence 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">State the principle of the shuffle test. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>If influence exists, the timing of activations matters: people adopt after their friends. The test keeps the network and adopters fixed and randomly shuffles the activation times, then re-estimates the social correlation (α′). If α′ ≈ α (the original), timing doesn't matter, so there is no significant influence. If α is much larger than α′, influence is present.</p>
+          <p class="marking">Marking: what is shuffled 1 · conclusion rule 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">State the principle of the edge-reversal test. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Influence flows along the direction of a tie (A → B: A influences B), whereas homophily and confounding are symmetric. Reverse every edge and recompute the social correlation. If it drops noticeably, direction matters and influence is present. If it stays about the same, the similarity is likely due to homophily or confounding. The test was proposed by Christakis &amp; Fowler.</p>
+          <p class="marking">Marking: procedure 1 · interpretation 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Write the formulas for influence gain and homophily gain in the randomisation test. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>G<sub>Influence</sub>(t) = A(G<sub>t</sub>, X<sub>t+1</sub>) − A(G<sub>t</sub>, X<sub>t</sub>), i.e., old edges with new attributes. G<sub>Homophily</sub>(t) = A(G<sub>t+1</sub>, X<sub>t</sub>) − A(G<sub>t</sub>, X<sub>t</sub>), i.e., new edges with old attributes. Here A(G, X) is the assortativity of graph G with attributes X.</p>
+          <p class="marking">Marking: 1 mark per formula.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">How is the null distribution created in the influence significance test? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Keep G<sub>t</sub> fixed and generate many random attribute sets X<sup>R</sup><sub>t+1</sub>, in which the same amount of attribute change is assigned to random nodes (i.e., change without influence). Compute the gain for each. If the real influence gain is significantly higher than these randomised gains (e.g., p &lt; 0.05), influence is significant.</p>
+          <p class="marking">Marking: randomised attributes 1 · comparison rule 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Why are degree-preserving edge swaps used in the homophily significance test? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A swap replaces edges A–B and C–D with A–D and C–B, so every node keeps its degree (the degree distribution is preserved) but the similarity-based wiring is destroyed. Any difference between the real and randomised assortativity can then be attributed to homophily, not to some nodes simply having more ties.</p>
+          <p class="marking">Marking: how the swap works 1 · why it isolates homophily 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Why is temporal data essential for detecting influence? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Influence requires order: A's behaviour at t₁ must precede B's change at t₂ (t₁ &lt; t₂). Without timestamps, the direction of influence cannot be established, activation times cannot be shuffled, and snapshots t and t + 1 cannot be compared. Required fields: user ID, behaviour, timestamp, relationship, and behaviour before/after the interaction.</p>
+          <p class="marking">Marking: ordering argument 1 · link to the tests or the data fields 1.</p>
+        </div></details>
+      </div>
+
+      <h3 id="b-individual">Individual behaviour, Granger, threshold &amp; cascade models</h3>
+      <div class="qa">
+        <div class="qq">Differentiate individual and collective behaviour. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Individual behaviour</b> is the actions of a single user (posting, liking, following), e.g., one user tweeting about a movie. <b>Collective behaviour</b> is a pattern that emerges when many individuals act similarly, spontaneously or in a coordinated way, e.g., thousands tweeting about the same event, viral trends or mass migration.</p>
+          <p class="marking">Marking: 1 mark each with example.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Name the three categories of individual behaviour with one example each. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) User–user: messaging or befriending someone. (2) User–community: joining or leaving a group, or taking part in its discussions. (3) User–entity: writing a blog or review, or uploading a photo or video.</p>
+          <p class="marking">Marking: ½ per category plus ½ for examples overall (rounded).</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">State two factors that influence community-joining behaviour (study material). <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>Social influence</b>: users are more likely to join when friends are already members (social proof). The probability rises with the number of such friends and then saturates. (2) <b>Community features</b>: size, engagement level and activity. Active, thriving communities attract more members.</p>
+          <p class="marking">Marking: 1 mark per factor with explanation.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Write the restricted and full models used in Granger causality. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Restricted: Y<sub>t</sub> = α + Σ<sub>i=1</sub><sup>L</sup> β<sub>i</sub>Y<sub>t−i</sub> + ε<sub>1</sub>. Full: Y<sub>t</sub> = α + Σ<sub>i=1</sub><sup>L</sup> β<sub>i</sub>Y<sub>t−i</sub> + Σ<sub>i=1</sub><sup>L</sup> γ<sub>i</sub>X<sub>t−i</sub> + ε<sub>2</sub>. If the full model's error is significantly smaller (F-test), X Granger-causes Y.</p>
+          <p class="marking">Marking: 1 mark per equation. (The study material's printed full model shows two error terms. It should have one.)</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">"Granger causality is not true causality." Explain with an example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Granger causality only shows that X's past helps <i>predict</i> Y. It does not show a mechanism. For example, "Diwali sale" searches Granger-cause e-commerce orders a week later, but both are driven by Diwali itself, a common cause. The slides call it "predictive causality, not necessarily a true causal mechanism".</p>
+          <p class="marking">Marking: explanation 1 · example 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Priya bought 10 products. Her friend Neha later bought 4 of the same products after Priya. Estimate the influence probability and say what it means. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>p<sub>Priya→Neha</sub> = (purchases Neha made after Priya bought the same item)/(Priya's purchases) = 4/10 = <b>0.4</b>. There is roughly a 40% chance that a purchase by Priya is followed by Neha buying the same item, which estimates Priya's influence on Neha in a threshold/diffusion model.</p>
+          <p class="marking">Marking: computation 1 · interpretation 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">How does a threshold model differ from a cascade model? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A <b>threshold model</b> is receiver-centric: a user adopts when the fraction (or weight) of adopted neighbours reaches their activation threshold (e.g., T = 0.4 with 10 friends needs 4 adopters). A <b>cascade model</b> is sender-centric: each newly active user gets a chance to activate each neighbour with some probability, so the sender's influence matters more than the receiver's response.</p>
+          <p class="marking">Marking: 1 mark per model.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">A post spreads A → B, A → C, A → D, B → E, E → F. Find the cascade size, depth and maximum width. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Size = participants {A, B, C, D, E, F} = <b>6</b>. Depth = longest path A → B → E → F = <b>3</b>. Widths per level: L0 = 1 (A), L1 = 3 (B, C, D), L2 = 1 (E), L3 = 1 (F), so the maximum width is <b>3</b>.</p>
+          <p class="marking">Marking: size ½ · depth ½ · width 1.</p>
+        </div></details>
+      </div>
+
+      <h3 id="b-linkpred">Link prediction</h3>
+      <div class="qa">
+        <div class="qq">Γ(A) = {B, C, D, E} and Γ(F) = {C, E, G}. Compute the common neighbours and Jaccard similarity of A and F. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Common neighbours = {C, E}, so CN = <b>2</b>. Union = {B, C, D, E, G}, of size 5. Jaccard = 2/5 = <b>0.40</b>.</p>
+          <p class="marking">Marking: 1 mark each.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">x and y have two common neighbours with degrees 2 and 8. Compute the Adamic–Adar score and explain why it uses 1/log(degree). <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>AA = 1/ln 2 + 1/ln 8 = 1.443 + 0.481 = <b>1.924</b> (natural log). Dividing by log(degree) gives <b>rare</b> (low-degree) common neighbours more weight: sharing a friend who has only two friends is stronger evidence than sharing a hub that is everyone's friend.</p>
+          <p class="marking">Marking: calculation 1 · reasoning 1.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">Why is link-prediction performance usually moderate, and how are results reported? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Many edges form for reasons not visible in the graph (offline meetings, new jobs, events), so structural scores miss them. Results are therefore compared with a <b>random edge predictor</b> and reported as a factor of improvement over random (e.g., precision 0.40 vs random 0.016 is 25× better).</p>
+          <p class="marking">Marking: reason 1 · reporting method 1.</p>
+        </div></details>
+      </div>
+
+      <h3 id="b-collective">Collective behaviour</h3>
+      <div class="qa">
+        <div class="qq">Differentiate site migration and attention migration. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Site migration</b>: a user who was a member of sites A and B at T₁ is a member of only B at T₂ (left A). <b>Attention migration</b>: a user active on both at T₁ is inactive on A (still a member) but active on B at T₂. Attention migration is easier to detect and gives an early warning before site migration.</p>
+          <p class="marking">Marking: 1 mark each.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq">When is a user considered "active" in migration studies, and why is detecting attention migration useful? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A user is active if they perform at least one action on the site within the window (T, T + X), with X commonly one month. Otherwise they are inactive. Site migration is hard to observe (people abandon rather than delete accounts), so detecting attention migration lets platforms act early, before the user leaves for good.</p>
+          <p class="marking">Marking: definition 1 · usefulness 1.</p>
+        </div></details>
+      </div>
+    </div>
+
+    <!-- ============ PART C ============ -->
+    <h2 id="part-c"><span class="num">C</span>Important five-mark questions</h2>
+    <p class="lead">University-style long answers and numericals. Each solution shows the structure, diagram and working an examiner looks for, plus a marking scheme.</p>
+    <div class="qbank">
+
+      <!-- C1 -->
+      <div class="qa long">
+        <div class="qq">Define homophily. Explain its types and the factors that influence it, with suitable examples and a diagram. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Definition.</b> Homophily is the tendency of individuals to associate and bond with others who are similar to them ("birds of a feather flock together"; "similarity breeds connection"). Formally, with attributes X<sub>i</sub>, X<sub>j</sub> and tie indicator E<sub>ij</sub>: homophily is present when P(E<sub>ij</sub> = 1 | X<sub>i</sub> = X<sub>j</sub>) &gt; P(E<sub>ij</sub> = 1 | X<sub>i</sub> ≠ X<sub>j</sub>). It is a <b>selection effect</b>: the similarity exists before the tie, and both parties choose each other (reciprocal), unlike influence, where one person changes another.</p>
+          <div class="w8p-ans-fig">
+            <svg viewBox="0 0 520 170" width="520">
+              <g style="stroke:var(--c1);stroke-width:2"><line x1="60" y1="50" x2="130" y2="40"/><line x1="60" y1="50" x2="90" y2="120"/><line x1="130" y1="40" x2="90" y2="120"/><line x1="130" y1="40" x2="180" y2="110"/></g>
+              <g style="stroke:var(--c4);stroke-width:2"><line x1="340" y1="50" x2="410" y2="40"/><line x1="340" y1="50" x2="380" y2="120"/><line x1="410" y1="40" x2="380" y2="120"/><line x1="410" y1="40" x2="460" y2="110"/></g>
+              <line x1="180" y1="110" x2="340" y2="50" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4"/>
+              <g style="fill:var(--c1)"><circle cx="60" cy="50" r="12"/><circle cx="130" cy="40" r="12"/><circle cx="90" cy="120" r="12"/><circle cx="180" cy="110" r="12"/></g>
+              <g style="fill:var(--c4)"><circle cx="340" cy="50" r="12"/><circle cx="410" cy="40" r="12"/><circle cx="380" cy="120" r="12"/><circle cx="460" cy="110" r="12"/></g>
+              <text x="120" y="160" style="font-size:12px;fill:var(--text)" text-anchor="middle">cricket fans: dense ties</text>
+              <text x="400" y="160" style="font-size:12px;fill:var(--text)" text-anchor="middle">football fans: dense ties</text>
+              <text x="260" y="95" style="font-size:11px;fill:var(--muted)" text-anchor="middle">rare cross tie</text>
+            </svg>
+            <div class="cap">Homophilous network: many same-type ties and few cross-type ties.</div>
+          </div>
+          <p><b>2. Types (class slides).</b> <b>Status homophily</b>: similarity in education, income or profession (CAs linking with CAs). <b>Value homophily</b>: similarity in beliefs, opinions and values (people of the same political leaning). <b>Choice homophily</b>: similarity in hobbies, sports, movies or music, chosen freely. <b>Induced homophily</b>: similarity produced by a shared environment such as a college or workplace. (Sociology also distinguishes <i>baseline</i> homophily, which is expected from the population mix, from <i>inbreeding</i> homophily, which is the excess beyond it.)</p>
+          <p><b>3. Factors (study material).</b> (i) Demographics (race, ethnicity, gender), (ii) social class and network position, (iii) beliefs and attitudes, (iv) age, religion and education. The slides add geography, profession, culture and language, interests and personality, and online behaviour. On social media, <b>recommendation algorithms</b> reinforce homophily by suggesting similar people and content (echo chambers).</p>
+          <p><b>4. Example.</b> LinkedIn's "People you may know" for a VIT data-science student is dominated by VIT alumni and data scientists from the same city.</p>
+          <p class="marking">Marking scheme: definition with formal condition 1 · diagram 1 · four types 1.5 · factors 1 · example 0.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C2 -->
+      <div class="qa long">
+        <div class="qq">In the friendship network below, nodes 1–4 are CSE students and 5–8 are ECE students. Compute (a) the simple homophily index, (b) the E-I index, (c) P(tie | same department) and P(tie | different department), and (d) Newman's assortativity coefficient r. Interpret the results. <span class="marks">5 marks</span></div>
+        <figure>
+          <svg viewBox="0 0 520 200" width="520">
+            <g style="stroke:var(--muted);stroke-width:2">
+              <line x1="60" y1="50" x2="160" y2="40"/><line x1="60" y1="50" x2="70" y2="150"/><line x1="160" y1="40" x2="70" y2="150"/><line x1="70" y1="150" x2="180" y2="150"/><line x1="160" y1="40" x2="180" y2="150"/>
+              <line x1="300" y1="150" x2="320" y2="40"/><line x1="320" y1="40" x2="410" y2="100"/><line x1="410" y1="100" x2="470" y2="170"/><line x1="300" y1="150" x2="410" y2="100"/>
+            </g>
+            <g style="stroke:var(--c3);stroke-width:3"><line x1="180" y1="150" x2="300" y2="150"/><line x1="60" y1="50" x2="320" y2="40"/></g>
+            <g style="fill:var(--surface);stroke:var(--c1);stroke-width:3"><circle cx="60" cy="50" r="16"/><circle cx="160" cy="40" r="16"/><circle cx="70" cy="150" r="16"/><circle cx="180" cy="150" r="16"/></g>
+            <g style="fill:var(--surface);stroke:var(--c4);stroke-width:3"><circle cx="300" cy="150" r="16"/><circle cx="320" cy="40" r="16"/><circle cx="410" cy="100" r="16"/><circle cx="470" cy="170" r="16"/></g>
+            <g style="font-size:13px;font-weight:700;fill:var(--text)" text-anchor="middle"><text x="60" y="55">1</text><text x="160" y="45">2</text><text x="70" y="155">3</text><text x="180" y="155">4</text><text x="300" y="155">5</text><text x="320" y="45">6</text><text x="410" y="105">7</text><text x="470" y="175">8</text></g>
+          </svg>
+          <figcaption>Edges: 1–2, 1–3, 2–3, 3–4, 2–4 (CSE); 5–6, 6–7, 7–8, 5–7 (ECE); cross edges 4–5 and 1–6 (amber).</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Counts.</b> m = 11 edges. Internal (same-department) I = 5 + 4 = 9. External E = 2.</p>
+          <p><b>(a) Simple homophily index</b> = I/m = 9/11 = <b>0.818</b> (81.8% of ties are within a department).</p>
+          <p><b>(b) E-I index</b> = (E − I)/(E + I) = (2 − 9)/11 = <b>−0.636</b>. It is strongly negative, so ties are mostly internal.</p>
+          <p><b>(c) Conditional tie probabilities.</b> Same-department pairs = C(4,2) + C(4,2) = 6 + 6 = 12, and 9 are tied, so P(tie | same) = 9/12 = <b>0.75</b>. Cross pairs = 4 × 4 = 16, and 2 are tied, so P(tie | different) = 2/16 = <b>0.125</b>. Since 0.75 &gt; 0.125 (6× higher), the slides' homophily condition holds.</p>
+          <p><b>(d) Assortativity r.</b> The fractions of edges are e<sub>CC</sub> = 5/11 and e<sub>EE</sub> = 4/11, and each cross edge is split, so e<sub>CE</sub> = e<sub>EC</sub> = 1/11. Edge-end shares: a<sub>C</sub> = 5/11 + 1/11 = 6/11 = 0.545 and a<sub>E</sub> = 4/11 + 1/11 = 5/11 = 0.455.</p>
+          <p>r = (Σe<sub>ii</sub> − Σa<sub>i</sub><sup>2</sup>)/(1 − Σa<sub>i</sub><sup>2</sup>) = (9/11 − (0.2975 + 0.2066))/(1 − 0.5041) = (0.8182 − 0.5041)/0.4959 = <b>0.633</b>.</p>
+          <p><b>Interpretation.</b> All four measures agree that the network is strongly homophilous (assortative) by department. r = 0.633 is lower than the simple index 0.818 because r subtracts the same-department share expected by chance (Σa<sub>i</sub><sup>2</sup> ≈ 0.50). (Values checked with NetworkX.)</p>
+          <p class="marking">Marking scheme: counts 0.5 · H 0.5 · E-I 1 · conditional probabilities 1 · r with working 1.5 · interpretation 0.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C3 -->
+      <div class="qa long">
+        <div class="qq">Explain the algorithm for modelling homophily. Apply it to five users with attribute values V1 = 0.10, V2 = 0.20, V3 = 0.50, V4 = 0.85, V5 = 0.90 and tolerances θ = 0.85, 0.75, 0.65, 0.90, 0.80 respectively, using sim(u, v) = 1 − |a<sub>u</sub> − a<sub>v</sub>| and activation order V1 → V5. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Idea.</b> Homophily is modelled with a variant of the Independent Cascade Model. At each time step one node is activated and gets a chance to connect to other nodes, but only to those whose similarity exceeds its tolerance θ<sub>v</sub>. A node is activated only once.</p>
+          <p><b>2. Algorithm (study material).</b> Input: graph G(V, E) with E = ∅ and a similarity function sim(v, u). Step 1: for each v, generate a random tolerance θ<sub>v</sub>. Step 2: for each pair (v, u) not in E, if sim(v, u) &gt; θ<sub>v</sub>, add (v, u) to E. Repeat until convergence. Output: E, a network shaped by homophily.</p>
+          <p><b>3. Worked example.</b></p>
+          <div class="table-wrap"><table>
+            <tr><th>Activated</th><th>θ</th><th>Similarities to others</th><th>Edges added</th></tr>
+            <tr><td>V1 (0.10)</td><td class="n">0.85</td><td>V2 0.90 ✓, V3 0.60, V4 0.25, V5 0.20</td><td>V1–V2</td></tr>
+            <tr><td>V2 (0.20)</td><td class="n">0.75</td><td>V3 0.70 (not &gt; 0.75), V4 0.35, V5 0.30</td><td>none</td></tr>
+            <tr><td>V3 (0.50)</td><td class="n">0.65</td><td>V1 0.60, V2 0.70 ✓, V4 0.65 (not &gt; 0.65), V5 0.60</td><td>V3–V2</td></tr>
+            <tr><td>V4 (0.85)</td><td class="n">0.90</td><td>V5 0.95 ✓, V3 0.65, V2 0.35, V1 0.25</td><td>V4–V5</td></tr>
+            <tr><td>V5 (0.90)</td><td class="n">0.80</td><td>V4 already linked; V3 0.60, V2 0.30, V1 0.20</td><td>none</td></tr>
+          </table></div>
+          <div class="w8p-ans-fig">
+            <svg viewBox="0 0 460 120" width="460">
+              <g style="stroke:var(--muted);stroke-width:2.5"><line x1="50" y1="60" x2="130" y2="60"/><line x1="130" y1="60" x2="210" y2="60"/><line x1="330" y1="60" x2="410" y2="60"/></g>
+              <g style="fill:var(--surface);stroke:var(--c1);stroke-width:3"><circle cx="50" cy="60" r="20"/><circle cx="130" cy="60" r="20"/><circle cx="210" cy="60" r="20"/></g>
+              <g style="fill:var(--surface);stroke:var(--c4);stroke-width:3"><circle cx="330" cy="60" r="20"/><circle cx="410" cy="60" r="20"/></g>
+              <g style="font-size:12px;font-weight:700;fill:var(--text)" text-anchor="middle"><text x="50" y="64">V1</text><text x="130" y="64">V2</text><text x="210" y="64">V3</text><text x="330" y="64">V4</text><text x="410" y="64">V5</text></g>
+              <g style="font-size:11px;fill:var(--muted)" text-anchor="middle"><text x="50" y="100">0.10</text><text x="130" y="100">0.20</text><text x="210" y="100">0.50</text><text x="330" y="100">0.85</text><text x="410" y="100">0.90</text></g>
+            </svg>
+            <div class="cap">Final network: {V1, V2, V3} (low values) and {V4, V5} (high values), with no tie between the groups.</div>
+          </div>
+          <p><b>4. Result.</b> E = {V1–V2, V2–V3, V4–V5}. Ties form only between similar users, and the network splits into two attribute-homogeneous components. The edge-attribute Pearson correlation is ρ ≈ 0.83, so the generated network is strongly assortative.</p>
+          <p><b>5. Slides' empirical version.</b> On real data: compute the similarity of connected pairs, compare it with random non-connected pairs, run a statistical test, and build a predictive model such as logistic regression P(E<sub>ij</sub> = 1) = σ(β<sub>0</sub> + Σβ<sub>k</sub>X<sub>k</sub>).</p>
+          <p class="marking">Marking scheme: idea/ICM link 1 · algorithm steps 1.5 · correct edge decisions 1.5 · conclusion 0.5 · slides' approach 0.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C4 -->
+      <div class="qa long">
+        <div class="qq">"Similar behaviour of friends does not prove influence." Discuss, distinguishing homophily, influence and confounding, with a diagram. Name the tests used to separate them. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. The puzzle.</b> In assortative networks, connected people are similar. Three different processes produce the same picture, so similarity alone cannot identify the cause.</p>
+          <div class="w8p-ans-fig">
+            <svg viewBox="0 0 540 170" width="540">
+              <g style="font-size:12px;fill:var(--text)" text-anchor="middle">
+                <rect x="10" y="20" width="160" height="130" rx="10" style="fill:var(--surface-2);stroke:var(--c1)"/><text x="90" y="40" style="font-weight:700;fill:var(--c1)">Homophily</text><text x="90" y="75">Similarity</text><text x="90" y="98">↓</text><text x="90" y="120">Connection</text>
+                <rect x="190" y="20" width="160" height="130" rx="10" style="fill:var(--surface-2);stroke:var(--c4)"/><text x="270" y="40" style="font-weight:700;fill:var(--c4)">Influence</text><text x="270" y="66">Connection</text><text x="270" y="84">↓</text><text x="270" y="102">Behaviour change</text><text x="270" y="120">↓</text><text x="270" y="138">Similarity</text>
+                <rect x="370" y="20" width="160" height="130" rx="10" style="fill:var(--surface-2);stroke:var(--c5)"/><text x="450" y="40" style="font-weight:700;fill:var(--c5)">Confounding</text><text x="450" y="75">External factor</text><text x="450" y="98">↙ ↘</text><text x="450" y="120">A acts · B acts</text>
+              </g>
+            </svg>
+            <div class="cap">Key causal directions (class slides).</div>
+          </div>
+          <p><b>2. Homophily (selection).</b> People connect because they are already similar. Attributes are fixed and edges change. E.g., two users who already liked cricket become friends.</p>
+          <p><b>3. Influence (socialisation).</b> People become similar because they interact. Edges are fixed and attributes change. E.g., one friend likes cricket first and the other adopts the interest later.</p>
+          <p><b>4. Confounding / external factors.</b> A common cause (same city, same event, same environment) makes both act alike with no influence. The slides: <i>observed similarity = possible homophily + influence + external factors</i>. Selection bias adds to the difficulty.</p>
+          <p><b>5. How to separate them.</b> Use temporal data, statistical tests and network randomisation. Strong evidence of influence requires behaviour changing <i>after</i> the interaction (t₁ &lt; t₂). Tests: the <b>shuffle test</b> (shuffle activation times; detects influence), the <b>edge-reversal test</b> (reverse edge directions; detects influence), and the <b>randomisation test</b> (influence gain versus homophily gain; detects both). All give evidence against chance, not definitive causality.</p>
+          <p class="marking">Marking scheme: diagram 1 · homophily 1 · influence 1 · confounding 1 · tests and temporal requirement 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C5 -->
+      <div class="qa long">
+        <div class="qq">Explain the shuffle test and the edge-reversal test step by step. A logistic fit gives social correlation α = 0.80 (β = −2) on the real data and α′ = 0.75 after shuffling the timestamps. What do you conclude? <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>A. Shuffle test (Anagnostopoulos et al.).</b> Principle: under influence, timing matters, because people adopt <i>after</i> their friends.</p>
+          <ol><li>Record each adopter's activation time.</li><li>Fit the social-correlation model p(a) = e<sup>α ln(a+1) + β</sup> / (1 + e<sup>α ln(a+1) + β</sup>), where a = number of already-active friends, to get α.</li><li>Randomly shuffle the activation times among the adopters (same people, random order). The network is unchanged.</li><li>Refit to get α′, and repeat many times for a null distribution.</li><li>If α ≈ α′, there is no influence. If α ≫ α′, influence is present.</li></ol>
+          <div class="w8p-ans-fig">
+            <svg viewBox="0 0 520 150" width="520">
+              <defs><marker id="pa1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c2)"/></marker><marker id="pa2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c4)"/></marker></defs>
+              <text x="130" y="18" text-anchor="middle" style="font-size:13px;font-weight:700;fill:var(--text)">Original edges</text>
+              <text x="390" y="18" text-anchor="middle" style="font-size:13px;font-weight:700;fill:var(--text)">Reversed edges</text>
+              <line x1="62" y1="70" x2="118" y2="70" style="stroke:var(--c2);stroke-width:3" marker-end="url(#pa1)"/><line x1="152" y1="70" x2="208" y2="70" style="stroke:var(--c2);stroke-width:3" marker-end="url(#pa1)"/>
+              <line x1="358" y1="70" x2="302" y2="70" style="stroke:var(--c4);stroke-width:3" marker-end="url(#pa2)"/><line x1="448" y1="70" x2="392" y2="70" style="stroke:var(--c4);stroke-width:3" marker-end="url(#pa2)"/>
+              <g style="fill:var(--surface);stroke:var(--accent);stroke-width:2.5"><circle cx="45" cy="70" r="16"/><circle cx="135" cy="70" r="16"/><circle cx="225" cy="70" r="16"/><circle cx="285" cy="70" r="16"/><circle cx="375" cy="70" r="16"/><circle cx="465" cy="70" r="16"/></g>
+              <g style="font-size:12px;font-weight:700;fill:var(--text)" text-anchor="middle"><text x="45" y="74">A</text><text x="135" y="74">B</text><text x="225" y="74">C</text><text x="285" y="74">A</text><text x="375" y="74">B</text><text x="465" y="74">C</text></g>
+              <g style="font-size:11px;fill:var(--muted)" text-anchor="middle"><text x="45" y="105">day 1</text><text x="135" y="105">day 2</text><text x="225" y="105">day 3</text><text x="285" y="105">day 1</text><text x="375" y="105">day 2</text><text x="465" y="105">day 3</text></g>
+              <text x="130" y="135" text-anchor="middle" style="font-size:11px;fill:var(--c2)">adoption follows the arrows</text>
+              <text x="390" y="135" text-anchor="middle" style="font-size:11px;fill:var(--c4)">adoption goes against the arrows → effect drops</text>
+            </svg>
+            <div class="cap">Edge reversal: under influence, the effect is strong only in the original direction.</div>
+          </div>
+          <p><b>B. Edge-reversal test (Christakis &amp; Fowler).</b></p>
+          <ol><li>Take the directed network (u → v means u can influence v).</li><li>Measure the social correlation with the original directions.</li><li>Reverse every edge and re-measure.</li><li>If the correlation drops noticeably, direction matters, so there is influence. If it is unchanged, the similarity is better explained by homophily or confounding, which are symmetric. The test cannot positively prove homophily.</li></ol>
+          <p><b>C. Numerical conclusion.</b> With β = −2: real α = 0.80 gives p(0) = σ(−2) = 0.119 and p(3) = σ(0.8 ln 4 − 2) = σ(−0.891) = 0.291. Shuffled α′ = 0.75 gives p(3) = σ(−0.960) = 0.277. Since α′ ≈ α (0.75 vs 0.80), shuffling the timing barely changes the social correlation. <b>Influence is not significant</b>; the observed clustering of adopters is better explained by homophily or confounding.</p>
+          <p class="w8-small"><i>Source note:</i> study material §2.1.1 describes the shuffle test as "shuffling relationships". The standard test shuffles <b>activation times</b> (as the study material's own §1.6 says). The slides' version permutes behaviour labels across users (a general permutation test: observed 0.75 vs random mean 0.51).</p>
+          <p class="marking">Marking scheme: shuffle test steps 1.5 · edge-reversal steps 1.5 · diagram 0.5 · numerical conclusion 1.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C6 -->
+      <div class="qa long">
+        <div class="qq">Explain the randomisation test for influence and homophily. For a college network, A(G<sub>t</sub>, X<sub>t</sub>) = 0.25, A(G<sub>t</sub>, X<sub>t+1</sub>) = 0.31 and A(G<sub>t+1</sub>, X<sub>t</sub>) = 0.40. In 999 randomisations, 112 random influence gains and 4 random homophily gains were at least as large as the observed gains. Compute both gains and p-values, and conclude at the 5% level. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Principle (La Fond &amp; Neville).</b> Influence changes the <i>attributes</i> of already-connected people, while homophily changes the <i>edges</i> among people with fixed attributes. By changing only one of them between t and t + 1, we measure each effect's contribution to the increase in assortativity A(G, X).</p>
+          <p><b>2. Gains.</b> Influence gain G<sub>I</sub> = A(G<sub>t</sub>, X<sub>t+1</sub>) − A(G<sub>t</sub>, X<sub>t</sub>) = 0.31 − 0.25 = <b>0.06</b>. Homophily gain G<sub>H</sub> = A(G<sub>t+1</sub>, X<sub>t</sub>) − A(G<sub>t</sub>, X<sub>t</sub>) = 0.40 − 0.25 = <b>0.15</b>.</p>
+          <p><b>3. Significance tests.</b> <i>Influence:</i> generate random attribute sets X<sup>R</sup><sub>t+1</sub> (the same amount of change, assigned at random) and compute their gains. <i>Homophily:</i> generate random graphs G<sup>R</sup><sub>t+1</sub> by degree-preserving edge swaps (A–B, C–D → A–D, C–B) and compute their gains. H₀: no effect. Empirical p = (1 + #random ≥ observed)/(1 + N).</p>
+          <ul>
+            <li>Influence: p = (1 + 112)/(1 + 999) = 113/1000 = <b>0.113</b> ≥ 0.05, so we fail to reject H₀. Influence is <b>not significant</b>.</li>
+            <li>Homophily: p = (1 + 4)/1000 = <b>0.005</b> &lt; 0.05, so we reject H₀. Homophily is <b>significant</b>.</li>
+          </ul>
+          <p><b>4. Conclusion.</b> The rise in assortativity in this college network is driven mainly by homophily: students formed new ties with already-similar students. Changes in attributes due to friends were not distinguishable from chance. Significance is evidence against chance, not proof of causation, so confounders should still be considered.</p>
+          <p class="marking">Marking scheme: principle 1 · gains 1 · description of both null models 1 · p-values 1 · conclusion 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C7 -->
+      <div class="qa long">
+        <div class="qq">Explain how behaviour analytics is used to study why users join online communities. Describe the factors, the four-step methodology and the role of decision trees, with a diagram. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Context.</b> Joining a community is a user–community individual behaviour. Community membership exposes users to shared information and norms.</p>
+          <p><b>2. Factors.</b> (i) <b>Social influence</b>: users join when friends are already members (social proof). The probability rises with the number of friends in the community and then saturates (diminishing returns). (ii) <b>Community features</b>: size, engagement and activity, since active communities look more valuable. (The slides add similar interests, recommendations, content quality, reputation, personal benefits and accessibility.)</p>
+          <p><b>3. Methodology.</b> (1) <b>Observable behaviour</b>: record when users join, plus their participation over time. (2) <b>Feature identification</b>: individual and community features (number of friends in the community, engagement, discussion activity). (3) <b>Feature–behaviour association</b>: learn the relationship, e.g., with decision trees. (4) <b>Evaluation strategy</b>: accuracy, precision, recall and F1, plus randomisation and causality tests.</p>
+          <div class="w8p-ans-fig">
+            <svg viewBox="0 0 520 190" width="520">
+              <g style="stroke:var(--muted);stroke-width:2;fill:none"><path d="M260,48 L140,92"/><path d="M260,48 L380,92"/><path d="M140,122 L80,152"/><path d="M140,122 L200,152"/></g>
+              <rect x="160" y="14" width="200" height="34" rx="8" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+              <rect x="50" y="92" width="180" height="30" rx="8" style="fill:var(--surface-2);stroke:var(--border)"/>
+              <rect x="320" y="92" width="120" height="30" rx="8" style="fill:color-mix(in srgb,var(--c4) 18%,var(--surface));stroke:var(--c4)"/>
+              <rect x="30" y="152" width="100" height="30" rx="8" style="fill:color-mix(in srgb,var(--c2) 22%,var(--surface));stroke:var(--c2)"/>
+              <rect x="150" y="152" width="100" height="30" rx="8" style="fill:color-mix(in srgb,var(--c3) 22%,var(--surface));stroke:var(--c3)"/>
+              <g style="font-size:12px;fill:var(--text)" text-anchor="middle"><text x="260" y="35">friends in community ≥ 3?</text><text x="140" y="111">friends connected to each other?</text><text x="380" y="111">unlikely</text><text x="80" y="171">join</text><text x="200" y="171">maybe</text></g>
+              <g style="font-size:11px" text-anchor="middle"><text x="190" y="68" style="fill:var(--c2)">yes</text><text x="330" y="68" style="fill:var(--c4)">no</text></g>
+            </svg>
+            <div class="cap">Decision tree for joining: the root feature is the most important one.</div>
+          </div>
+          <p><b>4. Decision trees.</b> A classifier learns yes/no splits on features. The higher a feature appears in the tree, the more important it is for predicting joining. In LiveJournal data, "friends in the community" (and whether those friends are connected to each other) dominated.</p>
+          <p><b>5. Hypothesis view (slides).</b> E.g., H: "users whose friends participate are more likely to join". Independent variables are friends, recommendations and activity. The dependent variable is joining.</p>
+          <p class="marking">Marking scheme: factors 1 · four steps 1.5 · decision tree with diagram 1.5 · evaluation/hypothesis 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C8 -->
+      <div class="qa long">
+        <div class="qq">Explain Granger causality with equations. With L = 3 lags and n = 60 observations, regressing advance bookings (Y) gives RSS<sub>restricted</sub> = 250 and RSS<sub>full</sub> = 200 when trailer tweets (X) are added. In the reverse direction, RSS<sub>restricted</sub> = 210 and RSS<sub>full</sub> = 205. Test both directions at the 5% level (F<sub>0.05</sub>(3, 53) ≈ 2.78). <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Concept.</b> X Granger-causes Y if past values of X help predict future Y beyond what Y's own past provides. It was proposed by Clive Granger and comes from econometrics. It is <i>predictive</i> causality, not a true causal mechanism.</p>
+          <p><b>2. Models.</b> Restricted: Y<sub>t</sub> = α + Σ<sub>i=1</sub><sup>L</sup> β<sub>i</sub>Y<sub>t−i</sub> + ε<sub>1</sub>. Full: Y<sub>t</sub> = α + Σ<sub>i=1</sub><sup>L</sup> β<sub>i</sub>Y<sub>t−i</sub> + Σ<sub>i=1</sub><sup>L</sup> γ<sub>i</sub>X<sub>t−i</sub> + ε<sub>2</sub>. If the error of the full model is significantly smaller than that of the restricted model, X Granger-causes Y.</p>
+          <p><b>3. Test statistic.</b> F = [(RSS<sub>r</sub> − RSS<sub>f</sub>)/L] / [RSS<sub>f</sub>/(n − 2L − 1)], with df = (L, n − 2L − 1) = (3, 53).</p>
+          <p><b>4. X → Y.</b> F = (50/3)/(200/53) = 16.67/3.774 = <b>4.42</b> &gt; 2.78 (p ≈ 0.008). Reject H₀: trailer tweets <b>Granger-cause</b> bookings.</p>
+          <p><b>5. Y → X.</b> F = (5/3)/(205/53) = 1.667/3.868 = <b>0.43</b> &lt; 2.78 (p ≈ 0.73). Do not reject H₀: bookings do <b>not</b> Granger-cause tweets.</p>
+          <p><b>6. Interpretation.</b> Buzz leads bookings, so tweets are a useful leading indicator for forecasting. A common cause (e.g., a marketing campaign) could still drive both, so Granger causality ≠ true causality.</p>
+          <p class="marking">Marking scheme: concept 1 · two equations 1 · F formula 0.5 · two computations 1.5 · interpretation/caveat 1. (The study material's printed full model shows two error terms; a correct model has one.)</p>
+        </div></details>
+      </div>
+
+      <!-- C9 -->
+      <div class="qa long">
+        <div class="qq">Explain threshold and cascade models of individual behaviour. For the network below, A and B adopt first and every user has threshold T = 0.5 (adopt when active neighbours / degree ≥ T, updated synchronously). Simulate the spread. What happens if T = 0.6? Also find the size, depth and widths of the cascade A → B, A → C, B → D, B → E, C → F, E → G, E → H. <span class="marks">5 marks</span></div>
+        <figure>
+          <svg viewBox="0 0 420 240" width="420">
+            <g style="stroke:var(--muted);stroke-width:2">
+              <line x1="40" y1="60" x2="40" y2="170"/><line x1="40" y1="60" x2="140" y2="110"/><line x1="40" y1="170" x2="140" y2="110"/><line x1="40" y1="170" x2="140" y2="215"/><line x1="140" y1="110" x2="140" y2="215"/><line x1="140" y1="110" x2="250" y2="60"/><line x1="140" y1="215" x2="260" y2="190"/><line x1="250" y1="60" x2="260" y2="190"/><line x1="260" y1="190" x2="370" y2="190"/>
+            </g>
+            <g style="fill:color-mix(in srgb,var(--c4) 25%,var(--surface));stroke:var(--c4);stroke-width:3"><circle cx="40" cy="60" r="17"/><circle cx="40" cy="170" r="17"/></g>
+            <g style="fill:var(--surface);stroke:var(--accent);stroke-width:2.5"><circle cx="140" cy="110" r="17"/><circle cx="140" cy="215" r="17"/><circle cx="250" cy="60" r="17"/><circle cx="260" cy="190" r="17"/><circle cx="370" cy="190" r="17"/></g>
+            <g style="font-size:13px;font-weight:700;fill:var(--text)" text-anchor="middle"><text x="40" y="65">A</text><text x="40" y="175">B</text><text x="140" y="115">C</text><text x="140" y="220">D</text><text x="250" y="65">E</text><text x="260" y="195">F</text><text x="370" y="195">G</text></g>
+          </svg>
+          <figcaption>Edges: A–B, A–C, B–C, B–D, C–D, C–E, D–F, E–F, F–G. Seeds A and B in red.</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Threshold model</b> (receiver-centric). A user adopts once the share of adopted neighbours reaches their activation threshold. Parameters are the activation threshold and the influence probability (estimated from transaction histories as how often v buys after u). Collaborative filtering is used when friends' influence is weak. <b>Cascade model</b> (sender-centric). Each newly active user tries to activate each neighbour (e.g., with probability p in the ICM). The sender's influence matters more than the receiver's response.</p>
+          <p><b>2. Simulation with T = 0.5</b> (degrees: C 4, D 3, E 2, F 3, G 1):</p>
+          <div class="table-wrap"><table>
+            <tr><th>Round</th><th>Check (state at start of round)</th><th>New adopters</th></tr>
+            <tr><td>1</td><td>C: {A, B}/4 = 0.50 ✓; D: {B}/3 = 0.33 ✗</td><td>C</td></tr>
+            <tr><td>2</td><td>D: {B, C}/3 = 0.67 ✓; E: {C}/2 = 0.50 ✓</td><td>D, E</td></tr>
+            <tr><td>3</td><td>F: {D, E}/3 = 0.67 ✓</td><td>F</td></tr>
+            <tr><td>4</td><td>G: {F}/1 = 1.00 ✓</td><td>G</td></tr>
+          </table></div>
+          <p>All <b>7 users adopt in 4 rounds</b>: a complete cascade.</p>
+          <p><b>3. With T = 0.6.</b> Round 1: C has 2/4 = 0.50 &lt; 0.6 and D has 1/3 = 0.33 &lt; 0.6, so nobody new adopts. The spread <b>stalls at 2 adopters</b>. A small rise in thresholds can block a cascade completely.</p>
+          <p><b>4. Cascade measures</b> for A → B, A → C, B → D, B → E, C → F, E → G, E → H. Size = 8 users (A–H). Levels: L0 {A}, L1 {B, C}, L2 {D, E, F}, L3 {G, H}. Depth = <b>3</b> (A → B → E → G). Widths are 1, 2, 3, 2, so the maximum width is <b>3</b>.</p>
+          <p class="marking">Marking scheme: models explained 1.5 · T = 0.5 simulation 1.5 · T = 0.6 case 0.5 · cascade size/depth/width 1.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C10 -->
+      <div class="qa long">
+        <div class="qq">For the network below, compute the common neighbours, Jaccard, Adamic–Adar (natural log) and preferential attachment scores for every non-connected pair, and the Katz score (β = 0.1, paths up to length 3) for P–T and S–T. Rank the candidate links by each measure and comment. <span class="marks">5 marks</span></div>
+        <figure>
+          <svg viewBox="0 0 380 240" width="380">
+            <g style="stroke:var(--muted);stroke-width:2">
+              <line x1="60" y1="110" x2="170" y2="35"/><line x1="60" y1="110" x2="200" y2="125"/><line x1="60" y1="110" x2="110" y2="205"/><line x1="170" y1="35" x2="200" y2="125"/><line x1="170" y1="35" x2="310" y2="70"/><line x1="200" y1="125" x2="110" y2="205"/><line x1="200" y1="125" x2="310" y2="70"/><line x1="110" y1="205" x2="300" y2="205"/><line x1="310" y1="70" x2="300" y2="205"/>
+            </g>
+            <g style="fill:var(--surface);stroke:var(--accent);stroke-width:2.5"><circle cx="60" cy="110" r="17"/><circle cx="170" cy="35" r="17"/><circle cx="200" cy="125" r="17"/><circle cx="110" cy="205" r="17"/><circle cx="310" cy="70" r="17"/><circle cx="300" cy="205" r="17"/></g>
+            <g style="font-size:13px;font-weight:700;fill:var(--text)" text-anchor="middle"><text x="60" y="115">P</text><text x="170" y="40">Q</text><text x="200" y="130">R</text><text x="110" y="210">S</text><text x="310" y="75">T</text><text x="300" y="210">U</text></g>
+          </svg>
+          <figcaption>Edges: P–Q, P–R, P–S, Q–R, Q–T, R–S, R–T, S–U, T–U.</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Neighbourhoods and degrees.</b> N(P) = {Q, R, S} (3), N(Q) = {P, R, T} (3), N(R) = {P, Q, S, T} (4), N(S) = {P, R, U} (3), N(T) = {Q, R, U} (3), N(U) = {S, T} (2). There are C(6,2) − 9 = 6 non-edges: P–T, P–U, Q–S, Q–U, R–U, S–T.</p>
+          <p><b>Formulas.</b> CN = |N(x) ∩ N(y)|; Jaccard = |N(x) ∩ N(y)| / |N(x) ∪ N(y)|; AA = Σ<sub>z ∈ common</sub> 1/ln|N(z)|; PA = |N(x)| · |N(y)|. (1/ln 2 = 1.443, 1/ln 3 = 0.910, 1/ln 4 = 0.721.)</p>
+          <div class="table-wrap"><table>
+            <tr><th>Pair</th><th>Common</th><th class="n">CN</th><th>Union</th><th class="n">Jaccard</th><th>AA working</th><th class="n">AA</th><th class="n">PA</th></tr>
+            <tr><td>P–T</td><td>{Q, R}</td><td class="n">2</td><td>{Q, R, S, U}</td><td class="n">0.50</td><td>1/ln 3 + 1/ln 4</td><td class="n">1.632</td><td class="n">9</td></tr>
+            <tr><td>Q–S</td><td>{P, R}</td><td class="n">2</td><td>{P, R, T, U}</td><td class="n">0.50</td><td>1/ln 3 + 1/ln 4</td><td class="n">1.632</td><td class="n">9</td></tr>
+            <tr><td>R–U</td><td>{S, T}</td><td class="n">2</td><td>{P, Q, S, T}</td><td class="n">0.50</td><td>1/ln 3 + 1/ln 3</td><td class="n">1.820</td><td class="n">8</td></tr>
+            <tr><td>S–T</td><td>{R, U}</td><td class="n">2</td><td>{P, Q, R, U}</td><td class="n">0.50</td><td>1/ln 4 + 1/ln 2</td><td class="n">2.164</td><td class="n">9</td></tr>
+            <tr><td>P–U</td><td>{S}</td><td class="n">1</td><td>{Q, R, S, T}</td><td class="n">0.25</td><td>1/ln 3</td><td class="n">0.910</td><td class="n">6</td></tr>
+            <tr><td>Q–U</td><td>{T}</td><td class="n">1</td><td>{P, R, S, T}</td><td class="n">0.25</td><td>1/ln 3</td><td class="n">0.910</td><td class="n">6</td></tr>
+          </table></div>
+          <p><b>Katz (β = 0.1, l ≤ 3).</b> P–T: length-2 paths P–Q–T and P–R–T (2); length-3 paths P–Q–R–T, P–R–Q–T, P–S–R–T and P–S–U–T (4). Katz = 0.1²·2 + 0.1³·4 = 0.020 + 0.004 = <b>0.024</b>. S–T: length-2 paths S–R–T and S–U–T (2); length-3 paths S–P–Q–T, S–P–R–T and S–R–Q–T (3). Katz = 0.020 + 0.003 = <b>0.023</b>. (β = 0.1 is below 1/λ<sub>max</sub> = 1/3.11, so the full series would converge.)</p>
+          <p><b>Rankings.</b> CN and Jaccard give a four-way tie {P–T, Q–S, R–U, S–T} ahead of {P–U, Q–U}. <b>Adamic–Adar</b> breaks the tie: S–T (2.164) &gt; R–U (1.820) &gt; P–T = Q–S (1.632) &gt; P–U = Q–U (0.910). S–T wins because it shares U, a <i>rare</i> (degree-2) neighbour. <b>PA</b>: P–T = Q–S = S–T (9) &gt; R–U (8) &gt; P–U = Q–U (6). <b>Katz</b> prefers P–T (0.024) over S–T (0.023) because P–T has more length-3 paths.</p>
+          <p><b>Comment.</b> Different measures encode different hypotheses (mutual friends, normalised overlap, rare shared friends, popularity, all paths), so they can rank the same pairs differently. The weakest candidates (P–U, Q–U) are last under every measure. (All values checked with NetworkX/NumPy.)</p>
+          <p class="marking">Marking scheme: neighbourhoods/non-edges 0.5 · CN and Jaccard 1 · AA 1.5 · PA 0.5 · Katz 0.5 · rankings and comment 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C11 -->
+      <div class="qa long">
+        <div class="qq">Explain the link-prediction set-up and its evaluation, and describe the path-based measures (Katz, hitting time, rooted PageRank). An algorithm predicts the top 50 of 2,000 candidate pairs; 40 new links actually form, 18 of them among the 50 predictions. Compute precision, recall, F1, accuracy and the improvement over a random predictor. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Set-up.</b> Most individual behaviours create links (befriending, purchasing, joining). The graph G(V, E) has timestamped edges. A training graph G<sub>train</sub> is built from interactions in [t₁, t₂] and a testing graph G<sub>test</sub> from a later interval [t₃, t₄]. The algorithm scores every unconnected pair σ(x, y) on G<sub>train</sub>, ranks the pairs, and predicts the top ones. The first in the list is the most likely to appear. Predictions are checked against the new edges in G<sub>test</sub>.</p>
+          <p><b>2. Path-based measures.</b> <b>Katz</b>: σ(x, y) = Σ<sub>l</sub> β<sup>l</sup> |paths<sup>⟨l⟩</sup><sub>x,y</sub>|, counting paths of every length and damping longer ones by β (the study material's "Cats measure"). <b>Hitting time</b> H(x → y): the expected number of random-walk steps from x to reach y. A shorter time means a likelier link, so σ = −H. The symmetric version is the commute time H(x → y) + H(y → x). <b>Rooted PageRank</b>: the stationary probability of being at y for a random walk from x that keeps restarting at x.</p>
+          <p><b>3. Confusion counts.</b> TP = 18 and FP = 50 − 18 = 32. FN = 40 − 18 = 22. TN = 2000 − 50 − 22 = 1928.</p>
+          <ul>
+            <li>Precision = 18/50 = <b>0.36</b>.</li>
+            <li>Recall = 18/40 = <b>0.45</b>.</li>
+            <li>F1 = 2 × 0.36 × 0.45 / (0.36 + 0.45) = 0.324/0.81 = <b>0.40</b>.</li>
+            <li>Accuracy = (18 + 1928)/2000 = <b>0.973</b>. Note that predicting <i>no</i> links at all would score 1960/2000 = 0.98, so accuracy is misleading for sparse link data.</li>
+            <li>A random predictor has precision 40/2000 = 0.02, so the improvement is 0.36/0.02 = <b>18× better than random</b>, which is how results are usually reported because absolute performance is moderate.</li>
+          </ul>
+          <p class="marking">Marking scheme: set-up 1 · path-based measures 1.5 · precision/recall/F1 1 · accuracy caveat 0.5 · improvement over random 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C12 -->
+      <div class="qa long">
+        <div class="qq">What is collective behaviour? Explain user migration (site and attention migration), how it is observed, the factors that influence it, and how feature–behaviour association is analysed. Draw a suitable diagram. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Collective behaviour</b> (Robert Park): many individuals in a population behaving similarly, usually spontaneously, often in response to a trigger. Each act is individual, but outsiders see a single collective pattern (queues for a phone launch, solidarity hashtags). Slides: individual actions → interactions → aggregate (emergent) pattern.</p>
+          <p><b>2. User migration</b> is the movement of users between sites. Users have limited time and attention, and sites try to retain them for traffic and revenue.</p>
+          <div class="w8p-ans-fig">
+            <svg viewBox="0 0 520 150" width="520">
+              <g style="font-size:12px;fill:var(--text)" text-anchor="middle">
+                <text x="130" y="16" style="font-weight:700;fill:var(--c4)">Site migration</text><text x="390" y="16" style="font-weight:700;fill:var(--c1)">Attention migration</text>
+                <text x="20" y="52">T₁</text><text x="20" y="117">T₂</text>
+                <rect x="45" y="30" width="80" height="36" rx="7" style="fill:var(--surface-2);stroke:var(--c3)"/><text x="85" y="52">A ✔</text>
+                <rect x="140" y="30" width="80" height="36" rx="7" style="fill:var(--surface-2);stroke:var(--c2)"/><text x="180" y="52">B ✔</text>
+                <rect x="45" y="95" width="80" height="36" rx="7" style="fill:none;stroke:var(--border);stroke-dasharray:4 3"/><text x="85" y="117" style="fill:var(--c4)">A left</text>
+                <rect x="140" y="95" width="80" height="36" rx="7" style="fill:var(--surface-2);stroke:var(--c2)"/><text x="180" y="117">B ✔</text>
+                <line x1="260" y1="20" x2="260" y2="140" style="stroke:var(--border)"/>
+                <rect x="300" y="30" width="80" height="36" rx="7" style="fill:var(--surface-2);stroke:var(--c3)"/><text x="340" y="52">A active</text>
+                <rect x="395" y="30" width="80" height="36" rx="7" style="fill:var(--surface-2);stroke:var(--c2)"/><text x="435" y="52">B active</text>
+                <rect x="300" y="95" width="80" height="36" rx="7" style="fill:none;stroke:var(--c3);stroke-dasharray:4 3"/><text x="340" y="117" style="fill:var(--c4)">A inactive</text>
+                <rect x="395" y="95" width="80" height="36" rx="7" style="fill:var(--surface-2);stroke:var(--c2)"/><text x="435" y="117">B active</text>
+              </g>
+            </svg>
+            <div class="cap">Site migration (left) versus attention migration (right).</div>
+          </div>
+          <p><b>3. Types.</b> <b>Site migration</b>: a member of A and B at T₁ is a member of only B at T₂. <b>Attention migration</b>: active on A and B at T₁, inactive on A (still a member) but active on B at T₂.</p>
+          <p><b>4. Observation.</b> A user is <b>active</b> if they perform at least one action in (T, T + X), with X commonly one month, and inactive otherwise. Site migration is less observable (accounts are abandoned, not deleted). Attention migration is detectable and allows preventive action.</p>
+          <p><b>5. Factors.</b> User <b>activity</b> (tweets per day, videos per week), <b>network size</b> (friends or followers) and <b>rank</b> (centrality, citations, referrals). Higher values on each mean a lower chance of migrating. Slides add platform quality, network effects, privacy, cost, UX, social influence, new features and community size.</p>
+          <p><b>6. Feature–behaviour association.</b> Build a migration vector (1 = migrated, 0 = stayed) and feature vectors. Use correlation and <b>logistic regression</b> to test significance and predict. Randomisation tests confirm the result is not due to chance. Association ≠ causation.</p>
+          <p class="marking">Marking scheme: collective behaviour 1 · two migration types with diagram 1.5 · observation rule 0.5 · factors 1 · feature–behaviour association 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C13 -->
+      <div class="qa long">
+        <div class="qq">Explain how box-office revenue can be predicted from social media. Using the data below (x = average tweets per hour before release, in hundreds; y = opening-weekend revenue in ₹ crore), fit y = a + bx by least squares, compute R², MAE and RMSE, and predict the revenue for x = 6. <span class="marks">5 marks</span></div>
+        <div class="table-wrap"><table>
+          <tr><th>Film</th><th class="n">x (×100 tweets/h)</th><th class="n">y (₹ cr)</th></tr>
+          <tr><td>F1</td><td class="n">1</td><td class="n">12</td></tr><tr><td>F2</td><td class="n">2</td><td class="n">18</td></tr><tr><td>F3</td><td class="n">3</td><td class="n">27</td></tr><tr><td>F4</td><td class="n">4</td><td class="n">34</td></tr><tr><td>F5</td><td class="n">5</td><td class="n">44</td></tr>
+        </table></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Idea.</b> Going to the cinema is a collective behaviour, and pre-release Twitter chatter is its observable early signal. Asur &amp; Huberman showed that a linear regression on the pre-release tweet rate and the number of theatres predicts revenue more accurately than the Hollywood Stock Exchange.</p>
+          <p><b>2. Steps (study material).</b> (1) Define the target variable: revenue. (2) Identify features: tweet rate in the days before release, number of theatres. (3) Supervised learning with linear regression. (4) Evaluate against benchmarks. Slides: collect X/YouTube/Instagram/search data → extract views, mentions and sentiment → combine with budget, cast, genre → train → predict → evaluate with MAE, RMSE and R². Model: Revenue = β₀ + β₁Budget + β₂SocialMedia + β₃StarPower + β₄Sentiment + ε.</p>
+          <p><b>3. Least squares.</b> x̄ = 3 and ȳ = (12 + 18 + 27 + 34 + 44)/5 = 27. Deviations: x − x̄ = −2, −1, 0, 1, 2; y − ȳ = −15, −9, 0, 7, 17. S<sub>xy</sub> = 30 + 9 + 0 + 7 + 34 = 80 and S<sub>xx</sub> = 4 + 1 + 0 + 1 + 4 = 10. b = 80/10 = <b>8</b> and a = 27 − 8 × 3 = <b>3</b>, so <b>ŷ = 3 + 8x</b>.</p>
+          <div class="w8p-ans-fig">
+            <svg viewBox="0 0 400 220" width="400">
+              <line x1="40" y1="190" x2="380" y2="190" style="stroke:var(--muted)"/><line x1="40" y1="20" x2="40" y2="190" style="stroke:var(--muted)"/>
+              <line x1="40" y1="181" x2="370" y2="37" style="stroke:var(--c4);stroke-width:2.5"/>
+              <g style="fill:var(--c1)"><circle cx="95" cy="154" r="6"/><circle cx="150" cy="136" r="6"/><circle cx="205" cy="109" r="6"/><circle cx="260" cy="88" r="6"/><circle cx="315" cy="58" r="6"/></g>
+              <circle cx="370" cy="37" r="7" style="fill:var(--c3)"/>
+              <g style="font-size:11px;fill:var(--muted)" text-anchor="middle"><text x="95" y="205">1</text><text x="150" y="205">2</text><text x="205" y="205">3</text><text x="260" y="205">4</text><text x="315" y="205">5</text><text x="370" y="205">6</text></g>
+              <text x="200" y="70" style="font-size:12px;fill:var(--c4)">ŷ = 3 + 8x</text><text x="355" y="30" style="font-size:11px;fill:var(--c3)" text-anchor="end">forecast 51</text>
+            </svg>
+            <div class="cap">Scatter of the five films with the fitted line and the forecast for x = 6.</div>
+          </div>
+          <p><b>4. Fit quality.</b> Predictions: 11, 19, 27, 35, 43, so the residuals are +1, −1, 0, −1, +1. SS<sub>res</sub> = 4. SS<sub>tot</sub> = 225 + 81 + 0 + 49 + 289 = 644. R² = 1 − 4/644 = <b>0.994</b>. MAE = (1 + 1 + 0 + 1 + 1)/5 = <b>0.8</b> crore. RMSE = √(4/5) = <b>0.894</b> crore.</p>
+          <p><b>5. Prediction.</b> For x = 6 (600 tweets/hour): ŷ = 3 + 8 × 6 = <b>₹51 crore</b>. Adding theatre count (and sentiment) would typically improve accuracy further. Note that tweets are a <i>proxy</i> for collective interest, not a cause.</p>
+          <p class="marking">Marking scheme: approach and steps 1.5 · slope and intercept 1.5 · R²/MAE/RMSE 1 · prediction and interpretation 1.</p>
+        </div></details>
+      </div>
+    </div>
+
+    <div class="pager"></div>
+    <footer class="note">Based on: VIT MSc DS · WSMA Week 8 study material, "Influence and Homophily, Behaviour Analytics: Part 2"; class slides "W8 – Social Media Analytics" (Dr. B. Chandra Mohan). Standard forms cross-checked with Zafarani, Abbasi &amp; Liu, <i>Social Media Mining</i>, Ch. 8 and 10. All numerical answers verified in Python (NumPy, SciPy, NetworkX). Source discrepancies are flagged inside the relevant answers.</footer>
+  </main>
+</div>
+</body>
+</html>

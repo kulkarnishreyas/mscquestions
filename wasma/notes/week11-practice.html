@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 11 Practice Questions · WSMA Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+<style>
+.f1{fill:var(--c1)}.f2{fill:var(--c2)}.f3{fill:var(--c3)}.f4{fill:var(--c4)}.f5{fill:var(--c5)}.fm{fill:var(--muted)}
+.s1{stroke:var(--c1)}.s2{stroke:var(--c2)}.s3{stroke:var(--c3)}.s4{stroke:var(--c4)}.sm{stroke:var(--muted)}.sb{stroke:var(--border)}
+.w2{stroke-width:2}.w3{stroke-width:3}.dash{stroke-dasharray:5 4}.nf{fill:none}
+svg .t11{font-size:11px}svg .t12{font-size:12px}svg .t13{font-size:13px}svg .tc{text-anchor:middle}svg .dm{dominant-baseline:central}svg .b{font-weight:700}svg .mu{fill:var(--muted)}
+svg .box{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+svg .box1{fill:color-mix(in srgb,var(--c1) 14%,var(--surface));stroke:var(--c1);stroke-width:1.5}
+svg .box2{fill:color-mix(in srgb,var(--c2) 14%,var(--surface));stroke:var(--c2);stroke-width:1.5}
+svg .box3{fill:color-mix(in srgb,var(--c3) 16%,var(--surface));stroke:var(--c3);stroke-width:1.5}
+svg .box4{fill:color-mix(in srgb,var(--c4) 14%,var(--surface));stroke:var(--c4);stroke-width:1.5}
+svg .box5{fill:color-mix(in srgb,var(--c5) 14%,var(--surface));stroke:var(--c5);stroke-width:1.5}
+.qa table td,.qa table th{padding:5px 9px;font-size:14px}
+</style>
+</head>
+<body data-week="11" data-page="practice">
+<div class="layout">
+  <aside class="sidebar"></aside>
+  <main class="qbank-scope">
+
+    <div class="hero">
+      <div class="eyebrow">Week 11 · Practice question bank</div>
+      <h1>Analysing &amp; Visualising Social Platform Data (Part 1): Practice Questions</h1>
+      <p>30 one-mark, 30 two-mark and 15 five-mark questions on social media data types, collection, APIs and their security, brand analytics, sentiment analysis, NER, ML/DL models and model evaluation, all with full solutions. Answers follow the Week 11 study material; where the material contains an error, the answer flags it.</p>
+      <div class="chips"><span>Part A · 1 mark × 30</span><span>Part B · 2 marks × 30</span><span>Part C · 5 marks × 15</span></div>
+    </div>
+
+    <div class="qbank-tools">
+      <button class="btn" data-answers-toggle>Show all answers</button>
+      <span>1-mark score: <span class="quiz-score" id="quizScore"></span></span>
+    </div>
+
+    <!-- ============ PART A ============ -->
+    <h2 id="part-a"><span class="num">A</span>One-mark questions</h2>
+    <p class="lead">Click an option to check your answer; the explanation appears below it.</p>
+
+    <h3 id="a-data">Data types &amp; collection</h3>
+    <div class="qbank">
+      <div class="quiz" data-answer="a">
+        <div class="q">Follower counts, likes and shares shown on a Facebook dashboard are best classified as…</div>
+        <div class="opts"><button>Structured data</button><button>Semi-structured data</button><button>Unstructured data</button><button>Streaming data</button></div>
+        <div class="why">They are numeric metrics in fixed rows and columns, the material's example of structured data.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">Semi-structured data such as JSON is typically stored in…</div>
+        <div class="opts"><button>MySQL</button><button>PostgreSQL</button><button>NoSQL databases such as MongoDB</button><button>Excel</button></div>
+        <div class="why">The material: semi-structured data "typically requires NoSQL databases, such as MongoDB", designed for flexible data models.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">Which category makes up the majority of social media content?</div>
+        <div class="opts"><button>Structured</button><button>Unstructured</button><button>Semi-structured</button><button>Relational</button></div>
+        <div class="why">Posts, comments, images and videos (unstructured data) form the majority and are a "goldmine" of insight.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">NLTK and spaCy are used mainly for…</div>
+        <div class="opts"><button>Image recognition</button><button>Relational queries</button><button>Web scraping</button><button>Natural Language Processing of text</button></div>
+        <div class="why">They extract meaning, sentiment and key phrases from text. Images/videos use OpenCV and TensorFlow.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">The two primary methods for collecting social media data are…</div>
+        <div class="opts"><button>APIs and web scraping</button><button>Surveys and interviews</button><button>SQL and NoSQL</button><button>CNN and RNN</button></div>
+        <div class="why">The material names APIs (structured, reliable) and web scraping (when APIs are unavailable or insufficient).</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">Which Python libraries does the material list for web scraping?</div>
+        <div class="opts"><button>Tweepy and Graph API</button><button>Pandas and NumPy</button><button>BeautifulSoup and Scrapy</button><button>OpenCV and TensorFlow</button></div>
+        <div class="why">BeautifulSoup and Scrapy extract data from HTML. Tweepy (spelt "TweePi" in the material) and the Facebook Graph API are API tools.</div>
+      </div>
+    </div>
+
+    <h3 id="a-prep">Preprocessing &amp; EDA</h3>
+    <div class="qbank">
+      <div class="quiz" data-answer="b">
+        <div class="q">Breaking text into smaller units such as words or phrases is called…</div>
+        <div class="opts"><button>Normalisation</button><button>Tokenisation</button><button>Encoding</button><button>Imputation</button></div>
+        <div class="why">Tokenisation creates tokens, enabling the study of word frequencies, trends and sentiments.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Label encoding converts categories into…</div>
+        <div class="opts"><button>A binary column per category</button><button>TF-IDF weights</button><button>Lowercase text</button><button>A unique number for each category</button></div>
+        <div class="why">Label encoding assigns unique numbers to categories; one-hot creates binary columns.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">In the material's example, normalisation ensures that a post's 100 likes do not…</div>
+        <div class="opts"><button>Overshadow its 10 comments</button><button>Get deleted as spam</button><button>Become a stop word</button><button>Exceed the rate limit</button></div>
+        <div class="why">Normalising puts metrics of different scales on a common scale so likes don't overshadow other metrics.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">Unifying date formats and user identifiers is an example of…</div>
+        <div class="opts"><button>Tokenisation</button><button>One-hot encoding</button><button>Standardisation</button><button>Cross-validation</button></div>
+        <div class="why">Standardisation ensures consistency, making later analysis more accurate.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">EDA mainly uses ____ to summarise central tendency, distribution and variability.</div>
+        <div class="opts"><button>Deep learning</button><button>Descriptive statistics</button><button>OAuth</button><button>Stream APIs</button></div>
+        <div class="why">EDA applies descriptive statistics to find patterns, trends and anomalies before advanced analysis.</div>
+      </div>
+    </div>
+
+    <h3 id="a-api">APIs &amp; security</h3>
+    <div class="qbank">
+      <div class="quiz" data-answer="a">
+        <div class="q">Which HTTP method is used for retrieving data from an API?</div>
+        <div class="opts"><button>GET</button><button>POST</button><button>PUT</button><button>DELETE</button></div>
+        <div class="why">GET retrieves; POST submits; PUT updates; DELETE removes.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">Monitoring live sentiment during a cricket final is best done with…</div>
+        <div class="opts"><button>A RESTful API polled weekly</button><button>Web scraping of blogs</button><button>A Stream API</button><button>Label encoding</button></div>
+        <div class="why">Stream APIs keep a persistent connection and deliver data continuously in real time.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Which is NOT one of the advantages of social media APIs listed in the material?</div>
+        <div class="opts"><button>Automation</button><button>Scalability</button><button>Customisation</button><button>Unlimited access to private messages</button></div>
+        <div class="why">The four advantages are automation, scalability, rich data access and customisation. Privacy laws restrict data access.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">GDPR and CCPA are mentioned under which API limitation?</div>
+        <div class="opts"><button>Rate limits</button><button>Data availability</button><button>Latency</button><button>Technical complexity</button></div>
+        <div class="why">Privacy laws and platform policies may restrict access to some data, which limits the scope of analysis.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Why are tokens considered safer than plain API keys?</div>
+        <div class="opts"><button>They grant limited permissions for limited durations</button><button>They are longer strings</button><button>They are sent without HTTPS</button><button>They never expire</button></div>
+        <div class="why">Tokens are scoped and time-limited, which reduces the risk of misuse.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">A server-to-server script that searches public tweets without any user logging in uses…</div>
+        <div class="opts"><button>User authentication</button><button>Web scraping</button><button>Application authentication</button><button>Label encoding</button></div>
+        <div class="why">Application authentication lets the app authenticate directly with the API, bypassing user involvement.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In the Twitter API example, which status code indicates success?</div>
+        <div class="opts"><button>429</button><button>200</button><button>404</button><button>500</button></div>
+        <div class="why">200 indicates success; 429 means the rate limit was exceeded.</div>
+      </div>
+    </div>
+
+    <h3 id="a-brand">Brand activity, popularity &amp; emotions</h3>
+    <div class="qbank">
+      <div class="quiz" data-answer="a">
+        <div class="q">The material compares brand monitoring to…</div>
+        <div class="opts"><button>A health check for a brand's reputation</button><button>A bank audit</button><button>A firewall</button><button>A stock-market index</button></div>
+        <div class="why">"Think of it as a health check for a brand's reputation."</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Real-time extraction of brand mentions from Twitter and Reddit is often called a…</div>
+        <div class="opts"><button>Data lake</button><button>Data mart</button><button>Data dump</button><button>Data pull</button></div>
+        <div class="why">The material calls it a "data pull"; social listening platforms automate it.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">A sportswear brand noticing "comfortable and stylish" in discussions is analysing…</div>
+        <div class="opts"><button>Hashtags</button><button>Likes</button><button>User keywords</button><button>Rate limits</button></div>
+        <div class="why">User keywords show how audiences perceive a brand; the material's sportswear example.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">"Superior craftsmanship" in a luxury car advertisement is an example of a…</div>
+        <div class="opts"><button>Hashtag</button><button>Noun phrase in a brand post</button><button>Stop word</button><button>Named entity</button></div>
+        <div class="why">Noun phrases in brand posts highlight the attributes a brand wants to communicate.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">According to the material, shares are…</div>
+        <div class="opts"><button>Strong indicators of content success</button><button>Irrelevant to engagement</button><button>The same as impressions</button><button>Only useful for spam detection</button></div>
+        <div class="why">Analysing shared posts reveals what resonates with audiences.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Brand A has 6,000 mentions and the whole category has 24,000. A's share of voice is…</div>
+        <div class="opts"><button>4%</button><button>40%</button><button>33%</button><button>25%</button></div>
+        <div class="why">SoV = 6,000 / 24,000 × 100 = 25%. (Here 24,000 is the category total, including A.)</div>
+      </div>
+    </div>
+
+    <h3 id="a-sent">Sentiment, NER &amp; model evaluation</h3>
+    <div class="qbank">
+      <div class="quiz" data-answer="c">
+        <div class="q">The Twitter REST API (per the material) has a rate limit of…</div>
+        <div class="opts"><button>100 requests per hour</button><button>15 requests per 450 minutes</button><button>450 requests per 15-minute window</button><button>No limit</button></div>
+        <div class="why">450 requests per 15-minute window, with historical search limited to 7 days.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In "Just booked my flight to Paris with Air France for the summer", "Air France" is tagged as…</div>
+        <div class="opts"><button>Location</button><button>Organisation</button><button>Person</button><button>Date</button></div>
+        <div class="why">Paris = location, Air France = organisation, summer = temporal entity.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Which algorithm "uses word frequency to determine the likelihood of a sentiment category"?</div>
+        <div class="opts"><button>Naive Bayes</button><button>SVM</button><button>CNN</button><button>K-means</button></div>
+        <div class="why">Naive Bayes is the probabilistic, word-frequency-based classifier.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">TF-IDF stands for…</div>
+        <div class="opts"><button>Total Frequency–Indexed Data Format</button><button>Text Filter–Inverse Data Frequency</button><button>Token Frequency–Internal Document Factor</button><button>Term Frequency–Inverse Document Frequency</button></div>
+        <div class="why">TF-IDF weights a word by its frequency in a document times its rarity across documents.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">Recall is computed as…</div>
+        <div class="opts"><button>TP / (TP + FP)</button><button>TN / (TN + FP)</button><button>TP / (TP + FN)</button><button>(TP + TN) / total</button></div>
+        <div class="why">Recall = TP/(TP+FN): the share of actual positives found. TP/(TP+FP) is precision; TN/(TN+FP) is specificity.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In K-fold cross-validation, how many times is the model trained?</div>
+        <div class="opts"><button>Once</button><button>K times</button><button>K − 1 times</button><button>2K times</button></div>
+        <div class="why">The process repeats K times so each fold serves as the validation set exactly once.</div>
+      </div>
+    </div>
+
+    <!-- ============ PART B ============ -->
+    <h2 id="part-b"><span class="num">B</span>Two-mark questions</h2>
+    <h3 id="b-data">Data, collection &amp; preprocessing</h3>
+    <div class="qbank">
+      <div class="qa"><div class="qq">Define social media data analytics and state its primary objective. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Social media data analytics is the collection, cleaning and analysis of the vast data generated on platforms such as Twitter, Facebook and Instagram. Its primary objective is to uncover insights that shape decision-making, optimise customer engagement and enhance brand performance.</p><p class="marking">Marking: definition 1 · objective (any two of the three aims) 1.</p></div></details></div>
+      <div class="qa"><div class="qq">Differentiate structured and unstructured social media data with one example each. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p><b>Structured</b> data is highly organised in rows and columns and can be stored in relational databases (MySQL/PostgreSQL), e.g. follower counts, likes, shares. <b>Unstructured</b> data has no predefined format, e.g. post text, comments, images, videos. It needs NLP or computer vision and is harder to analyse but richer in sentiment.</p><p class="marking">Marking: 1 per type (definition + example).</p></div></details></div>
+      <div class="qa"><div class="qq">Why is JSON called semi-structured data, and where is it usually stored? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>JSON doesn't fit neatly into tables (fields can nest and vary per record), but it has organisational markers (keys/tags) that make it easier to process than raw text. It is typically stored in NoSQL databases such as MongoDB and processed with JSON parsers.</p><p class="marking">Marking: reason 1 · storage 1.</p></div></details></div>
+            <div class="qa"><div class="qq">What is an API rate limit and how should a data collector deal with it? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>A rate limit restricts the number of requests that can be made within a given timeframe (e.g. Twitter search: 450 requests per 15 minutes). Exceeding it causes temporary blocks (HTTP 429), so collectors must plan queries efficiently, pace requests and wait for the window to reset before retrying.</p><p class="marking">Marking: definition 1 · handling 1.</p></div></details></div>
+      <div class="qa"><div class="qq">State two challenges of web scraping. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>(1) <b>Dynamic website layouts</b>: if the HTML structure changes, the scraper can stop working. (2) <b>Ethical and legal issues</b>: you must respect the platform's terms of service to avoid legal trouble.</p><p class="marking">Marking: 1 per challenge.</p></div></details></div>
+      <div class="qa"><div class="qq">Explain tokenisation with an example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Tokenisation breaks text into smaller units (tokens) such as words or phrases so that word frequencies, trends and sentiments can be studied. E.g. "Loved the new Amul ad" → ["loved", "the", "new", "amul", "ad"].</p><p class="marking">Marking: definition 1 · example 1.</p></div></details></div>
+      <div class="qa"><div class="qq">Why are stop words removed, and what caution applies in sentiment analysis? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Stop words ("and", "the") add little analytical value, so removing them reduces noise and focuses counts on meaningful words. Caution (standard practice): common stop-word lists include negations such as "not"; removing them can flip meaning ("not happy" → "happy"), so keep negations for sentiment work.</p><p class="marking">Marking: purpose 1 · caution 1.</p></div></details></div>
+      <div class="qa"><div class="qq">Differentiate one-hot encoding and label encoding with an example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>For content type {Image, Reel, Text}: <b>label encoding</b> gives each category a unique number (Image = 0, Reel = 1, Text = 2), one column. <b>One-hot encoding</b> creates a binary column per category, so Reel → is_image = 0, is_reel = 1, is_text = 0. Label encoding implies an artificial order; one-hot does not.</p><p class="marking">Marking: 1 each.</p></div></details></div>
+      <div class="qa"><div class="qq">Across a brand's posts, likes range 0–400 and comments 0–20. Min-max normalise a post with 100 likes and 10 comments. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>x′ = (x − min)/(max − min). Likes′ = (100 − 0)/400 = <b>0.25</b>; comments′ = (10 − 0)/20 = <b>0.50</b>. After normalisation, likes no longer overshadow comments; relative to their own ranges, the post performs better on comments.</p><p class="marking">Marking: formula 0.5 · two values 1 · interpretation 0.5.</p></div></details></div>
+      <div class="qa"><div class="qq">What is Exploratory Data Analysis (EDA) and why is it done before advanced analysis? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>EDA summarises a dataset's key characteristics using descriptive statistics (central tendency, distribution, variability) to identify patterns, trends and anomalies. Done first, it ensures later insights rest on a thorough understanding of the data (e.g. spotting outliers or errors before modelling).</p><p class="marking">Marking: definition 1 · reason 1.</p></div></details></div>
+    </div>
+
+    <h3 id="b-api">APIs &amp; security</h3>
+    <div class="qbank">
+      <div class="qa"><div class="qq">What does "stateless" mean for RESTful APIs? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Each client request contains all the information the server needs to process it, so the server keeps no session state between requests. This makes REST APIs lightweight and scalable, and suits on-demand pulls (profiles, posts, engagement metrics).</p><p class="marking">Marking: meaning 1 · consequence 1.</p></div></details></div>
+      <div class="qa"><div class="qq">When would you choose a Stream API over a RESTful API? Give an example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>When you need real-time data: Stream APIs keep a persistent connection and push new data continuously, avoiding REST's request-response delays. Example: tracking live tweets and sentiment for #IPLFinal while the match is on, or a trending hashtag during a product launch.</p><p class="marking">Marking: reason 1 · example 1.</p></div></details></div>
+      <div class="qa"><div class="qq">List the four advantages of social media APIs. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>(1) <b>Automation</b>: less manual effort, consistent collection. (2) <b>Scalability</b>: handles high request volumes. (3) <b>Rich data access</b>: demographics, interaction patterns, engagement metrics. (4) <b>Customisation</b>: filters and parameters fetch only relevant data.</p><p class="marking">Marking: 0.5 each.</p></div></details></div>
+            <div class="qa"><div class="qq">Outline the steps for setting up API credentials. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Register the application on the platform's developer portal (for Twitter: create a developer account, set up an app, get it approved). The portal generates API keys and tokens (API key, API secret key, access token) that authenticate requests. These must be stored securely to prevent unauthorised use.</p><p class="marking">Marking: registration 1 · credentials + secure handling 1.</p></div></details></div>
+      <div class="qa"><div class="qq">What is OAuth and why is it more secure? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>OAuth (Open Authentication) is a widely adopted protocol that lets third-party applications access user data without exposing the user's credentials. It uses tokens (limited permissions, limited duration) instead of passwords, which improves security and supports compliance with privacy regulations such as GDPR.</p><p class="marking">Marking: definition 1 · security reason 1.</p></div></details></div>
+      <div class="qa"><div class="qq">Differentiate user authentication and application authentication. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p><b>User authentication</b>: the user explicitly grants an app permission to access specific data, giving transparency and control (e.g. allowing a scheduler to post for you). <b>Application authentication</b>: for server-to-server interactions the app authenticates directly with the API without user involvement, still securely (e.g. a research script searching public tweets).</p><p class="marking">Marking: 1 each.</p></div></details></div>
+      <div class="qa"><div class="qq">What do HTTP status codes 200 and 429 mean in the Twitter API example? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p><b>200</b>: success; parse the JSON response (tweet text, user info, engagement metrics). <b>429</b>: rate limit exceeded; the developer must adjust request frequency (wait for the reset, then pace requests).</p><p class="marking">Marking: 1 each.</p></div></details></div>
+      <div class="qa"><div class="qq">Differentiate the Twitter REST API and Streaming API as described in the material. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p><b>REST API</b>: retrieves historical tweets limited to a 7-day window by keyword, hashtag or geolocation; rate limit 450 requests per 15 minutes. <b>Streaming API</b>: real-time collection for monitoring live events, with filters (keywords, user mentions, hashtags) capturing tweets as they are posted.</p><p class="marking">Marking: 1 each (with the 7-day / 450-per-15-min details for full credit).</p></div></details></div>
+    </div>
+
+    <h3 id="b-brand">Brand analytics</h3>
+    <div class="qbank">
+      <div class="qa"><div class="qq">Why is brand monitoring described as both reactive and proactive? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Reactive: it lets companies respond swiftly to feedback and complaints. Proactive: continuous monitoring helps anticipate trends, spot marketing opportunities and prevent potential crises before they escalate, keeping the brand ahead of the curve.</p><p class="marking">Marking: 1 each.</p></div></details></div>
+      <div class="qa"><div class="qq">What is a "data pull" and how do social listening platforms help? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>A data pull is the real-time extraction of brand-related posts from platforms such as Twitter and Reddit, using keywords, hashtags or direct brand mentions. It is the foundation of brand analysis. Social listening platforms automate collection and categorisation, so data is timely and accurate.</p><p class="marking">Marking: definition 1 · role of tools 1.</p></div></details></div>
+      <div class="qa"><div class="qq">List the aspects evaluated during feature extraction in brand analytics and state one use. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Sentiment (positive/negative/neutral), reach, engagement (likes, shares, comments) and demographic data. Use: categorising sentiment geographically shows regions where the brand is popular or criticised, enabling targeted marketing.</p><p class="marking">Marking: aspects 1 · use 1.</p></div></details></div>
+      <div class="qa"><div class="qq">Differentiate verbatim extraction and user keywords with the material's examples. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p><b>Verbatim extraction</b> captures the exact words customers use, e.g. a cosmetics company using "long-lasting" in campaigns. <b>User keywords</b> show how audiences perceive a brand and are tracked over time, e.g. a sportswear company noticing "comfortable and stylish".</p><p class="marking">Marking: 1 each.</p></div></details></div>
+      <div class="qa"><div class="qq">How do hashtags help brands, and what does effective hashtag analysis involve? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Hashtags categorise content and increase visibility; engaging with user-generated hashtags (e.g. #AdventureReady for an outdoor brand) builds community and loyalty. Effective analysis identifies which tags drive the most engagement for future campaigns and monitors competitor hashtags for industry trends.</p><p class="marking">Marking: role 1 · analysis 1.</p></div></details></div>
+      <div class="qa"><div class="qq">Contrast noun phrases in brand posts with those in user comments. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>In <b>brand posts</b>, noun phrases show attributes the brand wants to communicate ("superior craftsmanship"), so analysis checks audience alignment. In <b>user comments</b> they reveal customer preferences ("easy assembly", "modern design" for furniture), which shape marketing and product improvements.</p><p class="marking">Marking: 1 each.</p></div></details></div>
+          </div>
+
+    <h3 id="b-sent">Sentiment, NER &amp; evaluation</h3>
+    <div class="qbank">
+      <div class="qa"><div class="qq">Give two ways of handling missing data in a tweet dataset. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>(1) <b>Impute</b> missing values (e.g. fill missing follower counts with the median), which keeps the records. (2) <b>Remove</b> records with significant gaps (e.g. tweets missing text), which keeps the data accurate. Choose based on how much is missing and how important the record is.</p><p class="marking">Marking: 1 each.</p></div></details></div>
+            <div class="qa"><div class="qq">Identify the named entities and their types in "Just booked my flight to Paris with Air France for the summer". <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Paris → <b>location</b>; Air France → <b>organisation</b>; summer → <b>temporal (date) entity</b>. (spaCy would label them GPE, ORG and DATE "the summer".)</p><p class="marking">Marking: 2 for all three correct; 1 for two.</p></div></details></div>
+      <div class="qa"><div class="qq">How does combining NER with sentiment analysis help an airline? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>NER finds <i>what</i> the sentiment is about. Positive sentiment linked to "Air France" signals customer satisfaction with the airline, while negative sentiment linked to "Paris" may indicate issues with the travel experience. This layered view pinpoints specific areas of concern and opportunities for improvement.</p><p class="marking">Marking: concept 1 · example 1.</p></div></details></div>
+      <div class="qa"><div class="qq">What is feature engineering in sentiment classification? Name three features. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Feature engineering is extracting numerical text features for conventional ML models. Examples: word counts (bag-of-words), n-grams (e.g. the bigram "not good") and TF-IDF values.</p><p class="marking">Marking: definition 1 · features 1.</p></div></details></div>
+            <div class="qa"><div class="qq">Given TP = 40, FP = 10, FN = 20, TN = 30, compute accuracy and F1 score. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Accuracy = (40 + 30)/100 = <b>70%</b>. Precision = 40/50 = 0.80; recall = 40/60 = 0.667. F1 = 2 × 0.80 × 0.667 / (0.80 + 0.667) = 2TP/(2TP + FP + FN) = 80/110 = <b>72.7%</b>.</p><p class="marking">Marking: accuracy 1 · F1 with working 1.</p></div></details></div>
+      <div class="qa"><div class="qq">What is overfitting and how does K-fold cross-validation mitigate it? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Overfitting is when a model memorises its training data and performs poorly on new data. K-fold CV trains and validates on different subsets K times, so every point is used for validation once. Averaging the K scores gives a reliable estimate of generalisation and exposes overfitting.</p><p class="marking">Marking: definition 1 · mitigation 1.</p></div></details></div>
+    </div>
+
+    <!-- ============ PART C ============ -->
+    <h2 id="part-c"><span class="num">C</span>Important five-mark questions</h2>
+    <p class="lead">Long answers and numericals. Draw the diagram wherever one is shown in the model answer; examiners give marks for it.</p>
+
+    <h3 id="c-concepts">Concepts &amp; diagrams</h3>
+    <div class="qbank">
+
+      <div class="qa long"><div class="qq">With a neat diagram, explain the end-to-end process of social media data analytics from collection to insight. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <figure><svg viewBox="0 0 700 150" width="700" role="img" aria-label="pipeline">
+            <defs><marker id="pa1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fm"/></marker></defs>
+            <g class="t12"><rect x="5" y="40" width="110" height="60" rx="10" class="box1"/><text x="60" y="62" class="tc dm b">Sources</text><text x="60" y="82" class="tc dm t11">Twitter · FB · Insta</text>
+            <rect x="145" y="40" width="110" height="60" rx="10" class="box2"/><text x="200" y="62" class="tc dm b">Collect</text><text x="200" y="82" class="tc dm t11">API / scraping</text>
+            <rect x="285" y="40" width="110" height="60" rx="10" class="box3"/><text x="340" y="62" class="tc dm b">Preprocess</text><text x="340" y="82" class="tc dm t11">clean · tokens · encode</text>
+            <rect x="425" y="40" width="110" height="60" rx="10" class="box5"/><text x="480" y="62" class="tc dm b">EDA + Analyse</text><text x="480" y="82" class="tc dm t11">stats · sentiment · NER</text>
+            <rect x="565" y="40" width="130" height="60" rx="10" class="box4"/><text x="630" y="62" class="tc dm b">Insight → decision</text><text x="630" y="82" class="tc dm t11">dashboards, strategy</text></g>
+            <g class="sm w2" marker-end="url(#pa1)"><line x1="115" y1="70" x2="143" y2="70"/><line x1="255" y1="70" x2="283" y2="70"/><line x1="395" y1="70" x2="423" y2="70"/><line x1="535" y1="70" x2="563" y2="70"/></g>
+            <text x="350" y="130" class="tc t11 mu">structured · semi-structured · unstructured data flows through every stage</text>
+          </svg><figcaption>Social media analytics pipeline.</figcaption></figure>
+          <p><b>1. Data sources and types.</b> Twitter, Facebook and Instagram produce structured data (likes, followers, demographics in tables), semi-structured data (JSON/XML from APIs) and unstructured data (posts, comments, images, videos, the majority).</p>
+          <p><b>2. Collection.</b> APIs give structured, reliable, filterable access in JSON/XML (e.g. Tweepy, Facebook Graph API) but have rate limits. Web scraping (BeautifulSoup, Scrapy) is used when APIs are unavailable; it breaks on layout changes and must respect terms of service.</p>
+          <p><b>3. Preprocessing.</b> Cleaning removes spam, duplicates and incomplete records and standardises dates and IDs. Text processing does tokenisation, stop-word removal and lower-casing. Encoding (one-hot, label) turns categories into numbers. Normalisation stops large-scale metrics (likes) from overshadowing small ones (comments).</p>
+          <p><b>4. EDA and analysis.</b> Descriptive statistics reveal central tendency, distribution, variability, patterns and anomalies. Then advanced analysis follows: sentiment analysis, NER, brand-activity metrics, ML models.</p>
+          <p><b>5. Insight and decision.</b> Results feed dashboards and strategy: measuring brand activity, assessing emotions, analysing customer reactions, which gives a competitive edge.</p>
+          <p class="marking">Marking scheme: diagram 1 · collection 1 · preprocessing 1 · EDA/analysis 1 · insight/objective 1.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Compare structured, semi-structured and unstructured social media data with respect to format, examples, storage and analysis tools. Why should analysts integrate all three? <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="table-wrap"><table>
+            <tr><th>Aspect</th><th>Structured</th><th>Semi-structured</th><th>Unstructured</th></tr>
+            <tr><td>Format</td><td>Rows &amp; columns, predefined</td><td>Tags/markers, flexible, no rigid table</td><td>No predefined format</td></tr>
+            <tr><td>Examples</td><td>Follower counts, likes, shares, demographics on dashboards</td><td>JSON, XML from Twitter/Facebook APIs</td><td>Posts, comments, images, videos</td></tr>
+            <tr><td>Storage</td><td>Relational DB (MySQL, PostgreSQL)</td><td>NoSQL (MongoDB)</td><td>Files / object stores (standard practice)</td></tr>
+            <tr><td>Tools</td><td>SQL, Pandas: queries, aggregations</td><td>JSON parsers</td><td>NLP (NLTK, spaCy); vision (OpenCV, TensorFlow)</td></tr>
+            <tr><td>Ease / value</td><td>Easiest; quantifiable metrics</td><td>Bridges the gap; versatile</td><td>Hardest; "goldmine" of behaviour and sentiment</td></tr>
+          </table></div>
+          <p><b>Why integrate:</b> structured data says <i>how much</i> (likes up 20%), semi-structured data adds <i>context</i> (who, when, where, which hashtag), and unstructured data says <i>why</i> (comments complaining about delivery). Combined, they give a holistic understanding of customer behaviour and preferences, which directly improves strategic decisions.</p>
+          <p class="marking">Marking scheme: 1 per type (format + example + tool), 1 for storage row, 1 for integration argument.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Differentiate RESTful and Stream APIs with a diagram. Discuss the advantages and limitations of social media APIs. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <figure><svg viewBox="0 0 640 170" width="640" role="img" aria-label="REST vs stream">
+            <defs><marker id="pa2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fm"/></marker></defs>
+            <text x="10" y="18" class="t12 b">REST: request → response → closed</text>
+            <rect x="10" y="28" width="90" height="44" rx="8" class="box1"/><text x="55" y="50" class="tc dm b t12">Client</text>
+            <rect x="540" y="28" width="90" height="44" rx="8" class="box2"/><text x="585" y="50" class="tc dm b t12">Server</text>
+            <g class="sm w2" marker-end="url(#pa2)"><line x1="100" y1="40" x2="538" y2="40"/><line x1="540" y1="62" x2="102" y2="62"/></g>
+            <text x="320" y="34" class="tc t11">GET /tweets?query=…</text><text x="320" y="76" class="tc t11">200 OK + JSON</text>
+            <text x="10" y="105" class="t12 b">Stream: persistent connection, data pushed continuously</text>
+            <rect x="10" y="115" width="90" height="44" rx="8" class="box1"/><text x="55" y="137" class="tc dm b t12">Client</text>
+            <rect x="540" y="115" width="90" height="44" rx="8" class="box2"/><text x="585" y="137" class="tc dm b t12">Server</text>
+            <rect x="100" y="127" width="440" height="20" rx="10" class="nf s4 w2"/>
+            <g class="f4"><rect x="140" y="132" width="12" height="10"/><rect x="220" y="132" width="12" height="10"/><rect x="300" y="132" width="12" height="10"/><rect x="380" y="132" width="12" height="10"/><rect x="460" y="132" width="12" height="10"/></g>
+          </svg><figcaption>REST vs Stream API.</figcaption></figure>
+          <div class="table-wrap"><table><tr><th></th><th>RESTful API</th><th>Stream API</th></tr>
+            <tr><td>Architecture</td><td>Representational State Transfer; stateless; HTTP GET/POST/PUT/DELETE</td><td>Persistent client–server connection</td></tr>
+            <tr><td>Data flow</td><td>Pull on demand, one response per request</td><td>Continuous push as new data appears</td></tr>
+            <tr><td>Timeliness</td><td>May experience delays</td><td>Instant, real-time</td></tr>
+            <tr><td>Use cases</td><td>Periodic updates: profiles, posts, engagement metrics</td><td>Live events, trending hashtags, real-time sentiment</td></tr></table></div>
+          <p><b>Advantages:</b> automation (less manual effort, consistent, fewer errors); scalability (high request volumes); rich data access (demographics, interaction patterns, engagement metrics); customisation (filters and parameters fetch only relevant data).</p>
+          <p><b>Limitations:</b> rate limits (temporary blocks, so plan requests); data availability (GDPR, CCPA and platform policies restrict data); technical complexity (docs, schemas, errors give a steep learning curve); latency (REST delays on large datasets; streams need extra resources).</p>
+          <p class="marking">Marking scheme: diagram 1 · REST vs Stream differences 2 · advantages 1 · limitations 1.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">How are API connections secured? Explain API keys, tokens and OAuth with a flow diagram, and distinguish user from application authentication. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>API keys and tokens.</b> Developers register an app on the developer portal, which issues API keys and tokens. These authenticate every request. Tokens give extra protection because they grant <i>limited permissions</i> for a <i>limited duration</i>, so a leaked token does less harm. Credentials must be managed securely (never hard-coded or published).</p>
+          <p><b>OAuth.</b> A widely adopted protocol that lets third-party apps access user data <i>without exposing the user's credentials</i>. The user approves access on the platform, and the app receives an access token. This improves security and supports compliance with GDPR.</p>
+          <figure><svg viewBox="0 0 640 210" width="640" role="img" aria-label="OAuth">
+            <defs><marker id="pa3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fm"/></marker></defs>
+            <g class="t12 b"><rect x="10" y="5" width="110" height="30" rx="6" class="box5"/><text x="65" y="20" class="tc dm">User</text>
+            <rect x="180" y="5" width="120" height="30" rx="6" class="box1"/><text x="240" y="20" class="tc dm">Third-party app</text>
+            <rect x="360" y="5" width="130" height="30" rx="6" class="box3"/><text x="425" y="20" class="tc dm">Platform auth</text>
+            <rect x="530" y="5" width="100" height="30" rx="6" class="box2"/><text x="580" y="20" class="tc dm">API</text></g>
+            <g class="sb w2 dash"><line x1="65" y1="35" x2="65" y2="205"/><line x1="240" y1="35" x2="240" y2="205"/><line x1="425" y1="35" x2="425" y2="205"/><line x1="580" y1="35" x2="580" y2="205"/></g>
+            <g class="sm w2" marker-end="url(#pa3)"><line x1="65" y1="55" x2="238" y2="55"/><line x1="240" y1="80" x2="423" y2="80"/><line x1="425" y1="105" x2="67" y2="105"/><line x1="425" y1="135" x2="242" y2="135"/><line x1="240" y1="165" x2="578" y2="165"/><line x1="580" y1="190" x2="242" y2="190"/></g>
+            <g class="t11"><text x="150" y="50" class="tc">① "connect account"</text><text x="332" y="75" class="tc">② redirect + scopes</text><text x="245" y="100" class="tc">③ user logs in on platform &amp; consents</text><text x="332" y="130" class="tc">④ access token (scoped, expiring)</text><text x="410" y="160" class="tc">⑤ request + Bearer token</text><text x="410" y="185" class="tc">⑥ JSON data</text></g>
+          </svg><figcaption>Simplified OAuth flow: the password is only ever typed on the platform's page.</figcaption></figure>
+          <p><b>User authentication:</b> the user explicitly grants an application permission to access specific data, giving transparency and control (the OAuth flow above). <b>Application authentication:</b> for server-to-server interactions the app authenticates directly with the API, bypassing the user, while keeping the connection secure (e.g. app-only Bearer token for public search).</p>
+          <p class="marking">Marking scheme: keys &amp; tokens 1 · OAuth explanation 1 · diagram 1 · user vs application authentication 2.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Code reading. The snippet below fetches tweets about "social media analytics". Map each part to the six steps of Twitter API integration in the study material, and explain what happens if the server replies 429. <span class="marks">5 marks</span>
+        </div>
+<pre><code><span class="kw">import</span> os, time, requests, pandas <span class="kw">as</span> pd
+TOKEN = os.<span class="fn">getenv</span>(<span class="str">"X_BEARER_TOKEN"</span>)
+headers = {<span class="str">"Authorization"</span>: <span class="str">f"Bearer {TOKEN}"</span>}
+url = <span class="str">"https://api.twitter.com/2/tweets/search/recent"</span>
+params = {<span class="str">"query"</span>: <span class="str">'"social media analytics" lang:en'</span>, <span class="str">"max_results"</span>: <span class="num">100</span>}
+resp = requests.<span class="fn">get</span>(url, headers=headers, params=params)
+<span class="kw">if</span> resp.status_code == <span class="num">200</span>:
+    df = pd.<span class="fn">json_normalize</span>(resp.<span class="fn">json</span>()[<span class="str">"data"</span>])
+<span class="kw">elif</span> resp.status_code == <span class="num">429</span>:
+    time.<span class="fn">sleep</span>(<span class="num">900</span>)</code></pre>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p>(The study material describes the six steps in words; this snippet is a standard implementation of them.)</p>
+          <div class="table-wrap"><table>
+            <tr><th>Step (material)</th><th>Code line(s)</th><th>Explanation</th></tr>
+            <tr><td>1. Setup</td><td><code>import … requests</code>; <code>TOKEN = os.getenv(…)</code></td><td>Import the request library; the access token obtained by registering for the API is read from an environment variable (not hard-coded).</td></tr>
+            <tr><td>2. Authorisation</td><td><code>headers = {"Authorization": f"Bearer {TOKEN}"}</code></td><td>HTTP header carrying the token so the API recognises the app.</td></tr>
+            <tr><td>3. Construct endpoint</td><td><code>url = …/search/recent</code>, <code>params = {…}</code></td><td>Endpoint URL plus search query and parameters (language <code>lang:en</code>, result count). Date range could be added with <code>start_time</code>.</td></tr>
+            <tr><td>4. Make request</td><td><code>requests.get(url, headers=…, params=…)</code></td><td>Sends the GET request; the response is JSON with tweet text, user info and engagement metrics.</td></tr>
+            <tr><td>5. Response handling</td><td><code>if resp.status_code == 200</code>; <code>pd.json_normalize(resp.json()["data"])</code></td><td>200 = success; parse JSON and flatten nested fields into a pandas table.</td></tr>
+            <tr><td>6. Error management</td><td><code>elif resp.status_code == 429: time.sleep(900)</code></td><td>429 = rate limit exceeded.</td></tr>
+          </table></div>
+          <p><b>On 429:</b> the app has exceeded the allowed number of requests in the window (450 per 15 minutes for search, per the material). The code pauses for 900 s = 15 minutes, one full window, before trying again, i.e. it "adjusts request frequency". A better version would read the reset time from the response headers and then pace requests (e.g. one request every 2 s = 450 per 15 min).</p>
+          <p class="marking">Marking scheme: 0.5 for each of the six step mappings (3) · 429 explanation 1 · improvement/justification 1.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Explain brand monitoring and the role of brand mentions, feature extraction and content analysis in uncovering brand activity, popularity and emotions. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Brand monitoring</b> observes and analyses brand mentions across digital platforms, a "health check for a brand's reputation". It shows public perception, identifies marketing opportunities, enables swift responses, prevents crises and refines PR/marketing. It combines technology, analytics and human insight across social media, blogs, forums and review sites, and is both reactive and proactive.</p>
+          <p><b>Brand mentions:</b> any online discussion of the brand. Their <i>frequency, context and sentiment</i> give a comprehensive view of perception. Data is gathered through a "data pull" from Twitter/Reddit using keywords, hashtags and direct mentions, automated by social listening platforms.</p>
+          <p><b>Data preparation and feature extraction:</b> remove duplicates and irrelevant data, then extract sentiment (positive/negative/neutral), reach, engagement (likes, shares, comments) and demographics. Geographic sentiment shows where the brand is loved or criticised, for targeted interventions. ML-based sentiment models catch subtle nuances.</p>
+          <p><b>Content analysis:</b> keywords in posts are grouped into recurring themes (e.g. "innovation", "reliability"). Themes that resonate become central to campaigns; negative associations are diagnosed and addressed. So it is both a diagnostic and a strategic tool, and also informs product development.</p>
+          <p><b>Popularity and emotion signals:</b> verbatims and user keywords, hashtags, noun phrases, shares (content success) and likes (public endorsement, spikes after launches).</p>
+          <p class="marking">Marking scheme: brand monitoring 1 · mentions &amp; data pull 1 · feature extraction 1 · content analysis 1 · popularity/emotion metrics 1.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Explain sentiment analysis and Named Entity Recognition, and show with examples how combining them gives deeper insight. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Sentiment analysis</b> classifies text as positive, negative or neutral by evaluating the tone and context of language. Levels: individual tweets, temporal trends, user groups, geographic regions. Approaches: lexicon-based (scored word lists with rules for negation/intensifiers, e.g. VADER) and ML/DL classifiers trained on labelled tweets.</p>
+          <p><b>NER</b> identifies and categorises entities: people, organisations, locations, dates (temporal) and events. Example from the material: "Just booked my flight to <u>Paris</u> [location] with <u>Air France</u> [organisation] for the <u>summer</u> [temporal entity]."</p>
+          <div class="table-wrap"><table><tr><th>Tweet</th><th>Entities</th><th>Sentiment</th></tr>
+            <tr><td>"Air France crew was amazing"</td><td>Air France (ORG)</td><td>positive</td></tr>
+            <tr><td>"Paris hotels are so overpriced"</td><td>Paris (LOC)</td><td>negative</td></tr>
+            <tr><td>"Air France lost my bag, worst service"</td><td>Air France (ORG)</td><td>negative</td></tr></table></div>
+          <p><b>Combination:</b> entity-level aggregation shows <i>what</i> each feeling is about. Positive sentiment around "Air France" signals customer satisfaction, while negative sentiment linked to "Paris" may point to travel-experience issues (hotels, prices). The mixed Air France result points to a specific issue (baggage). This layered analysis pinpoints areas of concern and opportunities for improvement.</p>
+          <p class="marking">Marking scheme: sentiment definition &amp; levels 1.5 · NER definition &amp; types 1.5 · worked example 1 · combined insight 1.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Compare conventional machine learning (Logistic Regression, SVM, Naive Bayes) with deep learning (CNN, RNN, LSTM) for social media sentiment analysis. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Conventional ML</b> is trained on labelled tweets and relies on <b>feature engineering</b>: word counts, n-grams and TF-IDF values.</p>
+          <ul><li><b>Logistic Regression</b>: statistical model predicting binary outcomes (positive/negative) from features via the sigmoid.</li><li><b>SVM</b>: supervised model identifying the hyperplane that separates sentiment categories (maximum margin).</li><li><b>Naive Bayes</b>: probabilistic; uses word frequencies to compute the likelihood of each sentiment category.</li></ul>
+          <p><b>Deep learning</b> uses neural networks that learn complex patterns directly:</p>
+          <ul><li><b>CNN</b>: recognises local patterns in text such as word sequences ("not good at").</li><li><b>RNN</b>: processes sequential data and captures contextual relationships.</li><li><b>LSTM</b>: RNN variant that retains long-term dependencies, ideal for varied social contexts.</li></ul>
+          <figure><svg viewBox="0 0 600 120" width="600" role="img" aria-label="RNN chain">
+            <defs><marker id="pa4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="fm"/></marker></defs>
+            <g class="t12 b"><rect x="20" y="20" width="80" height="40" rx="8" class="box1"/><text x="60" y="40" class="tc dm">h1</text><rect x="150" y="20" width="80" height="40" rx="8" class="box1"/><text x="190" y="40" class="tc dm">h2</text><rect x="280" y="20" width="80" height="40" rx="8" class="box1"/><text x="320" y="40" class="tc dm">h3</text><rect x="410" y="20" width="160" height="40" rx="8" class="box4"/><text x="490" y="40" class="tc dm">h4 → negative</text></g>
+            <g class="sm w2" marker-end="url(#pa4)"><line x1="100" y1="40" x2="148" y2="40"/><line x1="230" y1="40" x2="278" y2="40"/><line x1="360" y1="40" x2="408" y2="40"/></g>
+            <g class="t12"><text x="60" y="90" class="tc">"food"</text><text x="190" y="90" class="tc">"was"</text><text x="320" y="90" class="tc">"not"</text><text x="490" y="90" class="tc">"good"</text></g>
+          </svg><figcaption>An RNN carries context ("not") forward to later words.</figcaption></figure>
+          <div class="table-wrap"><table><tr><th></th><th>Conventional ML</th><th>Deep learning</th></tr>
+            <tr><td>Features</td><td>Hand-crafted (counts, n-grams, TF-IDF)</td><td>Learned automatically</td></tr>
+            <tr><td>Data needed</td><td>Moderate</td><td>Large labelled datasets</td></tr>
+            <tr><td>Context / order</td><td>Limited</td><td>Captured (RNN/LSTM)</td></tr>
+            <tr><td>Training</td><td>Fast, interpretable</td><td>Adjusts weights and biases to minimise prediction error; heavier compute</td></tr>
+            <tr><td>Performance</td><td>Good baseline</td><td>Often outperforms on large-scale, unstructured social data</td></tr></table></div>
+          <p class="marking">Marking scheme: three ML algorithms 1.5 · feature engineering 0.5 · three DL models 1.5 · comparison 1.5.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Explain K-fold cross-validation with a diagram for K = 5. A model scores accuracies 0.82, 0.85, 0.80, 0.84, 0.84 on the five folds; report its estimated performance. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p>Cross-validation assesses robustness and generalisability. In K-fold CV: (1) split the dataset into K equal folds; (2) train on K−1 folds; (3) validate on the remaining fold; (4) repeat K times so each fold is the validation set once, and aggregate the results.</p>
+          <figure><svg viewBox="0 0 560 190" width="560" role="img" aria-label="5-fold">
+            <g class="t11 b">
+              <text x="10" y="25">Round 1</text><text x="10" y="58">Round 2</text><text x="10" y="91">Round 3</text><text x="10" y="124">Round 4</text><text x="10" y="157">Round 5</text>
+            </g>
+            <g id="kf"></g>
+            <g class="t11"><text x="545" y="25" style="text-anchor:end">0.82</text><text x="545" y="58" style="text-anchor:end">0.85</text><text x="545" y="91" style="text-anchor:end">0.80</text><text x="545" y="124" style="text-anchor:end">0.84</text><text x="545" y="157" style="text-anchor:end">0.84</text></g>
+            <text x="290" y="185" class="tc t11 mu">red = validation fold · green = training folds</text>
+          </svg><figcaption>5-fold cross-validation.</figcaption></figure>
+          <script>
+          (function () { var g = document.getElementById("kf"), NS = "http://www.w3.org/2000/svg";
+            for (var r = 0; r < 5; r++) for (var c = 0; c < 5; c++) { var e = document.createElementNS(NS, "rect"); e.setAttribute("x", 70 + c * 88); e.setAttribute("y", 12 + r * 33); e.setAttribute("width", 84); e.setAttribute("height", 24); e.setAttribute("rx", 4); e.setAttribute("class", c === r ? "f4" : "f2"); g.appendChild(e); } })();
+          </script>
+          <p><b>Estimate:</b> mean = (0.82 + 0.85 + 0.80 + 0.84 + 0.84)/5 = 4.15/5 = <b>0.83 (83%)</b>. Spread: deviations −0.01, +0.02, −0.03, +0.01, +0.01; population SD = √(0.0016/5) = √0.00032 ≈ <b>0.018</b>, so performance is stable across folds.</p>
+          <p><b>Why it helps:</b> exposing the model to different training/validation subsets mitigates overfitting, and the average across folds is a more reliable estimate of generalisation than a single train/test split.</p>
+          <p class="marking">Marking scheme: procedure 1.5 · diagram 1 · mean 1 · spread/interpretation 0.5 · overfitting point 1.</p>
+        </div></details></div>
+    </div>
+
+    <h3 id="c-num">Numericals</h3>
+    <div class="qbank">
+
+      <div class="qa long"><div class="qq">Three food-delivery brands were monitored for a month. P: 18,000 mentions (9,000 positive, 3,600 negative, 5,400 neutral); Q: 12,000 (4,200 positive, 4,800 negative, 3,000 neutral); R: 10,000 (5,500 positive, 1,500 negative, 3,000 neutral). Compute each brand's share of voice and net sentiment score, and advise each brand. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p>Formulas (standard industry metrics): SoV = brand mentions / total mentions × 100; NSS = (positive − negative) / brand's total mentions × 100. Total mentions = 18,000 + 12,000 + 10,000 = 40,000.</p>
+          <div class="table-wrap"><table><tr><th>Brand</th><th>SoV</th><th>NSS</th></tr>
+            <tr><td>P</td><td>18,000/40,000 = <b>45%</b></td><td>(9,000 − 3,600)/18,000 × 100 = <b>+30</b></td></tr>
+            <tr><td>Q</td><td>12,000/40,000 = <b>30%</b></td><td>(4,200 − 4,800)/12,000 × 100 = <b>−5</b></td></tr>
+            <tr><td>R</td><td>10,000/40,000 = <b>25%</b></td><td>(5,500 − 1,500)/10,000 × 100 = <b>+40</b></td></tr></table></div>
+          <p><b>Interpretation:</b> P dominates the conversation with healthy sentiment, so it should defend its position and keep monitoring. Q has a large voice, but more of it is negative than positive, so it needs content analysis of the negative mentions (late delivery? cold food?) and a swift, transparent response. R is the smallest but the best-loved: amplify the existing goodwill (encourage shares, user hashtags) to grow share of voice.</p>
+          <p class="marking">Marking scheme: SoV values 1.5 · NSS values 1.5 · interpretation for three brands 2.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">A brand with 2,00,000 followers published three posts. Reel A: 9,000 likes, 600 comments, 1,400 shares, reach 80,000. Carousel B: 5,200 / 300 / 500, reach 50,000. Static C: 3,100 / 150 / 150, reach 40,000. Compute engagement rate by followers and by reach for each, rank them, and recommend future content. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p>ER<sub>followers</sub> = (likes + comments + shares)/followers × 100; ER<sub>reach</sub> = (likes + comments + shares)/reach × 100.</p>
+          <div class="table-wrap"><table><tr><th>Post</th><th>Interactions</th><th>ER by followers</th><th>ER by reach</th><th>Shares / interactions</th></tr>
+            <tr><td>A (Reel)</td><td>9,000 + 600 + 1,400 = 11,000</td><td>11,000/2,00,000 = <b>5.5%</b></td><td>11,000/80,000 = <b>13.75%</b></td><td>12.7%</td></tr>
+            <tr><td>B (Carousel)</td><td>5,200 + 300 + 500 = 6,000</td><td><b>3.0%</b></td><td>6,000/50,000 = <b>12.0%</b></td><td>8.3%</td></tr>
+            <tr><td>C (Static)</td><td>3,100 + 150 + 150 = 3,400</td><td><b>1.7%</b></td><td>3,400/40,000 = <b>8.5%</b></td><td>4.4%</td></tr></table></div>
+          <p><b>Ranking:</b> A &gt; B &gt; C on both measures. A also has the highest share proportion, and the material calls shares strong indicators of content success.</p>
+          <p><b>Recommendation:</b> make more reels in A's style, keep carousels for detailed information, and reduce static posts or rework them (stronger hooks, user-generated hashtags). Track likes over time to confirm the trend is not a one-off spike.</p>
+          <p class="marking">Marking scheme: formulas 1 · six ER values 2 · ranking 1 · recommendation linked to shares/likes 1.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Using a lexicon-based approach, score each sentence. Lexicon: good +1.9, great +3.1, love +3.2, bad −2.5, slow −1.3. Rules: a negator (not) within 3 words before a sentiment word multiplies its score by −0.74; "very"/"really" immediately before multiplies by 1.3; words before "but" × 0.5 and after "but" × 1.5; compound = s / √(s² + 15); label positive if ≥ 0.05, negative if ≤ −0.05. (a) "The food was not good." (b) "Delivery was very slow but the biryani was great." (c) "I really love this app." (d) "Not bad at all." <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>(a)</b> good = 1.9; "not" is one word before → 1.9 × (−0.74) = −1.406. s = −1.406. compound = −1.406 / √(1.977 + 15) = −1.406 / 4.120 = <b>−0.341 → negative</b>.</p>
+          <p><b>(b)</b> slow = −1.3; "very" → −1.3 × 1.3 = −1.69; before "but" → × 0.5 = −0.845. great = 3.1; after "but" → × 1.5 = 4.65. s = −0.845 + 4.65 = 3.805. compound = 3.805 / √(14.478 + 15) = 3.805 / 5.429 = <b>0.701 → positive</b> (the clause after "but" dominates).</p>
+          <p><b>(c)</b> love = 3.2; "really" → × 1.3 = 4.16. compound = 4.16 / √(17.306 + 15) = 4.16 / 5.684 = <b>0.732 → positive</b>.</p>
+          <p><b>(d)</b> bad = −2.5; "Not" precedes → × (−0.74) = +1.85. compound = 1.85 / √(3.4225 + 15) = 1.85 / 4.292 = <b>0.431 → positive</b>.</p>
+          <p><b>Observation:</b> negation handling flips (a) and (d); without it, (a) would be positive and (d) negative. Lexicon methods still fail on sarcasm and domain-specific words, which motivates ML/DL models.</p>
+          <p class="marking">Marking scheme: (a) 1 · (b) 1.5 · (c) 1 · (d) 1 · observation 0.5.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">A spam classifier yields TP = 50, FP = 10, TN = 35, FN = 5. Draw the confusion matrix and compute accuracy, precision, recall, specificity and F1. Comment on the values printed in the study material. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="table-wrap"><table style="max-width:460px"><tr><th>Actual ↓ / Predicted →</th><th>Spam</th><th>Not spam</th></tr><tr><th>Spam</th><td>TP = 50</td><td>FN = 5</td></tr><tr><th>Not spam</th><td>FP = 10</td><td>TN = 35</td></tr></table></div>
+          <ul>
+            <li>Accuracy = (TP + TN)/total = (50 + 35)/100 = <b>85%</b></li>
+            <li>Precision = TP/(TP + FP) = 50/60 = <b>83.3%</b></li>
+            <li>Recall = TP/(TP + FN) = 50/55 = <b>90.9%</b></li>
+            <li>Specificity = TN/(TN + FP) = 35/45 = <b>77.8%</b></li>
+            <li>F1 = 2PR/(P + R) = 2TP/(2TP + FP + FN) = 100/115 = <b>87.0%</b></li>
+          </ul>
+          <p><b>Source discrepancy:</b> the study material prints precision 91%, recall 83% and specificity 87.5%. With these counts, precision and recall are <b>swapped</b>, and 87.5% = 35/40 = TN/(TN + FN), which is the negative predictive value, not specificity. Accuracy (85%) and F1 (87%) match.</p>
+          <p><b>Interpretation:</b> the filter catches about 91% of spam but wrongly flags about 22% of genuine mail (1 − specificity). For email, false positives are costly, so the threshold could be raised to improve precision and specificity.</p>
+          <p class="marking">Marking scheme: matrix 1 · five metrics 0.5 each (2.5) · discrepancy noted 1 · interpretation 0.5.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Naive Bayes by hand. Training data: positive "great taste", "love the taste", "great service"; negative "bad service", "cold food", "bad taste". Using multinomial Naive Bayes with Laplace (+1) smoothing, classify "great service". <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Priors:</b> P(pos) = 3/6 = 0.5; P(neg) = 0.5.</p>
+          <p><b>Counts:</b> positive words (7): great 2, taste 2, love 1, the 1, service 1. Negative words (6): bad 2, service 1, cold 1, food 1, taste 1. Vocabulary |V| = 8.</p>
+          <p><b>Likelihoods</b> P(w|c) = (count + 1)/(total + |V|):</p>
+          <ul><li>P(great|pos) = 3/15 = 0.200; P(service|pos) = 2/15 = 0.133</li><li>P(great|neg) = 1/14 = 0.0714; P(service|neg) = 2/14 = 0.143</li></ul>
+          <p><b>Scores:</b> pos = 0.5 × 0.200 × 0.133 = 0.01333; neg = 0.5 × 0.0714 × 0.143 = 0.00510.</p>
+          <p><b>Posterior:</b> P(pos | "great service") = 0.01333/(0.01333 + 0.00510) = <b>0.723 → positive</b> (72.3%). "service" is neutral here (it appears once in each class), so the decision is driven by "great".</p>
+          <p class="marking">Marking scheme: priors 0.5 · counts &amp; |V| 1 · likelihoods 1.5 · scores 1 · posterior &amp; label 1.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">TF-IDF. Documents: D1 "battery life great", D2 "battery drains fast", D3 "camera great camera". Using tf = count/length and idf = ln(N/df), compute tf-idf of "battery" in D1, "camera" in D3, "great" in D3 and "drains" in D2. Which word best characterises D3, and why? <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p>N = 3. Document frequencies: battery 2, great 2, camera 1, drains 1.</p>
+          <ul>
+            <li>"battery" in D1: tf = 1/3 = 0.333; idf = ln(3/2) = 0.405 → <b>0.135</b></li>
+            <li>"camera" in D3: tf = 2/3 = 0.667; idf = ln(3/1) = 1.099 → <b>0.732</b></li>
+            <li>"great" in D3: tf = 1/3; idf = 0.405 → <b>0.135</b></li>
+            <li>"drains" in D2: tf = 1/3; idf = 1.099 → <b>0.366</b></li>
+          </ul>
+          <p><b>D3 is best characterised by "camera"</b> (0.732): it is frequent in D3 (twice) and appears in no other document, so its idf is high. "great" appears in two documents, so it is down-weighted. TF-IDF features like these feed classifiers such as SVM, logistic regression or Naive Bayes in sentiment analysis.</p>
+          <p class="marking">Marking scheme: df/idf values 1 · four tf-idf values 0.75 each (3) · interpretation 1.</p>
+        </div></details></div>
+    </div>
+
+    <div class="pager"></div>
+    <footer class="note">Based on: VIT MSc DS · WSMA Week 11 study material, "Analysing and Visualising Data from Various Social Platforms: Part 1" (Videos 1–4). No class slides were provided for this week. Formulas for share of voice, net sentiment, engagement rate, TF-IDF, Naive Bayes and the VADER-style compound score are standard industry/academic definitions added for practice. <a href="week11.html">← Back to Week 11 notes</a></footer>
+  </main>
+</div>
+</body>
+</html>

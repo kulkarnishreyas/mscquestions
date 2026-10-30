@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 3 Practice Questions — Graph Essentials for SMA: Part 1 · WSMA Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+<style>
+.sg-pos { stroke: var(--c2); stroke-width: 3; }
+.sg-neg { stroke: var(--c4); stroke-width: 3; stroke-dasharray: 8 5; }
+.pl { font-weight: 800; font-size: 16px; text-anchor: middle; dominant-baseline: central; }
+.pl.p { fill: var(--c2); } .pl.n { fill: var(--c4); }
+.calc { font-family: var(--mono); font-size: 14px; background: var(--surface-2); border-radius: 8px; padding: 10px 14px; margin: 8px 0; line-height: 1.7; overflow-x: auto; }
+.ok { color: var(--c2); font-weight: 700; } .bad { color: var(--c4); font-weight: 700; }
+</style>
+<script>
+/* Small helper: draw signed triangles into an <svg> (used in several model answers) */
+function drawSignedTriangles(id, pats, labels) {
+  var NS = "http://www.w3.org/2000/svg", svg = document.getElementById(id);
+  function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
+  pats.forEach(function (p, i) {
+    var cols = Math.min(4, pats.length), ox = 10 + (i % cols) * 180, oy = Math.floor(i / cols) * 160;
+    var g = el("g", { transform: "translate(" + ox + "," + oy + ")" }, svg);
+    var V1 = [80, 22], V3 = [28, 108], V2 = [132, 108];
+    [[V1, V3, p[0], -14, -2], [V1, V2, p[1], 14, -2], [V3, V2, p[2], 0, 14]].forEach(function (e) {
+      el("line", { x1: e[0][0], y1: e[0][1], x2: e[1][0], y2: e[1][1], "class": e[2] > 0 ? "sg-pos" : "sg-neg" }, g);
+      var t = el("text", { x: (e[0][0] + e[1][0]) / 2 + e[3], y: (e[0][1] + e[1][1]) / 2 + e[4], "class": "pl " + (e[2] > 0 ? "p" : "n") }, g); t.textContent = e[2] > 0 ? "+" : "−";
+    });
+    [["V1", V1], ["V3", V3], ["V2", V2]].forEach(function (n) {
+      el("circle", { cx: n[1][0], cy: n[1][1], r: 14, style: "fill:var(--c5);stroke:var(--c5)" }, g);
+      var t = el("text", { x: n[1][0], y: n[1][1], "class": "lbl", style: "fill:#fff;font-size:10px" }, g); t.textContent = n[0];
+    });
+    var prod = p[0] * p[1] * p[2], t = el("text", { x: 80, y: 136, "class": "lbl", style: "font-size:13px;fill:" + (prod > 0 ? "var(--c2)" : "var(--c4)") }, g);
+    t.textContent = (labels ? labels[i] + ": " : "") + (prod > 0 ? "balanced (+1)" : "unbalanced (−1)");
+  });
+}
+</script>
+</head>
+<body data-week="3" data-page="practice">
+<div class="layout">
+  <aside class="sidebar"></aside>
+  <main class="qbank-scope">
+
+    <div class="hero">
+      <div class="eyebrow">Week 3 · Practice question bank</div>
+      <h1>Graph Essentials for SMA — Part 1: Practice Questions</h1>
+      <p>30 one-mark, 30 two-mark and 13 five-mark questions on social balance and status theory, similarity, degree distribution, paths and distance, clustering, the random / small-world / scale-free models, and network visualisation in Gephi. Every question has a full solution. Where the slides or the study material contain a slip, the answer says so.</p>
+      <div class="chips"><span>Part A · 1 mark × 30</span><span>Part B · 2 marks × 30</span><span>Part C · 5 marks × 13</span><span>Notes: week03.html</span></div>
+    </div>
+
+    <div class="qbank-tools">
+      <button class="btn" data-answers-toggle>Show all answers</button>
+      <span>1-mark score: <span class="quiz-score" id="quizScore"></span></span>
+    </div>
+
+    <!-- ============================== PART A ============================== -->
+    <h2 id="part-a"><span class="num">A</span>One-mark questions</h2>
+    <p class="lead">Click an option to check your answer; the explanation appears below it.</p>
+
+    <h3 id="a-balance">Social balance &amp; friendship consistency</h3>
+    <div class="qbank">
+      <div class="quiz" data-answer="b">
+        <div class="q">Social balance theory examines the balance of sentiment relations in…</div>
+        <div class="opts"><button>Directed citation links only</button><button>Dyadic and triadic relationships</button><button>Bipartite user–item graphs</button><button>Weighted spanning trees</button></div>
+        <div class="why">The study material defines it as a framework that examines balance or imbalance of sentiment relations in dyadic (two-person) or triadic (three-person) relationships.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">Complete the rule: "The enemy of my enemy is my ____."</div>
+        <div class="opts"><button>enemy</button><button>superior</button><button>friend</button><button>neighbour</button></div>
+        <div class="why">The four rules: friend of friend → friend, friend of enemy → enemy, enemy of enemy → friend, enemy of friend → enemy.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">A triangle whose edge signs are −, −, + is…</div>
+        <div class="opts"><button>Balanced</button><button>Unbalanced</button><button>Neutral</button><button>Undefined without directions</button></div>
+        <div class="why">Product = (−1)(−1)(+1) = +1 ≥ 0, i.e. an even number (2) of negative edges → balanced.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">Out of the 8 possible ways of putting + / − on a triangle's three edges, how many are unbalanced?</div>
+        <div class="opts"><button>2</button><button>3</button><button>4</button><button>6</button></div>
+        <div class="why">Unbalanced = odd number of negatives: three patterns with one "−" and one with three "−" → 4 (the bottom row of class slide 4).</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">Which is NOT one of the six factors of friendship consistency listed in the study material?</div>
+        <div class="opts"><button>Reciprocity</button><button>Longevity</button><button>Number of followers</button><button>Conflict resolution</button></div>
+        <div class="why">The six factors are frequency of interaction, reciprocity, longevity, shared activities &amp; interests, emotional support and conflict resolution. Follower count is not one of them.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">A triangle has exactly one negative edge and two positive edges. It is…</div>
+        <div class="opts"><button>Balanced, because most edges are positive</button><button>Unbalanced</button><button>Balanced only if the graph is directed</button><button>Neither — its product is 0</button></div>
+        <div class="why">One negative edge → product −1 &lt; 0 → unbalanced (the material's own example: "if one of the edges is negative and the others are positive, the network becomes unbalanced").</div>
+      </div>
+      <h3 id="a-status">Status theory &amp; similarity</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">In social status theory, a directed "−" edge from V1 to V2 means…</div>
+        <div class="opts"><button>V2 has higher status than V1</button><button>V1 has higher status than V2</button><button>V1 and V2 have equal status</button><button>V1 and V2 are enemies</button></div>
+        <div class="why">A "+" edge V1 → V2 shows V2 is higher; a "−" edge shows vice versa, i.e. V1 is higher (slide 5).</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">"If X &gt; Y and Y &gt; Z then X &gt; Z." Status theory relies on which property?</div>
+        <div class="opts"><button>Reciprocity</button><button>Transitivity</button><button>Symmetry</button><button>Homophily</button></div>
+        <div class="why">This is transitivity of the status ranking; it is what makes a status hierarchy consistent.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">Two brothers are linked to exactly the same parents, siblings and relatives. They are…</div>
+        <div class="opts"><button>Regularly equivalent</button><button>Status-equivalent</button><button>Structurally equivalent</button><button>Balanced</button></div>
+        <div class="why">Same neighbours → structural equivalence (the material's family example).</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">N(x) = {a, b} and N(y) = {b, c}. The Jaccard similarity of x and y is…</div>
+        <div class="opts"><button>0.50</button><button>0.33</button><button>0.67</button><button>1.00</button></div>
+        <div class="why">|∩| = |{b}| = 1, |∪| = |{a, b, c}| = 3 → 1/3 ≈ 0.33.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">|N(x)| = 4, |N(y)| = 1 and they share one neighbour. Their cosine similarity is…</div>
+        <div class="opts"><button>0.25</button><button>0.20</button><button>1.00</button><button>0.50</button></div>
+        <div class="why">Cosine = |∩| / √(|N(x)|·|N(y)|) = 1/√4 = 1/2 = 0.50. (Jaccard would be 1/4 = 0.25.)</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Two managers oversee different teams with similar responsibilities and never interact. They are…</div>
+        <div class="opts"><button>Regularly equivalent</button><button>Structurally equivalent</button><button>Both structurally and regularly equivalent</button><button>Neither</button></div>
+        <div class="why">Same role, no shared neighbours → regular equivalence (the material's own example).</div>
+      </div>
+      <h3 id="a-measures">Degree, paths, distance, clustering</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">An undirected graph has 9 edges. The sum of all node degrees is…</div>
+        <div class="opts"><button>9</button><button>18</button><button>81</button><button>4.5</button></div>
+        <div class="why">Each edge has two ends: Σ degrees = 2|E| = 18 (as in the slide-10 graph: 4+3+3+3+3+2 = 18).</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">A walk in which no edge is repeated (vertices may repeat) is called a…</div>
+        <div class="opts"><button>Path</button><button>Cycle</button><button>Trail</button><button>Geodesic</button></div>
+        <div class="why">Trail = no repeated edge. Path = no repeated vertex. Cycle = closed path.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">The distance d<sub>ij</sub> between two nodes is…</div>
+        <div class="opts"><button>The number of nodes in the network</button><button>The length of the shortest path between them</button><button>The length of the longest path between them</button><button>Their Euclidean distance on the drawing</button></div>
+        <div class="why">Distance = length (number of edges) of the shortest path between v<sub>i</sub> and v<sub>j</sub> (slide 13).</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">The diameter of the six-node network on class slide 14 is…</div>
+        <div class="opts"><button>1</button><button>2</button><button>3</button><button>1.47</button></div>
+        <div class="why">The largest entry of the shortest-path distance matrix is 2, so the diameter is 2. (1.47 is the slide's average path length, not the diameter.)</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">In l(G) = Σ<sub>i≠j</sub> d<sub>ij</sub> / (|V|(|V|−1)), how many ordered pairs are averaged over when |V| = 6?</div>
+        <div class="opts"><button>15</button><button>36</button><button>30</button><button>12</button></div>
+        <div class="why">6 × 5 = 30 ordered pairs = 2·E<sub>max</sub> = 2 × <sup>6</sup>C<sub>2</sub> = 2 × 15 (slide 15).</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Milgram's small-world experiment found the average number of intermediaries between two people to be about…</div>
+        <div class="opts"><button>Six</button><button>Two</button><button>Twenty</button><button>Hundred</button></div>
+        <div class="why">Around six (≈ 5.2 in completed chains) → "six degrees of separation".</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">A node has degree 2 and its two neighbours are connected to each other. Its clustering coefficient is…</div>
+        <div class="opts"><button>0</button><button>0.5</button><button>2</button><button>1</button></div>
+        <div class="why">C = 2e/(k(k−1)) = 2×1/(2×1) = 1: the only possible neighbour pair is linked.</div>
+      </div>
+      <h3 id="a-models">Network models: random &amp; small-world</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">According to the study material, the degree distribution of random graphs follows a…</div>
+        <div class="opts"><button>Power law</button><button>Poisson distribution</button><button>Constant distribution</button><button>Uniform distribution</button></div>
+        <div class="why">Random graphs → Poisson (binomial for finite n); regular lattices → constant; small-world → variable; scale-free → power law.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">In the Erdős–Rényi model G(n, p), p denotes…</div>
+        <div class="opts"><button>The probability that any two nodes are linked</button><button>The number of edges</button><button>The rewiring probability of a lattice</button><button>The average path length</button></div>
+        <div class="why">n = number of nodes, p = probability of a link between any two nodes; p = ⟨k⟩/(n−1).</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">Expected number of edges in G(10, 0.2)?</div>
+        <div class="opts"><button>20</button><button>18</button><button>9</button><button>2</button></div>
+        <div class="why">n(n−1)/2 · p = 45 × 0.2 = 9.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In the Watts–Strogatz model, a HIGH rewiring probability β gives…</div>
+        <div class="opts"><button>High clustering, long paths</button><button>Low clustering, short paths</button><button>High clustering, short paths</button><button>No change at all</button></div>
+        <div class="why">Low β → high clustering and long paths; high β → low clustering and short paths. The small-world sweet spot is β ≈ 0.01–0.1.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Which is NOT one of the major parameters driving network models (study material §3.2)?</div>
+        <div class="opts"><button>Type of network</button><button>Size of the network</button><button>Selection of neighbours</button><button>Colour scheme of the nodes</button></div>
+        <div class="why">The three parameters are type of network, size of the network, and selection of neighbours. Colour is a visualisation choice.</div>
+      </div>
+      <h3 id="a-scalefree">Scale-free networks &amp; the BA model</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">On a log-log plot, a power-law degree distribution P(k) = A·k<sup>−b</sup> appears as…</div>
+        <div class="opts"><button>A bell curve</button><button>A straight line with slope −b</button><button>A horizontal line</button><button>An exponentially rising curve</button></div>
+        <div class="why">log P = log A − b·log k, a straight line with slope −b and intercept log A.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">The two mechanisms of the Barabási–Albert model are…</div>
+        <div class="opts"><button>Rewiring and clustering</button><button>Random linking and node deletion</button><button>Growth and preferential attachment</button><button>Balance and status</button></div>
+        <div class="why">New nodes keep arriving (growth), and they link to existing nodes with probability proportional to degree (preferential attachment).</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">The Pareto principle associated with scale-free networks is the…</div>
+        <div class="opts"><button>50/50 rule</button><button>80/20 rule</button><button>90/10 rule</button><button>Six-degrees rule</button></div>
+        <div class="why">80% of effects arise from 20% of causes — like a few hubs holding most links.</div>
+      </div>
+      <h3 id="a-vis">Network visualisation</h3>
+      <div class="quiz" data-answer="d">
+        <div class="q">Which Gephi layout simulates repulsion between nodes and attraction along edges?</div>
+        <div class="opts"><button>Grid layout</button><button>Circular layout</button><button>Random layout</button><button>Force-directed layout</button></div>
+        <div class="why">Force-directed layouts use repulsion, attraction and (minimising) network energy to spread nodes and reduce crossings.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Which layout is best for showing an organisational chart (parent–child levels)?</div>
+        <div class="opts"><button>Hierarchical</button><button>Random</button><button>Grid</button><button>Circular</button></div>
+        <div class="why">The hierarchical layout draws a tree top-down or bottom-up, clearly showing parent–child relationships.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">Which of these is NOT a layout aesthetic?</div>
+        <div class="opts"><button>Minimise edge crossings</button><button>Uniform edge length</button><button>Maximise node overlap</button><button>Maintain symmetry</button></div>
+        <div class="why">Good layouts <i>prevent</i> node overlap. The four aesthetics are: minimise edge crossings, uniform edge length, prevent node overlap, maintain symmetry.</div>
+      </div>
+    </div>
+
+    <!-- ============================== PART B ============================== -->
+    <h2 id="part-b"><span class="num">B</span>Two-mark questions</h2>
+    <p class="lead">Short answers: 2–5 sentences or a small calculation. Try first, then open the model answer.</p>
+
+    <h3 id="b-balance">Balance, consistency, status</h3>
+    <div class="qbank">
+      <div class="qa">
+        <div class="qq"><span>State the four rules of social balance theory.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) The friend of my friend is my friend. (2) The friend of my enemy is my enemy. (3) The enemy of my enemy is my friend. (4) The enemy of my friend is my enemy. Together they describe triangles with an even number of negative ties, which balance theory considers stable.</p>
+          <p class="marking">Marking: ½ mark per rule.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Write the mathematical condition for a balanced triangle and interpret it.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A triangle of nodes i, j, k is balanced if and only if <b>w<sub>ij</sub> · w<sub>jk</sub> · w<sub>ki</sub> ≥ 0</b>, where w = +1 for friends and −1 for enemies. Since each w is ±1, this means the triangle has an <b>even</b> number (0 or 2) of negative edges; an odd number (1 or 3) makes the product −1 → unbalanced.</p>
+          <p class="marking">Marking: 1 mark for the condition with meaning of w; 1 mark for the even/odd interpretation.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>A triangle P, Q, R has w<sub>PQ</sub> = +1, w<sub>QR</sub> = −1, w<sub>RP</sub> = +1. Is it balanced? Explain in words.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Product = (+1)(−1)(+1) = −1 &lt; 0 → <b>unbalanced</b>. P is friends with both Q and R, but Q and R are enemies — P is caught in the middle, violating "the friend of my friend is my friend". Such a triangle is under tension and tends to change (Q–R reconcile, or P drops one of them).</p>
+          <p class="marking">Marking: 1 mark product &amp; verdict; 1 mark interpretation.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>List any four factors used to measure consistency in friendships.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Any four of: <b>frequency of interaction</b> (how often they communicate), <b>reciprocity</b> (equal give-and-take of effort, time and support), <b>longevity</b> (how long the friendship has lasted), <b>shared activities and interests</b>, <b>emotional support</b> in good and bad times, and <b>conflict resolution</b> (resolving disagreements through communication and respect).</p>
+          <p class="marking">Marking: ½ mark per correct factor (with a phrase of explanation).</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Define dyadic and triadic relationships with an example each.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A <b>dyad</b> is a two-person relationship — e.g. you and your roommate (one edge). A <b>triad</b> is a three-person group with the relationships among them — e.g. you, your roommate and your lab partner (a triangle of up to three edges). Balance theory is mainly checked on triads.</p>
+          <p class="marking">Marking: 1 mark each (definition + example).</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>What is social status theory? How are directed signed edges interpreted in it?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Social status theory studies how individuals are ranked or assigned prestige ("status: how prestigious an individual is ranked within a society") and whether the rankings are consistent/transitive (X &gt; Y, Y &gt; Z ⇒ X &gt; Z). A directed <b>+</b> edge from V1 to V2 means V2 has higher status than V1; a <b>−</b> edge means V1 has higher status than V2.</p>
+          <p class="marking">Marking: 1 mark definition/transitivity; 1 mark edge interpretation.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Give two differences between social balance theory and social status theory.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) Balance theory is about <b>liking/disliking</b> (friend/enemy); status theory is about <b>rank/prestige</b>. (2) Balance uses <b>undirected</b> signed edges and checks the product of signs in a triangle; status uses <b>directed</b> signed edges and checks transitivity of the implied ranking. They can disagree: an all-negative directed triangle V2→V1, V2→V3, V1→V3 is unbalanced but status-consistent (V2 &gt; V1 &gt; V3).</p>
+          <p class="marking">Marking: 1 mark per valid difference.</p>
+        </div></details>
+      </div>
+      <h3 id="b-similarity">Similarity</h3>
+      <div class="qa">
+        <div class="qq"><span>Define structural equivalence with an example.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Structural equivalence measures the degree to which two nodes share the <b>same neighbours</b>; two nodes are structurally equivalent if they have the same connections to other nodes. Example: two brothers in a family network who are connected to the same parents, siblings and relatives. It is measured with vertex similarity, Jaccard or cosine similarity.</p>
+          <p class="marking">Marking: 1 mark definition; 1 mark example.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Define regular equivalence with an example.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Regular equivalence treats nodes as similar when they occupy similar <b>positions or roles</b>, regardless of whether they are directly connected or share neighbours. Example: two managers of different teams with similar responsibilities, or the captains of two IPL teams — each linked to a coach and a squad, but with no common neighbours.</p>
+          <p class="marking">Marking: 1 mark definition; 1 mark example.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>N(u) = {a, b, c, d} and N(v) = {c, d, e}. Compute the Jaccard and cosine similarity of u and v.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">N(u) ∩ N(v) = {c, d} → 2 &nbsp;&nbsp; N(u) ∪ N(v) = {a, b, c, d, e} → 5<br>Jaccard = 2/5 = <b>0.40</b><br>Cosine = 2/√(4 × 3) = 2/√12 = 2/3.464 = <b>0.577</b></div>
+          <p class="marking">Marking: 1 mark each (with working).</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Why are Jaccard and cosine preferred over raw vertex similarity |N(v<sub>i</sub>) ∩ N(v<sub>j</sub>)|?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Vertex similarity is just a count of common neighbours, so high-degree nodes (hubs) get large scores with almost everyone simply because they have many friends. Jaccard (÷ size of the union) and cosine (÷ √(product of degrees)) <b>normalise</b> by neighbourhood size, giving a value between 0 and 1 that is comparable across pairs.</p>
+          <p class="marking">Marking: 1 mark for the hub/size bias; 1 mark for normalisation to 0–1.</p>
+        </div></details>
+      </div>
+      <h3 id="b-measures">Degree, paths, distance, clustering</h3>
+      <div class="qa">
+        <div class="qq"><span>Define degree and degree distribution.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>The <b>degree</b> of a node is the number of edges (connections) it has. The <b>degree distribution</b> P(k) gives the fraction of nodes having degree k (P(k) = n<sub>k</sub>/N); it is a probability distribution, so Σ<sub>k</sub> P(k) = 1, and it summarises how connections are spread across the network.</p>
+          <p class="marking">Marking: 1 mark each.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>An 8-node undirected graph has degrees 1, 2, 2, 3, 3, 3, 1, 1. Find its degree distribution and the number of edges.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">n<sub>1</sub> = 3, n<sub>2</sub> = 2, n<sub>3</sub> = 3 (N = 8)<br>P(1) = 3/8 = 0.375, P(2) = 2/8 = 0.25, P(3) = 3/8 = 0.375, all other P(k) = 0 (sum = 1 ✔)<br>Σ degrees = 1+2+2+3+3+3+1+1 = 16 → |E| = 16/2 = <b>8 edges</b></div>
+          <p class="marking">Marking: 1 mark distribution; 1 mark edges via handshake lemma.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Differentiate walk, trail and path.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A <b>walk</b> is a sequence of adjacent vertices in which vertices and edges may repeat (e.g. V1–V2–V3–V2–V4). A <b>trail</b> is a walk with no repeated edge (vertices may repeat). A <b>path</b> visits only distinct vertices, so no vertex or edge repeats (e.g. V1–V2–V4). Every path is a trail and every trail is a walk.</p>
+          <p class="marking">Marking: ⅔ mark per correct definition (examples optional).</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Define distance and diameter of a network.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Distance</b> d<sub>ij</sub> is the length of the shortest path between nodes i and j. <b>Diameter</b> is the longest of all these shortest-path distances in the network, i.e. max<sub>i,j</sub> d<sub>ij</sub> — the worst-case number of hops. E.g. in the slide-14 graph the largest shortest path is 2, so the diameter is 2.</p>
+          <p class="marking">Marking: 1 mark each.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>For a 6-node network, Σ<sub>i≠j</sub> d<sub>ij</sub> (over ordered pairs) = 44. Find the average path length using E<sub>max</sub>.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">E<sub>max</sub> = <sup>6</sup>C<sub>2</sub> = 6×5/2 = 15<br>l<sub>G</sub> = Σd / (2·E<sub>max</sub>) = 44 / 30 = <b>1.47</b></div>
+          <p>(These are the numbers on class slide 15. Note: for the actual slide graph, d(v3, v4) = 1, not 2, so the true sum is 42 and l = 1.40 — but with the given Σ = 44 the answer is 1.47.)</p>
+          <p class="marking">Marking: 1 mark E<sub>max</sub> / denominator; 1 mark answer.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>A node has 5 neighbours with 4 edges among them. Compute its clustering coefficient.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">C<sub>i</sub> = 2e<sub>i</sub> / (k<sub>i</sub>(k<sub>i</sub>−1)) = 2×4 / (5×4) = 8/20 = <b>0.40</b></div>
+          <p>40% of the 10 possible pairs of its friends are friends with each other.</p>
+          <p class="marking">Marking: 1 mark formula; 1 mark value.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>What is the small-world property?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A network has the small-world property when most nodes are not directly connected, yet the <b>average path length</b> between any two nodes is <b>short</b>, while <b>clustering stays high</b> (neighbours of a node are often neighbours of each other). It is seen in social networks, biological systems and the internet, and is captured by the Watts–Strogatz model.</p>
+          <p class="marking">Marking: 1 mark short paths; 1 mark high clustering / example.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Briefly describe Milgram's small-world experiment and its result.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Stanley Milgram (1967) asked people in Nebraska to get a letter to a target person in Boston by forwarding it only to acquaintances known on a first-name basis. Completed chains needed on average about six intermediaries (≈ 5.2), giving the idea of <b>"six degrees of separation"</b> — any two people are linked by a short chain of acquaintances.</p>
+          <p class="marking">Marking: 1 mark set-up; 1 mark result.</p>
+        </div></details>
+      </div>
+      <h3 id="b-models">Network models</h3>
+      <div class="qa">
+        <div class="qq"><span>What are the three major parameters that drive network models?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>Type of network</b> — random, regular lattice, small-world or scale-free. (2) <b>Size of the network</b> — number of nodes, average connections and their degree distribution. (3) <b>Selection of neighbours</b> — the rule by which a node chooses whom to connect to. Knowing these identifies the model and the type of network.</p>
+          <p class="marking">Marking: ⅔ mark each.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>State the degree distribution of random graphs, regular lattices, small-world and scale-free networks.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Random graphs: <b>Poisson</b> (binomial for finite n). Regular lattices: <b>constant</b> (every node has the same degree). Small-world networks: <b>variable</b> (a narrow spread around the lattice degree). Scale-free networks: <b>power law</b>, P(k) = A·k<sup>−b</sup>.</p>
+          <p class="marking">Marking: ½ mark each.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>An ER network has n = 50 and average degree 4.9. Find p and the expected number of edges.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">p = ⟨k⟩/(n−1) = 4.9/49 = <b>0.1</b><br>E[m] = n(n−1)/2 · p = 1225 × 0.1 = <b>122.5 edges</b> (check: ⟨k⟩ = 2m/n = 245/50 = 4.9 ✔)</div>
+          <p class="marking">Marking: 1 mark each.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>An ER graph has n = 1000 and ⟨k⟩ = 8. Estimate its clustering coefficient and average path length.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">C ≈ ⟨k⟩/n = 8/1000 = <b>0.008</b> (≈ p = 8/999)<br>l ≈ ln n / ln⟨k⟩ = 6.91 / 2.08 ≈ <b>3.3 hops</b> (the material's rougher rule l ~ log n gives ln 1000 ≈ 6.9)</div>
+          <p>Very low clustering, very short paths — typical of a random network.</p>
+          <p class="marking">Marking: 1 mark each.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>How does the rewiring probability β affect a Watts–Strogatz network?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Starting from a regular lattice, each edge is rewired with probability β (0 to 1). <b>Low β</b> → high clustering and long path lengths (lattice-like); <b>high β</b> → low clustering and short path lengths (random-like). In the optimal range <b>β ≈ 0.01–0.1</b> the network has both high clustering and short paths, mimicking real networks.</p>
+          <p class="marking">Marking: 1 mark low/high β effects; 1 mark optimal range.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Why does a small amount of rewiring shorten paths so much but hardly reduce clustering?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Each rewired edge usually becomes a long-range <b>shortcut</b> joining distant parts of the ring, so it cuts the distance for many pairs at once — a few shortcuts collapse the average path length. Clustering is a <b>local</b> property: rewiring a few edges only disturbs the neighbourhoods of a few nodes, so the average clustering stays near the lattice value.</p>
+          <p class="marking">Marking: 1 mark shortcut/global effect; 1 mark local nature of clustering.</p>
+        </div></details>
+      </div>
+      <h3 id="b-scalefree">Scale-free networks &amp; BA model</h3>
+      <div class="qa">
+        <div class="qq"><span>What is a scale-free network? How does it relate to the Pareto principle?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A scale-free network has a <b>power-law degree distribution</b>: a few nodes (hubs) have a very high degree while most nodes have few connections (e.g. the internet, social networks). This matches the <b>Pareto 80/20 principle</b> — 80% of effects come from 20% of causes, like a small share of nodes holding most of the links (or a small share of people holding most of the wealth).</p>
+          <p class="marking">Marking: 1 mark definition with hubs; 1 mark Pareto link.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>For P(k) = 0.6·k<sup>−2.5</sup>, compute P(1) and P(4).</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">P(1) = 0.6 × 1 = <b>0.6</b><br>P(4) = 0.6 × 4<sup>−2.5</sup> = 0.6 / 32 = <b>0.01875</b> (4<sup>2.5</sup> = 4² × √4 = 16 × 2 = 32)</div>
+          <p class="marking">Marking: 1 mark each.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>In a BA network the existing nodes have degrees 4, 3, 2 and 1. Find the probability that a newcomer attaches to each.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">Σk = 4 + 3 + 2 + 1 = 10<br>Π = k<sub>i</sub>/Σk<sub>j</sub> → <b>0.4, 0.3, 0.2, 0.1</b> (sum = 1 ✔)</div>
+          <p>The degree-4 node is four times as likely as the degree-1 node to gain the link — "rich get richer".</p>
+          <p class="marking">Marking: 1 mark formula/Σk; 1 mark probabilities.</p>
+        </div></details>
+      </div>
+      <h3 id="b-vis">Network visualisation</h3>
+      <div class="qa">
+        <div class="qq"><span>List any four goals of network visualisation.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Any four of (class slide 16): identifying <b>key actors and links</b>; revealing <b>structural properties</b> (degree, node connectivity, density); showing <b>relationship strength</b> (edge weights); detecting <b>communities</b>; showing <b>the network as a map</b> (geographic arrangement); and tracing the <b>diffusion pattern</b> of information/influence.</p>
+          <p class="marking">Marking: ½ mark per goal.</p>
+        </div></details>
+      </div>
+      <div class="qa">
+        <div class="qq"><span>Explain the force-directed layout and its advantage.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A force-directed layout simulates physics: all nodes <b>repel</b> each other, edges <b>attract</b> their endpoints like springs, and the positions are adjusted until the network's <b>energy</b> is minimised. Advantage: it minimises node overlaps, distributes nodes and links evenly, keeps edge lengths roughly uniform, reduces edge crossings and pushes unconnected nodes apart — so clusters become visible.</p>
+          <p class="marking">Marking: 1 mark forces/energy; 1 mark advantages.</p>
+        </div></details>
+      </div>
+    </div>
+
+
+    <!-- ============================== PART C ============================== -->
+    <h2 id="part-c"><span class="num">C</span>Important five-mark questions</h2>
+    <p class="lead">University-style long answers: explain with diagrams, compare, apply to a case, or solve a numerical with full working. Each model answer ends with a marking scheme.</p>
+
+    <h3 id="c-patterns">Friendship connectivity patterns</h3>
+    <div class="qbank">
+      <!-- C1 -->
+      <div class="qa long">
+        <div class="qq"><span>Explain social balance theory. State its rules, give the mathematical condition for a balanced triangle, and illustrate all possible signed triangles with a diagram.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Definition.</b> Social balance theory (Heider; graph form by Cartwright &amp; Harary) examines the balance or imbalance of <b>sentiment relations</b> (liking/disliking) in dyadic and triadic relationships. It holds that individuals <b>strive for balanced relationships</b> to keep harmony; balanced triads are stable, unbalanced ones create tension and tend to change.</p>
+          <p><b>2. Representation.</b> People are nodes; each tie is a signed edge: positive (friendship, w<sub>ij</sub> = +1) or negative (enmity, w<sub>ij</sub> = −1).</p>
+          <p><b>3. Rules.</b> The friend of my friend is my friend; the friend of my enemy is my enemy; the enemy of my enemy is my friend; the enemy of my friend is my enemy.</p>
+          <p><b>4. Condition.</b> Triangle (i, j, k) is balanced ⇔ <b>w<sub>ij</sub>·w<sub>jk</sub>·w<sub>ki</sub> ≥ 0</b> ⇔ even number (0 or 2) of negative edges. Odd number (1 or 3) → product −1 → unbalanced.</p>
+          <figure>
+            <svg id="c1Tri" viewBox="0 0 730 310" width="730" role="img" aria-label="Eight signed triangles"></svg>
+            <figcaption><b>Diagram.</b> All eight sign patterns (as on class slide 4). Top row (0 or 2 negatives) balanced; bottom row (1 or 3 negatives) unbalanced.</figcaption>
+          </figure>
+          <p><b>5. Interpretation/example.</b> + + +: three mutual friends (stable). + − −: two friends share a common enemy (stable). + + −: one person is friends with two people who hate each other — torn loyalties (unstable). − − −: everyone hates everyone; two will ally against the third (unstable). Real signed networks such as Epinions (trust/distrust) and Slashdot (friend/foe) contain more balanced triads than chance would predict.</p>
+          <p class="marking">Marking scheme: definition 1 · rules 1 · condition with w-values 1 · diagram of balanced/unbalanced triads 1.5 · interpretation/example 0.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C2 -->
+      <div class="qa long">
+        <div class="qq"><span>The signed network below shows relationships among five students. (i) List every triangle and check whether it is balanced. (ii) Is the network balanced? (iii) Which single edge-sign change would make every triangle balanced, and into which two camps would the students then split?</span> <span class="marks">5 marks</span></div>
+        <figure>
+          <svg viewBox="0 0 460 280" width="460" role="img" aria-label="Signed network of five students">
+            <line x1="80" y1="60" x2="80" y2="220" class="sg-pos"/>
+            <line x1="80" y1="60" x2="240" y2="60" class="sg-pos"/>
+            <line x1="80" y1="220" x2="240" y2="60" class="sg-neg"/>
+            <line x1="80" y1="220" x2="240" y2="220" class="sg-pos"/>
+            <line x1="240" y1="60" x2="240" y2="220" class="sg-neg"/>
+            <line x1="240" y1="60" x2="380" y2="140" class="sg-pos"/>
+            <line x1="240" y1="220" x2="380" y2="140" class="sg-neg"/>
+            <line x1="80" y1="60" x2="240" y2="220" class="sg-pos"/>
+            <text class="pl p" x="64" y="140">+</text><text class="pl p" x="160" y="46">+</text><text class="pl n" x="118" y="168">−</text>
+            <text class="pl p" x="160" y="236">+</text><text class="pl n" x="256" y="140">−</text><text class="pl p" x="318" y="92">+</text>
+            <text class="pl n" x="318" y="194">−</text><text class="pl p" x="118" y="112">+</text>
+            <g class="node"><circle cx="80" cy="60" r="20"/></g><text class="lbl" x="80" y="60">A</text>
+            <g class="node"><circle cx="80" cy="220" r="20"/></g><text class="lbl" x="80" y="220">B</text>
+            <g class="node"><circle cx="240" cy="60" r="20"/></g><text class="lbl" x="240" y="60">C</text>
+            <g class="node"><circle cx="240" cy="220" r="20"/></g><text class="lbl" x="240" y="220">D</text>
+            <g class="node"><circle cx="380" cy="140" r="20"/></g><text class="lbl" x="380" y="140">E</text>
+          </svg>
+          <figcaption>Edges: A–B (+), A–C (+), B–C (−), B–D (+), C–D (−), C–E (+), D–E (−), A–D (+). Green solid = +, red dashed = −.</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>(i) Triangles</b> (three mutually connected nodes) and products:</p>
+          <div class="table-wrap"><table>
+            <tr><th>Triangle</th><th>Edges</th><th>Product</th><th>Verdict</th></tr>
+            <tr><td>A, B, C</td><td>AB +, BC −, CA +</td><td>(+1)(−1)(+1) = −1</td><td class="bad">Unbalanced</td></tr>
+            <tr><td>A, B, D</td><td>AB +, BD +, DA +</td><td>+1</td><td class="ok">Balanced</td></tr>
+            <tr><td>A, C, D</td><td>AC +, CD −, DA +</td><td>−1</td><td class="bad">Unbalanced</td></tr>
+            <tr><td>B, C, D</td><td>BC −, CD −, DB +</td><td>+1</td><td class="ok">Balanced</td></tr>
+            <tr><td>C, D, E</td><td>CD −, DE −, EC +</td><td>+1</td><td class="ok">Balanced</td></tr>
+          </table></div>
+          <p>(No other triple is fully connected: A–E and B–E are not edges.)</p>
+          <p><b>(ii)</b> 3 of 5 triangles are balanced; ABC and ACD are unbalanced, so the network is <b>not balanced</b>. In ABC, A is friends with both B and C who are enemies; in ACD, A is friends with both C and D who are enemies.</p>
+          <p><b>(iii)</b> The edge common to both unbalanced triangles is <b>A–C</b>. Flipping A–C to <b>−</b>: ABC → (+1)(−1)(−1) = +1 ✔; ACD → (−1)(−1)(+1) = +1 ✔; the other three triangles do not contain A–C and stay balanced. Now every + edge lies inside a group and every − edge goes across: <b>camp 1 = {A, B, D}</b> (A–B, B–D, A–D all +) and <b>camp 2 = {C, E}</b> (C–E +), with A–C, B–C, C–D, D–E all − across camps. This matches the structural balance theorem: a balanced network splits into two mutually hostile camps.</p>
+          <p class="marking">Marking scheme: triangle identification 1 · five products/verdicts 2 · overall verdict 0.5 · correct flip with verification 1 · camps 0.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C3 -->
+      <div class="qa long">
+        <div class="qq"><span>Explain social status theory. Using the two directed signed triangles (a) and (b) from the class slides, determine which is status-consistent, and show how the verdict differs from social balance theory.</span> <span class="marks">5 marks</span></div>
+        <figure>
+          <svg viewBox="0 0 620 220" width="620" role="img" aria-label="Status triangles a and b">
+            <defs><marker id="pArr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--text)"/></marker></defs>
+            <g>
+              <line x1="62" y1="146" x2="114" y2="58" style="stroke:var(--c2);stroke-width:2.5" marker-end="url(#pArr)"/>
+              <line x1="146" y1="58" x2="198" y2="146" style="stroke:var(--c2);stroke-width:2.5" marker-end="url(#pArr)"/>
+              <line x1="72" y1="160" x2="186" y2="160" style="stroke:var(--c4);stroke-width:2.5" marker-end="url(#pArr)"/>
+              <text class="pl p" x="74" y="96">+</text><text class="pl p" x="186" y="96">+</text><text class="pl n" x="130" y="176">−</text>
+              <circle cx="50" cy="160" r="20" style="fill:var(--c5)"/><text class="lbl" x="50" y="160" style="fill:#fff">V1</text>
+              <circle cx="130" cy="40" r="20" style="fill:var(--c5)"/><text class="lbl" x="130" y="40" style="fill:#fff">V2</text>
+              <circle cx="210" cy="160" r="20" style="fill:var(--c5)"/><text class="lbl" x="210" y="160" style="fill:#fff">V3</text>
+              <text class="lbl" x="130" y="205">(a)</text>
+            </g>
+            <g transform="translate(340,0)">
+              <line x1="116" y1="58" x2="64" y2="146" style="stroke:var(--c4);stroke-width:2.5" marker-end="url(#pArr)"/>
+              <line x1="146" y1="58" x2="198" y2="146" style="stroke:var(--c4);stroke-width:2.5" marker-end="url(#pArr)"/>
+              <line x1="72" y1="160" x2="186" y2="160" style="stroke:var(--c4);stroke-width:2.5" marker-end="url(#pArr)"/>
+              <text class="pl n" x="74" y="96">−</text><text class="pl n" x="186" y="96">−</text><text class="pl n" x="130" y="176">−</text>
+              <circle cx="50" cy="160" r="20" style="fill:var(--c5)"/><text class="lbl" x="50" y="160" style="fill:#fff">V1</text>
+              <circle cx="130" cy="40" r="20" style="fill:var(--c5)"/><text class="lbl" x="130" y="40" style="fill:#fff">V2</text>
+              <circle cx="210" cy="160" r="20" style="fill:var(--c5)"/><text class="lbl" x="210" y="160" style="fill:#fff">V3</text>
+              <text class="lbl" x="130" y="205">(b)</text>
+            </g>
+          </svg>
+          <figcaption>(a) V1→V2 (+), V2→V3 (+), V1→V3 (−). (b) V2→V1 (−), V2→V3 (−), V1→V3 (−).</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Theory.</b> Status = how prestigious an individual is ranked within a society. Social status theory studies the hierarchy of relationships and whether status rankings are <b>consistent</b>: if X &gt; Y and Y &gt; Z then X &gt; Z (transitivity). Relations are modelled with <b>directed</b> signed edges: a + edge from V1 to V2 means V2 has higher status than V1; a − edge means V1 is higher.</p>
+          <p><b>2. Triangle (a).</b> V1→V2 (+) ⇒ V2 &gt; V1. V2→V3 (+) ⇒ V3 &gt; V2. V1→V3 (−) ⇒ V1 &gt; V3. Chain: V3 &gt; V2 &gt; V1 &gt; V3 — a <b>cycle</b>, so no consistent ranking exists → <span class="bad">status-inconsistent</span>.</p>
+          <p><b>3. Triangle (b).</b> V2→V1 (−) ⇒ V2 &gt; V1. V2→V3 (−) ⇒ V2 &gt; V3. V1→V3 (−) ⇒ V1 &gt; V3. Ranking <b>V2 &gt; V1 &gt; V3</b>, transitive → <span class="ok">status-consistent</span>.</p>
+          <p><b>4. Balance theory on the same signs (ignoring direction).</b> (a) +, +, − → product −1 → unbalanced (agrees with status). (b) −, −, − → product −1 → <b>unbalanced</b>, although status theory finds it perfectly consistent. So the two theories <b>can disagree</b>; which applies depends on whether "−" means "I dislike you" (balance) or "I rank you below me" (status).</p>
+          <p><b>5. Application.</b> Status theory fits evaluation networks such as Wikipedia admin votes, LinkedIn endorsements or upvotes; balance fits friendship/enmity networks.</p>
+          <p class="marking">Marking scheme: definition &amp; transitivity 1 · edge semantics 1 · triangle (a) 1 · triangle (b) 1 · comparison with balance 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C4 -->
+      <div class="qa long">
+        <div class="qq"><span>Distinguish structural and regular equivalence. For the graph below (class slide 7), compute vertex, Jaccard and cosine similarity for the pairs (v2, v5), (v1, v4) and (v2, v3), and state which pair is most similar.</span> <span class="marks">5 marks</span></div>
+        <figure>
+          <div data-netgraph='{"mode":"none","width":420,"height":260,"nodes":[{"id":"v1","x":50,"y":130},{"id":"v2","x":160,"y":50},{"id":"v3","x":160,"y":210},{"id":"v4","x":280,"y":50},{"id":"v5","x":280,"y":210},{"id":"v6","x":380,"y":130}],"edges":[["v1","v2"],["v1","v3"],["v2","v3"],["v2","v4"],["v3","v5"],["v4","v6"],["v5","v6"]]}'></div>
+          <figcaption>Edges: v1–v2, v1–v3, v2–v3, v2–v4, v3–v5, v4–v6, v5–v6.</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Concepts.</b> <i>Structural equivalence</i>: two nodes are similar to the extent they share the <b>same neighbours</b> (e.g. two brothers linked to the same family members); measured by vertex similarity σ = |N(v<sub>i</sub>) ∩ N(v<sub>j</sub>)|, Jaccard = |∩|/|∪| and cosine = |∩|/√(|N(v<sub>i</sub>)||N(v<sub>j</sub>)|). <i>Regular equivalence</i>: two nodes are similar if they play the <b>same role</b>, even with no shared neighbours (e.g. two managers of different teams).</p>
+          <p><b>2. Neighbourhoods.</b> N(v1) = {v2, v3}; N(v2) = {v1, v3, v4}; N(v3) = {v1, v2, v5}; N(v4) = {v2, v6}; N(v5) = {v3, v6}; N(v6) = {v4, v5}.</p>
+          <div class="table-wrap"><table>
+            <tr><th>Pair</th><th>∩</th><th>∪</th><th>Vertex σ</th><th>Jaccard</th><th>Cosine</th></tr>
+            <tr><td>(v2, v5)</td><td>{v3}</td><td>{v1, v3, v4, v6}</td><td>1</td><td>1/4 = 0.25</td><td>1/√(3·2) = 1/√6 = 0.408</td></tr>
+            <tr><td>(v1, v4)</td><td>{v2}</td><td>{v2, v3, v6}</td><td>1</td><td>1/3 = 0.333</td><td>1/√(2·2) = 0.5</td></tr>
+            <tr><td>(v2, v3)</td><td>{v1}</td><td>{v1, v2, v3, v4, v5}</td><td>1</td><td>1/5 = 0.20</td><td>1/√(3·3) = 0.333</td></tr>
+          </table></div>
+          <p><b>3. Conclusion.</b> All three pairs share exactly one neighbour, so vertex similarity cannot separate them. After normalising, <b>(v1, v4)</b> is the most similar (Jaccard 0.333, cosine 0.5) because both have small neighbourhoods that overlap; (v2, v3) is the least similar despite being directly connected.</p>
+          <p><b>Note on the slide.</b> Slide 7 gives Jaccard(v2, v5) = 0.25 ✔ and cosine = 0.40; the exact value is 1/√6 = 0.408, which rounds to <b>0.41</b>.</p>
+          <p class="marking">Marking scheme: structural vs regular with examples 1.5 · neighbourhoods 0.5 · three pairs × 3 measures 2.5 · conclusion 0.5.</p>
+        </div></details>
+      </div>
+      <h3 id="c-measures">Graph measures</h3>
+      <!-- C5 -->
+      <div class="qa long">
+        <div class="qq"><span>Define degree and degree distribution. For the 10-node network below (class slide 11), find the degree of every node, the degree distribution, and draw its histogram. Verify your answer.</span> <span class="marks">5 marks</span></div>
+        <figure>
+          <div data-netgraph='{"mode":"none","width":440,"height":400,"radius":18,"nodes":[{"id":"V1","x":60,"y":40},{"id":"V2","x":230,"y":90},{"id":"V3","x":400,"y":50},{"id":"V4","x":40,"y":170},{"id":"V5","x":150,"y":170},{"id":"V6","x":330,"y":210},{"id":"V7","x":110,"y":270},{"id":"V8","x":230,"y":320},{"id":"V9","x":410,"y":350},{"id":"V10","x":90,"y":370}],"edges":[["V1","V2"],["V2","V5"],["V2","V6"],["V3","V6"],["V4","V7"],["V5","V7"],["V7","V6"],["V6","V8"],["V6","V9"],["V8","V9"],["V8","V10"]]}'></div>
+          <figcaption>11 edges: V1–V2, V2–V5, V2–V6, V3–V6, V4–V7, V5–V7, V6–V7, V6–V8, V6–V9, V8–V9, V8–V10.</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Definitions.</b> Degree k<sub>i</sub> = number of edges at node i. Degree distribution P(k) = n<sub>k</sub>/N = fraction of nodes with degree k; Σ<sub>k</sub> P(k) = 1.</p>
+          <p><b>2. Degrees.</b> k1 = 1, k2 = 3 (V1, V5, V6), k3 = 1, k4 = 1, k5 = 2 (V2, V7), k6 = 5 (V2, V3, V7, V8, V9), k7 = 3 (V4, V5, V6), k8 = 3 (V6, V9, V10), k9 = 2, k10 = 1.</p>
+          <div class="calc">n<sub>1</sub> = 4 (V1, V3, V4, V10) → P(1) = 4/10 = 0.4<br>n<sub>2</sub> = 2 (V5, V9) → P(2) = 0.2<br>n<sub>3</sub> = 3 (V2, V7, V8) → P(3) = 0.3<br>n<sub>5</sub> = 1 (V6) → P(5) = 0.1<br>P(0) = P(4) = 0, and P(k) = 0 for k ≥ 6</div>
+          <figure>
+            <svg viewBox="0 0 400 220" width="400" role="img" aria-label="Degree histogram">
+              <line x1="40" y1="180" x2="380" y2="180" class="axis" style="stroke:var(--muted)"/>
+              <g style="fill:var(--c1)">
+                <rect x="100" y="40" width="40" height="140"/><rect x="155" y="110" width="40" height="70"/><rect x="210" y="75" width="40" height="105"/><rect x="320" y="145" width="40" height="35"/>
+              </g>
+              <g class="lbl" style="font-size:12px">
+                <text class="lbl" x="65" y="195">0</text><text class="lbl" x="120" y="195">1</text><text class="lbl" x="175" y="195">2</text><text class="lbl" x="230" y="195">3</text><text class="lbl" x="285" y="195">4</text><text class="lbl" x="340" y="195">5</text>
+                <text class="lbl" x="120" y="30">0.4</text><text class="lbl" x="175" y="100">0.2</text><text class="lbl" x="230" y="65">0.3</text><text class="lbl" x="340" y="135">0.1</text>
+              </g>
+              <text class="lbl" x="210" y="214" style="font-size:12px">degree k</text>
+            </svg>
+            <figcaption>Histogram of P(k) (as on class slide 12).</figcaption>
+          </figure>
+          <p><b>3. Verification.</b> Σ degrees = 1+3+1+1+2+5+3+3+2+1 = 22 = 2 × 11 edges ✔ (handshake lemma). Σ P(k) = 0.4 + 0.2 + 0.3 + 0.1 = 1 ✔.</p>
+          <p><b>4. Interpretation.</b> Many low-degree nodes and one hub (V6) — a small-scale picture of the skewed distributions the instructor showed (wealth, city sizes, friendships). <i>Slide note:</i> slide 11 accidentally prints "Pdeg(5) = 1/10" twice; the second line should read "all other Pdeg(k) = 0".</p>
+          <p class="marking">Marking scheme: definitions 1 · degrees 1 · distribution 1 · histogram 1 · verification/interpretation 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C6 -->
+      <div class="qa long">
+        <div class="qq"><span>For the network below (class slides 13–15), (i) list all shortest paths between v1 and v4, (ii) construct the shortest-path distance matrix, (iii) find the diameter, and (iv) compute the average path length.</span> <span class="marks">5 marks</span></div>
+        <figure>
+          <div data-netgraph='{"mode":"none","width":420,"height":320,"nodes":[{"id":"v1","x":190,"y":170},{"id":"v2","x":70,"y":60},{"id":"v3","x":250,"y":60},{"id":"v4","x":370,"y":160},{"id":"v5","x":230,"y":280},{"id":"v6","x":50,"y":250}],"edges":[["v1","v2"],["v1","v3"],["v1","v5"],["v1","v6"],["v2","v3"],["v2","v4"],["v3","v4"],["v4","v5"],["v5","v6"]]}'></div>
+          <figcaption>9 edges: v1–v2, v1–v3, v1–v5, v1–v6, v2–v3, v2–v4, v3–v4, v4–v5, v5–v6.</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definitions.</b> Distance d<sub>ij</sub> = length of the shortest path; diameter = max d<sub>ij</sub>; average path length l(G) = Σ<sub>i≠j</sub> d<sub>ij</sub> / (n(n−1)) = Σ<sub>i≠j</sub> d<sub>ij</sub> / (2·E<sub>max</sub>), E<sub>max</sub> = <sup>n</sup>C<sub>2</sub>.</p>
+          <p><b>(i)</b> v1 and v4 are not adjacent; v1's neighbours v2, v3, v5 are all adjacent to v4, so d(v1, v4) = 2 with <b>three</b> shortest paths: v1–v2–v4, v1–v3–v4, v1–v5–v4. (Longer paths such as v1–v6–v5–v4 and v1–v3–v2–v4 have length 3.)</p>
+          <p><b>(ii)</b> Distance matrix:</p>
+          <div class="table-wrap"><table class="matrix">
+            <tr><th>d(i,j)</th><th>v1</th><th>v2</th><th>v3</th><th>v4</th><th>v5</th><th>v6</th><th>Sum</th></tr>
+            <tr><th>v1</th><td>–</td><td>1</td><td>1</td><td>2</td><td>1</td><td>1</td><td>6</td></tr>
+            <tr><th>v2</th><td>1</td><td>–</td><td>1</td><td>1</td><td>2</td><td>2</td><td>7</td></tr>
+            <tr><th>v3</th><td>1</td><td>1</td><td>–</td><td class="hl">1</td><td>2</td><td>2</td><td>7</td></tr>
+            <tr><th>v4</th><td>2</td><td>1</td><td class="hl">1</td><td>–</td><td>1</td><td>2</td><td>7</td></tr>
+            <tr><th>v5</th><td>1</td><td>2</td><td>2</td><td>1</td><td>–</td><td>1</td><td>7</td></tr>
+            <tr><th>v6</th><td>1</td><td>2</td><td>2</td><td>2</td><td>1</td><td>–</td><td>8</td></tr>
+          </table></div>
+          <p><b>(iii)</b> The largest entry is 2 → <b>diameter = 2</b>.</p>
+          <p><b>(iv)</b> Σ<sub>i≠j</sub> d<sub>ij</sub> = 6 + 7 + 7 + 7 + 7 + 8 = 42; E<sub>max</sub> = <sup>6</sup>C<sub>2</sub> = 15; l(G) = 42 / (2 × 15) = <b>1.40</b>. (Check: 9 pairs at distance 1 and 6 at distance 2 → 21/15 = 1.40.)</p>
+          <p><b>Discrepancy with the slides.</b> Slides 14–15 print d(v3, v4) = 2 (highlighted cells), but v3–v4 is an edge, so it is 1. With the slide's value, rows v3 and v4 sum to 8, Σ = 44 and l = 44/30 = 1.47. Slide 13 also lists only two shortest v1–v4 paths, missing v1–v3–v4. The diameter (2) is unaffected.</p>
+          <p class="marking">Marking scheme: shortest paths 1 · matrix 2 · diameter 0.5 · APL with formula 1.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C7 -->
+      <div class="qa long">
+        <div class="qq"><span>Define the local and network (average) clustering coefficient. Compute C<sub>i</sub> for every node of the graph below and the average clustering coefficient. What does the value suggest?</span> <span class="marks">5 marks</span></div>
+        <figure>
+          <svg viewBox="0 0 420 220" width="420" role="img" aria-label="Five-node graph">
+            <g class="edge" style="stroke:var(--muted);stroke-width:2">
+              <line x1="150" y1="30" x2="50" y2="110"/><line x1="150" y1="30" x2="150" y2="190"/><line x1="150" y1="30" x2="250" y2="110"/>
+              <line x1="50" y1="110" x2="150" y2="190"/><line x1="150" y1="190" x2="250" y2="110"/><line x1="250" y1="110" x2="370" y2="110"/>
+            </g>
+            <g class="node"><circle cx="150" cy="30" r="18"/></g><text class="lbl" x="150" y="30">A</text>
+            <g class="node"><circle cx="50" cy="110" r="18"/></g><text class="lbl" x="50" y="110">B</text>
+            <g class="node"><circle cx="150" cy="190" r="18"/></g><text class="lbl" x="150" y="190">C</text>
+            <g class="node"><circle cx="250" cy="110" r="18"/></g><text class="lbl" x="250" y="110">D</text>
+            <g class="node"><circle cx="370" cy="110" r="18"/></g><text class="lbl" x="370" y="110">E</text>
+          </svg>
+          <figcaption>Edges: A–B, A–C, A–D, B–C, C–D, D–E.</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition.</b> Local clustering C<sub>i</sub> = 2e<sub>i</sub> / (k<sub>i</sub>(k<sub>i</sub>−1)), where k<sub>i</sub> = degree and e<sub>i</sub> = number of edges among the neighbours of i — the fraction of a node's friend pairs that are themselves friends. Network clustering C = average of all C<sub>i</sub> (nodes with k &lt; 2 get 0).</p>
+          <div class="table-wrap"><table>
+            <tr><th>Node</th><th>Neighbours</th><th>k</th><th>Edges among neighbours</th><th>e</th><th>C<sub>i</sub></th></tr>
+            <tr><td>A</td><td>B, C, D</td><td>3</td><td>B–C, C–D</td><td>2</td><td>2·2/(3·2) = 0.667</td></tr>
+            <tr><td>B</td><td>A, C</td><td>2</td><td>A–C</td><td>1</td><td>2·1/(2·1) = 1.000</td></tr>
+            <tr><td>C</td><td>A, B, D</td><td>3</td><td>A–B, A–D</td><td>2</td><td>0.667</td></tr>
+            <tr><td>D</td><td>A, C, E</td><td>3</td><td>A–C</td><td>1</td><td>2·1/(3·2) = 0.333</td></tr>
+            <tr><td>E</td><td>D</td><td>1</td><td>—</td><td>0</td><td>0 (k &lt; 2)</td></tr>
+          </table></div>
+          <div class="calc">C = (0.667 + 1 + 0.667 + 0.333 + 0) / 5 = 2.667 / 5 = <b>0.533</b></div>
+          <p><b>Interpretation.</b> About half of all friend-pairs are themselves connected, so the network is fairly <b>clustered / modular</b> (two triangles ABC and ACD), like a social group where friends of friends are friends. A random graph with the same density (p = 6/10 = 0.6) would give C ≈ 0.6 on average, so for such a tiny graph the value is not unusual; clustering becomes meaningful when compared with a random baseline on large networks. E is a peripheral node with C = 0.</p>
+          <p class="marking">Marking scheme: definitions 1 · per-node values 2.5 · average 0.5 · interpretation 1.</p>
+        </div></details>
+      </div>
+      <h3 id="c-models">Network models</h3>
+      <!-- C8 -->
+      <div class="qa long">
+        <div class="qq"><span>Compare random, regular-lattice, small-world and scale-free networks on degree distribution, clustering coefficient, path length, homogeneity, diameter and robustness, naming the model for each.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="table-wrap"><table>
+            <tr><th>Characteristic</th><th>Random (ER)</th><th>Regular lattice</th><th>Small-world (WS)</th><th>Scale-free (BA)</th></tr>
+            <tr><td>Degree distribution</td><td>Poisson (binomial)</td><td>Constant</td><td>Variable (narrow)</td><td>Power law</td></tr>
+            <tr><td>Clustering</td><td>Low (≈ p)</td><td>High</td><td>High</td><td>High in real SF networks; low in the pure BA model</td></tr>
+            <tr><td>Average path length</td><td>Short (~ log n)</td><td>Long (∝ n)</td><td>Short</td><td>Very short (~ log n / log log n)</td></tr>
+            <tr><td>Homogeneity</td><td>Fairly homogeneous (degrees near mean); less than lattice</td><td>Highest</td><td>High</td><td>Lowest — hubs vs leaves</td></tr>
+            <tr><td>Diameter</td><td>Small</td><td>Large</td><td>Short</td><td>Small / varies</td></tr>
+            <tr><td>Robustness to random failure</td><td>Low–moderate</td><td>Low</td><td>Medium–high</td><td>High (but fragile to targeted hub attacks)</td></tr>
+            <tr><td>Model</td><td>Erdős–Rényi G(n, p)</td><td>Regular grid / ring</td><td>Watts–Strogatz (rewire with β)</td><td>Barabási–Albert (growth + preferential attachment)</td></tr>
+          </table></div>
+          <p><b>Discussion.</b> Regular lattices are orderly and clustered but "large"; random networks are "small" but unclustered; small-world networks combine both (the real-world social pattern); scale-free networks add hubs, giving extreme heterogeneity, ultra-short paths and the robust-yet-fragile property.</p>
+          <p><b>Notes on the study material (§3.3).</b> The material lists random-network homogeneity as "low" and regular as "high" (true only relative to a lattice — §4.3 itself calls random networks homogeneous compared with scale-free ones); it says path length is "longer than in lattices" and that small-world diameter is "similar to regular lattices" — in fact lattices have the <i>longest</i> paths and <i>largest</i> diameter; and it gives scale-free clustering as "high", which holds for real networks but not for the pure BA model (clustering → 0 as N grows).</p>
+          <p class="marking">Marking scheme: six characteristics × 4 models (0.75 each row ≈ 4.5) · model names 0.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C9 -->
+      <div class="qa long">
+        <div class="qq"><span>Explain how the Erdős–Rényi model generates a random graph. For G(n = 200, p = 0.02), compute the expected number of edges, average degree, clustering coefficient, approximate average path length, the probability that a node has degree 4, and the expected number of isolated nodes.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Generation.</b> (1) Start with n isolated nodes. (2) For each of the n(n−1)/2 pairs, independently add an edge with probability p (p = ⟨k⟩/(n−1)). (3) The result is one sample of G(n, p); each node's degree follows a binomial distribution Bin(n−1, p) ≈ Poisson(⟨k⟩).</p>
+          <div class="calc">
+            Pairs = 200 × 199 / 2 = 19,900<br>
+            E[m] = 19,900 × 0.02 = <b>398 edges</b><br>
+            ⟨k⟩ = p(n−1) = 0.02 × 199 = <b>3.98</b> &nbsp;(= 2 × 398 / 200 ✔)<br>
+            C ≈ p ≈ ⟨k⟩/n = <b>0.02</b><br>
+            l ≈ ln n / ln⟨k⟩ = 5.298 / 1.381 ≈ <b>3.84 hops</b> &nbsp;(material's rule "≈ log n": ln 200 = 5.3)<br>
+            P(k = 4) = C(199, 4) · 0.02⁴ · 0.98¹⁹⁵ ≈ <b>0.197</b> &nbsp;(Poisson approx. e<sup>−3.98</sup>·3.98⁴/4! ≈ 0.195)<br>
+            P(k = 0) = 0.98¹⁹⁹ = e<sup>199·ln 0.98</sup> = e<sup>−4.02</sup> ≈ 0.0179 → isolated nodes ≈ 200 × 0.0179 ≈ <b>3.6</b>
+          </div>
+          <p><b>Interpretation.</b> With ⟨k⟩ ≈ 4 &gt; 1 a giant component contains most nodes, yet a handful remain isolated (connectivity needs ⟨k⟩ &gt; ln n ≈ 5.3). Clustering is tiny and paths are short — a random network is "small" but not "clustered", which is why real social networks (high clustering) are not random.</p>
+          <p class="marking">Marking scheme: generation procedure 1 · edges &amp; ⟨k⟩ 1 · C &amp; l 1 · P(4) 1 · isolated nodes &amp; interpretation 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C10 -->
+      <div class="qa long">
+        <div class="qq"><span>Describe the Watts–Strogatz small-world model with a diagram. For a ring lattice with n = 20 and k = 4, compute the number of edges, the clustering coefficient before rewiring, and the expected number of rewired edges for β = 0.01, 0.1 and 1. Explain the effect of β.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Model.</b> (1) Build a regular ring lattice: n nodes in a circle, each joined to its k nearest neighbours (k/2 on each side). (2) For every edge, with probability β keep one end and move the other end to a randomly chosen node (no self-loops or duplicate edges). (3) The rewired edges act as long-range shortcuts. The resulting network has <b>high clustering</b> and <b>short average path length</b> — the small-world phenomenon.</p>
+          <figure>
+            <svg id="c10Ring" viewBox="0 0 660 230" width="660" role="img" aria-label="Ring lattice and rewired small world"></svg>
+            <figcaption><b>Diagram.</b> Left: ring lattice (n = 12, k = 4), β = 0. Right: the same ring after rewiring two edges (orange shortcuts), 0 &lt; β &lt; 1.</figcaption>
+          </figure>
+          <div class="calc">
+            Edges m = n·k/2 = 20 × 4 / 2 = <b>40</b><br>
+            C(0): neighbours of i are i−2, i−1, i+1, i+2 → 6 possible pairs; linked pairs: (i−2, i−1), (i−1, i+1), (i+1, i+2) = 3<br>
+            C = 2·3 / (4·3) = <b>0.5</b> &nbsp;(general: 3(k−2)/(4(k−1)) = 3·2/(4·3) = 0.5)<br>
+            Average path length of the lattice: 55/19 ≈ <b>2.89</b><br>
+            Expected rewired edges = β·m: β = 0.01 → <b>0.4</b>; β = 0.1 → <b>4</b>; β = 1 → <b>40</b> (all; essentially random)
+          </div>
+          <p><b>Effect of β.</b> β = 0: regular lattice — high clustering, long paths. Low β gives high clustering and long paths; high β gives low clustering and short paths. In the range <b>β ≈ 0.01–0.1</b> a few shortcuts collapse the path length while clustering (a local property) barely changes — the network mimics real social networks, the internet and neural networks.</p>
+          <p class="marking">Marking scheme: algorithm 1.5 · diagram 1 · computations 1.5 · effect of β &amp; optimal range 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C11 -->
+      <div class="qa long">
+        <div class="qq"><span>What is a scale-free network? Explain the power-law distribution and its log-log behaviour, compare scale-free with random networks, and state the characteristic path length and clustering of scale-free networks. Compute the characteristic path length for N = 10⁶.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Scale-free network.</b> A network with a <b>power-law degree distribution</b>: a few hubs have very high degree, most nodes have few links (internet, WWW, social and biological networks). It reflects the <b>Pareto 80/20 principle</b> (e.g. 80% of wealth held by 20% of people).</p>
+          <p><b>Power law.</b> P(k) = A·k<sup>−b</sup> (b = exponent, A = intercept). Taking logs: log P(k) = log A − b·log k → a <b>straight line of slope −b</b> on a log-log plot. A relative change in k gives the same relative change in P at any scale: P(2k)/P(k) = 2<sup>−b</sup> — hence "scale-free". Example: A = 0.5, b = 2 → P(1) = 0.5, P(2) = 0.125, P(10) = 0.005.</p>
+          <figure>
+            <svg viewBox="0 0 560 210" width="560" role="img" aria-label="Bell curve versus power law">
+              <line x1="40" y1="170" x2="260" y2="170" style="stroke:var(--muted)"/><line x1="40" y1="20" x2="40" y2="170" style="stroke:var(--muted)"/>
+              <path d="M45,168 C80,165 95,40 125,40 C155,40 170,165 255,168" fill="none" style="stroke:var(--c1);stroke-width:3"/>
+              <text class="lbl" x="150" y="195" style="font-size:12px">Random: bell (Poisson), peak at ⟨k⟩</text>
+              <line x1="320" y1="170" x2="540" y2="170" style="stroke:var(--muted)"/><line x1="320" y1="20" x2="320" y2="170" style="stroke:var(--muted)"/>
+              <path d="M325,25 C335,120 360,150 420,160 S520,166 538,167" fill="none" style="stroke:var(--c4);stroke-width:3"/>
+              <text class="lbl" x="430" y="195" style="font-size:12px">Scale-free: power law, long tail</text>
+            </svg>
+            <figcaption><b>Diagram.</b> P(k) against k: random networks cluster around the mean; scale-free networks fall steeply but have a long tail of hubs.</figcaption>
+          </figure>
+          <p><b>Comparison.</b> Random networks: degrees approximately bell-shaped around the average, homogeneous, no hubs. Scale-free: power law, highly heterogeneous, hubs are critical for connectivity (robust to random failures, fragile to targeted attacks on hubs).</p>
+          <p><b>Characteristics.</b> Path length l ≈ log N / log log N (shorter than random: log N / log⟨k⟩). Clustering (material): C ≈ ((m−1)/2)·log N / N; the standard BA result is C ≈ ((m−1)/8)·(ln N)²/N — either way it tends to 0 as N grows.</p>
+          <div class="calc">N = 10⁶: ln N = 13.82; ln ln N = ln 13.82 = 2.63 → l ≈ 13.82 / 2.63 ≈ <b>5.26</b><br>Random network with ⟨k⟩ = 6: l ≈ 13.82 / ln 6 = 13.82 / 1.79 ≈ <b>7.71</b></div>
+          <p class="marking">Marking scheme: definition &amp; hubs/Pareto 1 · power law &amp; log-log 1.5 · comparison 1 · characteristics 0.5 · computation 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C12 -->
+      <div class="qa long">
+        <div class="qq"><span>Explain the Barabási–Albert model. Starting from a triangle (m<sub>0</sub> = 3) with m = 1, show the attachment probabilities for the next three newcomers (assume newcomers 4 and 5 both attach to node 1), and explain how hubs emerge.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Model.</b> The BA model generates scale-free networks through two mechanisms. <b>Growth</b>: start with m<sub>0</sub> nodes; at each step add one new node that creates m links to existing nodes (at least one link). <b>Preferential attachment</b>: the new node links to existing node i with probability Π(k<sub>i</sub>) = k<sub>i</sub> / Σ<sub>j</sub> k<sub>j</sub>, so high-degree nodes are more likely to gain links.</p>
+          <figure>
+            <svg viewBox="0 0 660 200" width="660" role="img" aria-label="BA growth snapshots">
+              <g>
+                <line x1="80" y1="40" x2="40" y2="110" class="edge"/><line x1="80" y1="40" x2="120" y2="110" class="edge"/><line x1="40" y1="110" x2="120" y2="110" class="edge"/>
+                <g class="node"><circle cx="80" cy="40" r="15"/></g><text class="lbl" x="80" y="40">1</text>
+                <g class="node"><circle cx="40" cy="110" r="15"/></g><text class="lbl" x="40" y="110">2</text>
+                <g class="node"><circle cx="120" cy="110" r="15"/></g><text class="lbl" x="120" y="110">3</text>
+                <text class="lbl" x="80" y="160" style="font-size:12px">seed: all k = 2, Σk = 6</text>
+              </g>
+              <g transform="translate(220,0)">
+                <line x1="80" y1="40" x2="40" y2="110" class="edge"/><line x1="80" y1="40" x2="120" y2="110" class="edge"/><line x1="40" y1="110" x2="120" y2="110" class="edge"/>
+                <line x1="80" y1="40" x2="150" y2="30" style="stroke:var(--c3);stroke-width:3"/>
+                <g class="node"><circle cx="80" cy="40" r="18" style="stroke:var(--c4)"/></g><text class="lbl" x="80" y="40">1</text>
+                <g class="node"><circle cx="40" cy="110" r="15"/></g><text class="lbl" x="40" y="110">2</text>
+                <g class="node"><circle cx="120" cy="110" r="15"/></g><text class="lbl" x="120" y="110">3</text>
+                <g class="node"><circle cx="150" cy="30" r="13"/></g><text class="lbl" x="150" y="30">4</text>
+                <text class="lbl" x="90" y="160" style="font-size:12px">4 → 1: k₁ = 3, Σk = 8</text>
+              </g>
+              <g transform="translate(440,0)">
+                <line x1="80" y1="40" x2="40" y2="110" class="edge"/><line x1="80" y1="40" x2="120" y2="110" class="edge"/><line x1="40" y1="110" x2="120" y2="110" class="edge"/>
+                <line x1="80" y1="40" x2="150" y2="30" class="edge"/><line x1="80" y1="40" x2="20" y2="25" style="stroke:var(--c3);stroke-width:3"/>
+                <g class="node"><circle cx="80" cy="40" r="21" style="stroke:var(--c4)"/></g><text class="lbl" x="80" y="40">1</text>
+                <g class="node"><circle cx="40" cy="110" r="15"/></g><text class="lbl" x="40" y="110">2</text>
+                <g class="node"><circle cx="120" cy="110" r="15"/></g><text class="lbl" x="120" y="110">3</text>
+                <g class="node"><circle cx="150" cy="30" r="13"/></g><text class="lbl" x="150" y="30">4</text>
+                <g class="node"><circle cx="20" cy="25" r="13"/></g><text class="lbl" x="20" y="25">5</text>
+                <text class="lbl" x="90" y="160" style="font-size:12px">5 → 1: k₁ = 4, Σk = 10</text>
+              </g>
+            </svg>
+            <figcaption><b>Diagram.</b> Growth snapshots; node 1 grows into a hub.</figcaption>
+          </figure>
+          <div class="table-wrap"><table>
+            <tr><th>Newcomer</th><th>Degrees before</th><th>Σk</th><th>Π(1)</th><th>Π(2)</th><th>Π(3)</th><th>Π(4)</th><th>Π(5)</th></tr>
+            <tr><td>4</td><td>1:2, 2:2, 3:2</td><td>6</td><td>0.333</td><td>0.333</td><td>0.333</td><td>—</td><td>—</td></tr>
+            <tr><td>5</td><td>1:3, 2:2, 3:2, 4:1</td><td>8</td><td>0.375</td><td>0.25</td><td>0.25</td><td>0.125</td><td>—</td></tr>
+            <tr><td>6</td><td>1:4, 2:2, 3:2, 4:1, 5:1</td><td>10</td><td>0.4</td><td>0.2</td><td>0.2</td><td>0.1</td><td>0.1</td></tr>
+          </table></div>
+          <p><b>Hub emergence ("rich get richer").</b> Each link node 1 gains raises its probability of gaining the next one (0.333 → 0.375 → 0.4), so early or lucky nodes snowball into hubs while late nodes stay at degree ≈ m. Repeated over many steps this yields a power-law degree distribution (b ≈ 3), average degree ≈ 2m, very short paths through hubs and low clustering. Example from the material: if B has 7 links and C has 5, a newcomer is 7/5 = 1.4 times as likely to choose B.</p>
+          <p class="marking">Marking scheme: growth 1 · preferential attachment formula 1 · probability table 1.5 · diagram 0.5 · hub emergence/consequences 1.</p>
+        </div></details>
+      </div>
+      <h3 id="c-vis">Network visualisation</h3>
+      <!-- C13 -->
+      <div class="qa long">
+        <div class="qq"><span>A student club wants to visualise the WhatsApp interaction network of 300 members in Gephi. Explain the goals of network visualisation, the visual controls they should use, and the layout options available, with the aesthetics that make a good layout. Recommend a layout.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Goals (slide 16).</b> Identify <b>key actors and links</b> (most active members, critical ties); see <b>structural properties</b> (degree, node connectivity, density); show <b>relationship strength</b> (message counts as edge weights); detect <b>communities</b> (sub-groups such as batches or event teams); show the network <b>as a map</b> if location matters (hostels/campuses); and trace the <b>diffusion pattern</b> of announcements or rumours.</p>
+          <p><b>2. Visual controls (slide 17).</b> <b>Colour</b> — manual or attribute-based, e.g. colour by detected community or by batch; <b>size</b> — attribute-based, e.g. node size by degree centrality, edge width by number of messages; <b>shape</b> — circles by default, other shapes via plugins/settings (e.g. squares for office-bearers); <b>position</b> — set by the layout algorithm.</p>
+          <figure>
+            <svg id="c13Lay" viewBox="0 0 700 170" width="700" role="img" aria-label="Five layouts of the same small graph"></svg>
+            <figcaption><b>Diagram.</b> The same 7-node network under random, circular, grid, force-directed and hierarchical layouts.</figcaption>
+          </figure>
+          <p><b>3. Layouts in Gephi (study material).</b> <b>Random</b> — quick structureless starting point. <b>Circular</b> — nodes on a circle ordered by ID or metric; shows cyclic relations and link distribution. <b>Grid</b> — regular rows/columns; tidy but structure-blind. <b>Force-directed</b> — repulsion between all nodes + attraction along edges, minimising energy; spreads nodes evenly, reduces overlaps and crossings. <b>Hierarchical</b> — tree-like top-down/bottom-up, shows parent–child levels (e.g. office-bearers → coordinators → members). <b>Harel–Koren fast multi-scale</b> — force-directed at several scales for large networks, refining coarse to fine.</p>
+          <p><b>4. Aesthetics.</b> Every node visible, minimise edge crossings, uniform edge length, prevent node overlap, maintain symmetry.</p>
+          <p><b>5. Recommendation.</b> For 300 members, start with a random layout, then apply a <b>force-directed</b> layout (or the multi-scale one for speed), colour nodes by community, size by degree, and set edge width by message count — this reveals sub-groups, the most active members and bridges between groups. (In Gephi itself these correspond to ForceAtlas 2 / Yifan Hu; circular, grid and hierarchical layouts come from plugins.)</p>
+          <p class="marking">Marking scheme: goals 1.5 · controls 1 · layouts 1.5 · aesthetics 0.5 · justified recommendation 0.5.</p>
+        </div></details>
+      </div>
+    </div>
+
+    <div class="pager"></div>
+    <footer class="note">Based on: VIT MSc DS · WSMA Week 3 study material "Graph Essentials for SMA: Part 1" (Videos 1–5) and class slides "W3 VITOL W3" (Dr. A.B. Chandra Mohan). Discrepancies in the sources (slide 10 degree list, slide 11 duplicate line, slides 13–15 d(v3,v4), slide 7 rounding, §3.3 characteristic table, §4.4 clustering formula) are flagged in the relevant answers. Full notes: <a href="week03.html">week03.html</a>.</footer>
+  </main>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  drawSignedTriangles("c1Tri", [[1, 1, 1], [1, -1, -1], [-1, -1, 1], [-1, 1, -1], [1, -1, 1], [-1, 1, 1], [1, 1, -1], [-1, -1, -1]]);
+  var NS = "http://www.w3.org/2000/svg";
+  function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
+  function txt(p, x, y, s, st) { var t = el("text", { x: x, y: y, "class": "lbl", style: st || "" }, p); t.textContent = s; return t; }
+  // C10 ring diagrams
+  var ring = document.getElementById("c10Ring");
+  [[0, []], [330, [[0, 6], [3, 9]]]].forEach(function (cfg) {
+    var g = el("g", { transform: "translate(" + cfg[0] + ",0)" }, ring), n = 12, P = [];
+    for (var i = 0; i < n; i++) { var a = -Math.PI / 2 + 2 * Math.PI * i / n; P.push([165 + 85 * Math.cos(a), 110 + 85 * Math.sin(a)]); }
+    var removed = cfg[1].map(function (s) { return s[0] + "-" + ((s[0] + 2) % n); });
+    for (i = 0; i < n; i++) for (var j = 1; j <= 2; j++) { var b = (i + j) % n; if (removed.indexOf(i + "-" + b) >= 0) continue; el("line", { x1: P[i][0], y1: P[i][1], x2: P[b][0], y2: P[b][1], style: "stroke:var(--muted);stroke-width:2;opacity:.75" }, g); }
+    cfg[1].forEach(function (s) { el("line", { x1: P[s[0]][0], y1: P[s[0]][1], x2: P[s[1]][0], y2: P[s[1]][1], style: "stroke:var(--c3);stroke-width:3" }, g); });
+    P.forEach(function (p) { el("circle", { cx: p[0], cy: p[1], r: 8, style: "fill:var(--surface);stroke:var(--accent);stroke-width:2.5" }, g); });
+    txt(g, 165, 215, cfg[1].length ? "small world (two shortcuts)" : "regular ring lattice", "font-size:12px");
+  });
+  // C13 layout thumbnails
+  var lay = document.getElementById("c13Lay"), E = [[0, 1], [0, 2], [0, 3], [1, 2], [3, 4], [4, 5], [4, 6], [5, 6]];
+  var L = {
+    "Random": [[20, 30], [110, 90], [60, 120], [100, 20], [30, 80], [80, 55], [120, 130]],
+    "Circular": (function () { var p = []; for (var i = 0; i < 7; i++) { var a = -Math.PI / 2 + 2 * Math.PI * i / 7; p.push([70 + 55 * Math.cos(a), 75 + 55 * Math.sin(a)]); } return p; })(),
+    "Grid": [[20, 25], [70, 25], [120, 25], [20, 75], [70, 75], [120, 75], [20, 125]],
+    "Force-directed": [[40, 50], [15, 100], [65, 105], [70, 40], [100, 60], [125, 30], [120, 100]],
+    "Hierarchical": [[70, 15], [25, 55], [70, 55], [115, 55], [115, 95], [90, 135], [140, 135]]
+  };
+  Object.keys(L).forEach(function (name, k) {
+    var g = el("g", { transform: "translate(" + (k * 140) + ",0)" }, lay), P = L[name];
+    E.forEach(function (e) { el("line", { x1: P[e[0]][0], y1: P[e[0]][1], x2: P[e[1]][0], y2: P[e[1]][1], style: "stroke:var(--muted);stroke-width:1.8" }, g); });
+    P.forEach(function (p, i) { el("circle", { cx: p[0], cy: p[1], r: 7, style: "fill:color-mix(in srgb," + (i < 3 ? "var(--c1)" : "var(--c2)") + " 30%,var(--surface));stroke:" + (i < 3 ? "var(--c1)" : "var(--c2)") + ";stroke-width:2" }, g); });
+    txt(g, 70, 160, name, "font-size:12px");
+  });
+});
+</script>
+</body>
+</html>

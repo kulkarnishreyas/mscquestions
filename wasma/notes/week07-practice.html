@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 7 Practice Questions — Influence and Homophily · WSMA Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+<style>
+  .qa figure { margin: 12px 0; }
+  .qa .body ol, .qa .body ul { margin: 6px 0; padding-left: 22px; }
+  .qa .body .table-wrap { margin: 8px 0; }
+  .calc { font-family: var(--mono); font-size: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin: 8px 0; line-height: 1.7; }
+</style>
+</head>
+<body data-week="7" data-page="practice">
+<div class="layout">
+  <aside class="sidebar"></aside>
+  <main class="qbank-scope">
+
+    <div class="hero">
+      <div class="eyebrow">Week 7 · Practice question bank</div>
+      <h1>Influence and Homophily, Behaviour Analytics (Part 1): Practice Questions</h1>
+      <p>30 one-mark, 30 two-mark and 14 five-mark questions on social forces, assortativity, influence measurement and influence modelling — every one solved, with marking schemes. Numericals were checked in Python (networkx / scipy).</p>
+      <div class="chips"><span>Part A · 1 mark × 30</span><span>Part B · 2 marks × 30</span><span>Part C · 5 marks × 14</span><span>Notes: week07.html</span></div>
+    </div>
+
+    <div class="qbank-tools">
+      <button class="btn" data-answers-toggle>Show all answers</button>
+      <span>1-mark score: <span class="quiz-score" id="quizScore"></span></span>
+      <a class="btn" href="week07.html">📖 Back to Week 7 notes</a>
+    </div>
+
+    <!-- ===================================================================== -->
+    <h2 id="part-a"><span class="num">A</span>One-mark questions</h2>
+    <p class="lead">Click an option to check your answer; the explanation appears below it.</p>
+    <div class="qbank">
+
+    <h3 id="a-forces">Social forces: influence, homophily, confounding</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">According to the class slides, influence is best described as…</div>
+        <div class="opts"><button>Liking similar others</button><button>Behavioural change through interaction</button><button>Environmental similarity</button><button>Random link formation</button></div>
+        <div class="why">Slide “Social Forces in Networks”: Influence = behavioural change through interaction; homophily = liking similar others; confounding = environmental similarity.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">“Two musicians become friends because of their shared passion for music.” This illustrates…</div>
+        <div class="opts"><button>Homophily</button><button>Influence</button><button>Confounding</button><button>Betweenness</button></div>
+        <div class="why">Pre-existing similarity led to the tie — homophily (study material §1.4).</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">People living in the same region share language and culture. The study material calls this…</div>
+        <div class="opts"><button>Influence</button><button>Homophily</button><button>Confounding</button><button>Assortative index</button></div>
+        <div class="why">Environment (region) causes the similarity → confounding (§1.5).</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Assortativity is also called…</div>
+        <div class="opts"><button>Centrality</button><button>Diffusion</button><button>Modularity maximisation</button><button>Social similarity</button></div>
+        <div class="why">§1.2: “A prominent pattern … is assortativity or social similarity.”</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">If similarity between two people appears only <i>after</i> they become connected, the likely cause is…</div>
+        <div class="opts"><button>Homophily</button><button>Influence</button><button>Confounding</button><button>Chance only</button></div>
+        <div class="why">§1.11: similarity following the connection → influence; preceding it → homophily.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Which study design best separates influence from homophily?</div>
+        <div class="opts"><button>Longitudinal study</button><button>Single snapshot survey</button><button>Follower count ranking</button><button>Kronecker delta test</button></div>
+        <div class="why">Longitudinal studies track behaviour and ties over time, revealing the order of events.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">In the Plymouth tobacco study, high assortativity among smokers was found particularly in…</div>
+        <div class="opts"><button>Adults over 40</button><button>University teachers</button><button>Individuals under 16</button><button>Retired people</button></div>
+        <div class="why">Slides: “Smokers under 16 showed clustering”.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">For modelling homophily, the study material says researchers frequently use…</div>
+        <div class="opts"><button>PageRank</button><button>Linear Influence Model</button><button>Spearman correlation</button><button>Agent-based models</button></div>
+        <div class="why">§1.10: agent-based models, where nodes decide connections by similarity (slide: “similarity-driven links”).</div>
+      </div>
+
+    <h3 id="a-assort">Measuring assortativity</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">The assortativity coefficient ranges between…</div>
+        <div class="opts"><button>0 and 1</button><button>−1 and +1</button><button>0 and ∞</button><button>−∞ and +∞</button></div>
+        <div class="why">Slides and §1.8: −1 to +1; positive means similar nodes connect. (Raw modularity Q is in [−½, 1]; the normalised coefficient is in [−1, 1].)</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">The Kronecker delta δ(t(v<sub>i</sub>), t(v<sub>j</sub>)) equals 1 when…</div>
+        <div class="opts"><button>The two nodes have the same type</button><button>The two nodes are adjacent</button><button>The degrees are equal</button><button>The edge weight exceeds the threshold</button></div>
+        <div class="why">δ = 1 for same type, 0 otherwise (§2.5).</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">In (1/2m) Σ<sub>ij</sub> A<sub>ij</sub> δ(·), the factor 2m appears because…</div>
+        <div class="opts"><button>There are two attribute types</button><button>Each node has degree 2</button><button>The double sum counts every undirected edge twice</button><button>δ can equal 2</button></div>
+        <div class="why">A<sub>ij</sub> = A<sub>ji</sub> = 1, so each edge is counted for (i,j) and (j,i).</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">In the modularity formula, d<sub>i</sub>d<sub>j</sub>/2m is…</div>
+        <div class="opts"><button>The observed adjacency</button><button>The Pearson correlation</button><button>The threshold of node i</button><button>The expected number of edges between i and j under random wiring with the same degrees</button></div>
+        <div class="why">It is the chance (configuration-model) expectation subtracted from A<sub>ij</sub>.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">A network has 12 edges, 9 of them same-type; the expected same-type fraction is 0.5. Modularity Q = ?</div>
+        <div class="opts"><button>0.75</button><button>0.25</button><button>0.5</button><button>0.125</button></div>
+        <div class="why">Q = 9/12 − 0.5 = 0.75 − 0.5 = 0.25.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Age is treated in the study material as which kind of attribute for assortativity?</div>
+        <div class="opts"><button>Ordinal</button><button>Nominal</button><button>Binary only</button><button>Not measurable</button></div>
+        <div class="why">§2.4: ordinal attributes such as age have a ranked order; nominal examples are race, nationality, gender.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">The measure used for ordinal attributes, before normalising into a correlation, is…</div>
+        <div class="opts"><button>Modularity</button><button>Betweenness</button><button>Covariance</button><button>Kronecker delta</button></div>
+        <div class="why">§2.5 (“Ordinary” = ordinal attributes): covariance; dividing by σ<sub>L</sub>σ<sub>R</sub> gives the Pearson correlation.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Highly assortative networks on social media can lead to…</div>
+        <div class="opts"><button>Lower clustering</button><button>Guaranteed diverse viewpoints</button><button>Zero information spread</button><button>Echo chambers</button></div>
+        <div class="why">§2.6: rapid spread among similar people → echo chambers, polarisation, amplified misinformation.</div>
+      </div>
+
+    <h3 id="a-measure">Measuring influence</h3>
+      <div class="quiz" data-answer="a">
+        <div class="q">Which of these is a prediction-based influence measure?</div>
+        <div class="opts"><button>Betweenness centrality</button><button>Cascade size</button><button>Audience swayed by a role model</button><button>Value added by early adopters</button></div>
+        <div class="why">Prediction-based = PageRank, degree, betweenness (position in the network). The rest are observation-based.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">PageRank was developed by…</div>
+        <div class="opts"><button>Keller and Berry</button><button>Larry Page and Sergey Brin</button><button>Thomas Schelling</button><button>Agarwal</button></div>
+        <div class="why">Google co-founders, to rank web pages: a page is important if important pages link to it.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">“Influence is observed when an early adopter increases the value of a product for later adopters.” This observation-based setting is…</div>
+        <div class="opts"><button>Role-model influence</button><button>Information spread</button><button>Value increase through participation</button><button>Recognition</button></div>
+        <div class="why">§3.3.2 setting 3 — network effect in the diffusion of innovations.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">In the blogosphere, why is plain in-degree insufficient?</div>
+        <div class="opts"><button>Blogs have no links</button><button>In-degree is always negative</button><button>It ignores PageRank</button><button>Incoming links are sparse</button></div>
+        <div class="why">§3.4: “due to the sparsity of incoming links, a more detailed analysis is required.”</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Eloquence of a blog post is estimated by its…</div>
+        <div class="opts"><button>Length</button><button>Number of comments</button><button>Number of in-links</button><button>Number of references</button></div>
+        <div class="why">Length → eloquence; comments → activity generation; in-links → recognition; references → (inverse) novelty.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">The Spearman correlation between in-degree and retweets on Twitter was reported as…</div>
+        <div class="opts"><button>0.638</button><button>0.122</button><button>0.286</button><button>0.912</button></div>
+        <div class="why">In-degree–retweets 0.122; in-degree–mentions 0.286; retweets–mentions 0.638.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">For n = 5 users with Σd² = 10, Spearman’s ρ equals…</div>
+        <div class="opts"><button>0.2</button><button>0.8</button><button>0.5</button><button>−0.5</button></div>
+        <div class="why">ρ = 1 − 6·10/(5·24) = 1 − 60/120 = 0.5.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Which is a challenge specifically in measuring influence (§3.7)?</div>
+        <div class="opts"><button>Kronecker delta is undefined</button><button>Edges have no direction</button><button>Thresholds are too small</button><button>Fake followers / bots and engagement farms</button></div>
+        <div class="why">Misleading data (bots, fake followers, engagement farms), context dependence and platform evolution.</div>
+      </div>
+
+    <h3 id="a-model">Modelling influence</h3>
+      <div class="quiz" data-answer="a">
+        <div class="q">The Linear Threshold Model is mainly used for…</div>
+        <div class="opts"><button>Explicit networks</button><button>Implicit networks</button><button>Networks with no edges</button><button>Only bipartite networks</button></div>
+        <div class="why">Slide: Explicit = visible connections (LTM); Implicit = hidden influence (LIM).</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">In LTM, node v (θ<sub>v</sub> = 0.5) has active in-neighbours with weights 0.2 and 0.25 and an inactive one with weight 0.3. v…</div>
+        <div class="opts"><button>Activates (0.75 ≥ 0.5)</button><button>Does not activate (0.45 &lt; 0.5)</button><button>Activates with probability 0.45</button><button>Deactivates its neighbours</button></div>
+        <div class="why">Only active neighbours count (x<sub>u</sub> = 1): 0.2 + 0.25 = 0.45 &lt; 0.5.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">In LTM, the edge weight w<sub>u,v</sub> represents…</div>
+        <div class="opts"><button>The distance between u and v</button><button>v’s threshold</button><button>The strength of u’s influence on v</button><button>The number of common friends</button></div>
+        <div class="why">Slide: “Edge weights = influence strength”.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">The Linear Influence Model estimates influence…</div>
+        <div class="opts"><button>From visible follower links only</button><button>By fixing a power-law shape</button><button>By counting same-type edges</button><button>From observed outcomes (adoption counts over time)</button></div>
+        <div class="why">Slide: “Influence inferred from outcomes … suitable for implicit networks.”</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Which optimisation technique is used in LIM to keep influence values positive?</div>
+        <div class="opts"><button>Non-negative least squares</button><button>Gradient ascent on PageRank</button><button>Spearman ranking</button><button>Kronecker delta</button></div>
+        <div class="why">§4.11: NNLS minimises observed-vs-estimated error with all influence values ≥ 0.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">Schelling’s segregation model shows that…</div>
+        <div class="opts"><button>Segregation needs strong prejudice</button><button>Small individual preferences can create pronounced segregation</button><button>Thresholds have no effect</button><button>Influence always reduces clustering</button></div>
+        <div class="why">§4.8: small personal biases accumulate into large-scale segregation.</div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <h2 id="part-b"><span class="num">B</span>Two-mark questions</h2>
+    <div class="qbank">
+    <h3 id="b-forces">Social forces</h3>
+      <div class="qa"><div class="qq"><span>Define influence and homophily with one example each.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Influence:</b> the process by which one individual’s actions, attitudes or beliefs change another’s, so connected people become more alike over time — e.g. friends adopt a brand after a friend does. <b>Homophily:</b> the tendency of individuals to connect with others who are already similar — e.g. two musicians become friends because of music.</p>
+          <p class="marking">Marking: 1 mark per definition with example.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>What is confounding in social networks? Give an example.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Confounding is similarity among connected people caused by a shared <b>environment</b> (a third factor), not by influence or selection. Example: people from the same region share language and culture; in the smoking study, designated smoking areas reinforced smokers’ connections.</p>
+          <p class="marking">Marking: 1 definition · 1 example.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>What is assortativity? Why are friendship networks called assortative?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Assortativity (social similarity) is the tendency of similar nodes to connect more frequently with each other than with dissimilar nodes. Friendship networks are assortative because friends tend to share behaviours, activities, language and culture — similar people are more likely to be linked (slide: “assortative = positive correlation”).</p>
+          <p class="marking">Marking: 1 definition · 1 reason.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>How does “causal direction” help distinguish influence from homophily?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>If similarity <b>precedes</b> the formation of a connection, it is likely homophily (similar people chose each other). If similarity <b>follows</b> the connection, it is likely influence (connected people became alike).</p>
+          <p class="marking">Marking: 1 mark each case.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>What is a longitudinal study and why is it valuable for this problem?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A longitudinal study observes the same individuals and their ties repeatedly over time. Because it records the order of events, it shows whether people became similar after connecting (influence) or connected because of existing similarity (homophily) — a single snapshot cannot.</p>
+          <p class="marking">Marking: 1 definition · 1 value.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>State two findings / actions of the Plymouth tobacco control study.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) Smoking showed high assortativity/clustering, especially among people <b>under 16</b>, reinforced by peer influence and similarity. (2) The city’s tobacco-control team therefore targeted <b>peer groups</b> with interventions to reduce smoking. (Also acceptable: smoking areas acted as a confounder.)</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+    <h3 id="b-assort">Measuring assortativity</h3>
+      <div class="qa"><div class="qq"><span>What is the range of the assortativity coefficient and how is it interpreted?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>From −1 to +1. Positive → similar nodes tend to connect (assortative); ≈ 0 → mixing as by chance; negative → dissimilar nodes connect (disassortative).</p>
+          <p class="marking">Marking: 1 range · 1 interpretation.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Differentiate nominal and ordinal attributes with examples.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Nominal:</b> labels without order — race, nationality, gender; measured by counting same-type edges (modularity). <b>Ordinal:</b> values with a ranked order — age; measured by covariance/correlation of the values at edge ends.</p>
+          <p class="marking">Marking: 1 each.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>What is the Kronecker delta and what is its role in nominal assortativity?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>δ(a, b) = 1 if a = b, else 0. In (1/m)Σ<sub>(vi,vj)∈E</sub> δ(t(v<sub>i</sub>), t(v<sub>j</sub>)) it switches on only for edges whose endpoints have the same type, so the sum counts same-type edges.</p>
+          <p class="marking">Marking: 1 definition · 1 role.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Write the modularity formula for nominal assortativity and explain its terms.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Q = (1/2m) Σ<sub>ij</sub> (A<sub>ij</sub> − d<sub>i</sub>d<sub>j</sub>/2m) δ(t(v<sub>i</sub>), t(v<sub>j</sub>)). m = number of edges; A<sub>ij</sub> = adjacency (observed); d<sub>i</sub>d<sub>j</sub>/2m = expected edges under random wiring; δ = 1 for same type. Q = observed − expected same-type fraction.</p>
+          <p class="note">Note: the study material prints δ(t,(v<sub>i</sub>)t(v<sub>j</sub>)) — a typo for δ(t(v<sub>i</sub>), t(v<sub>j</sub>)).</p>
+          <p class="marking">Marking: 1 formula · 1 terms.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Why must expected assortativity be subtracted from observed assortativity?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Because many same-type edges occur by chance when one type is common (e.g. in a 90%-one-race school most friendships are same-race even at random). Subtracting the random expectation (modularity) shows the <b>significance</b>: a higher difference means the attribute truly drives connections.</p>
+          <p class="marking">Marking: 1 reason · 1 meaning.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>A network has m = 8 edges; 6 join same-type nodes. Degree sums: type X = 10, type Y = 6. Find Q and the normalised coefficient.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">observed = 6/8 = 0.75<br>expected = (10/16)² + (6/16)² = 0.390625 + 0.140625 = 0.53125<br>Q = 0.75 − 0.53125 = <b>0.219</b><br>r = Q / (1 − 0.53125) = 0.21875 / 0.46875 = <b>0.467</b></div>
+          <p class="marking">Marking: 1 Q · 1 normalised r.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Why is E(X<sub>L</sub>X<sub>R</sub>) alone not a measure of ordinal assortativity?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>E(X<sub>L</sub>X<sub>R</sub>) = ΣA<sub>ij</sub>x<sub>i</sub>x<sub>j</sub>/2m grows with the size of the values themselves. Covariance subtracts the product of means: cov = E(X<sub>L</sub>X<sub>R</sub>) − E(X<sub>L</sub>)E(X<sub>R</sub>), and dividing by σ<sub>L</sub>σ<sub>R</sub> gives the Pearson correlation in [−1, 1].</p>
+          <p class="marking">Marking: 1 covariance step · 1 normalisation.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>How does assortativity relate to echo chambers?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>In highly assortative networks, information spreads rapidly among similar people who reinforce each other’s beliefs — echo chambers that can amplify misinformation and polarise communities. Low assortativity exposes people to diverse viewpoints.</p>
+          <p class="marking">Marking: 1 mechanism · 1 consequence.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>State any two challenges in measuring assortativity.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>Data quality and availability</b> — missing/biased attribute or link data. (2) <b>Dynamic networks</b> — nodes, edges and attributes change over time. (3) <b>Causality and interpretation</b> — correlation does not imply that people prefer similar peers. (Any two.)</p>
+          <p class="marking">Marking: 1 each.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>State two future directions in assortativity research.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Any two: integrating assortativity with dynamic network models; multilayer networks (people in several networks at once); cross-cultural comparisons; advanced machine learning on large datasets.</p>
+          <p class="marking">Marking: 1 each.</p></div></details></div>
+    <h3 id="b-measure">Measuring influence</h3>
+      <div class="qa"><div class="qq"><span>Define influence as given in the study material.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>“The act or power of producing an effect without apparent exertion of force or direct exercise of command” — the ability to affect someone without obvious force or authority. E.g. a YouTuber’s review changing viewers’ purchases.</p>
+          <p class="marking">Marking: 1 definition · 1 explanation/example.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Differentiate prediction-based and observation-based influence measures.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Prediction-based:</b> estimate potential influence from network position/attributes — PageRank, degree, betweenness. <b>Observation-based:</b> quantify influence from actual interactions and behaviour — role-model audience, information-spread cascade size, value increase.</p>
+          <p class="marking">Marking: 1 each with examples.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Why can high betweenness centrality indicate influence?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Betweenness counts how often a node lies on shortest paths between other pairs. Such a node bridges disparate groups, so it can control — or even manipulate — the flow of information between them.</p>
+          <p class="marking">Marking: 1 definition · 1 reasoning.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>List the three observation-based settings for measuring influence.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) Role-model influence — size of audience influenced (politicians, film stars). (2) Information spread — size of the cascade (epidemic, product launch). (3) Value increase through participation — early adopters raising a product’s value (network effect).</p>
+          <p class="marking">Marking: all three = 2; two = 1.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>List Keller and Berry’s four characteristics of influentials as used for bloggers.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Recognition (in-links), activity generation (comments/likes/shares), novelty (inversely related to number of references/out-links), eloquence (post length).</p>
+          <p class="marking">Marking: ½ each.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>What is influence flow in the iFinder system?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Proposed by Agarwal et al. (the material spells it “EYE Final System”), influence flow combines in-links and out-links: InfluenceFlow(p) = w<sub>in</sub>ΣI(posts linking to p) − w<sub>out</sub>ΣI(posts p links to). In-links add recognition; out-links (references) reduce novelty.</p>
+          <p class="marking">Marking: 1 idea · 1 formula/explanation.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Four users have rank differences d = 1, −1, 1, −1 between two metrics. Compute Spearman’s ρ.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">Σd² = 1 + 1 + 1 + 1 = 4, n = 4<br>ρ = 1 − 6·4 / (4·(16 − 1)) = 1 − 24/60 = <b>0.6</b></div>
+          <p class="marking">Marking: 1 formula/Σd² · 1 answer.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Interpret the Spearman values 0.122 (in-degree vs retweets) and 0.638 (retweets vs mentions).</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>0.122 is low: follower count hardly predicts how often a user is retweeted, so followers alone are a poor influence measure. 0.638 is stronger: users who get retweeted also tend to be mentioned — content-based engagement metrics agree with each other.</p>
+          <p class="marking">Marking: 1 each.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Give two challenges in measuring influence on social media.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Any two: misleading data — fake followers, bots, engagement farms; context-dependence — influential in fashion but not technology; rapid platform evolution — new features and algorithms change what metrics mean.</p>
+          <p class="marking">Marking: 1 each.</p></div></details></div>
+
+    <h3 id="b-model">Modelling influence</h3>
+      <div class="qa"><div class="qq"><span>Differentiate explicit and implicit networks.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Explicit:</b> visible, defined connections (followers, referrals); influence traced along links; modelled by threshold methods such as LTM. <b>Implicit:</b> hidden connections (fashion trends); influence estimated probabilistically from outcomes; modelled by LIM.</p>
+          <p class="marking">Marking: 1 each.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Node v has θ<sub>v</sub> = 0.45 and active in-neighbours with weights 0.2 and 0.3. Will v activate under LTM?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <div class="calc">Σ w<sub>u,v</sub>x<sub>u</sub> = 0.2 + 0.3 = 0.5 ≥ θ<sub>v</sub> = 0.45 → <b>v activates</b></div>
+          <p class="marking">Marking: 1 rule/sum · 1 conclusion.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>What is NNLS and why is the non-negativity constraint needed in LIM?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Non-negative least squares minimises the squared difference between observed and estimated outcomes subject to every estimated value ≥ 0. In LIM, influence values must be non-negative because a person cannot cause a negative number of adoptions; it keeps the model realistic.</p>
+          <p class="marking">Marking: 1 definition · 1 reason.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Differentiate parametric and non-parametric estimation of influence functions.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Parametric:</b> assume a mathematical form (power law, decaying function) and fit its few parameters. <b>Non-parametric</b> (as in LIM): no fixed form; values adapt to observed adoption data — flexible for large, diverse populations.</p>
+          <p class="marking">Marking: 1 each.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Explain how a referral program illustrates the LTM.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Users are nodes and referrals are edges. A user joins when the influence of one or more friends who already joined reaches his/her threshold; newly joined users invite others, creating a visible, traceable cascade through the explicit referral network.</p>
+          <p class="marking">Marking: 1 mapping · 1 cascade/threshold.</p></div></details></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <h2 id="part-c"><span class="num">C</span>Important five-mark questions</h2>
+    <p class="lead">University-style long answers. Draw the diagram where shown, write the formula, show every step.</p>
+    <div class="qbank">
+
+    <h3 id="c-theory">Social forces &amp; case study</h3>
+      <div class="qa long">
+        <div class="qq"><span>Explain influence, homophily and confounding with suitable examples and a diagram. How can influence be distinguished from homophily?</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Introduction.</b> Connected people in social networks are usually similar (assortativity / social similarity). Three social forces produce this similarity.</p>
+          <figure>
+            <svg viewBox="0 0 660 190" width="660" role="img" aria-label="Three forces diagram">
+              <defs><marker id="pa1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+              <g font-size="12.5" text-anchor="middle">
+                <text x="110" y="18" font-weight="800" fill="var(--c4)">INFLUENCE</text>
+                <text x="330" y="18" font-weight="800" fill="var(--c2)">HOMOPHILY</text>
+                <text x="550" y="18" font-weight="800" fill="#b7791f">CONFOUNDING</text>
+                <text x="110" y="175">tie → similarity</text><text x="330" y="175">similarity → tie</text><text x="550" y="175">environment → similarity (+ tie)</text>
+              </g>
+              <line x1="60" y1="80" x2="160" y2="80" stroke="var(--muted)" stroke-width="2"/>
+              <circle cx="60" cy="80" r="18" fill="color-mix(in srgb, var(--c4) 40%, var(--surface))" stroke="var(--c4)" stroke-width="2.5"/>
+              <circle cx="160" cy="80" r="18" fill="var(--surface)" stroke="var(--c4)" stroke-width="2.5"/>
+              <path d="M78,110 Q110,130 142,110" fill="none" stroke="var(--c4)" stroke-width="2" marker-end="url(#pa1)"/><text x="110" y="148" font-size="11.5" text-anchor="middle" fill="var(--muted)">behaviour copied</text>
+              <circle cx="280" cy="80" r="18" fill="color-mix(in srgb, var(--c2) 40%, var(--surface))" stroke="var(--c2)" stroke-width="2.5"/>
+              <circle cx="380" cy="80" r="18" fill="color-mix(in srgb, var(--c2) 40%, var(--surface))" stroke="var(--c2)" stroke-width="2.5"/>
+              <line x1="298" y1="80" x2="362" y2="80" stroke="var(--c2)" stroke-width="2.5" stroke-dasharray="6 4"/><text x="330" y="148" font-size="11.5" text-anchor="middle" fill="var(--muted)">new tie forms</text>
+              <rect x="470" y="40" width="160" height="90" rx="12" fill="color-mix(in srgb, var(--c3) 12%, transparent)" stroke="var(--c3)" stroke-dasharray="5 5"/>
+              <circle cx="510" cy="85" r="18" fill="color-mix(in srgb, var(--c3) 45%, var(--surface))" stroke="var(--c3)" stroke-width="2.5"/>
+              <circle cx="590" cy="85" r="18" fill="color-mix(in srgb, var(--c3) 45%, var(--surface))" stroke="var(--c3)" stroke-width="2.5"/>
+              <text x="550" y="58" font-size="11" text-anchor="middle" fill="#b7791f">same region</text>
+            </svg>
+            <figcaption>Diagram to reproduce in the exam: same end state, three different causes.</figcaption>
+          </figure>
+          <ol>
+            <li><b>Influence</b> — behavioural change through interaction: one person’s actions/attitudes change a connected person’s. E.g. friends start buying a gadget after a user posts about it. Similarity follows the tie.</li>
+            <li><b>Homophily</b> — liking similar others: people connect with those already similar. E.g. two musicians become friends; users connect over hiking or reading. Similarity precedes the tie.</li>
+            <li><b>Confounding</b> — environmental similarity: a shared environment makes people alike, e.g. same region → same language and culture.</li>
+          </ol>
+          <p><b>Distinguishing.</b> All three produce assortative networks, so look at the <b>causal direction</b>: if similarity existed before the connection → homophily; if it arose after → influence. <b>Longitudinal studies</b> (tracking behaviour and ties over time) reveal this order. Tracking the assortativity coefficient over time (does it rise because attributes change along existing edges, or because new edges form between already-similar nodes?) quantifies the contribution of each. Confounders must be controlled (e.g. compare people in the same environment).</p>
+          <p class="marking">Marking scheme: three definitions with examples 3 (1 each) · diagram 1 · distinguishing method (causal direction + longitudinal) 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq"><span>Discuss the Plymouth tobacco-control case study. Show how influence, homophily and confounding each contributed to smoking behaviour and justify the intervention adopted.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <figure>
+            <svg viewBox="0 0 600 190" width="600" role="img" aria-label="Smoking clusters">
+              <rect x="15" y="20" width="250" height="150" rx="14" fill="color-mix(in srgb, var(--c3) 10%, transparent)" stroke="var(--c3)" stroke-dasharray="5 5"/>
+              <text x="140" y="38" text-anchor="middle" font-size="12" fill="#b7791f" font-weight="700">smoking area (confounder)</text>
+              <g stroke="var(--muted)" stroke-width="2"><line x1="70" y1="80" x2="150" y2="70"/><line x1="70" y1="80" x2="100" y2="140"/><line x1="150" y1="70" x2="100" y2="140"/><line x1="150" y1="70" x2="220" y2="110"/><line x1="100" y1="140" x2="220" y2="110"/><line x1="220" y1="110" x2="350" y2="110"/><line x1="350" y1="110" x2="440" y2="60"/><line x1="350" y1="110" x2="440" y2="150"/><line x1="440" y1="60" x2="530" y2="100"/><line x1="440" y1="150" x2="530" y2="100"/></g>
+              <g stroke-width="2.5"><circle cx="70" cy="80" r="14" fill="color-mix(in srgb, var(--c4) 40%, var(--surface))" stroke="var(--c4)"/><circle cx="150" cy="70" r="14" fill="color-mix(in srgb, var(--c4) 40%, var(--surface))" stroke="var(--c4)"/><circle cx="100" cy="140" r="14" fill="color-mix(in srgb, var(--c4) 40%, var(--surface))" stroke="var(--c4)"/><circle cx="220" cy="110" r="14" fill="color-mix(in srgb, var(--c4) 40%, var(--surface))" stroke="var(--c4)"/>
+              <circle cx="350" cy="110" r="14" fill="color-mix(in srgb, var(--c4) 20%, var(--surface))" stroke="var(--c4)" stroke-dasharray="3 3"/><circle cx="440" cy="60" r="14" fill="color-mix(in srgb, var(--c2) 35%, var(--surface))" stroke="var(--c2)"/><circle cx="440" cy="150" r="14" fill="color-mix(in srgb, var(--c2) 35%, var(--surface))" stroke="var(--c2)"/><circle cx="530" cy="100" r="14" fill="color-mix(in srgb, var(--c2) 35%, var(--surface))" stroke="var(--c2)"/></g>
+              <text x="285" y="100" text-anchor="middle" font-size="11.5" fill="var(--c4)" font-weight="700">influence</text>
+              <text x="140" y="185" text-anchor="middle" font-size="11.5" fill="var(--muted)">homophily cluster (smokers &lt;16)</text>
+              <text x="470" y="185" text-anchor="middle" font-size="11.5" fill="var(--muted)">non-smokers</text>
+            </svg>
+            <figcaption>Smokers (red) cluster; a smoker influences a non-smoking friend (dashed); the smoking area reinforces ties.</figcaption>
+          </figure>
+          <ol>
+            <li><b>Context:</b> The social network of Plymouth (a city in south-west England) was analysed to investigate smoking behaviour (the Plymouth Tobacco Control Strategy).</li>
+            <li><b>Finding:</b> high assortativity among smokers, especially among individuals <b>under 16</b> — smokers clustered in social groups.</li>
+            <li><b>Influence:</b> smokers encouraged non-smoking friends to start, spreading the behaviour along existing friendships.</li>
+            <li><b>Homophily:</b> friendships formed among people who already smoked.</li>
+            <li><b>Confounding:</b> designated smoking areas brought smokers together, reinforcing ties and making the direct cause hard to identify.</li>
+            <li><b>Intervention &amp; justification:</b> because the behaviour is reinforced within peer clusters, the tobacco-control team targeted <b>peer groups</b> rather than isolated individuals — changing a group’s norm removes both the influence pressure and the homophilous reinforcement; reducing shared smoking spaces tackles the confounder.</li>
+          </ol>
+          <p class="note"><b>Source note:</b> the study material attributes the research to “Plymouth State University” (which is in New Hampshire, USA); the lesson is unaffected.</p>
+          <p class="marking">Marking scheme: context + finding 1 · influence 1 · homophily 1 · confounding 1 · intervention with justification 1.</p>
+        </div></details>
+      </div>
+
+    <h3 id="c-assort">Assortativity numericals &amp; theory</h3>
+      <div class="qa long">
+        <div class="qq"><span>Seven students: 1, 2, 3, 4 are hostellers (H); 5, 6, 7 are day scholars (D). Friendships: 1–2, 1–3, 2–3, 2–4, 3–4, 4–5, 5–6, 5–7, 6–7. Compute the observed fraction of same-type edges, the expected fraction, modularity Q and the normalised assortativity coefficient. Interpret.</span> <span class="marks">5 marks</span></div>
+        <figure>
+          <svg viewBox="0 0 560 200" width="560" role="img" aria-label="Hostel/day-scholar graph">
+            <g stroke="var(--muted)" stroke-width="2"><line x1="60" y1="50" x2="60" y2="150"/><line x1="60" y1="50" x2="160" y2="40"/><line x1="60" y1="150" x2="160" y2="40"/><line x1="60" y1="150" x2="170" y2="160"/><line x1="160" y1="40" x2="170" y2="160"/><line x1="170" y1="160" x2="320" y2="110" stroke="var(--c4)" stroke-width="3"/><line x1="320" y1="110" x2="440" y2="50"/><line x1="320" y1="110" x2="440" y2="170"/><line x1="440" y1="50" x2="440" y2="170"/></g>
+            <g stroke-width="2.5"><circle cx="60" cy="50" r="18" fill="color-mix(in srgb, var(--c1) 35%, var(--surface))" stroke="var(--c1)"/><circle cx="60" cy="150" r="18" fill="color-mix(in srgb, var(--c1) 35%, var(--surface))" stroke="var(--c1)"/><circle cx="160" cy="40" r="18" fill="color-mix(in srgb, var(--c1) 35%, var(--surface))" stroke="var(--c1)"/><circle cx="170" cy="160" r="18" fill="color-mix(in srgb, var(--c1) 35%, var(--surface))" stroke="var(--c1)"/>
+            <circle cx="320" cy="110" r="18" fill="color-mix(in srgb, var(--c3) 45%, var(--surface))" stroke="var(--c3)"/><circle cx="440" cy="50" r="18" fill="color-mix(in srgb, var(--c3) 45%, var(--surface))" stroke="var(--c3)"/><circle cx="440" cy="170" r="18" fill="color-mix(in srgb, var(--c3) 45%, var(--surface))" stroke="var(--c3)"/></g>
+            <g font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central"><text x="60" y="50">1</text><text x="60" y="150">3</text><text x="160" y="40">2</text><text x="170" y="160">4</text><text x="320" y="110">5</text><text x="440" y="50">6</text><text x="440" y="170">7</text></g>
+            <g font-size="12"><circle cx="505" cy="40" r="7" fill="color-mix(in srgb, var(--c1) 35%, var(--surface))" stroke="var(--c1)"/><text x="516" y="44">H</text><circle cx="505" cy="64" r="7" fill="color-mix(in srgb, var(--c3) 45%, var(--surface))" stroke="var(--c3)"/><text x="516" y="68">D</text></g>
+          </svg>
+          <figcaption>Hostellers (blue) and day scholars (amber); the only cross-type edge 4–5 is red.</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Step 1 · Basics.</b> m = 9 edges, 2m = 18. Degrees: d<sub>1</sub>=2, d<sub>2</sub>=3, d<sub>3</sub>=3, d<sub>4</sub>=3, d<sub>5</sub>=3, d<sub>6</sub>=2, d<sub>7</sub>=2 (sum 18 ✓).</p>
+          <p><b>Step 2 · Observed.</b> Same-type edges: 1–2, 1–3, 2–3, 2–4, 3–4 (H) and 5–6, 5–7, 6–7 (D) = 8; only 4–5 is cross-type.</p>
+          <div class="calc">observed = (1/m) Σ<sub>E</sub> δ = 8/9 = 0.889</div>
+          <p><b>Step 3 · Expected.</b> Degree totals D<sub>H</sub> = 2+3+3+3 = 11, D<sub>D</sub> = 3+2+2 = 7.</p>
+          <div class="calc">expected = Σ<sub>t</sub>(D<sub>t</sub>/2m)² = (11/18)² + (7/18)² = 121/324 + 49/324 = 170/324 = 0.525</div>
+          <p><b>Step 4 · Modularity.</b> Q = (1/2m)Σ(A<sub>ij</sub> − d<sub>i</sub>d<sub>j</sub>/2m)δ = observed − expected</p>
+          <div class="calc">Q = 0.889 − 0.525 = <b>0.364</b> (exactly 59/162)</div>
+          <p><b>Step 5 · Normalise.</b></p>
+          <div class="calc">Q<sub>max</sub> = 1 − 0.525 = 0.475 → r = 0.364 / 0.475 = <b>0.766</b></div>
+          <p><b>Interpretation.</b> r = 0.77 is strongly positive: friendships form mostly within the same residence type, well above the 52.5% expected by chance — the network is assortative (homophily and/or the shared hostel environment as a confounder). (Verified: networkx <code>attribute_assortativity_coefficient</code> = 0.766.)</p>
+          <p class="marking">Marking scheme: degrees &amp; m 0.5 · observed 1 · expected 1.5 · Q 1 · normalised r + interpretation 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq"><span>Five friends have ages A = 18, B = 19, C = 20, D = 30, E = 31. Friendships: A–B, B–C, A–C, C–D, D–E. Compute the ordinal (age) assortativity using the covariance / Pearson correlation method.</span> <span class="marks">5 marks</span></div>
+        <figure>
+          <svg viewBox="0 0 520 170" width="520" role="img" aria-label="Age graph">
+            <g stroke="var(--muted)" stroke-width="2"><line x1="60" y1="40" x2="60" y2="130"/><line x1="60" y1="40" x2="170" y2="85"/><line x1="60" y1="130" x2="170" y2="85"/><line x1="170" y1="85" x2="320" y2="85"/><line x1="320" y1="85" x2="450" y2="85"/></g>
+            <g stroke-width="2.5" fill="var(--surface)" stroke="var(--c1)"><circle cx="60" cy="40" r="20"/><circle cx="60" cy="130" r="20"/><circle cx="170" cy="85" r="20"/><circle cx="320" cy="85" r="20" stroke="var(--c5)"/><circle cx="450" cy="85" r="20" stroke="var(--c5)"/></g>
+            <g font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central"><text x="60" y="40">A</text><text x="60" y="130">B</text><text x="170" y="85">C</text><text x="320" y="85">D</text><text x="450" y="85">E</text></g>
+            <g font-size="12" fill="var(--muted)" text-anchor="middle"><text x="60" y="73">18</text><text x="95" y="160">19</text><text x="170" y="120">20</text><text x="320" y="120">30</text><text x="450" y="120">31</text></g>
+          </svg>
+          <figcaption>Ages shown beside the nodes.</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Step 1 · Edge-end pairs.</b> m = 5 → write each edge both ways: 2m = 10 ordered pairs.</p>
+          <div class="table-wrap"><table>
+            <tr><th>Edge</th><th>Pairs (x<sub>L</sub>, x<sub>R</sub>)</th><th>x<sub>L</sub>x<sub>R</sub> × 2</th></tr>
+            <tr><td>A–B</td><td>(18,19),(19,18)</td><td>2 × 342 = 684</td></tr>
+            <tr><td>B–C</td><td>(19,20),(20,19)</td><td>2 × 380 = 760</td></tr>
+            <tr><td>A–C</td><td>(18,20),(20,18)</td><td>2 × 360 = 720</td></tr>
+            <tr><td>C–D</td><td>(20,30),(30,20)</td><td>2 × 600 = 1200</td></tr>
+            <tr><td>D–E</td><td>(30,31),(31,30)</td><td>2 × 930 = 1860</td></tr>
+            <tr><th colspan="2">Σ</th><th>5224</th></tr>
+          </table></div>
+          <p><b>Step 2 · E(X<sub>L</sub>X<sub>R</sub>)</b> = ΣA<sub>ij</sub>x<sub>i</sub>x<sub>j</sub>/2m = 5224/10 = <b>522.4</b>.</p>
+          <p><b>Step 3 · Mean.</b> Degrees A 2, B 2, C 3, D 2, E 1. E(X<sub>L</sub>) = E(X<sub>R</sub>) = Σd<sub>i</sub>x<sub>i</sub>/2m = (36 + 38 + 60 + 60 + 31)/10 = 225/10 = <b>22.5</b>.</p>
+          <p><b>Step 4 · Covariance.</b> cov = 522.4 − 22.5² = 522.4 − 506.25 = <b>16.15</b>.</p>
+          <p><b>Step 5 · Variance.</b> E(X²) = Σd<sub>i</sub>x<sub>i</sub>²/2m = (2·324 + 2·361 + 3·400 + 2·900 + 961)/10 = 5331/10 = 533.1. σ² = 533.1 − 506.25 = <b>26.85</b> (σ<sub>L</sub> = σ<sub>R</sub>).</p>
+          <div class="calc">ρ = cov / (σ<sub>L</sub>σ<sub>R</sub>) = 16.15 / 26.85 = <b>0.601</b></div>
+          <p><b>Interpretation.</b> Positive and fairly strong: friends tend to be of similar age (the 18–20 group and the 30–31 pair), with one cross-age tie C–D lowering it. (Verified: networkx <code>numeric_assortativity_coefficient</code> = 0.6015.)</p>
+          <p class="note"><b>Source note:</b> the study material labels this technique “Ordinary attributes” (should be <i>ordinal</i>) and gives only E(X<sub>L</sub>X<sub>R</sub>); the covariance and normalisation steps above complete it.</p>
+          <p class="marking">Marking scheme: pair table 1 · E(X<sub>L</sub>X<sub>R</sub>) 1 · mean &amp; covariance 1 · variance 1 · ρ + interpretation 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq"><span>Explain the techniques for measuring assortativity for nominal and ordinal attributes, including how significance is assessed. Give the applications and limitations of assortativity.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <ol>
+            <li><b>Nominal attributes</b> (race, nationality, gender): count edges joining same-type nodes: (1/m)Σ<sub>(vi,vj)∈E</sub>δ(t(v<sub>i</sub>),t(v<sub>j</sub>)) = (1/2m)Σ<sub>ij</sub>A<sub>ij</sub>δ(t(v<sub>i</sub>),t(v<sub>j</sub>)), δ = Kronecker delta.</li>
+            <li><b>Significance</b>: subtract the expected value under random connections → modularity Q = (1/2m)Σ<sub>ij</sub>(A<sub>ij</sub> − d<sub>i</sub>d<sub>j</sub>/2m)δ(t(v<sub>i</sub>),t(v<sub>j</sub>)). Higher Q → attribute strongly shapes ties. Normalised r = Q/Q<sub>max</sub> lies in [−1, 1].</li>
+            <li><b>Ordinal attributes</b> (age): use covariance of the values at the two ends of each edge: E(X<sub>L</sub>X<sub>R</sub>) = ΣA<sub>ij</sub>x<sub>i</sub>x<sub>j</sub>/2m; cov = E(X<sub>L</sub>X<sub>R</sub>) − E(X<sub>L</sub>)E(X<sub>R</sub>); ρ = cov/(σ<sub>L</sub>σ<sub>R</sub>) (Pearson).</li>
+            <li><b>Applications</b>: information diffusion &amp; echo chambers; community detection; epidemiology (targeted interventions); marketing &amp; targeted advertising.</li>
+            <li><b>Limitations</b>: data quality/availability; dynamic networks; causality and interpretation (correlation ≠ causation — environment or norms may explain similarity).</li>
+          </ol>
+          <p class="marking">Marking scheme: nominal formula 1 · modularity/significance 1 · ordinal covariance/correlation 1 · applications 1 · limitations 1.</p>
+        </div></details>
+      </div>
+
+    <h3 id="c-measure">Measuring influence</h3>
+      <div class="qa long">
+        <div class="qq"><span>Compare prediction-based and observation-based approaches to measuring influence, describing each method with an example and a diagram.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <figure>
+            <svg viewBox="0 0 600 160" width="600" role="img" aria-label="Measurement tree">
+              <g text-anchor="middle" font-size="12.5">
+                <rect x="220" y="8" width="160" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="300" y="30" font-weight="800">Influence measures</text>
+                <path d="M300,42 L150,70 M300,42 L450,70" stroke="var(--muted)" stroke-width="2" fill="none"/>
+                <rect x="60" y="70" width="180" height="34" rx="8" fill="color-mix(in srgb, var(--c1) 12%, var(--surface))" stroke="var(--c1)"/><text x="150" y="92" font-weight="700" fill="var(--c1)">Prediction-based</text>
+                <rect x="360" y="70" width="180" height="34" rx="8" fill="color-mix(in srgb, var(--c2) 12%, var(--surface))" stroke="var(--c2)"/><text x="450" y="92" font-weight="700" fill="var(--c2)">Observation-based</text>
+                <text x="150" y="128">PageRank · Degree · Betweenness</text><text x="150" y="148" fill="var(--muted)">(network position)</text>
+                <text x="450" y="128">Role model · Info spread · Value gain</text><text x="450" y="148" fill="var(--muted)">(actual behaviour)</text>
+              </g>
+            </svg>
+            <figcaption>Matches the class slide “Measuring Influence – Methods”.</figcaption>
+          </figure>
+          <p><b>Measuring influence</b> = assigning each node a numerical value of its power/impact.</p>
+          <p><b>A. Prediction-based</b> — estimate potential influence from position/attributes:</p>
+          <ul><li><b>PageRank</b> (Page &amp; Brin): quality and quantity of incoming links; important if linked by important nodes.</li><li><b>Degree centrality</b>: number of followers/connections (Instagram follower count).</li><li><b>Betweenness</b>: how often a node bridges shortest paths — can control information flow between groups.</li></ul>
+          <p><b>B. Observation-based</b> — measure actual interactions:</p>
+          <ul><li><b>Role-model influence</b>: size of audience influenced (a politician swaying voters).</li><li><b>Information spread</b>: cascade size (number of shares/reach of a viral campaign).</li><li><b>Value increase through participation</b>: early adopters increasing a product’s value (network effect).</li></ul>
+          <div class="table-wrap"><table><tr><th></th><th>Prediction-based</th><th>Observation-based</th></tr><tr><td>Data</td><td>Graph structure only</td><td>Behaviour / activity logs</td></tr><tr><td>Answers</td><td>Who <i>could</i> influence</td><td>Who <i>did</i> influence</td></tr><tr><td>Context</td><td>Same score everywhere</td><td>Context-specific</td></tr></table></div>
+          <p class="marking">Marking scheme: definition 0.5 · diagram 0.5 · three prediction methods 1.5 · three observation settings 1.5 · comparison 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq"><span>For the network A–B, A–C, B–C, C–D, D–E, D–F, E–F, D–G, compute degree and betweenness centrality of every node. Which node would a prediction-based approach call most influential?</span> <span class="marks">5 marks</span></div>
+        <figure>
+          <svg viewBox="0 0 540 190" width="540" role="img" aria-label="Centrality graph">
+            <g stroke="var(--muted)" stroke-width="2"><line x1="50" y1="50" x2="50" y2="150"/><line x1="50" y1="50" x2="150" y2="100"/><line x1="50" y1="150" x2="150" y2="100"/><line x1="150" y1="100" x2="280" y2="100"/><line x1="280" y1="100" x2="390" y2="45"/><line x1="280" y1="100" x2="390" y2="155"/><line x1="390" y1="45" x2="390" y2="155"/><line x1="280" y1="100" x2="280" y2="170"/></g>
+            <g stroke-width="2.5" fill="var(--surface)" stroke="var(--c1)"><circle cx="50" cy="50" r="18"/><circle cx="50" cy="150" r="18"/><circle cx="150" cy="100" r="18"/><circle cx="280" cy="100" r="18" stroke="var(--c4)"/><circle cx="390" cy="45" r="18"/><circle cx="390" cy="155" r="18"/><circle cx="280" cy="170" r="14"/></g>
+            <g font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central"><text x="50" y="50">A</text><text x="50" y="150">B</text><text x="150" y="100">C</text><text x="280" y="100">D</text><text x="390" y="45">E</text><text x="390" y="155">F</text><text x="280" y="170">G</text></g>
+          </svg>
+          <figcaption>Two triangles joined by C–D, with a pendant node G on D.</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Degree.</b> A 2, B 2, C 3, <b>D 4</b>, E 2, F 2, G 1. Normalised by n − 1 = 6: D = 0.667, C = 0.5.</p>
+          <p><b>Betweenness</b> C<sub>B</sub>(v) = Σ<sub>s≠v≠t</sub> σ<sub>st</sub>(v)/σ<sub>st</sub> (each pair counted once; all shortest paths here are unique).</p>
+          <ul>
+            <li><b>C</b>: lies on every path from {A, B} to {D, E, F, G} = 2 × 4 = <b>8</b> pairs.</li>
+            <li><b>D</b>: lies on paths from {A, B, C} to {E, F, G} = 3 × 3 = 9 pairs, plus {E, F} to G = 2 pairs → <b>11</b>.</li>
+            <li>A, B, E, F, G: <b>0</b> (A–B, B–C, A–C, E–F, D–E, D–F are direct; G is a leaf).</li>
+          </ul>
+          <div class="calc">Normalised (÷ (n−1)(n−2)/2 = 15): C = 8/15 = 0.533 · D = 11/15 = 0.733</div>
+          <div class="table-wrap"><table><tr><th>Node</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr><tr><td>Degree</td><td>2</td><td>2</td><td>3</td><td><b>4</b></td><td>2</td><td>2</td><td>1</td></tr><tr><td>Betweenness</td><td>0</td><td>0</td><td>8</td><td><b>11</b></td><td>0</td><td>0</td><td>0</td></tr></table></div>
+          <p><b>Conclusion.</b> D has the highest degree and betweenness (and also the highest PageRank, 0.242, by networkx), so a prediction-based approach names <b>D</b> most influential; C is second as the other end of the bridge. Caveat: these predict <i>potential</i>; observation-based measures would check whether D’s posts actually spread.</p>
+          <p class="marking">Marking scheme: degree 1 · betweenness working 2 · normalisation/table 1 · conclusion with caveat 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq"><span>Six Twitter users have followers (5200, 3100, 2500, 900, 640, 150) and retweets received (120, 410, 95, 300, 60, 180). Compute Spearman’s rank correlation between followers and retweets and relate your result to the published Twitter study.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="table-wrap"><table>
+            <tr><th>User</th><th>Followers</th><th>Rank F</th><th>Retweets</th><th>Rank R</th><th>d = F − R</th><th>d²</th></tr>
+            <tr><td>U1</td><td>5200</td><td>1</td><td>120</td><td>4</td><td>−3</td><td>9</td></tr>
+            <tr><td>U2</td><td>3100</td><td>2</td><td>410</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr><td>U3</td><td>2500</td><td>3</td><td>95</td><td>5</td><td>−2</td><td>4</td></tr>
+            <tr><td>U4</td><td>900</td><td>4</td><td>300</td><td>2</td><td>2</td><td>4</td></tr>
+            <tr><td>U5</td><td>640</td><td>5</td><td>60</td><td>6</td><td>−1</td><td>1</td></tr>
+            <tr><td>U6</td><td>150</td><td>6</td><td>180</td><td>3</td><td>3</td><td>9</td></tr>
+            <tr><th colspan="6">Σd²</th><th>28</th></tr>
+          </table></div>
+          <div class="calc">ρ = 1 − 6Σd² / (n(n² − 1)) = 1 − 6·28 / (6·35) = 1 − 168/210 = <b>0.20</b></div>
+          <p><b>Interpretation.</b> Weak positive agreement: the most-followed user (U1) is only 4th in retweets, while U2 and U4 punch above their follower counts. This mirrors the study in the material: in-degree vs retweets ρ = <b>0.122</b> (low), in-degree vs mentions <b>0.286</b> (weak), retweets vs mentions <b>0.638</b> (stronger). Lesson: follower count (audience size) ≠ influence; retweets/mentions capture content engagement, so influence should be measured with several metrics. (Verified: scipy <code>spearmanr</code> = 0.20.)</p>
+          <p class="marking">Marking scheme: ranks 1 · d and Σd² 1 · formula &amp; ρ 1 · interpretation 1 · link to 0.122/0.286/0.638 findings 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq"><span>How is influence measured in the blogosphere? Explain the four characteristics of influentials and the influence-flow idea. Compute the influence of post p: in-linking posts have influence 0.4, 0.6, 0.5; p links out to posts with influence 0.3, 0.5; p has 10 comments; w<sub>in</sub> = 1, w<sub>out</sub> = 0.5, w<sub>com</sub> = 0.1, eloquence weight w(λ) = 1.2.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Why not in-degree alone:</b> in-degree (links pointing to a blog) is a common metric but incoming links are sparse, so richer features are needed.</p>
+          <p><b>Keller &amp; Berry, <i>The Influentials</i>:</b> influentials are recognised by others and their actions trigger follow-up activity. Four characteristics:</p>
+          <ol><li><b>Recognition</b> — number of in-links (visibility, credibility).</li><li><b>Activity generation</b> — comments, likes, shares.</li><li><b>Novelty</b> — inversely correlated with the number of references (out-links).</li><li><b>Eloquence</b> — post length.</li></ol>
+          <p><b>Influence flow (Agarwal et al.’s iFinder; “EYE Final System” in the material):</b> combines in-links and out-links:</p>
+          <div class="calc">InfluenceFlow(p) = w<sub>in</sub>ΣI(in-linking) − w<sub>out</sub>ΣI(out-linked)<br>I(p) = w(λ) × (w<sub>com</sub>·γ<sub>p</sub> + InfluenceFlow(p))</div>
+          <p><b>Computation.</b></p>
+          <div class="calc">ΣI(in) = 0.4 + 0.6 + 0.5 = 1.5 · ΣI(out) = 0.3 + 0.5 = 0.8<br>InfluenceFlow = 1(1.5) − 0.5(0.8) = 1.5 − 0.4 = 1.1<br>w<sub>com</sub>·γ = 0.1 × 10 = 1.0<br>I(p) = 1.2 × (1.0 + 1.1) = 1.2 × 2.1 = <b>2.52</b></div>
+          <p>Interpretation: recognition and comments raise p’s score; its references reduce novelty slightly; its length (w = 1.2) amplifies the total.</p>
+          <p class="marking">Marking scheme: in-degree limitation 0.5 · four characteristics 2 · influence-flow idea 0.5 · computation 2.</p>
+        </div></details>
+      </div>
+
+    <h3 id="c-model">Modelling influence</h3>
+      <div class="qa long">
+        <div class="qq"><span>Explain the Linear Threshold Model. For the referral network below (A is the seed), trace the activation round by round. What changes if E’s threshold were 0.9, or if C were the only seed?</span> <span class="marks">5 marks</span></div>
+        <figure>
+          <svg viewBox="0 0 560 220" width="560" role="img" aria-label="LTM network">
+            <defs><marker id="pa2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+            <g stroke="var(--muted)" stroke-width="2" marker-end="url(#pa2)">
+              <line x1="78" y1="102" x2="182" y2="52"/><line x1="78" y1="118" x2="182" y2="168"/><line x1="200" y1="62" x2="200" y2="158"/><line x1="218" y1="52" x2="332" y2="98"/><line x1="218" y1="168" x2="332" y2="122"/><line x1="218" y1="175" x2="452" y2="175"/><line x1="368" y1="122" x2="455" y2="160"/>
+            </g>
+            <g stroke-width="2.5" fill="var(--surface)" stroke="var(--c1)"><circle cx="60" cy="110" r="18" fill="color-mix(in srgb, var(--c2) 40%, var(--surface))" stroke="var(--c2)"/><circle cx="200" cy="45" r="18"/><circle cx="200" cy="175" r="18"/><circle cx="350" cy="110" r="18"/><circle cx="470" cy="175" r="18"/></g>
+            <g font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central"><text x="60" y="110">A</text><text x="200" y="45">B</text><text x="200" y="175">C</text><text x="350" y="110">D</text><text x="470" y="175">E</text></g>
+            <g font-size="12" font-weight="700" fill="#b7791f"><text x="115" y="62">0.5</text><text x="115" y="160">0.2</text><text x="206" y="112">0.3</text><text x="270" y="62">0.4</text><text x="262" y="138">0.3</text><text x="330" y="194">0.6</text><text x="420" y="132">0.2</text></g>
+            <g font-size="11.5" fill="var(--muted)" text-anchor="middle"><text x="200" y="17">θ=0.4</text><text x="200" y="210">θ=0.5</text><text x="350" y="80">θ=0.6</text><text x="510" y="200">θ=0.7</text><text x="60" y="145">seed</text></g>
+          </svg>
+          <figcaption>Edges A→B 0.5, A→C 0.2, B→C 0.3, B→D 0.4, C→D 0.3, C→E 0.6, D→E 0.2. Thresholds: B 0.4, C 0.5, D 0.6, E 0.7.</figcaption>
+        </figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>LTM.</b> Used for explicit networks. Each node v has a threshold θ<sub>v</sub> (resistance); each edge u→v has weight w<sub>u,v</sub> (influence strength). Starting from seed nodes, an inactive node activates when Σ<sub>u</sub> w<sub>u,v</sub>x<sub>u</sub> ≥ θ<sub>v</sub> (x<sub>u</sub> = 1 if u is active). Repeat until no new node activates (stable). Example: referral programs.</p>
+          <div class="table-wrap"><table>
+            <tr><th>Round</th><th>Active</th><th>Checks</th><th>New</th></tr>
+            <tr><td>0</td><td>A</td><td>seed</td><td>A</td></tr>
+            <tr><td>1</td><td>A</td><td>B: 0.5 ≥ 0.4 ✔ · C: 0.2 &lt; 0.5 ✘</td><td>B</td></tr>
+            <tr><td>2</td><td>A, B</td><td>C: 0.2 + 0.3 = 0.5 ≥ 0.5 ✔ · D: 0.4 &lt; 0.6 ✘</td><td>C</td></tr>
+            <tr><td>3</td><td>A, B, C</td><td>D: 0.4 + 0.3 = 0.7 ≥ 0.6 ✔ · E: 0.6 &lt; 0.7 ✘</td><td>D</td></tr>
+            <tr><td>4</td><td>A, B, C, D</td><td>E: 0.6 + 0.2 = 0.8 ≥ 0.7 ✔</td><td>E</td></tr>
+            <tr><td>5</td><td>all</td><td>no inactive nodes</td><td>stable</td></tr>
+          </table></div>
+          <p><b>All 5 users join</b> in 4 rounds.</p>
+          <p><b>(i) θ<sub>E</sub> = 0.9:</b> E’s maximum possible input is 0.6 + 0.2 = 0.8 &lt; 0.9, so E never activates; final active set {A, B, C, D}.</p>
+          <p><b>(ii) Seed = C only:</b> D receives 0.3 &lt; 0.6, E receives 0.6 &lt; 0.7, B and A have no incoming edges from C → nothing activates; cascade size 1. Seed choice matters (influence maximisation).</p>
+          <p class="marking">Marking scheme: model + rule 1.5 · trace 2 · variation (i) 0.75 · variation (ii) 0.75.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq"><span>Explain the Linear Influence Model. (a) Three hidden influencers adopt a hashtag at t<sub>A</sub> = 0, t<sub>B</sub> = 1, t<sub>C</sub> = 2 with influence functions (lags 1, 2, 3): I<sub>A</sub> = (5, 3, 1), I<sub>B</sub> = (4, 2, 1), I<sub>C</sub> = (3, 1, 0). Predict the number of new adopters at t = 1…5. (b) Show how LIM would estimate I<sub>A</sub>, I<sub>B</sub> (lags 1–2) from two topics: Topic 1 (A at 0, B at 1) observed (5, 7, 2) at t = 1, 2, 3; Topic 2 (B at 0, A at 2) observed (4, 2, 5, 3) at t = 1…4.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>LIM.</b> Used for implicit networks, where links are hidden. Influence is inferred from outcomes (adoption counts over time). The number of new adopters at time t is the sum of the influence functions of all earlier adopters:</p>
+          <div class="calc">|A(t)| = Σ<sub>u: t<sub>u</sub> &lt; t</sub> I<sub>u</sub>(t − t<sub>u</sub>)</div>
+          <p>Influence functions are estimated non-parametrically and fitted by non-negative least squares (NNLS), keeping I ≥ 0.</p>
+          <p><b>(a) Prediction.</b></p>
+          <div class="table-wrap"><table>
+            <tr><th>t</th><th>A (lag t−0)</th><th>B (lag t−1)</th><th>C (lag t−2)</th><th>|A(t)|</th></tr>
+            <tr><td>1</td><td>I<sub>A</sub>(1) = 5</td><td>—</td><td>—</td><td><b>5</b></td></tr>
+            <tr><td>2</td><td>I<sub>A</sub>(2) = 3</td><td>I<sub>B</sub>(1) = 4</td><td>—</td><td><b>7</b></td></tr>
+            <tr><td>3</td><td>I<sub>A</sub>(3) = 1</td><td>I<sub>B</sub>(2) = 2</td><td>I<sub>C</sub>(1) = 3</td><td><b>6</b></td></tr>
+            <tr><td>4</td><td>0</td><td>I<sub>B</sub>(3) = 1</td><td>I<sub>C</sub>(2) = 1</td><td><b>2</b></td></tr>
+            <tr><td>5</td><td>0</td><td>0</td><td>I<sub>C</sub>(3) = 0</td><td><b>0</b></td></tr>
+          </table></div>
+          <p><b>(b) Estimation.</b> Unknowns a<sub>1</sub>, a<sub>2</sub> (I<sub>A</sub>) and b<sub>1</sub>, b<sub>2</sub> (I<sub>B</sub>). Write each observation as a linear equation:</p>
+          <div class="calc">Topic 1: t=1: a<sub>1</sub> = 5 · t=2: a<sub>2</sub> + b<sub>1</sub> = 7 · t=3: b<sub>2</sub> = 2<br>Topic 2: t=1: b<sub>1</sub> = 4 · t=2: b<sub>2</sub> = 2 · t=3: a<sub>1</sub> = 5 · t=4: a<sub>2</sub> = 3<br>⇒ I<sub>A</sub> = (5, 3), I<sub>B</sub> = (4, 2); check t=2 of Topic 1: 3 + 4 = 7 ✓</div>
+          <p>In matrix form V = M·I. With noisy real data the equations conflict, so LIM chooses I to <b>minimise Σ(observed − predicted)²</b> subject to I ≥ 0 (NNLS). Note a single topic alone (3 equations, 4 unknowns) could not identify all values — many cascades are pooled.</p>
+          <p class="note"><b>Note:</b> the material/slides describe LIM as using “probabilistic estimation”; in the original model (Yang &amp; Leskovec) this is statistical (regression-based) inference from aggregate outcomes.</p>
+          <p class="marking">Marking scheme: LIM explanation 1.5 · (a) table 1.5 · (b) equations and solution 1.5 · NNLS remark 0.5.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq"><span>Compare explicit and implicit networks and the models used for each (LTM vs LIM). Include a diagram and the parametric vs non-parametric estimation of influence functions.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <figure>
+            <svg viewBox="0 0 600 170" width="600" role="img" aria-label="Explicit vs implicit">
+              <defs><marker id="pa3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--c1)"/></marker></defs>
+              <g font-size="12.5" font-weight="800" text-anchor="middle"><text x="150" y="18" fill="var(--c1)">EXPLICIT → LTM</text><text x="450" y="18" fill="var(--c5)">IMPLICIT → LIM</text></g>
+              <g stroke="var(--c1)" stroke-width="2.5" marker-end="url(#pa3)"><line x1="70" y1="85" x2="130" y2="55"/><line x1="70" y1="95" x2="130" y2="125"/><line x1="165" y1="55" x2="225" y2="85"/><line x1="165" y1="125" x2="225" y2="95"/></g>
+              <g stroke-width="2.5" stroke="var(--c1)" fill="var(--surface)"><circle cx="55" cy="90" r="15" fill="color-mix(in srgb, var(--c1) 40%, var(--surface))"/><circle cx="148" cy="48" r="15"/><circle cx="148" cy="132" r="15"/><circle cx="242" cy="90" r="15"/></g>
+              <rect x="350" y="35" width="200" height="110" rx="12" fill="color-mix(in srgb, var(--c5) 8%, transparent)" stroke="var(--c5)" stroke-dasharray="5 5"/>
+              <g stroke-width="2.5" stroke="var(--c5)" fill="color-mix(in srgb, var(--c5) 30%, var(--surface))"><circle cx="390" cy="70" r="11"/><circle cx="450" cy="110" r="11"/><circle cx="510" cy="65" r="11"/><circle cx="400" cy="125" r="11"/><circle cx="515" cy="125" r="11"/></g>
+              <text x="450" y="80" font-size="20" text-anchor="middle">?</text>
+              <g font-size="11.5" fill="var(--muted)" text-anchor="middle"><text x="150" y="162">visible links, traceable cascade</text><text x="450" y="162">only adoption counts observed</text></g>
+            </svg>
+            <figcaption>Diagram for the answer.</figcaption>
+          </figure>
+          <div class="table-wrap"><table>
+            <tr><th>Aspect</th><th>Explicit network — LTM</th><th>Implicit network — LIM</th></tr>
+            <tr><td>Connections</td><td>Visible, defined (followers, referrals)</td><td>Hidden / unobservable (fashion trends)</td></tr>
+            <tr><td>Approach</td><td>Threshold-based: activate if Σw<sub>u,v</sub>x<sub>u</sub> ≥ θ<sub>v</sub></td><td>Influence inferred from outcomes; probabilistic/statistical estimation</td></tr>
+            <tr><td>Unit</td><td>Individual nodes, iterative until stable</td><td>Aggregate adoption volume over time</td></tr>
+            <tr><td>Parameters</td><td>Thresholds, edge weights, seeds</td><td>Influence functions I<sub>u</sub>(l)</td></tr>
+            <tr><td>Example</td><td>Referral program</td><td>Fashion-trend / hashtag adoption</td></tr>
+          </table></div>
+          <p><b>Estimating influence functions (implicit networks):</b> <i>Parametric</i> — assume a form such as a power-law or decaying function and fit its parameters; <i>non-parametric</i> (LIM) — no assumed form, values adapt to observed adoption data, robust for large diverse populations. Errors are minimised by <b>non-negative least squares</b>, keeping influence values positive.</p>
+          <p class="marking">Marking scheme: diagram 1 · explicit/LTM 1.5 · implicit/LIM 1.5 · parametric vs non-parametric 1.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq"><span>Explain Schelling’s segregation model as a thresholding model. In a grid, an agent has 8 neighbouring cells: 3 of its own type, 4 of the other type and 1 empty. Is it happy for thresholds of 40% and 50%? Discuss the implications.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <figure>
+            <svg viewBox="0 0 420 150" width="420" role="img" aria-label="Schelling neighbourhood">
+              <g stroke="var(--border)" stroke-width="2">
+                <rect x="20" y="10" width="40" height="40" fill="color-mix(in srgb, var(--c1) 55%, var(--surface))"/><rect x="60" y="10" width="40" height="40" fill="color-mix(in srgb, var(--c3) 60%, var(--surface))"/><rect x="100" y="10" width="40" height="40" fill="color-mix(in srgb, var(--c1) 55%, var(--surface))"/>
+                <rect x="20" y="50" width="40" height="40" fill="color-mix(in srgb, var(--c3) 60%, var(--surface))"/><rect x="60" y="50" width="40" height="40" fill="color-mix(in srgb, var(--c1) 85%, var(--surface))" stroke="var(--text)"/><rect x="100" y="50" width="40" height="40" fill="var(--surface-2)"/>
+                <rect x="20" y="90" width="40" height="40" fill="color-mix(in srgb, var(--c3) 60%, var(--surface))"/><rect x="60" y="90" width="40" height="40" fill="color-mix(in srgb, var(--c1) 55%, var(--surface))"/><rect x="100" y="90" width="40" height="40" fill="color-mix(in srgb, var(--c3) 60%, var(--surface))"/>
+              </g>
+              <text x="80" y="75" text-anchor="middle" font-weight="800" font-size="13" fill="#fff">me</text>
+              <g font-size="13"><text x="170" y="40">same type: 3</text><text x="170" y="62">other type: 4</text><text x="170" y="84">empty: 1</text><text x="170" y="112" font-weight="700">similar share = 3/7 ≈ 42.9%</text></g>
+            </svg>
+            <figcaption>The agent’s Moore neighbourhood (8 cells).</figcaption>
+          </figure>
+          <ol>
+            <li><b>Model:</b> two types of agents on a grid with some empty cells. Each agent has a threshold — the minimum fraction of similar neighbours it wants. An agent below its threshold is unhappy and moves to an empty cell; repeat until everyone is happy.</li>
+            <li><b>Why a thresholding model:</b> behaviour (moving) is triggered when a neighbourhood proportion crosses a threshold — like LTM, but driven by similarity (homophily) rather than adoption.</li>
+            <li><b>Computation:</b> occupied neighbours = 7; similar share = 3/7 = 0.429. Threshold 40% → 0.429 ≥ 0.40 → <b>happy</b> (stays). Threshold 50% → 0.429 &lt; 0.50 → <b>unhappy</b> (moves).</li>
+            <li><b>Outcome:</b> even mild thresholds (30–40%) lead, through repeated moves, to strongly segregated neighbourhoods — small individual biases accumulate into large-scale patterns.</li>
+            <li><b>Implications:</b> urban sociology and organisational studies; helps planners and policymakers design housing and community-integration efforts; shows that segregation does not require strong prejudice.</li>
+          </ol>
+          <p class="marking">Marking scheme: model description 1.5 · threshold link 0.5 · computation (both cases) 1.5 · implications 1.5.</p>
+        </div></details>
+      </div>
+
+      <div class="qa long">
+        <div class="qq"><span>Discuss the applications, challenges and future scope of influence and assortativity analysis, as covered in the study material and class slides.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Applications (slides: “Applications of Influence Modelling”):</b></p>
+          <ul><li><b>Marketing</b> — identify key influencers / target likely spreaders; targeted advertising to assortative clusters.</li><li><b>Public health</b> — promote behaviours such as vaccination via influential people; tobacco control by targeting peer groups; epidemiology of disease spread in assortative groups.</li><li><b>Policy</b> — design better interventions; urban planning (Schelling).</li><li>Also: community detection, understanding information diffusion and echo chambers.</li></ul>
+          <p><b>Challenges (slides: “Challenges &amp; Future Scope”):</b></p>
+          <ul><li><b>Data quality</b> — incomplete attributes/links; bots, fake followers, engagement farms inflating metrics.</li><li><b>Dynamic networks</b> — ties and attributes change; platforms and algorithms evolve.</li><li><b>Causality ambiguity</b> — influence vs homophily vs confounding; correlation ≠ causation; influence is context-dependent.</li></ul>
+          <p><b>Future scope:</b> <b>AI/ML</b> for advanced analysis of large datasets; sentiment analysis and NLP for influence; network visualisation of influence pathways; integrating assortativity with dynamic models; multilayer networks; cross-cultural comparisons.</p>
+          <p><b>Conclusion (slide “Summary”):</b> influence and homophily shape social patterns; models help predict diffusion and behaviour; useful for analytics and decision making.</p>
+          <p class="marking">Marking scheme: applications 2 · challenges 2 · future scope 1.</p>
+        </div></details>
+      </div>
+    </div>
+
+    <div class="pager"></div>
+    <footer class="note">Based on: VIT MSc DS · WSMA Week 7 study material “Influence and Homophily, Behaviour Analytics: Part 1” (Videos 1–4); class slides “W7 Influence and Homophily” by Dr. B. Chandra Mohan. Corrections and textbook forms follow Zafarani, Abbasi &amp; Liu, <i>Social Media Mining</i> (Ch. 8). Numericals verified with networkx 3.6 / scipy.</footer>
+  </main>
+</div>
+</body>
+</html>

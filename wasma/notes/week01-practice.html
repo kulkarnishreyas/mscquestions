@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 Practice Questions · Introduction to Web &amp; Social Media Analytics · WSMA Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+<style>
+.qa ol, .qa ul { margin: 6px 0; padding-left: 22px; }
+.qa .body table { font-size: 14px; }
+.qa figure { margin: 12px 0; }
+</style>
+</head>
+<body data-week="1" data-page="practice">
+<div class="layout">
+  <aside class="sidebar"></aside>
+  <main class="qbank-scope">
+
+    <div class="hero">
+      <div class="eyebrow">Week 1 · Practice question bank</div>
+      <h1>Introduction to Web &amp; Social Media Analytics: Practice Questions</h1>
+      <p>30 one-mark, 30 two-mark and 14 five-mark questions, all solved. Answers follow the Week 1 study material (Videos 1–6) and Dr. B. Chandra Mohan's class slides; where a source is outdated or imprecise, the answer says so.</p>
+      <div class="chips"><span>Part A · 1 mark × 30</span><span>Part B · 2 marks × 30</span><span>Part C · 5 marks × 14</span><span><a href="week01.html" style="color:#fff">📖 Back to Week 1 notes</a></span></div>
+    </div>
+
+    <div class="qbank-tools">
+      <button class="btn" data-answers-toggle>Show all answers</button>
+      <span>1-mark score: <span class="quiz-score" id="quizScore"></span></span>
+    </div>
+
+    <!-- ===================== PART A ===================== -->
+    <h2 id="part-a"><span class="num">A</span>One-mark questions</h2>
+    <p class="lead">Click an option to check your answer; the explanation appears below it.</p>
+    <div class="qbank">
+      <h3 id="a-sm">Social media &amp; the landscape</h3>
+      <div class="quiz" data-answer="b"><div class="q">According to the study material, social media primarily enables…</div>
+        <div class="opts"><button>Offline transactions between businesses</button><button>Communication and information sharing via online platforms</button><button>Storage of structured sales records</button><button>Website load-speed optimisation</button></div>
+        <div class="why">Definition (§1.1, slide "Introduction to social media"): communication &amp; sharing via online platforms, shaping communication, culture and commerce.</div></div>
+
+      <div class="quiz" data-answer="d"><div class="q">Which of the following is NOT one of the concerns about social media named in the material and slides?</div>
+        <div class="opts"><button>Privacy</button><button>Security</button><button>Misinformation</button><button>High printing costs</button></div>
+        <div class="why">The three concerns are privacy, security and misinformation (plus third-party use of data). Printing cost has nothing to do with it.</div></div>
+
+      <div class="quiz" data-answer="a"><div class="q">Which platform is described as "combining blogging and instant messaging, popular for real-time updates and trending topics"?</div>
+        <div class="opts"><button>Twitter (now X)</button><button>LinkedIn</button><button>YouTube</button><button>Facebook</button></div>
+        <div class="why">Twitter/X is a microblogging platform: short posts (blogging) delivered instantly (messaging).</div></div>
+
+      <div class="quiz" data-answer="c"><div class="q">The material cites which platform as an emerging platform focused on audio-based content?</div>
+        <div class="opts"><button>Snapchat</button><button>TikTok</button><button>Clubhouse</button><button>Instagram</button></div>
+        <div class="why">Under "Diversified platforms": "Emerging platforms like Clubhouse focus on audio-based content." (Clubhouse peaked in 2021, but it is the source's example.)</div></div>
+
+      <div class="quiz" data-answer="b"><div class="q">"Ephemeral messaging, especially popular among younger users" is associated in the material with…</div>
+        <div class="opts"><button>LinkedIn and Facebook</button><button>Snapchat and TikTok</button><button>YouTube and Twitter</button><button>Google Analytics and Alexa</button></div>
+        <div class="why">Snapchat and TikTok emphasise short creative videos and ephemeral (disappearing) messaging, popular with younger users.</div></div>
+
+      <h3 id="a-sma">Social media analytics: process &amp; importance</h3>
+      <div class="quiz" data-answer="c"><div class="q">Social media data is often collected in which format "for easy processing"?</div>
+        <div class="opts"><button>PDF</button><button>MP4</button><button>JSON</button><button>JPEG</button></div>
+        <div class="why">§1.3: data collection gathers information "often in formats like JSON for easy processing". JSON is the key–value text format returned by platform APIs.</div></div>
+
+      <div class="quiz" data-answer="a"><div class="q">The correct order of the social media analytics process is…</div>
+        <div class="opts"><button>Data collection → data analysis → data visualisation</button><button>Data visualisation → data collection → data analysis</button><button>Data analysis → data collection → reporting</button><button>Monitoring → engagement → intelligence</button></div>
+        <div class="why">Slide "SMA basics": Steps: data collection, analysis, visualisation.</div></div>
+
+      <div class="quiz" data-answer="d"><div class="q">Which two KPIs are named as examples in §1.3 and on the slide?</div>
+        <div class="opts"><button>Bounce rate and exit rate</button><button>Hits and pageviews</button><button>Average order value and ROI</button><button>Engagement rates and sentiment scores</button></div>
+        <div class="why">"KPIs measure success, such as engagement rates and sentiment scores." The others are web-analytics or business metrics.</div></div>
+
+      <div class="quiz" data-answer="b"><div class="q">Early identification of negative sentiment mainly helps a business with…</div>
+        <div class="opts"><button>Search engine ranking</button><button>Risk management and reputation protection</button><button>Supply-chain optimisation</button><button>Server performance</button></div>
+        <div class="why">§1.4 and slide: early detection of negative sentiment aids risk management and reputation protection.</div></div>
+
+      <div class="quiz" data-answer="c"><div class="q">Monitoring mentions and messages so that inquiries and complaints get a real-time response supports which business function?</div>
+        <div class="opts"><button>Product development</button><button>Branding</button><button>Customer service</button><button>Competitive analysis</button></div>
+        <div class="why">Slide "Business strategies": Customer service = real-time responses.</div></div>
+
+      <h3 id="a-web">Analysing the social web</h3>
+      <div class="quiz" data-answer="d"><div class="q">The three dimensions of analysing the social web are social media analytics, social media monitoring and…</div>
+        <div class="opts"><button>Social media engagement</button><button>Web analytics</button><button>Graph analytics</button><button>Social media intelligence</button></div>
+        <div class="why">The third dimension is social media intelligence (§2, §2.3).</div></div>
+
+      <div class="quiz" data-answer="a"><div class="q">Social media monitoring is also known as…</div>
+        <div class="opts"><button>Social media listening</button><button>Social media engagement</button><button>Off-site analytics</button><button>Behavioural targeting</button></div>
+        <div class="why">§2.2: "Social media monitoring or social media listening…"</div></div>
+
+      <div class="quiz" data-answer="b"><div class="q">Passive monitoring refers to…</div>
+        <div class="opts"><button>Targeting specific mentions and keywords</button><button>Tuning into broader conversations to understand general sentiments and trends</button><button>Replying to customer complaints</button><button>Tracking the website's bounce rate</button></div>
+        <div class="why">Active = specific mentions/keywords; passive = broader conversations for general sentiment and trends.</div></div>
+
+      <div class="quiz" data-answer="c"><div class="q">Unlike social media engagement, social media intelligence centres on…</div>
+        <div class="opts"><button>Posting more frequently</button><button>Paid advertising</button><button>Observation and analysis</button><button>Ephemeral content</button></div>
+        <div class="why">Engagement = active interaction; intelligence = observation and analysis of mentions, sentiment and trends.</div></div>
+
+      <div class="quiz" data-answer="a"><div class="q">Which is the material's example of structured data?</div>
+        <div class="opts"><button>Phone numbers</button><button>Tweets</button><button>Emails</button><button>Images</button></div>
+        <div class="why">Structured data is "organised in a database with rows and columns, like sales figures and phone numbers". Tweets, emails and images are unstructured.</div></div>
+
+      <div class="quiz" data-answer="b"><div class="q">Which solution for unstructured data identifies sentiments and emotions in posts?</div>
+        <div class="opts"><button>Graph-based analytics</button><button>Automated natural language processing (NLP)</button><button>Server-log analysis</button><button>Off-site analytics</button></div>
+        <div class="why">Slide: "NLP – sentiment/emotion analysis". Graph analytics → influencers &amp; communities; ML → behaviour prediction.</div></div>
+
+      <h3 id="a-org">SMA in organisations &amp; metrics</h3>
+      <div class="quiz" data-answer="d"><div class="q">Small organisations with limited budgets typically use which tools, per the material and slides?</div>
+        <div class="opts"><button>Adobe Analytics and predictive modelling</button><button>Alexa and Similarweb</button><button>Dedicated data-science teams</button><button>Hootsuite and Buffer</button></div>
+        <div class="why">"Startups: cost-effective tools (Buffer, Hootsuite)." Large firms use dedicated teams and predictive modelling.</div></div>
+
+      <div class="quiz" data-answer="c"><div class="q">One person scrolls past the same post three times. Impressions and reach from this person are…</div>
+        <div class="opts"><button>Impressions 1, reach 3</button><button>Impressions 1, reach 1</button><button>Impressions 3, reach 1</button><button>Impressions 3, reach 3</button></div>
+        <div class="why">Impressions count every display (3); reach counts unique viewers (1).</div></div>
+
+      <div class="quiz" data-answer="a"><div class="q">Click-through rate (CTR) mainly shows the effectiveness of…</div>
+        <div class="opts"><button>Calls-to-action</button><button>Server uptime</button><button>Follower demographics</button><button>Peak posting times</button></div>
+        <div class="why">§3.2: "Click-through rates (CTR) show the effectiveness of calls-to-action."</div></div>
+
+      <div class="quiz" data-answer="b"><div class="q">An account grows from 12,000 to 13,800 followers in a month. The follower growth rate is…</div>
+        <div class="opts"><button>13%</button><button>15%</button><button>18%</button><button>1.5%</button></div>
+        <div class="why">(13,800 − 12,000) ÷ 12,000 × 100 = 1,800 ÷ 12,000 × 100 = 15%.</div></div>
+
+      <div class="quiz" data-answer="d"><div class="q">Per the material, which platform's SMA application is "monitoring trends and identifying influencers for amplifying brand messages"?</div>
+        <div class="opts"><button>LinkedIn</button><button>Facebook</button><button>Snapchat</button><button>Twitter</button></div>
+        <div class="why">Slide "Applications across platforms": Twitter: trends, influencers.</div></div>
+
+      <h3 id="a-app">Applications &amp; case studies</h3>
+      <div class="quiz" data-answer="c"><div class="q">Amazon refines recommendations by identifying trends among millions of users, e.g. prioritising a smartphone popular among similar demographics. This is called…</div>
+        <div class="opts"><button>Passive monitoring</button><button>Off-site analytics</button><button>Crowd behaviour analysis</button><button>Engagement benchmarking</button></div>
+        <div class="why">§4.1(a): "Crowd behaviour analysis further refines recommendations by identifying trends among millions of users."</div></div>
+
+      <div class="quiz" data-answer="a"><div class="q">In case study 4.1(b), behavioural targeting through web analytics increased the client's…</div>
+        <div class="opts"><button>Average order value (AOV)</button><button>Bounce rate</button><button>Number of hits</button><button>Follower count</button></div>
+        <div class="why">"…increasing average order value through behavioural targeting."</div></div>
+
+      <div class="quiz" data-answer="b"><div class="q">Which type of analytics, per §4.2, optimises supply chains and workflows?</div>
+        <div class="opts"><button>Customer analytics</button><button>Operational analytics</button><button>Marketing analytics</button><button>Web analytics</button></div>
+        <div class="why">Customer → preferences; marketing → campaign ROI; web → online behaviour/UX; operational → supply chains and workflows.</div></div>
+
+      <h3 id="a-wa">Web analytics</h3>
+      <div class="quiz" data-answer="c"><div class="q">Which analysts from the Gartner Group defined web analytics as using diverse data sources to assess website performance and visitor experience?</div>
+        <div class="opts"><button>Guy Creese</button><button>Tim Berners-Lee</button><button>Sarner and Janowski</button><button>Chandra Mohan</button></div>
+        <div class="why">Sarner &amp; Janowski (Gartner). Guy Creese is from the Aberdeen Group.</div></div>
+
+      <div class="quiz" data-answer="d"><div class="q">Off-site web analytics uses tools like ___ to study competitor movements and industry shifts.</div>
+        <div class="opts"><button>Google Analytics</button><button>Buffer</button><button>Hootsuite</button><button>Alexa</button></div>
+        <div class="why">Slide: "OFF-SITE: competitor insights (Alexa)". Note: Alexa Internet was retired in 2022; Similarweb/Semrush are today's equivalents.</div></div>
+
+      <div class="quiz" data-answer="a"><div class="q">"Time on page" and "click-through rate" belong to which category of web-analytics metrics?</div>
+        <div class="opts"><button>Engagement</button><button>Traffic</button><button>Conversion</button><button>Acquisition</button></div>
+        <div class="why">§5.5: "Engagement tracks Time on Page and Click-Through Rate."</div></div>
+
+      <div class="quiz" data-answer="c"><div class="q">A website had 30,000 sessions and 600 completed purchases. The conversion rate is…</div>
+        <div class="opts"><button>0.2%</button><button>5%</button><button>2%</button><button>20%</button></div>
+        <div class="why">600 ÷ 30,000 × 100 = 2%.</div></div>
+
+      <div class="quiz" data-answer="b"><div class="q">Besides Google Analytics and Adobe Analytics, which tools are listed on the class slide "Web analytics tools"?</div>
+        <div class="opts"><button>Hootsuite, Buffer</button><button>Mixpanel, Kissmetrics</button><button>Sprout Social, Facebook Insights</button><button>Clubhouse, Snapchat</button></div>
+        <div class="why">The slide lists Google Analytics, Adobe Analytics, and Mixpanel &amp; Kissmetrics, followed by the steps Set goals → Track → Analyse → Decide.</div></div>
+
+      <div class="quiz" data-answer="d"><div class="q">The figure "nearly 4.9 billion" in §6.5 refers to…</div>
+        <div class="opts"><button>Daily tweets</button><button>Instagram followers worldwide</button><button>Websites using Google Analytics</button><button>Internet users globally</button></div>
+        <div class="why">"…it's now ubiquitous, with nearly 4.9 billion users globally." (ITU's later estimates: ~5.4–5.5 billion.)</div></div>
+    </div>
+
+    <!-- ===================== PART B ===================== -->
+    <h2 id="part-b"><span class="num">B</span>Two-mark questions</h2>
+    <p class="lead">Answer in 2–5 sentences or a short calculation. Click "Show answer" to compare with the model answer and marking scheme.</p>
+    <div class="qbank">
+      <h3 id="b-sm">Social media &amp; social media analytics</h3>
+      <div class="qa"><div class="qq">Define social media and state any two concerns it raises. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Social media is the set of online platforms that enable <b>communication and information sharing</b> among users, and so shape communication, culture and commerce. Its spread raises concerns about <b>privacy</b> (e.g. third parties using personal data), <b>security</b> (hacking, phishing) and <b>misinformation</b> (false content spreading fast). Any two.</p>
+          <p class="marking">Marking: definition 1 · any two concerns ½ each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Explain any two trends in the evolving social media landscape. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Any two of: (1) <b>Diversified platforms</b>: general platforms (Facebook, Twitter) coexist with niche ones (LinkedIn, TikTok) and audio platforms like Clubhouse. (2) <b>Visual &amp; video content</b>: YouTube and Instagram dominate. (3) <b>Influencer culture</b>: influencers shape consumer behaviour, leading to brand collaborations. (4) <b>Engaging content</b>: Instagram Reels and Snapchat Stories promote dynamic interaction. (5) <b>E-commerce integration</b>: shopping features inside social apps.</p>
+          <p class="marking">Marking: 1 mark per trend (name + one-line explanation).</p></div></details></div>
+
+      <div class="qa"><div class="qq">What is social media analytics? Name its three process steps. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Social media analytics is extracting insights from social media data (posts, engagement, followers) so businesses can make strategic decisions. The process: <b>data collection</b> (from Facebook, Twitter, Instagram, often in JSON) → <b>data analysis</b> (trend analysis, sentiment analysis, audience segmentation, measured with KPIs like engagement rate and sentiment score) → <b>data visualisation</b> (charts and graphs for decision-makers).</p>
+          <p class="marking">Marking: definition 1 · three steps in order 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Give two reasons why social media analytics is important for modern businesses. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Any two: it enables <b>data-driven decisions</b> and better resource allocation; <b>early detection of negative sentiment</b> supports risk management and reputation protection; <b>measuring ROI</b> justifies marketing spend and refines campaigns; <b>trend spotting</b> keeps the firm competitive (targeted ads, product features, competitor analysis); tailoring offerings raises <b>satisfaction and loyalty</b>.</p>
+          <p class="marking">Marking: 1 mark per well-explained reason.</p></div></details></div>
+
+      <div class="qa"><div class="qq">How does social media analytics support (a) product development and (b) customer service? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(a) <b>Product development</b>: analysing social discussions, reviews and sentiment reveals customer needs and market trends, so products can match demand (e.g. a bigger battery after many "battery drains fast" complaints). (b) <b>Customer service</b>: monitoring mentions and messages allows real-time responses to inquiries and complaints, which improves satisfaction and loyalty.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <h3 id="b-web">Analysing the social web</h3>
+      <div class="qa"><div class="qq">Name the three dimensions of analysing the social web and give the purpose of each in one line. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Social media analytics</b>: extracts insight from semi-structured and unstructured social data. <b>Social media monitoring (listening)</b>: tracks hashtags, keywords and mentions to collect data for later analysis. <b>Social media intelligence</b>: combines monitoring and analytics to guide strategic decisions and proactive adjustments.</p>
+          <p class="marking">Marking: names 1 · purposes 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Differentiate active and passive social media monitoring. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Active monitoring</b> targets <b>specific</b> mentions and keywords (e.g. every post tagging @BrandX), so it is focused and precise. <b>Passive monitoring</b> tunes into <b>broader conversations</b> to understand general sentiment and trends (e.g. what people say about food delivery in general). Both just collect data for later analysis.</p>
+          <p class="marking">Marking: 1 mark per correctly explained type.</p></div></details></div>
+
+      <div class="qa"><div class="qq">How does social media intelligence differ from social media engagement? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Engagement</b> focuses on <b>active interaction</b> with the audience: replying, commenting, posting. <b>Intelligence</b> focuses on <b>observation and analysis</b>: tracking mentions, sentiment and trends to understand brand perception, crises and opportunities. Combining intelligence with direct engagement feedback gives a holistic understanding of audience and market.</p>
+          <p class="marking">Marking: engagement 1 · intelligence 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Distinguish structured and unstructured data with one example of each. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Structured data</b> is organised in rows and columns in a database and is straightforward to analyse, e.g. <b>sales figures, phone numbers</b>. <b>Unstructured data</b> lacks a fixed structure because it varies so much, e.g. <b>social media posts, tweets, emails, images</b>. Most social media data is unstructured.</p>
+          <p class="marking">Marking: each definition + example 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">How does graph-based analytics help analyse social media data? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Graph-based analytics models a social network as a <b>graph</b>: users are nodes and relationships (follows, friendships, retweets) are edges. This structure lets analysts uncover <b>influential users</b>, identify <b>communities</b> and detect <b>anomalies</b> (e.g. bot rings), which helps spot trends and combat misinformation.</p>
+          <p class="marking">Marking: modelling as a graph 1 · any two uses 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">State the role of machine learning in social media analytics. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Machine learning analyses patterns in social media data to <b>predict behaviour</b> (e.g. churn or virality), <b>personalise content</b> (e.g. feeds and recommendations) and <b>optimise campaigns</b> (audience, timing, creative). It supports informed decisions in marketing and customer service. The slide summarises it as "behaviour prediction".</p>
+          <p class="marking">Marking: any two roles with explanation, 1 each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">List any four use cases of social media analytics. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Any four: trend analysis; market research; competitor tracking; <b>public-sector policy shaping</b> through social listening; user behaviour analysis; brand monitoring (reputation); e-commerce recommendations; real-time event analysis; audience segmentation; campaign performance measurement; influencer marketing; product launch monitoring.</p>
+          <p class="marking">Marking: ½ per valid use case.</p></div></details></div>
+
+      <h3 id="b-org">SMA in organisations &amp; metrics</h3>
+      <div class="qa"><div class="qq">How do small organisations approach social media analysis? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Small organisations face resource constraints, so they use <b>affordable tools like Hootsuite or Buffer</b> and prioritise a few <b>focused metrics</b> such as engagement rate and reach. <b>Community engagement</b> is central: they tailor content to local communities and industry interests, which builds brand perception, loyalty and advocacy within their means.</p>
+          <p class="marking">Marking: tools + focused metrics 1 · community engagement 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">How does social media analysis in large organisations differ from that in small ones? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Large organisations have <b>dedicated teams</b> and <b>sophisticated tools</b>. They track brand sentiment and customer satisfaction meticulously, and invest in <b>advanced analytics and predictive modelling</b> to anticipate trends and refine <b>global</b> marketing strategies. Small firms instead rely on cheap tools, a few metrics and local community engagement.</p>
+          <p class="marking">Marking: two valid differences, 1 each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">A reel received 50,000 impressions and reached 20,000 unique accounts. Explain the difference between the two numbers and compute the average frequency. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Impressions</b> count every time the reel was displayed (repeat views count); <b>reach</b> counts unique accounts that saw it at least once. So impressions ≥ reach. Frequency = impressions ÷ reach = 50,000 ÷ 20,000 = <b>2.5</b> views per person on average.</p>
+          <p class="marking">Marking: distinction 1 · frequency 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">A post got 450 likes, 60 comments and 90 shares, with a reach of 12,000. Calculate its engagement rate by reach. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Engagements = 450 + 60 + 90 = 600. Engagement rate = 600 ÷ 12,000 × 100 = <b>5%</b>. (State the denominator: if followers were used instead of reach, the value would differ.)</p>
+          <p class="marking">Marking: formula 1 · correct answer 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">An Instagram ad was shown 1,20,000 times and received 1,800 clicks. Find the CTR and state what it indicates. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>CTR = clicks ÷ impressions × 100 = 1,800 ÷ 1,20,000 × 100 = <b>1.5%</b>. CTR shows how effective the <b>call-to-action</b> is: 1.5 of every 100 people who saw the ad clicked it.</p>
+          <p class="marking">Marking: calculation 1 · interpretation 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Differentiate sentiment analysis and engagement benchmarking as applications of SMA. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Sentiment analysis</b> gauges how the audience <b>feels</b> (positive/negative/neutral) about a brand or content, so strategy can be adjusted. <b>Engagement benchmarking</b> compares the brand's engagement performance against <b>industry</b> standards or competitors to inform content strategy.</p>
+          <p class="marking">Marking: 1 each.</p></div></details></div>
+
+      <h3 id="b-app">Applications &amp; case studies</h3>
+      <div class="qa"><div class="qq">What is crowd behaviour analysis? Illustrate with Amazon's example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Crowd behaviour analysis identifies patterns and trends across <b>millions of users</b> to refine individual recommendations. Example from the material: if a smartphone is popular among users of <b>similar demographics</b> to you, Amazon prioritises it in your recommendations.</p>
+          <p class="marking">Marking: definition 1 · example 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">State the three steps of behavioural targeting used to raise average order value (AOV), and the formula for AOV. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>Observe and learn</b> from online data (navigation patterns, repeat visits, purchase history); (2) <b>recognise patterns</b> with ML (behaviour patterns, customer segments, product affinities); (3) <b>target effectively</b> with personalised product suggestions. <b>AOV = total revenue ÷ number of orders.</b></p>
+          <p class="marking">Marking: three steps 1½ · formula ½.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Name the four kinds of analytics mentioned under "Exploration of data sources" and what each optimises. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Customer analytics</b> → reveals preferences for targeted marketing. <b>Marketing analytics</b> → optimises campaigns for ROI. <b>Web analytics</b> → monitors online behaviour (the material also says sentiment) to refine user experience. <b>Operational analytics</b> → optimises supply chains and workflows for efficiency.</p>
+          <p class="marking">Marking: ½ each. (Note: sentiment is strictly a social-media-analytics task; web analytics measures on-site behaviour.)</p></div></details></div>
+
+      <div class="qa"><div class="qq">Explain any two key guidelines for effective social media analytics. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Any two: <b>know platform insights and context</b> (understand each platform's native metrics and interpret numbers in the operational context); <b>collaborate</b> across teams; <b>use metrics for continuous improvement</b>; <b>integrate social media data</b> with other data for agility; <b>balance data quality with speed</b> (fast enough to act, clean enough to trust); <b>iterative strategy adjustments</b> (measure → learn → adjust repeatedly).</p>
+          <p class="marking">Marking: 1 per guideline with explanation.</p></div></details></div>
+
+      <h3 id="b-wa">Web analytics</h3>
+      <div class="qa"><div class="qq">Give the definitions of web analytics by the Gartner Group and the Aberdeen Group. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Gartner (Sarner &amp; Janowski)</b>: using diverse data sources to assess website performance and visitor experience, with the aims of improving technical functionality and content, raising satisfaction and loyalty, building customer insight, and identifying business opportunities and risks. <b>Aberdeen (Guy Creese)</b>: monitoring website usage to understand how visitors interact, driving customer loyalty and sales.</p>
+          <p class="marking">Marking: 1 each (author/firm + key idea).</p></div></details></div>
+
+      <div class="qa"><div class="qq">List the primary objectives of web analytics. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>Traffic analysis</b>: evaluate marketing efficacy; (2) <b>user behaviour analysis</b>: track interactions and popular pages to improve experience; (3) <b>conversion tracking</b>: optimise conversion paths; (4) <b>performance monitoring</b>: ensure a responsive experience; (5) <b>campaign analysis</b>: assess marketing via CTR and ROI.</p>
+          <p class="marking">Marking: any four ½ each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Differentiate on-site and off-site web analytics. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>On-site</b> analytics measures user behaviour <b>within your own website</b> (landing page performance, links clicked) using tools like <b>Google Analytics</b>. <b>Off-site</b> analytics looks <b>beyond your site</b> at competitor movements and industry shifts using tools like <b>Alexa</b> (retired in 2022; today Similarweb/Semrush).</p>
+          <p class="marking">Marking: 1 each (scope + tool).</p></div></details></div>
+
+      <div class="qa"><div class="qq">Differentiate visits, unique visitors and pageviews with an example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A <b>visit (session)</b> is one continuous browsing period; a <b>unique visitor</b> is a distinct person/browser counted once per period; a <b>pageview</b> is each page load. Example: Riya visits a store at 9 am (views 3 pages) and again at 8 pm (views 2 pages) → <b>2 visits, 1 unique visitor, 5 pageviews</b>.</p>
+          <p class="marking">Marking: three definitions 1 · correct worked example 1.</p></div></details></div>
+
+      <div class="qa"><div class="qq">Differentiate bounce rate and exit rate. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Bounce rate</b> = single-page sessions ÷ total sessions (entrances) × 100: the share of visits that leave after viewing only one page. <b>Exit rate</b> of a page = exits from that page ÷ pageviews of that page × 100: how often that page is the last one viewed, however the visitor arrived. Every bounce is an exit, but not every exit is a bounce.</p>
+          <p class="marking">Marking: 1 each (formula or precise definition).</p></div></details></div>
+
+      <div class="qa"><div class="qq">A site had 8,000 sessions; 3,200 viewed only one page and 160 placed an order. Compute the bounce rate and the conversion rate. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Bounce rate = 3,200 ÷ 8,000 × 100 = <b>40%</b>. Conversion rate = 160 ÷ 8,000 × 100 = <b>2%</b>.</p>
+          <p class="marking">Marking: 1 each.</p></div></details></div>
+
+      <div class="qa"><div class="qq">State the three challenges in web analytics. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>Data volume overload</b>: exponential growth of internet data strains resources. (2) <b>Unstructured social data</b>: needs advanced techniques (NLP, ML) to extract insight. (3) <b>Multi-device behaviour</b>: users switch between phone, laptop and tablet, so tracking one journey requires integrating disparate data sources.</p>
+          <p class="marking">Marking: two correctly explained 1 each (all three for full confidence).</p></div></details></div>
+
+      <div class="qa"><div class="qq">According to the class slides, what is the future of web and social media analytics? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>AI and predictive analytics</b> (forecasting behaviour, not just reporting); (2) <b>more integration with e-commerce</b> (shoppable social, post-to-purchase tracking); (3) <b>privacy and security challenges</b> (consent, data-protection laws such as India's DPDP Act 2023); (4) <b>real-time personalisation</b> (content adapting within the session).</p>
+          <p class="marking">Marking: ½ each.</p></div></details></div>
+    </div>
+
+    <!-- ===================== PART C ===================== -->
+    <h2 id="part-c"><span class="num">C</span>Important five-mark questions</h2>
+    <p class="lead">University-style long answers: explain with diagrams, compare, apply case studies and solve numericals. Each model answer is structured the way you should write it, and ends with a marking scheme.</p>
+    <div class="qbank">
+      <h3 id="c-sma">Social media analytics</h3>
+
+      <div class="qa long"><div class="qq">What is social media analytics? Explain its process with a neat diagram and an example. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition.</b> Social media analytics (SMA) is the process of collecting data from social platforms such as Facebook, Twitter/X and Instagram and analysing it to extract insights for strategic business decisions (slide: "extracting insights from social platforms").</p>
+          <figure><svg viewBox="0 0 640 140" width="640" role="img" aria-label="SMA process">
+            <defs><marker id="pa1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+            <rect x="10" y="25" width="180" height="90" rx="10" fill="var(--surface-2)" stroke="var(--c1)" stroke-width="2"/><text x="100" y="50" class="lbl" style="fill:var(--c1)">1 · Data collection</text><text x="100" y="75" class="lbl" style="font-size:11px;font-weight:500">APIs → JSON records</text><text x="100" y="95" class="lbl" style="font-size:11px;font-weight:500">brand · competitor · market</text>
+            <rect x="230" y="25" width="180" height="90" rx="10" fill="var(--surface-2)" stroke="var(--c3)" stroke-width="2"/><text x="320" y="50" class="lbl" style="fill:var(--c3)">2 · Data analysis</text><text x="320" y="75" class="lbl" style="font-size:11px;font-weight:500">trend · sentiment · segments</text><text x="320" y="95" class="lbl" style="font-size:11px;font-weight:500">KPIs: ER, sentiment score</text>
+            <rect x="450" y="25" width="180" height="90" rx="10" fill="var(--surface-2)" stroke="var(--c2)" stroke-width="2"/><text x="540" y="50" class="lbl" style="fill:var(--c2)">3 · Visualisation</text><text x="540" y="75" class="lbl" style="font-size:11px;font-weight:500">charts · graphs · dashboards</text><text x="540" y="95" class="lbl" style="font-size:11px;font-weight:500">→ decisions</text>
+            <line x1="192" y1="70" x2="226" y2="70" class="edge" marker-end="url(#pa1)"/><line x1="412" y1="70" x2="446" y2="70" class="edge" marker-end="url(#pa1)"/>
+          </svg><figcaption>Draw this three-box pipeline in the exam.</figcaption></figure>
+          <ol>
+            <li><b>Data collection</b>: gather posts, comments, likes and follower data from platforms, often in <b>JSON</b> for easy processing. The focus may be <b>brand monitoring</b>, <b>competitive intelligence</b> or <b>market research</b>.</li>
+            <li><b>Data analysis</b>: apply <b>trend analysis</b> (how mentions change over time), <b>sentiment analysis</b> (positive/negative/neutral) and <b>audience segmentation</b> (groups by age, location, interests). Success is measured with <b>KPIs</b> such as engagement rate and sentiment score.</li>
+            <li><b>Data visualisation</b>: convert results into charts and graphs so insights are easy to interpret and communicate for decision-making.</li>
+          </ol>
+          <p><b>Example.</b> A food-delivery brand collects 50,000 tweets mentioning it in a week (JSON). Analysis shows negative sentiment concentrated in "late delivery" posts from Chennai, with engagement rising on complaint tweets. A dashboard line chart of daily sentiment shows a sharp dip on the day of heavy rain, so management adds rain-time delivery estimates and more riders.</p>
+          <p class="marking">Marking scheme: definition 1 · diagram 1 · three steps explained 2 (with KPIs/JSON detail) · example 1.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Explain the three dimensions of analysing the social web. Distinguish active and passive monitoring, and explain how social media intelligence differs from engagement. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <figure><svg viewBox="0 0 460 250" width="460" role="img" aria-label="Three dimensions">
+            <circle cx="165" cy="100" r="80" fill="var(--c1)" fill-opacity=".15" stroke="var(--c1)" stroke-width="2"/><circle cx="295" cy="100" r="80" fill="var(--c2)" fill-opacity=".15" stroke="var(--c2)" stroke-width="2"/><circle cx="230" cy="170" r="72" fill="var(--c5)" fill-opacity=".15" stroke="var(--c5)" stroke-width="2"/>
+            <text x="135" y="80" class="lbl" style="fill:var(--c1)">Monitoring</text><text x="135" y="98" class="lbl" style="font-size:11px;font-weight:500">collect</text>
+            <text x="325" y="80" class="lbl" style="fill:var(--c2)">Analytics</text><text x="325" y="98" class="lbl" style="font-size:11px;font-weight:500">measure</text>
+            <text x="230" y="215" class="lbl" style="fill:var(--c5)">Intelligence</text><text x="230" y="232" class="lbl" style="font-size:11px;font-weight:500">strategy</text>
+          </svg><figcaption>Intelligence builds on monitoring + analytics.</figcaption></figure>
+          <p><b>1. Social media analytics</b>: extracts insight from vast semi-structured and unstructured data on Facebook, Twitter and Instagram. It helps understand public sentiment, brand positioning, competitors, campaign planning and industry trends.</p>
+          <p><b>2. Social media monitoring (listening)</b>: tracks and gathers audience conversations by following <b>hashtags, keywords and mentions</b> about the brand and competitors. It collects data <b>without deep categorisation</b>; the goal is to build up information for <b>later analysis</b>.</p>
+          <div class="table-wrap"><table><tr><th></th><th>Active monitoring</th><th>Passive monitoring</th></tr>
+            <tr><td>Focus</td><td>Specific mentions &amp; keywords</td><td>Broad conversations</td></tr>
+            <tr><td>Purpose</td><td>Respond, track a campaign or brand</td><td>Understand general sentiment &amp; trends</td></tr>
+            <tr><td>Example</td><td>All posts tagging @Flipkart</td><td>Everything said about online shopping during festive season</td></tr></table></div>
+          <p><b>3. Social media intelligence</b>: comprehensive monitoring, data collection and content analysis, <b>integrating monitoring and analytics</b>, to guide strategy. It tracks mentions, sentiment and trends to understand brand perception, potential crises and engagement opportunities.</p>
+          <p><b>Intelligence vs engagement.</b> Engagement = <b>active interaction</b> (replying, posting, polls). Intelligence = <b>observation and analysis</b>. Combining intelligence with direct engagement feedback gives a <b>holistic</b> understanding of audience and market dynamics, which allows <b>proactive</b> strategy adjustments.</p>
+          <p class="marking">Marking scheme: three dimensions 2 (diagram helps) · active vs passive 1.5 · intelligence vs engagement 1.5.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">"Most social media data is unstructured." Explain this statement and describe three solutions for analysing unstructured data with examples. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Structured vs unstructured.</b> Structured data is organised in rows and columns (sales figures, phone numbers) and is easy to query. Unstructured data has no fixed format because it varies so much: posts, tweets, emails, images (also videos, voice notes). Social media data is mostly unstructured, <b>complex and dynamic</b> (slang, emojis, sarcasm, multiple languages, constant change), so it is hard to categorise. New tools were developed for this. (Many API exports are actually <i>semi-structured</i>: JSON with fixed fields plus free text.)</p>
+          <figure><svg viewBox="0 0 600 150" width="600" role="img" aria-label="Solutions">
+            <rect x="10" y="50" width="130" height="50" rx="8" fill="var(--surface-2)" stroke="var(--muted)"/><text x="75" y="70" class="lbl" style="font-size:12px">Unstructured</text><text x="75" y="86" class="lbl" style="font-size:12px">social data</text>
+            <rect x="240" y="5" width="350" height="40" rx="8" fill="var(--surface-2)" stroke="var(--c4)" stroke-width="2"/><text x="415" y="25" class="lbl" style="font-size:12px">NLP → sentiment &amp; emotion</text>
+            <rect x="240" y="55" width="350" height="40" rx="8" fill="var(--surface-2)" stroke="var(--c2)" stroke-width="2"/><text x="415" y="75" class="lbl" style="font-size:12px">Graph analytics → influencers, communities, anomalies</text>
+            <rect x="240" y="105" width="350" height="40" rx="8" fill="var(--surface-2)" stroke="var(--c5)" stroke-width="2"/><text x="415" y="125" class="lbl" style="font-size:12px">Machine learning → prediction, personalisation</text>
+            <g class="edge"><line x1="140" y1="75" x2="238" y2="25"/><line x1="140" y1="75" x2="238" y2="75"/><line x1="140" y1="75" x2="238" y2="125"/></g>
+          </svg></figure>
+          <ol>
+            <li><b>Automated NLP</b>: AI that helps machines understand human language, identifying sentiments and emotions in posts. <i>Example:</i> classifying 10,000 reviews of a new phone, 68% positive, with negatives clustered on "heating"; this feeds tailored marketing.</li>
+            <li><b>Graph-based analytics</b>: models the social network as a graph (users = nodes, follows/retweets = edges) to find <b>influential users</b>, <b>communities</b> and <b>anomalies</b>. <i>Example:</i> finding the few accounts whose retweets spread a fake news story, or a bot ring of new accounts all retweeting each other.</li>
+            <li><b>Machine learning</b>: learns patterns to <b>predict behaviour</b>, <b>personalise content</b> and <b>optimise campaigns</b>. <i>Example:</i> predicting which followers are likely to buy and showing them the offer; routing angry complaints to senior agents.</li>
+          </ol>
+          <p class="marking">Marking scheme: explanation of the statement with structured/unstructured contrast 2 · three solutions with examples 3 (1 each).</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Compare how small and large organisations use social media analysis, and explain the key aspects of SMA common to both. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Relevance.</b> SMA shapes marketing strategy, optimises resource allocation and improves customer engagement for startups and corporations alike.</p>
+          <div class="table-wrap"><table><tr><th>Aspect</th><th>Small organisations</th><th>Large organisations</th></tr>
+            <tr><td>Resources</td><td>Limited budget, small/no team</td><td>Dedicated analytics &amp; social teams</td></tr>
+            <tr><td>Tools</td><td>Affordable: Hootsuite, Buffer</td><td>Sophisticated tools, advanced analytics, predictive modelling</td></tr>
+            <tr><td>Metrics</td><td>A few focused ones: engagement rate, reach</td><td>Brand sentiment, customer satisfaction, ROI</td></tr>
+            <tr><td>Focus</td><td>Community engagement; local and industry interests</td><td>Global marketing strategy, anticipating trends</td></tr>
+            <tr><td>What they monitor</td><td>Brand perception, competitors, potential clients</td><td>Brand sentiment, ROI, strategy refinement, risk</td></tr>
+            <tr><td>Outcome</td><td>Loyalty, advocacy, sustainable growth "within their means"</td><td>Competitive edge, brand resonance, loyalty</td></tr></table></div>
+          <p><b>Common key aspects:</b> (1) understanding <b>audience engagement dynamics</b> to tailor content; (2) <b>risk management</b>, foreseeing crises and responding swiftly; (3) improving <b>brand visibility</b> and staying ahead in the digital landscape.</p>
+          <p><b>Example.</b> A Vellore bakery tracks weekly reach on Buffer and replies personally to comments. A national FMCG brand runs a social command centre that forecasts demand from trending topics.</p>
+          <p class="marking">Marking scheme: comparison (at least 4 rows) 3 · common aspects 1 · example/illustration 1.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Numerical. A college-fest Instagram page had 20,000 followers at the start of the month and 21,500 at the end. Its main reel had 60,000 impressions and a reach of 24,000, with 1,500 likes, 180 comments, 240 shares, 180 saves and 720 link clicks. Out of 2,000 brand mentions that month, 1,100 were positive, 500 negative and 400 neutral. The promotion cost ₹50,000 and brought ₹1,40,000 in ticket revenue. Compute (a) engagement rate by reach and by followers, (b) CTR, (c) frequency, (d) follower growth rate, (e) net sentiment score, (f) ROI, and interpret. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Engagements</b> = 1,500 + 180 + 240 + 180 = <b>2,100</b>.</p>
+          <div class="table-wrap"><table><tr><th>Metric</th><th>Formula</th><th>Working</th><th>Result</th></tr>
+            <tr><td>(a) ER by reach</td><td>engagements ÷ reach × 100</td><td>2,100 ÷ 24,000 × 100</td><td><b>8.75%</b></td></tr>
+            <tr><td>(a) ER by followers</td><td>engagements ÷ followers × 100</td><td>2,100 ÷ 20,000 × 100</td><td><b>10.5%</b></td></tr>
+            <tr><td>(b) CTR</td><td>clicks ÷ impressions × 100</td><td>720 ÷ 60,000 × 100</td><td><b>1.2%</b></td></tr>
+            <tr><td>(c) Frequency</td><td>impressions ÷ reach</td><td>60,000 ÷ 24,000</td><td><b>2.5</b></td></tr>
+            <tr><td>(d) Follower growth</td><td>(end − start) ÷ start × 100</td><td>1,500 ÷ 20,000 × 100</td><td><b>7.5%</b></td></tr>
+            <tr><td>(e) Net sentiment</td><td>(P − N) ÷ (P + N)</td><td>(1,100 − 500) ÷ 1,600</td><td><b>+0.375</b> (or +0.30 if neutral is included: 600 ÷ 2,000)</td></tr>
+            <tr><td>(f) ROI</td><td>(gain − cost) ÷ cost × 100</td><td>(1,40,000 − 50,000) ÷ 50,000 × 100</td><td><b>180%</b></td></tr></table></div>
+          <p><b>Interpretation.</b> Engagement is strong (8.75% of people reached interacted). ER by followers is higher than ER by reach (10.5% vs 8.75%) because reach (24,000) exceeds the follower count, i.e. the reel reached non-followers. A CTR of 1.2% shows the "Book tickets" call-to-action worked moderately; a clearer CTA could lift it. Each viewer saw the reel 2.5 times on average. Followers grew 7.5% and sentiment is clearly positive. ROI of 180% means every ₹1 spent returned ₹2.80 in revenue (₹1.80 profit), so the campaign was justified.</p>
+          <p class="marking">Marking scheme: (a) 1 · (b)+(c) 1 · (d) ½ · (e) 1 · (f) ½ · interpretation 1.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Explain how social media analytics enhances five business functions, and how its applications differ across major platforms. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Five business functions (§1.5 / slide "Business strategies"):</b></p>
+          <ol>
+            <li><b>Product development</b>: discussions, reviews and sentiment reveal customer needs and trends, so products match demand.</li>
+            <li><b>Customer service</b>: monitoring mentions and messages enables real-time response to queries and complaints, which raises satisfaction and loyalty.</li>
+            <li><b>Branding</b>: engagement metrics and audience demographics refine branding, increasing visibility and engagement.</li>
+            <li><b>Sales</b>: behaviour and preference insights enable personalised campaigns, which boost conversions and revenue.</li>
+            <li><b>Competitive analysis</b>: tracking competitors' activity and the public's sentiment about them helps the firm stay ahead.</li>
+          </ol>
+          <p><b>Across platforms (§3.4 / slide):</b> <b>Facebook</b>: brand mentions, demographics, ad performance. <b>Twitter/X</b>: trends and influencers who amplify messages. <b>LinkedIn</b>: post engagement and ad effectiveness for professional audiences. <b>Instagram</b>: post engagement and visual trends. <b>Snapchat &amp; TikTok</b>: behaviour and emerging trends among younger users.</p>
+          <p class="marking">Marking scheme: five functions 2.5 (½ each) · platform applications 2.5 (½ each).</p></div></details></div>
+
+      <h3 id="c-case">Applications &amp; case studies</h3>
+      <div class="qa long"><div class="qq">Discuss Amazon's use of analytics to power its recommendation engine. Draw a diagram of the data flow and state the business outcomes. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <figure><svg viewBox="0 0 620 210" width="620" role="img" aria-label="Amazon recommender">
+            <defs><marker id="pa2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+            <g font-size="12">
+              <rect x="5" y="10" width="170" height="34" rx="7" fill="var(--surface-2)" stroke="var(--c1)"/><text x="90" y="27" class="lbl" style="font-size:11px">Browsing history</text>
+              <rect x="5" y="54" width="170" height="34" rx="7" fill="var(--surface-2)" stroke="var(--c1)"/><text x="90" y="71" class="lbl" style="font-size:11px">Search queries</text>
+              <rect x="5" y="98" width="170" height="34" rx="7" fill="var(--surface-2)" stroke="var(--c1)"/><text x="90" y="115" class="lbl" style="font-size:11px">Demographics</text>
+              <rect x="5" y="142" width="170" height="34" rx="7" fill="var(--surface-2)" stroke="var(--c1)"/><text x="90" y="159" class="lbl" style="font-size:11px">Purchase history + feedback</text>
+              <rect x="230" y="40" width="160" height="110" rx="10" fill="var(--surface-2)" stroke="var(--c3)" stroke-width="2"/><text x="310" y="72" class="lbl">ML algorithms</text><text x="310" y="95" class="lbl" style="font-size:11px;font-weight:500">+ crowd behaviour</text><text x="310" y="112" class="lbl" style="font-size:11px;font-weight:500">(millions of users)</text>
+              <rect x="440" y="60" width="170" height="70" rx="10" fill="var(--surface-2)" stroke="var(--c2)" stroke-width="2"/><text x="525" y="85" class="lbl">Personalised</text><text x="525" y="105" class="lbl">recommendations</text>
+            </g>
+            <g class="edge"><line x1="175" y1="27" x2="228" y2="70" marker-end="url(#pa2)"/><line x1="175" y1="71" x2="228" y2="85" marker-end="url(#pa2)"/><line x1="175" y1="115" x2="228" y2="105" marker-end="url(#pa2)"/><line x1="175" y1="159" x2="228" y2="125" marker-end="url(#pa2)"/><line x1="390" y1="95" x2="438" y2="95" marker-end="url(#pa2)"/></g>
+            <path d="M525,132 C525,195 310,200 310,152" fill="none" stroke="var(--muted)" stroke-dasharray="5 4" marker-end="url(#pa2)"/><text x="430" y="200" class="lbl" style="font-size:11px;fill:var(--muted)">clicks/purchases feed back (continuous refinement)</text>
+          </svg></figure>
+          <ol>
+            <li><b>Individual data</b>: sophisticated algorithms analyse each user's browsing history, search queries and demographic data.</li>
+            <li><b>Crowd behaviour analysis</b>: trends among millions of users refine recommendations, e.g. a smartphone popular among similar demographics is prioritised.</li>
+            <li><b>Logged-in personalisation</b>: tailored suggestions based on purchase history and interactions.</li>
+            <li><b>Customer analytics</b>: purchase history and feedback (ratings, reviews) power the engine; ML on vast datasets gives <b>hyper-personalised, real-time</b> recommendations (§6.6), continuously refined as preferences change.</li>
+          </ol>
+          <p><b>Outcomes:</b> personalised shopping experience, higher customer satisfaction and loyalty, targeted marketing, improved engagement and higher sales. It set the industry standard for personalisation.</p>
+          <p><b>Critical note:</b> the material calls this "social media analytics", but most inputs are Amazon's own on-site customer and behavioural data. Social signals enter through reviews and crowd behaviour.</p>
+          <p class="marking">Marking scheme: diagram 1 · data inputs 1.5 · crowd behaviour + ML/real-time 1 · outcomes 1 · critical note/clarity ½.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Explain how a business used web analytics and behavioural targeting to increase average order value. A store's revenue was ₹12,00,000 from 4,000 orders before targeting and ₹15,40,000 from 4,400 orders after. Compute the change in AOV and comment. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Three pivotal steps (case 4.1(b)):</b></p>
+          <ol>
+            <li><b>Observe and learn from online data</b>: analyse customer interactions on the website, including navigation patterns, repeat visits and purchase history.</li>
+            <li><b>Recognise patterns</b>: use sophisticated analytics such as machine learning to identify individual behaviour patterns, <b>customer segments</b>, trends and <b>product affinities</b> (items bought together).</li>
+            <li><b>Effective targeting</b>: show personalised product suggestions based on browsing and purchase history, with tailored website content.</li>
+          </ol>
+          <p><b>Calculation.</b> AOV = revenue ÷ orders.<br>Before: 12,00,000 ÷ 4,000 = <b>₹300</b>. After: 15,40,000 ÷ 4,400 = <b>₹350</b>.<br>Change in AOV = (350 − 300) ÷ 300 × 100 = <b>+16.7%</b>.<br>Check: revenue grew (15,40,000 − 12,00,000) ÷ 12,00,000 = 28.3%, which equals the order growth (+10%) combined with the AOV growth: 1.10 × 1.1667 = 1.283 ✓.</p>
+          <p><b>Comment.</b> Most of the revenue gain comes from customers spending more per order (cross-sell suggestions such as "frequently bought together"), not just from more orders. This is the outcome the case reports, together with better user experience, higher conversion and loyalty.</p>
+          <p class="marking">Marking scheme: three steps 2.5 · AOV calculation 1.5 · interpretation 1.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Using the Airbnb and Nike case studies, explain how web analytics and social media analytics complement each other. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="table-wrap"><table><tr><th></th><th>Airbnb (Case 1)</th><th>Nike (Case 2)</th></tr>
+            <tr><td>Web analytics</td><td>Google Analytics to track user behaviour: <b>bounce rate</b>, <b>conversion rate</b></td><td>Monitored <b>website traffic</b> to improve user experience</td></tr>
+            <tr><td>Social media analytics</td><td>Gauged <b>sentiment and preferences</b> on Twitter and Facebook</td><td>Evaluated <b>campaign effectiveness</b> (focus on social media marketing)</td></tr>
+            <tr><td>Action</td><td>Optimised website and marketing strategies</td><td>Targeted campaigns</td></tr>
+            <tr><td>Result</td><td><b>More engagement and bookings</b></td><td><b>Brand awareness and customer loyalty</b> (slide: "improved awareness &amp; loyalty")</td></tr></table></div>
+          <p><b>How they complement each other:</b></p>
+          <ul>
+            <li><b>Web analytics shows <i>what</i></b> visitors do on the owned site (where they bounce or fail to convert). <b>SMA shows <i>why</i></b>: the opinions, complaints and preferences people express publicly.</li>
+            <li>Example reasoning: a high bounce rate on Airbnb listing pages, together with tweets complaining about hidden fees, points to price transparency as the fix. Nike's campaign buzz on social media can be checked against traffic spikes to the matching product pages.</li>
+            <li>Together they close the loop: <b>social → site → conversion</b>, so the firm can judge campaign ROI and personalise both content and the site.</li>
+          </ul>
+          <p class="marking">Marking scheme: Airbnb 1.5 · Nike 1.5 · complementarity explained 2.</p></div></details></div>
+
+      <h3 id="c-wa">Web analytics</h3>
+      <div class="qa long"><div class="qq">Define web analytics using expert definitions. Explain its primary objectives and its importance for organisations. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition.</b> Web analytics analyses website data to optimise performance in digital marketing, tracking metrics such as traffic and conversion rates, so businesses can strengthen their online presence and maximise ROI.</p>
+          <ul>
+            <li><b>Sarner &amp; Janowski (Gartner Group)</b>: the use of diverse data sources to assess website performance and visitor experience, with the aims of improving technical functionality and content quality, raising satisfaction and loyalty, building comprehensive customer insight, and identifying business opportunities and risks.</li>
+            <li><b>Guy Creese (Aberdeen Group)</b>: monitoring website usage to understand how visitors interact, driving customer loyalty and sales.</li>
+          </ul>
+          <p><b>Primary objectives:</b> (1) traffic analysis (marketing efficacy); (2) user behaviour analysis (interactions, popular pages); (3) conversion tracking (optimising conversion paths); (4) performance monitoring (responsive experience); (5) campaign analysis (CTR, ROI).</p>
+          <p><b>Importance:</b> tracks and measures success against business objectives; gives customer-behaviour insight for targeted marketing; supports data-driven decisions; identifies growth opportunities and evaluates marketing; builds adaptability to market trends and changing preferences.</p>
+          <p class="marking">Marking scheme: definitions 2 (1 each) · objectives 1.5 · importance 1.5.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Explain the web analytics process with a diagram, and distinguish on-site and off-site web analytics. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <figure><svg viewBox="0 0 640 150" width="640" role="img" aria-label="WA process">
+            <defs><marker id="pa3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+            <g font-size="11">
+              <rect x="5" y="30" width="110" height="60" rx="8" fill="var(--surface-2)" stroke="var(--c1)" stroke-width="2"/><text x="60" y="52" class="lbl" style="font-size:12px">Collect</text><text x="60" y="72" class="lbl" style="font-size:10px;font-weight:500">logs, tracking code</text>
+              <rect x="135" y="30" width="110" height="60" rx="8" fill="var(--surface-2)" stroke="var(--c6)" stroke-width="2"/><text x="190" y="52" class="lbl" style="font-size:12px">Transform</text><text x="190" y="72" class="lbl" style="font-size:10px;font-weight:500">bounce, time on page</text>
+              <rect x="265" y="30" width="110" height="60" rx="8" fill="var(--surface-2)" stroke="var(--c3)" stroke-width="2"/><text x="320" y="52" class="lbl" style="font-size:12px">Define KPIs</text><text x="320" y="72" class="lbl" style="font-size:10px;font-weight:500">aligned to goals</text>
+              <rect x="395" y="30" width="110" height="60" rx="8" fill="var(--surface-2)" stroke="var(--c5)" stroke-width="2"/><text x="450" y="52" class="lbl" style="font-size:12px">Dashboards</text><text x="450" y="72" class="lbl" style="font-size:10px;font-weight:500">reports (automated)</text>
+              <rect x="525" y="30" width="110" height="60" rx="8" fill="var(--surface-2)" stroke="var(--c2)" stroke-width="2"/><text x="580" y="52" class="lbl" style="font-size:12px">Decide</text><text x="580" y="72" class="lbl" style="font-size:10px;font-weight:500">optimise strategy</text>
+            </g>
+            <g class="edge"><line x1="115" y1="60" x2="133" y2="60" marker-end="url(#pa3)"/><line x1="245" y1="60" x2="263" y2="60" marker-end="url(#pa3)"/><line x1="375" y1="60" x2="393" y2="60" marker-end="url(#pa3)"/><line x1="505" y1="60" x2="523" y2="60" marker-end="url(#pa3)"/></g>
+            <path d="M580,92 C580,140 60,140 60,92" fill="none" stroke="var(--muted)" stroke-dasharray="5 4" marker-end="url(#pa3)"/><text x="320" y="145" class="lbl" style="font-size:11px;fill:var(--muted)">continuous loop</text>
+          </svg></figure>
+          <ol>
+            <li><b>Data collection</b> from sources such as website (server) logs and page tracking codes.</li>
+            <li><b>Transformation</b> of raw data into metrics such as bounce rate and time on page.</li>
+            <li><b>Defining KPIs</b> aligned with organisational goals, which guide strategy.</li>
+            <li><b>Tool set-up</b>: alignment with goals, data collection via tracking codes, reporting mechanisms.</li>
+            <li><b>Dashboards and reports</b>, preferably automated, that inform decisions and optimisation.</li>
+          </ol>
+          <div class="table-wrap"><table><tr><th></th><th>On-site</th><th>Off-site</th></tr>
+            <tr><td>Scope</td><td>Behaviour within your website</td><td>Beyond your site: competitors, industry shifts</td></tr>
+            <tr><td>Measures</td><td>Landing page performance, links clicked, paths, conversions</td><td>Competitor traffic, market share, external trends</td></tr>
+            <tr><td>Tool</td><td>Google Analytics</td><td>Alexa (retired 2022; now Similarweb/Semrush)</td></tr>
+            <tr><td>Purpose</td><td>Improve the site and its conversions</td><td>Improve products/services against the market</td></tr></table></div>
+          <p class="marking">Marking scheme: diagram 1 · process steps 2 · on-site vs off-site 2.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Numerical. A small online store logged the following sessions (visitor in brackets): S1 (A): Home → Product → Cart → Thanks; S2 (B): Home; S3 (A): Product → Cart; S4 (C): Blog; S5 (D): Home → Product; S6 (B): Home → Product → Cart → Thanks; S7 (E): Product; S8 (C): Home → Blog. "Thanks" marks a purchase. Compute visits, unique visitors, pageviews, pages per session, bounce rate, conversion rate, and the exit rate of each page. Classify each metric into the four web-metric families. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="table-wrap"><table><tr><th>Session</th><th>Visitor</th><th>Pages</th><th>Bounce?</th><th>Exit page</th><th>Converted?</th></tr>
+            <tr><td>S1</td><td>A</td><td>4</td><td>no</td><td>Thanks</td><td>yes</td></tr><tr><td>S2</td><td>B</td><td>1</td><td>yes</td><td>Home</td><td>no</td></tr>
+            <tr><td>S3</td><td>A</td><td>2</td><td>no</td><td>Cart</td><td>no</td></tr><tr><td>S4</td><td>C</td><td>1</td><td>yes</td><td>Blog</td><td>no</td></tr>
+            <tr><td>S5</td><td>D</td><td>2</td><td>no</td><td>Product</td><td>no</td></tr><tr><td>S6</td><td>B</td><td>4</td><td>no</td><td>Thanks</td><td>yes</td></tr>
+            <tr><td>S7</td><td>E</td><td>1</td><td>yes</td><td>Product</td><td>no</td></tr><tr><td>S8</td><td>C</td><td>2</td><td>no</td><td>Blog</td><td>no</td></tr></table></div>
+          <ul>
+            <li><b>Visits</b> = 8. <b>Unique visitors</b> = {A, B, C, D, E} = 5. <b>Pageviews</b> = 4+1+2+1+2+4+1+2 = <b>17</b>.</li>
+            <li><b>Pages/session</b> = 17 ÷ 8 = <b>2.125</b>.</li>
+            <li><b>Bounce rate</b> = single-page sessions (S2, S4, S7) ÷ sessions = 3 ÷ 8 = <b>37.5%</b>.</li>
+            <li><b>Conversion rate</b> = 2 ÷ 8 = <b>25%</b> per session (per visitor: 2 ÷ 5 = 40%; state which you use).</li>
+          </ul>
+          <div class="table-wrap"><table><tr><th>Page</th><th>Pageviews</th><th>Exits</th><th>Exit rate</th></tr>
+            <tr><td>Home</td><td>5 (S1, S2, S5, S6, S8)</td><td>1 (S2)</td><td>20%</td></tr>
+            <tr><td>Product</td><td>5 (S1, S3, S5, S6, S7)</td><td>2 (S5, S7)</td><td>40%</td></tr>
+            <tr><td>Cart</td><td>3 (S1, S3, S6)</td><td>1 (S3)</td><td>33.3%</td></tr>
+            <tr><td>Thanks</td><td>2</td><td>2</td><td>100% (expected after purchase)</td></tr>
+            <tr><td>Blog</td><td>2 (S4, S8)</td><td>2</td><td>100%</td></tr></table></div>
+          <p>Check: total exits = 1 + 2 + 1 + 2 + 2 = 8 = number of sessions ✓ (every session has exactly one exit).</p>
+          <p><b>Classification:</b> Traffic: visits, unique visitors, pageviews, bounce rate, exit rate · Engagement: pages/session (and time on page, CTR) · Conversion: conversion rate, goal completions (2) · Acquisition: not computable here (needs traffic-source data).</p>
+          <p><b>Insight.</b> The Product page loses 40% of its viewers, the leakiest commercial page. Improving product information or prices there is the priority.</p>
+          <p class="marking">Marking scheme: visits/UV/pageviews 1 · pages/session + bounce 1 · conversion 0.5 · exit rates 1.5 · classification + insight 1.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Numerical. An e-commerce funnel for one month: 50,000 visitors → 30,000 viewed a product → 6,000 added to cart → 3,000 started checkout → 1,800 purchased. (a) Compute each step's continuation rate and the overall conversion rate. (b) Identify the leakiest step. (c) If the "add to cart" step improves to 25% with the later steps unchanged, find the new purchases and conversion rate, and the extra revenue at an AOV of ₹800. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <figure><svg viewBox="0 0 520 200" width="520" role="img" aria-label="Funnel">
+            <rect x="10" y="5" width="500" height="30" rx="5" fill="var(--c1)"/><text x="260" y="20" class="lbl" style="fill:#fff">Visitors 50,000</text>
+            <rect x="85" y="43" width="350" height="30" rx="5" fill="var(--c6)"/><text x="260" y="58" class="lbl" style="fill:#fff">Product views 30,000 (60%)</text>
+            <rect x="160" y="81" width="200" height="30" rx="5" fill="var(--c4)"/><text x="260" y="96" class="lbl" style="fill:#fff">Cart 6,000 (20%) ← leak</text>
+            <rect x="185" y="119" width="150" height="30" rx="5" fill="var(--c3)"/><text x="260" y="134" class="lbl" style="fill:#fff">Checkout 3,000 (50%)</text>
+            <rect x="200" y="157" width="120" height="30" rx="5" fill="var(--c2)"/><text x="260" y="172" class="lbl" style="fill:#fff">Bought 1,800 (60%)</text>
+          </svg></figure>
+          <p><b>(a)</b> Visitor → product: 30,000 ÷ 50,000 = <b>60%</b>; product → cart: 6,000 ÷ 30,000 = <b>20%</b>; cart → checkout: 3,000 ÷ 6,000 = <b>50%</b>; checkout → purchase: 1,800 ÷ 3,000 = <b>60%</b>. Overall conversion = 1,800 ÷ 50,000 = <b>3.6%</b> (= 0.6 × 0.2 × 0.5 × 0.6 = 0.036 ✓).</p>
+          <p><b>(b)</b> The leakiest step is <b>product → cart (20%)</b>: 80% of product viewers do not add to cart, losing 24,000 people. Fix it with better product pages, reviews, pricing clarity and personalised recommendations.</p>
+          <p><b>(c)</b> New cart = 30,000 × 0.25 = 7,500 → checkout = 7,500 × 0.5 = 3,750 → purchases = 3,750 × 0.6 = <b>2,250</b>. New conversion = 2,250 ÷ 50,000 = <b>4.5%</b>. Extra purchases = 450, so extra revenue = 450 × ₹800 = <b>₹3,60,000</b> per month.</p>
+          <p class="marking">Marking scheme: (a) step rates 1.5 + overall 0.5 · (b) 1 · (c) 2.</p></div></details></div>
+
+      <div class="qa long"><div class="qq">Discuss the challenges of web analytics in the light of the evolution of the internet, and outline the future of web and social media analytics as given in the class slides. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Evolution of the internet.</b> The internet grew from a basic network of computers into a ubiquitous global ecosystem with nearly <b>4.9 billion users</b> (per the source; recent ITU estimates are around 5.5 billion). It crosses borders and has transformed <b>communication, commerce and collaboration</b>, from social networking to e-commerce.</p>
+          <p><b>Challenges this creates:</b></p>
+          <ol>
+            <li><b>Data volume overload</b>: the exponential growth of data strains resources (storage, processing, people).</li>
+            <li><b>Unstructured social data</b>: needs advanced techniques (NLP, ML) to extract insight.</li>
+            <li><b>Multi-device behaviour</b>: one user on phone, laptop and app looks like three visitors; journeys can be tracked only by integrating disparate data sources (e.g. via login).</li>
+          </ol>
+          <figure><svg viewBox="0 0 520 110" width="520" role="img" aria-label="Cross device">
+            <rect x="20" y="25" width="50" height="70" rx="8" fill="none" stroke="var(--c1)" stroke-width="2"/><text x="45" y="60" class="lbl" style="font-size:11px">phone</text>
+            <rect x="205" y="30" width="110" height="60" rx="6" fill="none" stroke="var(--c3)" stroke-width="2"/><text x="260" y="60" class="lbl" style="font-size:11px">laptop</text>
+            <rect x="440" y="25" width="60" height="70" rx="8" fill="none" stroke="var(--c2)" stroke-width="2"/><text x="470" y="60" class="lbl" style="font-size:11px">app</text>
+            <g class="edge" stroke-dasharray="5 4"><line x1="72" y1="60" x2="203" y2="60"/><line x1="317" y1="60" x2="438" y2="60"/></g>
+            <text x="260" y="15" class="lbl" style="font-size:11px">1 person = 3 cookies = 3 "unique visitors"</text>
+          </svg></figure>
+          <p><b>Future (class slides):</b> (1) <b>AI &amp; predictive analytics</b>; (2) <b>more integration with e-commerce</b>; (3) <b>privacy &amp; security challenges</b> (consent, data-protection laws); (4) <b>real-time personalisation</b>.</p>
+          <p><b>Conclusion (slides):</b> social and web analytics are strategic assets that enable data-driven growth and competitiveness, and the case studies prove their real-world impact.</p>
+          <p class="marking">Marking scheme: evolution 1 · three challenges 2 · future trends 1.5 · conclusion ½.</p></div></details></div>
+    </div>
+
+    <div class="pager"></div>
+    <footer class="note">Based on: VIT MSc DS · WSMA Week 1 study material (Videos 1–6) and class slides "Web &amp; Social Media Analytics, Week 1" by Dr. B. Chandra Mohan. Source notes flagged in answers: Alexa Internet retired (2022); "web analytics monitors online sentiment" is imprecise; Amazon case labelled "social media analytics" mostly uses on-site customer data; 4.9 billion internet users is a ~2021 figure.</footer>
+
+  </main>
+</div>
+</body>
+</html>

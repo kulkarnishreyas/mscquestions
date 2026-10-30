@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 12 Practice Questions — Social Platforms Part 2 · WSMA Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+<style>
+  svg .box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  svg .boxa { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.8; }
+  svg .t-sm { font-size: 11px; fill: var(--muted); }
+  svg .t-md { font-size: 13px; font-weight: 700; }
+  .ans .table-wrap { background: var(--surface); }
+  .ans figure { margin: 10px 0; }
+</style>
+</head>
+<body data-week="12" data-page="practice">
+<div class="layout">
+  <aside class="sidebar"></aside>
+  <main class="qbank-scope">
+
+    <div class="hero">
+      <div class="eyebrow">Week 12 · Practice question bank</div>
+      <h1>Analysing &amp; Visualising Data from Social Platforms (Part 2): Practice Questions</h1>
+      <p>30 one-mark, 30 two-mark and 15 five-mark questions on digital campaigns, YouTube data analytics, forum scraping and topic modelling (LDA), all with full solutions. Where the study material differs from current standard practice, the answer says so.</p>
+      <div class="chips"><span>Part A · 1 mark × 30</span><span>Part B · 2 marks × 30</span><span>Part C · 5 marks × 15</span><span><a href="week12.html" style="color:#fff">📖 Back to Week 12 notes</a></span></div>
+    </div>
+
+    <div class="qbank-tools">
+      <button class="btn" data-answers-toggle>Show all answers</button>
+      <span>1-mark score: <span class="quiz-score" id="quizScore"></span></span>
+    </div>
+
+    <!-- ============ PART A ============ -->
+    <h2 id="part-a"><span class="num">A</span>One-mark questions</h2>
+    <p class="lead">Click an option to check your answer; the explanation appears below it.</p>
+    <div class="qbank">
+      <h3 id="a-campaigns">Digital campaigns &amp; customer reaction (Video 1)</h3>
+      <div class="quiz" data-answer="b"><div class="q">According to the study material, YouTube ranks as the ____ most visited website globally.</div><div class="opts"><button>1st</button><button>3rd</button><button>5th</button><button>10th</button></div><div class="why">The material says “third most visited website globally”. Rankings change; many current trackers put it 2nd, but quote the material in the exam.</div></div>
+      <div class="quiz" data-answer="d"><div class="q">Which of these is NOT one of the YouTube campaign types listed in the material?</div><div class="opts"><button>Product launches</button><button>Influencer partnerships</button><button>Seasonal promotions</button><button>Cold-calling campaigns</button></div><div class="why">The three types listed are product launches, influencer partnerships and seasonal promotions.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">A banner ad on YouTube is…</div><div class="opts"><button>shown before the video</button><button>inserted during the video</button><button>displayed alongside the video</button><button>played after the video ends</button></div><div class="why">Pre-roll = before, mid-roll = during, banner = displayed alongside the video.</div></div>
+      <div class="quiz" data-answer="a"><div class="q">YouTube's targeting lets advertisers segment audiences by demographics, geography and…</div><div class="opts"><button>behaviour</button><button>credit score</button><button>blood group</button><button>password strength</button></div><div class="why">The material lists demographics, geography and behaviour.</div></div>
+      <div class="quiz" data-answer="b"><div class="q">An ad receives 1,50,000 impressions and 3,000 clicks. Its CTR is…</div><div class="opts"><button>0.5%</button><button>2%</button><button>5%</button><button>20%</button></div><div class="why">CTR = clicks ÷ impressions × 100 = 3,000 ÷ 1,50,000 × 100 = 2%.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">In SMART objectives, “A” stands for…</div><div class="opts"><button>Actionable</button><button>Automated</button><button>Achievable</button><button>Analytical</button></div><div class="why">Specific, Measurable, <b>Achievable</b> (realistic targets), Relevant, Time-bound.</div></div>
+      <div class="quiz" data-answer="d"><div class="q">Which testing strategy does the material recommend for finding the most effective video length, tone or visuals?</div><div class="opts"><button>Unit testing</button><button>Load testing</button><button>Penetration testing</button><button>A/B testing</button></div><div class="why">“Testing Strategies: Employing A/B testing to determine the most effective elements of a campaign, such as video length, tone, or visuals.”</div></div>
+      <div class="quiz" data-answer="a"><div class="q">The food-delivery app example (high engagement, but comments complain about delivery times) illustrates…</div><div class="opts"><button>integrating structured and unstructured data</button><button>pagination in web scraping</button><button>dimensionality reduction</button><button>the YouTube API quota</button></div><div class="why">Structured data showed high engagement; unstructured comments revealed dissatisfaction. Combining them gives a holistic view (Section 1.8).</div></div>
+
+      <h3 id="a-youtube">YouTube data analytics (Video 2)</h3>
+      <div class="quiz" data-answer="b"><div class="q">Google acquired YouTube in…</div><div class="opts"><button>2004</button><button>2006</button><button>2010</button><button>2012</button></div><div class="why">“Since its acquisition by Google in 2006…”</div></div>
+      <div class="quiz" data-answer="c"><div class="q">The two primary data-extraction methods of the YouTube Data API named in the material are…</div><div class="opts"><button>Search and Upload</button><button>Channels and Playlists</button><button>Videos and Comments Thread</button><button>Likes and Shares</button></div><div class="why">Videos (statistics such as views, likes, dislikes) and Comments Thread (user comments).</div></div>
+      <div class="quiz" data-answer="a"><div class="q">Per the study material, the free YouTube API limits requests to…</div><div class="opts"><button>1,000 per 24 hours</button><button>100 per hour</button><button>unlimited</button><button>50 per minute</button></div><div class="why">That is the material's figure. Google's documentation actually gives a default of 10,000 quota <i>units</i>/day, where search.list costs 100 units and videos.list 1 unit. Either way, multiple calls over time are needed.</div></div>
+      <div class="quiz" data-answer="d"><div class="q">Which object of the API response is used to extract comment text and timestamps?</div><div class="opts"><button>statistics</button><button>pageInfo</button><button>etag</button><button>snippet</button></div><div class="why">“Extracting Comments and Metadata: Using the snippet object to gather key information such as comment text and timestamps.”</div></div>
+      <div class="quiz" data-answer="b"><div class="q">During cleaning, words shorter than ____ characters are discarded.</div><div class="opts"><button>one</button><button>two</button><button>three</button><button>five</button></div><div class="why">“Discarding words shorter than two characters.”</div></div>
+      <div class="quiz" data-answer="c"><div class="q">A comment has a VADER compound score of +0.82. It is…</div><div class="opts"><button>strongly negative</button><button>neutral</button><button>strongly positive</button><button>invalid, since scores must be 0–1</button></div><div class="why">Compound ranges −1 (negative) to +1 (positive); +0.82 is strongly positive (≥ 0.05 counts as positive).</div></div>
+      <div class="quiz" data-answer="a"><div class="q">In the material's example, comments are most positive on…</div><div class="opts"><button>Thursdays</button><button>Mondays</button><button>Sundays</button><button>Wednesdays</button></div><div class="why">“…comments are most positive on Thursdays, while Fridays often see the highest volume of comments.”</div></div>
+      <div class="quiz" data-answer="d"><div class="q">Which day often sees the highest comment volume in the material's example?</div><div class="opts"><button>Monday</button><button>Tuesday</button><button>Thursday</button><button>Friday</button></div><div class="why">Fridays see the highest volume; Thursdays are most positive.</div></div>
+      <div class="quiz" data-answer="b"><div class="q">Which YouTube channel is used as the case study in the material?</div><div class="opts"><button>T-Series</button><button>Sony PlayStation</button><button>MrBeast</button><button>Google Developers</button></div><div class="why">“…a popular channel like the Sony PlayStation YouTube channel can serve as a case study.”</div></div>
+
+      <h3 id="a-scraping">Scraping internet forums (Video 3)</h3>
+      <div class="quiz" data-answer="c"><div class="q">The first step in how web scraping works is…</div><div class="opts"><button>parsing the HTML</button><button>storing data as CSV</button><button>sending an HTTP request</button><button>running LDA</button></div><div class="why">Order: send HTTP request → parse HTML → extract data → store data.</div></div>
+      <div class="quiz" data-answer="a"><div class="q">Beautiful Soup is mainly used to…</div><div class="opts"><button>parse HTML and XML documents</button><button>render JavaScript in a real browser</button><button>schedule concurrent requests</button><button>compute sentiment scores</button></div><div class="why">Beautiful Soup parses HTML/XML so you can extract links, images and text. Selenium renders JavaScript.</div></div>
+      <div class="quiz" data-answer="b"><div class="q">Data is extracted from parsed pages using predefined patterns such as…</div><div class="opts"><button>SVD and LSA</button><button>CSS selectors and XPath</button><button>CTR and ROI</button><button>alpha and beta</button></div><div class="why">“Data is extracted based on predefined patterns or tags using techniques like CSS selectors and XPath.”</div></div>
+      <div class="quiz" data-answer="d"><div class="q">Web crawlers begin crawling from a list of…</div><div class="opts"><button>stop words</button><button>API keys</button><button>lemmas</button><button>seed URLs</button></div><div class="why">“Web crawlers operate by starting with a list of seed URLs, which serve as entry points.”</div></div>
+      <div class="quiz" data-answer="c"><div class="q">Which crawler type is used by news aggregation sites to collect content on specific subjects?</div><div class="opts"><button>Universal</button><button>Concurrent</button><button>Topical</button><button>Best-first</button></div><div class="why">“Topical Web Crawlers: Used by news aggregation sites…”</div></div>
+      <div class="quiz" data-answer="b"><div class="q">In Scrapy, the component that processes and stores collected data in a structured format is the…</div><div class="opts"><button>Spider</button><button>Pipeline</button><button>Seed</button><button>Selector</button></div><div class="why">Spiders crawl and extract; pipelines clean, validate and store.</div></div>
+      <div class="quiz" data-answer="a"><div class="q">Which is listed in the material as an anti-scraping mechanism?</div><div class="opts"><button>CAPTCHA</button><button>Lemmatisation</button><button>Topic modelling</button><button>Bag of words</button></div><div class="why">Anti-scraping mechanisms: CAPTCHAs, IP blocking and dynamic content loading.</div></div>
+
+      <h3 id="a-topics">Modelling forum discussions (Video 4)</h3>
+      <div class="quiz" data-answer="c"><div class="q">LDA stands for…</div><div class="opts"><button>Linear Discriminant Analysis</button><button>Latent Data Aggregation</button><button>Latent Dirichlet Allocation</button><button>Lexical Document Annotation</button></div><div class="why">In topic modelling, LDA = Latent Dirichlet Allocation, a generative probabilistic model. (Linear Discriminant Analysis is a different, supervised technique with the same acronym.)</div></div>
+      <div class="quiz" data-answer="d"><div class="q">LSA reduces the size of the term–document matrix using…</div><div class="opts"><button>Gibbs sampling</button><button>VADER</button><button>TF-IDF only</button><button>Singular Value Decomposition</button></div><div class="why">“LSA is a statistical method that uses Singular Value Decomposition (SVD) to reduce the size of the term-document matrix.”</div></div>
+      <div class="quiz" data-answer="a"><div class="q">Lemmatisation reduces “running”, “runs” and “ran” to…</div><div class="opts"><button>run</button><button>runn</button><button>ran</button><button>running</button></div><div class="why">The lemma (base form) is “run” (the lemmatiser must treat the word as a verb).</div></div>
+      <div class="quiz" data-answer="b"><div class="q">In LDA, the alpha parameter influences…</div><div class="opts"><button>the distribution of words within topics</button><button>the distribution of topics across documents</button><button>the number of documents</button><button>the API quota</button></div><div class="why">Alpha = Dirichlet prior on document–topic distributions. Beta = prior on word distributions within topics.</div></div>
+      <div class="quiz" data-answer="c"><div class="q">In LDA, Z denotes…</div><div class="opts"><button>the topic distribution of a document</button><button>the word distribution of a topic</button><button>the topic assignment of each word</button><button>the number of topics</button></div><div class="why">θ = doc's topic proportions; π = topic's word distribution; Z = topic assignment for each word.</div></div>
+      <div class="quiz" data-answer="d"><div class="q">Which is NOT one of the practical applications of topic modelling listed in the material?</div><div class="opts"><button>Customer feedback analysis</button><button>Brand monitoring</button><button>Trend analysis</button><button>Image compression</button></div><div class="why">Listed: customer feedback analysis, brand monitoring, content recommendations, trend analysis.</div></div>
+    </div>
+
+    <!-- ============ PART B ============ -->
+    <h2 id="part-b"><span class="num">B</span>Two-mark questions</h2>
+    <div class="qbank">
+      <h3 id="b-campaigns">Digital campaigns &amp; customer reaction</h3>
+      <div class="qa"><div class="qq">Define a digital campaign and state any two goals of YouTube campaigns. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>A digital campaign is a highly coordinated marketing initiative that promotes a product, service or brand across digital platforms, usually with engaging (often video) content that prompts clicks, views and conversations. YouTube campaigns aim to (i) <b>generate brand awareness</b>, (ii) <b>drive traffic to websites</b> and (iii) <b>foster customer engagement</b>.</p><p class="marking">Marking: definition 1 · any two goals ½ + ½.</p></div></details></div>
+      <div class="qa"><div class="qq">Differentiate structured and unstructured data in campaign analysis with one example each. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p><b>Structured data</b> = organised, easily quantifiable metrics such as views, likes, shares, impressions, CTR and watch time (e.g., “1.2 lakh views”). <b>Unstructured data</b> = qualitative content with no fixed format, such as comments, reviews and video captions (e.g., “love the ad but the price is too high”). Structured data tells you <i>how much</i>; unstructured data, analysed with NLP, tells you <i>why</i> and how people feel.</p><p class="marking">Marking: each correct definition with example 1.</p></div></details></div>
+      <div class="qa"><div class="qq">Name and explain the three YouTube advertisement formats mentioned in the study material. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p><b>Pre-roll ads</b> play before the video; <b>mid-roll ads</b> are inserted during the video; <b>banner ads</b> are displayed alongside the video without interrupting it. Each serves a specific purpose and is deployed strategically.</p><p class="marking">Marking: 3 formats correctly explained (⅔ each, rounded).</p></div></details></div>
+      <div class="qa"><div class="qq">A product video ad got 1,20,000 impressions and 3,000 clicks. Compute the CTR and interpret it. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>CTR = clicks ÷ impressions × 100 = 3,000 ÷ 1,20,000 × 100 = <b>2.5%</b>. So 1 in every 40 people who saw the ad clicked it. Whether that is good depends on benchmarks for the platform/industry; it measures how compelling the thumbnail/ad is, not whether viewers bought anything.</p><p class="marking">Marking: formula ½ · calculation 1 · interpretation ½.</p></div></details></div>
+      <div class="qa"><div class="qq">Why is CTR alone not sufficient to judge a campaign? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>CTR only measures viewer → click. It says nothing about whether clickers <b>watched</b> (watch time), <b>converted</b> (conversion rate = conversions ÷ clicks) or <b>felt positively</b> (sentiment of comments). A clickbait thumbnail can have a high CTR with low watch time and negative comments. <i>Note:</i> the material says CTR shows effectiveness “in converting viewers into customers”; strictly that is the conversion rate.</p><p class="marking">Marking: limitation 1 · supporting metric(s)/example 1.</p></div></details></div>
+      <div class="qa"><div class="qq">State any two challenges in digital campaign analysis. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>(1) <b>Cultural and regional nuances</b>: a campaign that works in one region may not resonate in another, so strategies must be tailored. (2) <b>Data volume</b>: YouTube generates vast amounts of data, especially unstructured comments, which need sophisticated tools. (3) <b>Dynamic campaigns</b>: real-time adjustments and rapid iteration are needed. (Any two.)</p><p class="marking">Marking: 1 mark per challenge with explanation.</p></div></details></div>
+      <div class="qa"><div class="qq">Expand SMART and give a SMART objective for a YouTube launch video. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Specific, Measurable, Achievable, Relevant, Time-bound. Example: “Increase views of our new phone's launch video by 2,00,000 with a CTR above 3% (realistic given last launch), supporting this quarter's goal of more phone sales among 18–24 year-olds, within 30 days of launch.”</p><p class="marking">Marking: expansion 1 · valid example 1.</p></div></details></div>
+      <div class="qa"><div class="qq">What is A/B testing? Give a campaign example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>A/B testing is a controlled experiment where two versions (A and B) of a campaign element are shown to comparable random audiences, and a metric is compared to see which performs better. Example: two thumbnails for the same video. A gets 4.2% CTR, B gets 5.1% on 10,000 impressions each, so B is used (the material lists testing video length, tone and visuals).</p><p class="marking">Marking: definition 1 · example 1.</p></div></details></div>
+      <div class="qa"><div class="qq">A video has 2,50,000 views, 9,000 likes, 600 comments and 400 shares. Compute its engagement rate. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Engagement rate = (likes + comments + shares) ÷ views × 100 = (9,000 + 600 + 400) ÷ 2,50,000 × 100 = 10,000 ÷ 2,50,000 × 100 = <b>4%</b>. (The study material names engagement metrics but gives no formula; this is the standard industry definition. State your denominator.)</p><p class="marking">Marking: formula 1 · answer 1.</p></div></details></div>
+
+      <h3 id="b-youtube">YouTube data analytics</h3>
+      <div class="qa"><div class="qq">What is the YouTube Data API? Name its two primary extraction methods. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>The YouTube Data API is Google's tool that lets programs retrieve information about videos, channels and user interactions in a structured (JSON) form, after authorization. Its two primary methods (per the material): <b>Videos</b> (statistics such as views, likes, dislikes) and <b>Comments Thread</b> (user comments for sentiment analysis).</p><p class="marking">Marking: definition 1 · two methods ½ + ½.</p></div></details></div>
+      <div class="qa"><div class="qq">List the steps to obtain a YouTube API key. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>(1) Log in to the Google Developers (Cloud) Console; (2) find/enable the YouTube Data API; (3) create a new project and enable the API for it; (4) add credentials, generating a new API key (“Public API Access” section); (5) copy the key into your application. <i>Note:</i> in practice the project is created/selected before the API is enabled.</p><p class="marking">Marking: 5 steps in order (2 marks; −½ per missing step).</p></div></details></div>
+      <div class="qa"><div class="qq">Why are multiple API calls often required when extracting YouTube data? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>The free API has a usage limit: per the material, <b>1,000 requests per 24 hours</b>. Results also come in pages (e.g., 50 videos or 100 comment threads per page), so a big channel needs many calls spread over time. <i>Correction:</i> Google documents a default of <b>10,000 quota units/day</b>, with search.list costing 100 units and videos.list / commentThreads.list 1 unit each.</p><p class="marking">Marking: quota reason 1 · pagination/cost detail 1.</p></div></details></div>
+      <div class="qa"><div class="qq">Explain the functions “Get Channel Videos” and “Get Statistics”. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p><b>Get Channel Videos</b> lists all videos of a channel using the API's <b>search endpoint</b> (with the channel ID). <b>Get Statistics</b> takes those video IDs and retrieves detailed statistics: view count, like count, comment count (and dislike count). Together they allow ranking videos by views.</p><p class="marking">Marking: 1 mark each.</p></div></details></div>
+      <div class="qa"><div class="qq">What is the “snippet” object and why is it important? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>The snippet is the part of an API response holding the descriptive details of a resource. For a comment, that is its text (<code>textDisplay</code>), author, like count and <code>publishedAt</code> timestamp. It is used to extract comment text and timestamps: the text feeds sentiment analysis and the timestamps feed time-series analysis.</p><p class="marking">Marking: definition 1 · use 1.</p></div></details></div>
+      <div class="qa"><div class="qq">List the text-cleaning steps used to create the clean_comments column. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Using NLTK: (1) tokenise the text, (2) convert to lowercase, (3) remove stop words and unnecessary punctuation (plus special characters/emojis), (4) discard words shorter than two characters. The cleaned text is stored in a new <code>clean_comments</code> column.</p><p class="marking">Marking: ½ per step.</p></div></details></div>
+      <div class="qa"><div class="qq">What is the VADER compound score? Interpret a score of −0.6. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>VADER (in NLTK) assigns each comment a single normalised compound score from −1 (most negative) to +1 (most positive), stored in a new DataFrame column. −0.6 means a clearly <b>negative</b> comment (below the usual −0.05 threshold), e.g., “worst update ever, keeps crashing”.</p><p class="marking">Marking: definition/range 1 · interpretation 1.</p></div></details></div>
+      <div class="qa"><div class="qq">State the three key objectives of time-series analysis of YouTube comments. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>(1) <b>Sentiment evolution</b>: track changes in average sentiment over daily/weekly/monthly intervals. (2) <b>Comment volume</b>: identify periods of high comment activity (usually the first days after release). (3) <b>Engagement patterns</b>: examine audience behaviour by day of the week.</p><p class="marking">Marking: ⅔ per objective.</p></div></details></div>
+      <div class="qa"><div class="qq">What did day-of-week analysis reveal in the material, and how can it be used? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Grouping sentiment by weekday showed comments were <b>most positive on Thursdays</b> and <b>Fridays had the highest volume</b> (weekends generally show higher interaction). Brands can use this to <b>time content publication</b> and plan engagement activities (replies, community posts) for peak periods.</p><p class="marking">Marking: finding 1 · use 1.</p></div></details></div>
+
+      <h3 id="b-scraping">Scraping internet forums</h3>
+      <div class="qa"><div class="qq">What is web scraping and why is it needed for internet forums? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Web scraping is the automated extraction of data from websites, collecting large volumes quickly instead of copying by hand. Forums (Reddit, Quora, Stack Overflow) hold rich, unfiltered user-generated discussion, but many lack structured APIs or standard data formats, so scraping is the essential way to collect and organise their data.</p><p class="marking">Marking: definition 1 · reason 1.</p></div></details></div>
+      <div class="qa"><div class="qq">List the four steps of how web scraping works. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>(1) <b>Send HTTP requests</b> to the page (requests / Scrapy); (2) <b>parse the HTML</b> (Beautiful Soup / Scrapy parsers); (3) <b>extract data</b> with CSS selectors or XPath, following links to other pages; (4) <b>store</b> the data in CSV, JSON or a database.</p><p class="marking">Marking: ½ per step.</p></div></details></div>
+      <div class="qa"><div class="qq">Differentiate CSS selectors and XPath with an example. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Both locate elements in the parsed HTML tree. A <b>CSS selector</b> uses CSS syntax for tags, classes and ids: <code>div.post p.body</code>. <b>XPath</b> uses path expressions over the document tree and can select text/attributes and use functions: <code>//div[@class='post']/p[@class='body']/text()</code>. XPath is more expressive (e.g., move to parent nodes, <code>contains()</code>); CSS selectors are shorter.</p><p class="marking">Marking: explanation 1 · examples 1.</p></div></details></div>
+      <div class="qa"><div class="qq">Explain pagination as a challenge in web scraping. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Forum or product data is often spread over many pages (page=1, 2, 3… or “Next ›” links, or infinite scroll). The scraper must implement navigation logic to find and follow every page until none remain, otherwise data is missed. Infinite scroll may need Selenium.</p><p class="marking">Marking: problem 1 · how it is handled 1.</p></div></details></div>
+      <div class="qa"><div class="qq">What is robots.txt? Why should scrapers respect it? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>robots.txt is a file at a website's root that states its crawling policy: which pages crawlers may and may not access (per user-agent), e.g., <code>Disallow: /admin/</code>. Respecting it complies with the site owner's preferences and is a core part of ethical, legally safer scraping.</p><p class="marking">Marking: definition 1 · reason 1.</p></div></details></div>
+      <div class="qa"><div class="qq">Differentiate Spiders and Pipelines in Scrapy. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>A <b>Spider</b> crawls: it starts from an initial URL, retrieves and parses pages, extracts data and follows links (forum homepage → topic links → discussion pages). A <b>Pipeline</b> processes what the spider collects: cleaning, validation and storage in structured formats (JSON, CSV, databases).</p><p class="marking">Marking: 1 mark each.</p></div></details></div>
+      <div class="qa"><div class="qq">When would you use Selenium instead of Beautiful Soup? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Beautiful Soup only parses the HTML it is given, so it cannot run JavaScript. Selenium automates a real browser, so it suits <b>dynamic, JavaScript-heavy pages</b> where content loads after the page opens (infinite scroll, “load more” buttons). Selenium is slower; Beautiful Soup is ideal for static HTML.</p><p class="marking">Marking: contrast 1 · use-case 1.</p></div></details></div>
+      <div class="qa"><div class="qq">Differentiate universal and focused web crawlers. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>A <b>universal crawler</b> (e.g., Google's) indexes a wide range of websites across the internet to make content searchable. A <b>focused crawler</b> prioritises specific content types, gathering data only from sites on particular topics (e.g., health or technology), which saves resources.</p><p class="marking">Marking: 1 mark each.</p></div></details></div>
+
+      <h3 id="b-topics">Modelling forum discussions</h3>
+      <div class="qa"><div class="qq">What is topic modelling? Define “corpus”. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Topic modelling is a statistical approach that finds latent (hidden) themes in large collections of unstructured text by analysing word co-occurrence. Each document is treated as a mixture of topics and each topic as a distribution of words. A <b>corpus</b> is the collection of documents analysed (e.g., all scraped forum posts).</p><p class="marking">Marking: definition 1 · corpus 1.</p></div></details></div>
+      <div class="qa"><div class="qq">How does topic modelling act as dimensionality reduction? <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p>Text is high-dimensional: thousands or millions of unique words become thousands of columns per document. Topic modelling represents each document by a <b>small number of topic proportions</b> instead (e.g., 20,000 words → 5 topics), reducing complexity and noise. Terms like “battery”, “performance” and “support” collapse into themes like “product features” or “customer experience”.</p><p class="marking">Marking: explanation 1 · example 1.</p></div></details></div>
+      <div class="qa"><div class="qq">Differentiate LSA and LDA. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p><b>LSA</b> is linear-algebraic: it applies SVD to the term–document matrix to find latent dimensions. It is good for clustering and retrieval but struggles with noisy or ambiguous text and its dimensions are hard to interpret. <b>LDA</b> is a generative probabilistic model: documents are mixtures of topics and topics are word distributions with Dirichlet priors. It gives interpretable, probability-based topics and suits large, complex corpora such as forums.</p><p class="marking">Marking: 1 mark per technique.</p></div></details></div>
+      <div class="qa"><div class="qq">Distinguish θ (theta) and π (pi) in LDA. <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body"><p><b>θ</b> is the topic distribution of each document: the proportion of each topic in it (e.g., 70% battery, 30% service). <b>π</b> is the word distribution of each topic: how likely each word is under that topic (e.g., battery 0.22, charge 0.15). Standard texts usually write π as φ (phi) or β.</p><p class="marking">Marking: 1 mark each.</p></div></details></div>
+    </div>
+
+    <!-- ============ PART C ============ -->
+    <h2 id="part-c"><span class="num">C</span>Important five-mark questions</h2>
+    <p class="lead">Exam-style long answers. Structure your answer with a definition, the points or steps, a diagram where useful, an example, and a conclusion.</p>
+    <div class="qbank">
+      <h3 id="c-campaigns">Campaign analytics</h3>
+
+      <div class="qa long"><div class="qq">Explain the role of structured and unstructured data in analysing a digital campaign. Why must they be integrated? Illustrate with a diagram and an example. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>1. Structured data (quantitative).</b> Organised, easily measurable metrics: views (reach), likes and shares (approval/spread), impressions, click-through rate (shown → clicked) and watch time (depth of engagement; high watch time correlates with interest and satisfaction). Example from the material: a tech company tracks impressions, CTR and watch time for a product video ad.</p>
+          <p><b>2. Unstructured data (qualitative).</b> Customer comments, reviews and video captions. They reveal enthusiasm, or concerns about price and usability, that numbers can't. They are analysed with NLP: <b>sentiment analysis</b> (positive/negative/neutral) and <b>topic modelling</b> (recurring complaints or praise).</p>
+          <figure><svg viewBox="0 0 620 170" width="620">
+            <rect class="box" x="10" y="15" width="170" height="60" rx="10"/><text x="95" y="40" text-anchor="middle" class="t-md">Structured</text><text x="95" y="60" text-anchor="middle" class="t-sm">views · CTR · watch time</text>
+            <rect class="box" x="10" y="95" width="170" height="60" rx="10"/><text x="95" y="120" text-anchor="middle" class="t-md">Unstructured</text><text x="95" y="140" text-anchor="middle" class="t-sm">comments → NLP</text>
+            <path d="M180 45 L 260 85 M180 125 L 260 85" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+            <rect class="boxa" x="260" y="55" width="150" height="60" rx="10"/><text x="335" y="80" text-anchor="middle" class="t-md">Holistic view</text><text x="335" y="100" text-anchor="middle" class="t-sm">what + why</text>
+            <path d="M410 85 L 450 85" style="stroke:var(--accent);stroke-width:2"/>
+            <rect class="box" x="450" y="55" width="160" height="60" rx="10"/><text x="530" y="80" text-anchor="middle" class="t-md">Refined campaign</text><text x="530" y="100" text-anchor="middle" class="t-sm">data-driven decisions</text>
+          </svg><figcaption>Integration of both data types</figcaption></figure>
+          <p><b>3. Why integrate.</b> Numbers alone show <i>what</i> happened; words explain <i>why</i>. Together they give a holistic view for data-driven decisions on both measurable outcomes and customer sentiment.</p>
+          <p><b>4. Example (material).</b> A food-delivery app sees high engagement rates (structured) but comment analysis shows dissatisfaction with <b>delivery times</b> (unstructured). Looking only at engagement, the brand would think all is well. Integrating both, it keeps the creative but tackles delivery speed (e.g., a delivery-time promise in the next campaign).</p>
+          <p><b>5. Conclusion.</b> Integration improves campaign effectiveness and customer satisfaction. Challenges include data volume, regional/cultural nuance and the need for real-time analysis.</p>
+          <p class="marking">Marking: structured 1 · unstructured + NLP 1 · diagram 1 · need for integration 1 · example 1.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Case study: a food-delivery brand ran a 2-week YouTube campaign. Data: 5,00,000 impressions; 12,500 clicks; 625 orders; ad spend ₹1,50,000; average order value ₹400. Of 2,000 comments analysed with VADER, 900 are positive, 700 negative, 400 neutral, and 60% of the negative comments mention delivery time. (a) Compute CTR, conversion rate, cost per acquisition and ROI. (b) Compute the sentiment distribution and the share of all comments complaining about delivery time. (c) Recommend two actions. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>(a) Funnel metrics</b></p>
+          <div class="table-wrap"><table>
+            <tr><th>Metric</th><th>Formula</th><th>Working</th><th>Result</th></tr>
+            <tr><td>CTR</td><td>clicks ÷ impressions × 100</td><td>12,500 ÷ 5,00,000 × 100</td><td><b>2.5%</b></td></tr>
+            <tr><td>Conversion rate</td><td>orders ÷ clicks × 100</td><td>625 ÷ 12,500 × 100</td><td><b>5%</b></td></tr>
+            <tr><td>CPA</td><td>spend ÷ orders</td><td>1,50,000 ÷ 625</td><td><b>₹240</b></td></tr>
+            <tr><td>Revenue</td><td>orders × AOV</td><td>625 × 400</td><td>₹2,50,000</td></tr>
+            <tr><td>ROI</td><td>(revenue − spend) ÷ spend × 100</td><td>(2,50,000 − 1,50,000) ÷ 1,50,000 × 100</td><td><b>66.7%</b></td></tr>
+          </table></div>
+          <p><b>(b) Sentiment.</b> Positive = 900/2,000 = <b>45%</b>; negative = 700/2,000 = <b>35%</b>; neutral = 400/2,000 = <b>20%</b>. Delivery-time complaints = 0.60 × 700 = <b>420</b> comments = 420/2,000 = <b>21% of all comments</b>. (Net sentiment = 45% − 35% = +10 points, which is only mildly positive.)</p>
+          <p><b>(c) Interpretation and actions.</b> The structured side is healthy (2.5% CTR, 5% conversion, 66.7% ROI), but the unstructured side shows a large, specific pain point. (1) Fix and <b>communicate delivery performance</b>: respond to the top delivery complaints in comments (user feedback), and run the next creative with a delivery-time guarantee. (2) <b>Real-time monitoring + A/B testing</b>: track daily sentiment and test a variant ad focusing on speed against the current one, comparing CTR and sentiment. Also benchmark competitors' delivery messaging.</p>
+          <p class="marking">Marking: (a) 4 metrics × ½ = 2 · (b) 1.5 · (c) two justified actions 1.5. Accept CPA/ROI with correct working even if rounded.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Discuss the key elements of a YouTube campaign and the additional considerations for optimising it. How should campaign objectives be defined? <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Key elements.</b> (1) <b>Content strategy</b>: videos must entertain and match the target audience's interests and needs. (2) <b>Advertisement formats</b>: pre-roll (before), mid-roll (during), banner (alongside), each used strategically. (3) <b>Targeting</b>: segment by demographics, geography and behaviour so the right viewers see it at the right time.</p>
+          <p><b>Defining objectives (SMART).</b> Specific (clear goal), Measurable (metrics to track), Achievable (realistic), Relevant (aligned with broader marketing goals), Time-bound (a timeline). KPIs such as sentiment analysis and comment tracking (with views, CTR, watch time) reveal strengths and weaknesses. Example: “Raise launch-video views by 2 lakh with average sentiment ≥ +0.3 within 30 days.”</p>
+          <p><b>Optimisation considerations.</b> (1) <b>Real-time monitoring</b> with analytics tools; (2) <b>user feedback</b>: respond to comments and act on suggestions; (3) <b>competitor benchmarking</b>; (4) <b>A/B testing</b> of video length, tone or visuals.</p>
+          <p><b>Context.</b> Campaign types (product launches, influencer partnerships, seasonal promotions) each target a segment. Success depends on video quality, audience relevance and messaging effectiveness.</p>
+          <p class="marking">Marking: 3 elements 1.5 · SMART + KPIs 1.5 · 4 optimisation practices 2.</p>
+        </div></details></div>
+
+      <h3 id="c-youtube">YouTube data analytics</h3>
+
+      <div class="qa long"><div class="qq">Describe, with a flow diagram, the complete workflow for extracting and analysing YouTube comments of a brand channel using the YouTube Data API. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <figure><svg viewBox="0 0 640 200" width="640">
+            <g style="font-size:11px">
+              <rect class="boxa" x="5" y="20" width="110" height="46" rx="8"/><text x="60" y="40" text-anchor="middle" class="t-md">API key</text><text x="60" y="56" text-anchor="middle" class="t-sm">Console → project</text>
+              <rect class="box" x="135" y="20" width="110" height="46" rx="8"/><text x="190" y="40" text-anchor="middle" class="t-md">Channel ID</text><text x="190" y="56" text-anchor="middle" class="t-sm">from URL</text>
+              <rect class="box" x="265" y="20" width="110" height="46" rx="8"/><text x="320" y="40" text-anchor="middle" class="t-md">Get videos</text><text x="320" y="56" text-anchor="middle" class="t-sm">search endpoint</text>
+              <rect class="box" x="395" y="20" width="110" height="46" rx="8"/><text x="450" y="40" text-anchor="middle" class="t-md">Get statistics</text><text x="450" y="56" text-anchor="middle" class="t-sm">rank by views</text>
+              <rect class="box" x="525" y="20" width="110" height="46" rx="8"/><text x="580" y="40" text-anchor="middle" class="t-md">commentThreads</text><text x="580" y="56" text-anchor="middle" class="t-sm">per video</text>
+              <rect class="box" x="525" y="120" width="110" height="46" rx="8"/><text x="580" y="140" text-anchor="middle" class="t-md">snippet</text><text x="580" y="156" text-anchor="middle" class="t-sm">text + timestamp</text>
+              <rect class="box" x="395" y="120" width="110" height="46" rx="8"/><text x="450" y="140" text-anchor="middle" class="t-md">Clean (NLTK)</text><text x="450" y="156" text-anchor="middle" class="t-sm">clean_comments</text>
+              <rect class="box" x="265" y="120" width="110" height="46" rx="8"/><text x="320" y="140" text-anchor="middle" class="t-md">VADER</text><text x="320" y="156" text-anchor="middle" class="t-sm">compound −1…+1</text>
+              <rect class="boxa" x="135" y="120" width="110" height="46" rx="8"/><text x="190" y="140" text-anchor="middle" class="t-md">Time series</text><text x="190" y="156" text-anchor="middle" class="t-sm">trend · volume · weekday</text>
+              <rect class="box" x="5" y="120" width="110" height="46" rx="8"/><text x="60" y="140" text-anchor="middle" class="t-md">Insights</text><text x="60" y="156" text-anchor="middle" class="t-sm">content schedule</text>
+            </g>
+            <path d="M115 43 L135 43 M245 43 L265 43 M375 43 L395 43 M505 43 L525 43 M580 66 L580 120 M525 143 L505 143 M395 143 L375 143 M265 143 L245 143 M135 143 L115 143" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+          </svg><figcaption>YouTube comment-analytics pipeline</figcaption></figure>
+          <p><b>1. Access.</b> Log in to the Google Developers Console → create a project → enable the YouTube Data API → create credentials (API key) → use it in the code. Requests need authorization and must stay within scope and quota.</p>
+          <p><b>2. Extraction.</b> Identify the channel ID/URL (e.g., Sony PlayStation). <b>Get Channel Videos</b> lists videos via the search endpoint; <b>Get Statistics</b> fetches view/like/comment counts; rank videos by views. The <b>commentThreads</b> method retrieves comments. Because the free tier is limited (material: 1,000 requests/24 h; documented: 10,000 units/day, search = 100 units), make several calls over time.</p>
+          <p><b>3. Processing.</b> From the <b>snippet</b> object take comment text and timestamps. Clean with NLTK: tokenise, lowercase, remove stop words and punctuation, drop words under 2 characters → <code>clean_comments</code>.</p>
+          <p><b>4. Sentiment.</b> VADER gives each comment a compound score (−1 to +1), stored as a new column.</p>
+          <p><b>5. Time series and insight.</b> Average sentiment per day/week/month (sentiment evolution), comment counts per day (peak in the first days), sentiment/volume by weekday (Thursday most positive, Friday highest volume) → align publishing schedules with peaks and investigate dips. <i>Note:</i> since Dec 2021 dislike counts are only available to the video owner.</p>
+          <p class="marking">Marking: diagram 1 · access/API key 1 · extraction 1 · cleaning + VADER 1 · time-series insights 1.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq"><span>Code reading. The following function is used to build the <code>clean_comments</code> column. (a) Explain each line. (b) Give the output for the inputs <code>"Loved it!!! Best trailer of 2026 :)"</code> and <code>"I am NOT happy, it's a waste of money"</code>. (c) What problem does the second output reveal for sentiment analysis?</span> <span class="marks">5 marks</span></div>
+        <div class="qbody" style="margin-top:8px"><pre><code><span class="kw">def</span> <span class="fn">clean_text</span>(text):
+    tokens = <span class="fn">word_tokenize</span>(text.<span class="fn">lower</span>())
+    tokens = [re.<span class="fn">sub</span>(<span class="str">r"[^a-z]"</span>, <span class="str">""</span>, t) <span class="kw">for</span> t <span class="kw">in</span> tokens]
+    tokens = [t <span class="kw">for</span> t <span class="kw">in</span> tokens <span class="kw">if</span> t <span class="kw">not in</span> STOP <span class="kw">and</span> <span class="fn">len</span>(t) &gt;= <span class="num">2</span>]
+    <span class="kw">return</span> <span class="str">" "</span>.<span class="fn">join</span>(tokens)</code></pre></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><i>Note:</i> the study material describes these cleaning steps in words but prints no code; this is the standard NLTK implementation (STOP = NLTK's English stop-word set).</p>
+          <p><b>(a) Line by line.</b> Line 2 lowercases the text and splits it into tokens with NLTK's <code>word_tokenize</code> (punctuation becomes separate tokens). Line 3 uses a regex to delete every character that is not a–z, removing punctuation, digits, emojis and symbols (some tokens become empty strings). Line 4 keeps only tokens that are not stop words and have length ≥ 2, which also drops the empty strings. Line 5 joins the tokens back into one string.</p>
+          <p><b>(b) Input 1.</b> lower → “loved it!!! best trailer of 2026 :)” → tokens [loved, it, !, !, !, best, trailer, of, 2026, :, )] → after regex [loved, it, “”, “”, “”, best, trailer, of, “”, “”, “”] → remove stop words (it, of) and empties → <b>“loved best trailer”</b>.</p>
+          <p><b>Input 2.</b> lower → “i am not happy, it's a waste of money” → tokens [i, am, not, happy, “,”, it, 's, a, waste, of, money] → regex: “'s” → “s”, “,” → “” → remove stop words (i, am, not, it, s, a, of) and empties → <b>“happy waste money”</b>.</p>
+          <p><b>(c) Problem.</b> “not” is in NLTK's stop-word list, so the negation is lost: a negative comment now contains “happy”, which a lexicon scorer counts as positive. VADER also uses capitals (“NOT”) and “!!!” as intensity cues, and cleaning removes those too. Better practice: run VADER on the <b>raw</b> comment and use <code>clean_comments</code> for word frequencies and topic modelling, or keep negations in a custom stop list.</p>
+          <p class="marking">Marking: (a) 2 · (b) 1 + 1 · (c) 1.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Numerical (VADER). (a) VADER normalises the summed valence x of a comment as compound = x / √(x² + 15). Compute the compound score and label for x = 3.1, x = 1.2 and x = −2.5 (thresholds ±0.05). (b) Explain why VADER is suited to YouTube comments and list two of its limitations. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="table-wrap"><table>
+            <tr><th>x</th><th>x² + 15</th><th>√</th><th>compound</th><th>label</th></tr>
+            <tr><td>3.1 (e.g., “great”)</td><td>9.61 + 15 = 24.61</td><td>4.961</td><td><b>0.625</b></td><td>positive</td></tr>
+            <tr><td>1.2</td><td>1.44 + 15 = 16.44</td><td>4.055</td><td><b>0.296</b></td><td>positive</td></tr>
+            <tr><td>−2.5 (e.g., “bad”)</td><td>6.25 + 15 = 21.25</td><td>4.610</td><td><b>−0.542</b></td><td>negative</td></tr>
+          </table></div>
+          <p><b>(b) Suitability.</b> VADER (Valence Aware Dictionary and sEntiment Reasoner, in NLTK) is lexicon- and rule-based and was <b>designed for social-media text</b>. It handles slang, emoticons, capitals (“AMAZING”), exclamation marks, negation (“not good”), intensifiers (“very”) and contrast (“but”). It needs no training data, is fast on thousands of comments and gives a single compound score from −1 to +1, which is easy to average over time.</p>
+          <p><b>Limitations.</b> (1) Fixed general lexicon: domain phrases like “price is high” or “battery drains” may score neutral. (2) Sarcasm (“great, another delay 🙄”) and code-mixed Hinglish are misread. (3) English-centric; cleaning text first can remove the cues it relies on.</p>
+          <p class="marking">Marking: (a) 3 computations × 1 = 3 · (b) suitability 1 · limitations 1. <i>Formula detail is standard VADER (Hutto &amp; Gilbert, 2014); the material only states the −1…+1 range.</i></p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq"><span>Numerical (time series). Daily comment counts and average VADER sentiment for a new trailer are given below. (a) Compute total comment volume and the volume-weighted average sentiment for each week. (b) What share of all comments arrived in the first 3 days? (c) Identify the anomaly and state what an analyst should do. (d) Link your findings to the material's key takeaways.</span> <span class="marks">5 marks</span></div>
+        <div class="qbody" style="margin-top:8px"><div class="table-wrap"><table>
+          <tr><th>Day</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+          <tr><td>Comments</td><td>500</td><td>300</td><td>200</td><td>150</td><td>100</td><td>120</td><td>130</td></tr>
+          <tr><td>Avg sentiment</td><td>0.40</td><td>0.35</td><td>0.30</td><td>−0.20</td><td>0.10</td><td>0.25</td><td>0.30</td></tr>
+          <tr><th>Day</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th></tr>
+          <tr><td>Comments</td><td>90</td><td>80</td><td>70</td><td>60</td><td>100</td><td>110</td><td>90</td></tr>
+          <tr><td>Avg sentiment</td><td>0.30</td><td>0.32</td><td>0.28</td><td>0.35</td><td>0.40</td><td>0.38</td><td>0.33</td></tr>
+        </table></div></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>(a) Week 1.</b> Volume = 500 + 300 + 200 + 150 + 100 + 120 + 130 = <b>1,500</b>. Σ(count × sentiment) = 200 + 105 + 60 − 30 + 10 + 30 + 39 = 414 → weighted average = 414 / 1,500 = <b>0.276</b>.</p>
+          <p><b>Week 2.</b> Volume = 90 + 80 + 70 + 60 + 100 + 110 + 90 = <b>600</b>. Σ = 27 + 25.6 + 19.6 + 21 + 40 + 41.8 + 29.7 = 204.7 → weighted average = 204.7 / 600 = <b>0.341</b>.</p>
+          <p>(For comparison, the simple mean of the 7 daily averages is 1.50/7 = 0.214 for week 1 and 2.36/7 = 0.337 for week 2. Weighting by volume is more faithful because day 1 has 500 comments and day 5 only 100.)</p>
+          <p><b>(b)</b> First 3 days = 500 + 300 + 200 = 1,000 of 2,100 total = <b>47.6%</b>, consistent with the material: the highest comment volume comes in the first few days after release.</p>
+          <p><b>(c) Anomaly.</b> Day 4 drops to <b>−0.20</b> while volume is still high (150). Following the material's advice, investigate the cause (read the day-4 comments, run topic modelling on them, check for a controversial scene, price reveal or a negative review) and respond quickly.</p>
+          <p><b>(d) Takeaways.</b> Sentiment trend: generally positive with an occasional dip (as in the Sony PlayStation example) and a recovery in week 2. Initial engagement: the early days are pivotal, so staff monitoring/replies then. Content scheduling: days 12–13 show a second rise, so check their weekdays and align future uploads/community posts with such peaks.</p>
+          <p class="marking">Marking: (a) 2 · (b) 1 · (c) 1 · (d) 1.</p>
+        </div></details></div>
+
+      <h3 id="c-scraping">Scraping internet forums</h3>
+
+      <div class="qa long"><div class="qq">Design a web-scraping pipeline to extract conversational topics from an internet forum (e.g., a phone-users forum). Explain each stage, the tools you would use, the challenges you would face and the ethical safeguards, with a diagram. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <figure><svg viewBox="0 0 640 150" width="640">
+            <rect class="box" x="5" y="30" width="105" height="56" rx="8"/><text x="57" y="54" text-anchor="middle" class="t-md">1 Request</text><text x="57" y="72" text-anchor="middle" class="t-sm">requests/Scrapy</text>
+            <rect class="box" x="130" y="30" width="105" height="56" rx="8"/><text x="182" y="54" text-anchor="middle" class="t-md">2 Parse</text><text x="182" y="72" text-anchor="middle" class="t-sm">BS4 → DOM</text>
+            <rect class="box" x="255" y="30" width="105" height="56" rx="8"/><text x="307" y="54" text-anchor="middle" class="t-md">3 Extract</text><text x="307" y="72" text-anchor="middle" class="t-sm">CSS / XPath</text>
+            <rect class="box" x="380" y="30" width="105" height="56" rx="8"/><text x="432" y="54" text-anchor="middle" class="t-md">4 Store</text><text x="432" y="72" text-anchor="middle" class="t-sm">CSV/JSON/DB</text>
+            <rect class="boxa" x="505" y="30" width="130" height="56" rx="8"/><text x="570" y="54" text-anchor="middle" class="t-md">5 Topics</text><text x="570" y="72" text-anchor="middle" class="t-sm">clean → LDA</text>
+            <path d="M110 58 L130 58 M235 58 L255 58 M360 58 L380 58 M485 58 L505 58" style="stroke:var(--accent);stroke-width:2"/>
+            <path d="M307 86 C 307 130, 182 130, 182 90" style="stroke:var(--c3);stroke-width:2;fill:none;stroke-dasharray:5 4"/><text x="245" y="140" text-anchor="middle" class="t-sm">follow thread links + “Next ›” (pagination)</text>
+            <text x="320" y="18" text-anchor="middle" class="t-sm">robots.txt check · delays between requests · permission for large jobs</text>
+          </svg><figcaption>Forum scraping → topic extraction pipeline</figcaption></figure>
+          <p><b>Stage 1 · Seed and request.</b> Start from the forum's section URL (seed). Send HTTP(S) GET requests with Python <code>requests</code> or a Scrapy spider to fetch the HTML.</p>
+          <p><b>Stage 2 · Parse.</b> Parse with Beautiful Soup (or Scrapy's selectors) into a DOM tree.</p>
+          <p><b>Stage 3 · Extract.</b> Use CSS selectors/XPath to pull thread title, author, timestamp, post text, votes and reply-to. Follow links to each thread and handle pagination. For JavaScript-loaded threads (infinite scroll), use Selenium.</p>
+          <p><b>Stage 4 · Store.</b> Save rows to CSV/JSON/a database. In Scrapy, an item <b>pipeline</b> cleans, validates and de-duplicates them.</p>
+          <p><b>Stage 5 · Analyse.</b> Preprocess (tokenise, remove stop words, lemmatise) → LDA → topics such as “battery”, “camera”, “service”; add sentiment per topic.</p>
+          <p><b>Challenges.</b> Anti-scraping (CAPTCHAs, IP blocking, dynamic loading), pagination, inconsistent layouts across sites (custom scrapers, fragile selectors), legal/ethical concerns (terms of service, privacy).</p>
+          <p><b>Safeguards.</b> Respect robots.txt; throttle requests (delays); seek permission for extensive scraping; store only needed data and anonymise usernames. (The material also mentions proxies/IP rotation to avoid blocks, but using them to evade a deliberate block can breach terms of service.)</p>
+          <p class="marking">Marking: diagram 1 · stages with tools 2 · challenges 1 · ethics 1.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">What are web crawlers? Explain how a crawler works and describe the different types of crawlers. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition.</b> Web crawlers, also called spiders or bots, are automated programs that systematically navigate web pages. Search engines (Google) use them to index websites; businesses use them for data extraction, especially of unstructured or otherwise inaccessible data.</p>
+          <figure><svg viewBox="0 0 560 150" width="560">
+            <rect class="boxa" x="10" y="50" width="100" height="44" rx="8"/><text x="60" y="77" text-anchor="middle" class="t-md">Seed URLs</text>
+            <rect class="box" x="150" y="50" width="100" height="44" rx="8"/><text x="200" y="77" text-anchor="middle" class="t-md">Fetch HTML</text>
+            <rect class="box" x="290" y="50" width="120" height="44" rx="8"/><text x="350" y="70" text-anchor="middle" class="t-md">Parse</text><text x="350" y="86" text-anchor="middle" class="t-sm">regex · XPath</text>
+            <rect class="box" x="450" y="50" width="100" height="44" rx="8"/><text x="500" y="70" text-anchor="middle" class="t-md">Queue</text><text x="500" y="86" text-anchor="middle" class="t-sm">new links</text>
+            <path d="M110 72 L150 72 M250 72 L290 72 M410 72 L450 72" style="stroke:var(--accent);stroke-width:2"/>
+            <path d="M500 94 C 500 140, 200 140, 200 98" style="stroke:var(--c3);stroke-width:2;fill:none"/><text x="350" y="140" text-anchor="middle" class="t-sm">next URL from queue → repeat</text>
+          </svg><figcaption>Crawler loop</figcaption></figure>
+          <p><b>Working.</b> Start from a list of <b>seed URLs</b> → retrieve each page's HTML → parse it with regular expressions/XPath to extract information → add the page's hyperlinks to a <b>queue</b> → take the next URL and repeat, exploring further pages.</p>
+          <p><b>Types.</b> (1) <b>Universal</b>: index a wide range of sites (Google). (2) <b>Focused</b>: prioritise specific content types or topics (health, technology). (3) <b>Topical</b>: used by news aggregators for specific subjects (political news, science). (4) <b>Adaptive topical</b>: adjust strategy based on feedback and new data. (5) <b>Best-first</b>: visit high-relevance, important pages first. (6) <b>Concurrent</b>: crawl many pages simultaneously for speed.</p>
+          <p><b>Example.</b> To study EV discussions, a focused/best-first crawler seeded with a car forum ranks queued links by relevance (“EV”, “charging”) and fetches those first.</p>
+          <p class="marking">Marking: definition 1 · working + diagram 1.5 · six types 2.5 (deduct ½ per missing type, minimum 0).</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq"><span>Code reading (Scrapy). Study the spider and pipeline below. (a) What is the role of <code>start_urls</code>, <code>parse</code> and <code>parse_thread</code>? (b) What do <code>DOWNLOAD_DELAY</code> and <code>ROBOTSTXT_OBEY</code> achieve? (c) What does the pipeline do to items whose body is <code>"   "</code> and <code>"  Great phone "</code>? (d) How does this reflect the spider/pipeline roles described in the material?</span> <span class="marks">5 marks</span></div>
+        <div class="qbody" style="margin-top:8px"><pre><code><span class="kw">class</span> <span class="fn">ForumSpider</span>(scrapy.Spider):
+    name = <span class="str">"forum"</span>
+    start_urls = [<span class="str">"https://forum.example.in/phones"</span>]
+    custom_settings = {<span class="str">"DOWNLOAD_DELAY"</span>: <span class="num">2</span>, <span class="str">"ROBOTSTXT_OBEY"</span>: <span class="kw">True</span>}
+    <span class="kw">def</span> <span class="fn">parse</span>(self, response):
+        <span class="kw">for</span> href <span class="kw">in</span> response.<span class="fn">css</span>(<span class="str">"h2.title a::attr(href)"</span>).<span class="fn">getall</span>():
+            <span class="kw">yield</span> response.<span class="fn">follow</span>(href, callback=self.parse_thread)
+        nxt = response.<span class="fn">css</span>(<span class="str">".pager-links a:last-child::attr(href)"</span>).<span class="fn">get</span>()
+        <span class="kw">if</span> nxt: <span class="kw">yield</span> response.<span class="fn">follow</span>(nxt, callback=self.parse)
+    <span class="kw">def</span> <span class="fn">parse_thread</span>(self, response):
+        title = response.<span class="fn">css</span>(<span class="str">"h2.title a::text"</span>).<span class="fn">get</span>()
+        <span class="kw">for</span> post <span class="kw">in</span> response.<span class="fn">xpath</span>(<span class="str">"//div[contains(@class,'post')]"</span>):
+            <span class="kw">yield</span> {<span class="str">"thread"</span>: title, <span class="str">"author"</span>: post.<span class="fn">css</span>(<span class="str">".author::text"</span>).<span class="fn">get</span>(), <span class="str">"body"</span>: post.<span class="fn">css</span>(<span class="str">"p.body::text"</span>).<span class="fn">get</span>()}
+
+<span class="kw">class</span> <span class="fn">CleanPipeline</span>:
+    <span class="kw">def</span> <span class="fn">process_item</span>(self, item, spider):
+        item[<span class="str">"body"</span>] = (item[<span class="str">"body"</span>] <span class="kw">or</span> <span class="str">""</span>).<span class="fn">strip</span>()
+        <span class="kw">if not</span> item[<span class="str">"body"</span>]: <span class="kw">raise</span> DropItem(<span class="str">"empty post"</span>)
+        <span class="kw">return</span> item</code></pre></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><i>Note:</i> the material describes spiders and pipelines conceptually; this is a standard Scrapy example built on that description.</p>
+          <p><b>(a)</b> <code>start_urls</code> holds the <b>seed URL</b>, the forum's phones section where crawling begins. <code>parse</code> handles each listing page: it selects every thread link with the CSS selector <code>h2.title a::attr(href)</code> and yields a new request for each (<b>following links</b>) with <code>parse_thread</code> as the callback. It then finds the last pagination link and, if present, requests the next listing page with <code>parse</code> again (<b>pagination</b>). <code>parse_thread</code> handles one discussion page: it reads the title and, using XPath, loops over every post div, yielding an item {thread, author, body}.</p>
+          <p><b>(b)</b> <code>DOWNLOAD_DELAY: 2</code> waits about 2 seconds between requests to the site (<b>controlling requests</b> so the server is not overwhelmed). <code>ROBOTSTXT_OBEY: True</code> makes Scrapy download and obey robots.txt, skipping disallowed URLs. Both are ethical-scraping safeguards from Section 3.5.</p>
+          <p><b>(c)</b> Body <code>"   "</code> → strip → <code>""</code> → empty → <code>DropItem</code>: the item is <b>discarded</b> (validation). Body <code>"  Great phone "</code> → <code>"Great phone"</code> → item kept with the cleaned body (cleaning).</p>
+          <p><b>(d)</b> Spider = crawls from an initial URL, parses HTML, extracts data and links (homepage → topic links → discussion pages). Pipeline = processes collected data: cleaning, validation, storage (e.g., <code>scrapy crawl forum -O posts.json</code> exports to JSON). This is Scrapy's modular design.</p>
+          <p class="marking">Marking: (a) 2 · (b) 1 · (c) 1 · (d) 1.</p>
+        </div></details></div>
+
+      <h3 id="c-topics">Topic modelling &amp; forum discussions</h3>
+
+      <div class="qa long"><div class="qq">What is topic modelling? Explain its key concepts, its role in dimensionality reduction and its applications to internet forum discussions, with a diagram. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definition.</b> A statistical, unsupervised approach that finds <b>latent</b> (hidden) themes in large collections of unstructured text, summarising what forum users talk about and tracking how topics evolve over time.</p>
+          <figure><svg viewBox="0 0 600 170" width="600" style="overflow:visible">
+            <rect class="box" x="10" y="20" width="120" height="30" rx="6"/><text x="70" y="40" text-anchor="middle" class="t-sm" style="fill:var(--text)">Post 1</text>
+            <rect class="box" x="10" y="70" width="120" height="30" rx="6"/><text x="70" y="90" text-anchor="middle" class="t-sm" style="fill:var(--text)">Post 2</text>
+            <rect class="box" x="10" y="120" width="120" height="30" rx="6"/><text x="70" y="140" text-anchor="middle" class="t-sm" style="fill:var(--text)">Post 3</text>
+            <circle cx="300" cy="45" r="26" style="fill:color-mix(in srgb,var(--c1) 20%,var(--surface));stroke:var(--c1);stroke-width:2"/><text x="300" y="49" text-anchor="middle" class="t-md">Sports</text>
+            <circle cx="300" cy="125" r="26" style="fill:color-mix(in srgb,var(--c3) 20%,var(--surface));stroke:var(--c3);stroke-width:2"/><text x="300" y="129" text-anchor="middle" class="t-md">Legal</text>
+            <path d="M130 35 L274 45 M130 85 L274 50 M130 85 L274 120 M130 135 L274 125" style="stroke:var(--muted);stroke-width:1.5"/>
+            <text x="150" y="12" class="t-sm">θ: doc → topic mix</text>
+            <path d="M326 45 L440 25 M326 45 L440 50 M326 45 L440 75 M326 125 L440 105 M326 125 L440 130 M326 125 L440 155" style="stroke:var(--muted);stroke-width:1.5"/>
+            <g class="t-sm" style="fill:var(--text)"><text x="445" y="29">team 0.20</text><text x="445" y="54">match 0.15</text><text x="445" y="79">score 0.10</text><text x="445" y="109">court 0.18</text><text x="445" y="134">judge 0.14</text><text x="445" y="159">attorney 0.09</text></g>
+            <text x="445" y="12" class="t-sm">π: topic → words</text>
+          </svg><figcaption>Documents are mixtures of topics; topics are distributions over words</figcaption></figure>
+          <p><b>Key concepts.</b> <b>Corpus</b> = collection of documents (posts). Each document is a <b>mixture of topics</b> (document–topic distribution); each topic is a <b>distribution of words</b> (topic–word distribution). Topics are <b>inferred from word co-occurrence</b>, not pre-defined. The process is <b>iterative</b>, refining topics each pass, and groups documents into thematic clusters. Example: {team, match, game, score} → sports; {attorney, case, judge, court} → legal; {support, response, waiting time} → customer service.</p>
+          <p><b>Dimensionality reduction.</b> Text has thousands to millions of unique words. Describing each post by a few topic proportions instead of every word cuts complexity and noise (e.g., “performance”, “battery”, “customer”, “support” → “product features”, “customer experience”), helping efficient information retrieval.</p>
+          <p><b>Applications.</b> Customer feedback analysis, brand monitoring, content recommendations, trend analysis (spotting emerging issues early).</p>
+          <p class="marking">Marking: definition 1 · concepts 1.5 · diagram 1 · dimensionality reduction 1 · applications 0.5.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Explain Latent Dirichlet Allocation (LDA): its assumptions, working, preprocessing requirements and the parameters α, β, θ, π and Z. Draw its plate diagram. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Assumptions.</b> LDA is a <b>generative probabilistic model</b>: each document is a mixture of a fixed number K of topics, and each topic is a distribution over words. It is the most interpretable common technique and suits large, complex corpora like forums.</p>
+          <p><b>Working.</b> Assign each word to a topic (initially at random); iteratively re-assign words so that words that frequently appear together fall into the same topic, until the topics best explain the observed words. Output: topics (word distributions) and per-document topic proportions. Example: feedback on a tech product → “product performance”, “battery life”, “user interface”.</p>
+          <p><b>Preprocessing.</b> Remove stop words (the, and, is, in); tokenise; lemmatise (running/runs/ran → run).</p>
+          <figure><svg viewBox="0 0 560 190" width="560">
+            <rect x="110" y="25" width="360" height="110" rx="10" style="fill:none;stroke:var(--c1);stroke-width:2"/><text x="455" y="128" class="t-md" style="fill:var(--c1)">D</text>
+            <rect x="230" y="40" width="225" height="80" rx="8" style="fill:none;stroke:var(--c3);stroke-width:2"/><text x="440" y="113" class="t-md" style="fill:#b7791f">N</text>
+            <rect x="330" y="140" width="140" height="46" rx="8" style="fill:none;stroke:var(--c2);stroke-width:2"/><text x="455" y="180" class="t-md" style="fill:var(--c2)">K</text>
+            <circle cx="55" cy="80" r="20" class="box"/><text x="55" y="85" text-anchor="middle" class="t-md">α</text>
+            <circle cx="165" cy="80" r="22" class="box"/><text x="165" y="85" text-anchor="middle" class="t-md">θ</text>
+            <circle cx="280" cy="80" r="22" class="box"/><text x="280" y="85" text-anchor="middle" class="t-md">Z</text>
+            <circle cx="390" cy="80" r="22" style="fill:color-mix(in srgb,var(--text) 22%,var(--surface));stroke:var(--text);stroke-width:2"/><text x="390" y="85" text-anchor="middle" class="t-md">w</text>
+            <circle cx="390" cy="163" r="18" class="box"/><text x="390" y="168" text-anchor="middle" class="t-md">π</text>
+            <circle cx="520" cy="163" r="18" class="box"/><text x="520" y="168" text-anchor="middle" class="t-md">β</text>
+            <path d="M75 80 L143 80 M187 80 L258 80 M302 80 L368 80 M390 145 L390 102 M502 163 L408 163" style="stroke:var(--text);stroke-width:2"/>
+          </svg><figcaption>Plate notation: D documents, N words, K topics; only w is observed</figcaption></figure>
+          <div class="table-wrap"><table>
+            <tr><th>Symbol</th><th>Meaning</th></tr>
+            <tr><td>α</td><td>Dirichlet prior on topics across documents: low α → few topics per post; high α → many</td></tr>
+            <tr><td>β</td><td>Dirichlet prior on words within topics: low β → sharp vocabularies; high β → broad</td></tr>
+            <tr><td>θ</td><td>topic distribution of each document</td></tr>
+            <tr><td>π</td><td>word distribution of each topic (written φ or β in most textbooks)</td></tr>
+            <tr><td>Z</td><td>topic assignment of each word</td></tr>
+          </table></div>
+          <p><b>Generative story.</b> For each topic draw π<sub>k</sub> ~ Dir(β); for each document draw θ<sub>d</sub> ~ Dir(α); for each word draw Z ~ θ<sub>d</sub>, then w ~ π<sub>Z</sub>. Inference (Gibbs sampling or variational methods) reverses this to estimate θ, π and Z.</p>
+          <p class="marking">Marking: assumptions/working 1.5 · preprocessing 1 · parameters 1.5 · diagram 1.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Numerical (TF-IDF). A forum has three posts after preprocessing: D1 = “battery drains fast”, D2 = “battery life good”, D3 = “camera quality good”. Using tf = count/length and idf = ln(N/df), compute the TF-IDF of every term in D1 and D2, identify the most distinctive term(s) of each post, and explain why TF-IDF is useful before topic modelling. <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><i>Note:</i> TF-IDF is not in the Week 12 material. It is the standard weighting used with the term–document matrix (e.g., as input to LSA).</p>
+          <p><b>Document frequencies</b> (N = 3): battery 2, drains 1, fast 1, life 1, good 2, camera 1, quality 1. idf: ln(3/2) = <b>0.405</b> for df = 2; ln 3 = <b>1.099</b> for df = 1. Every post has 3 terms, so each tf = 1/3 = 0.333.</p>
+          <div class="table-wrap"><table>
+            <tr><th>Doc</th><th>Term</th><th>tf</th><th>df</th><th>idf</th><th>tf-idf</th></tr>
+            <tr><td>D1</td><td>battery</td><td>0.333</td><td>2</td><td>0.405</td><td>0.135</td></tr>
+            <tr><td>D1</td><td>drains</td><td>0.333</td><td>1</td><td>1.099</td><td><b>0.366</b></td></tr>
+            <tr><td>D1</td><td>fast</td><td>0.333</td><td>1</td><td>1.099</td><td><b>0.366</b></td></tr>
+            <tr><td>D2</td><td>battery</td><td>0.333</td><td>2</td><td>0.405</td><td>0.135</td></tr>
+            <tr><td>D2</td><td>life</td><td>0.333</td><td>1</td><td>1.099</td><td><b>0.366</b></td></tr>
+            <tr><td>D2</td><td>good</td><td>0.333</td><td>2</td><td>0.405</td><td>0.135</td></tr>
+          </table></div>
+          <p><b>Most distinctive.</b> D1: “drains” and “fast” (0.366); D2: “life” (0.366). Shared words (battery, good) are down-weighted because they help less to tell posts apart. (D3, for completeness: camera 0.366, quality 0.366, good 0.135.)</p>
+          <p><b>Why useful.</b> Raw counts over-weight frequent but uninformative words. TF-IDF highlights words that characterise a post, reducing noise in the term–document matrix. It helps LSA/clustering, keyword extraction and choosing vocabulary filters before LDA (LDA itself is usually fitted on raw counts).</p>
+          <p class="marking">Marking: df/idf 1 · tf-idf table 2 · interpretation 1 · purpose 1.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq"><span>The figure shows the reply structure of one forum thread. (a) Compute the number of posts, maximum depth, number of leaf posts and the branching factor (average number of direct replies per post that received at least one reply). (b) Explain how forum discussions can be modelled by combining such structural analysis with topic modelling.</span> <span class="marks">5 marks</span></div>
+        <div class="qbody" style="margin-top:8px"><figure><svg viewBox="0 0 520 220" width="520">
+          <path d="M260 30 L120 95 M260 30 L260 95 M260 30 L400 95 M120 95 L70 160 M120 95 L170 160 M70 160 L70 205 M400 95 L400 160" style="stroke:var(--muted);stroke-width:2"/>
+          <g class="t-md">
+            <circle cx="260" cy="30" r="17" class="boxa"/><text x="260" y="35" text-anchor="middle">OP</text>
+            <circle cx="120" cy="95" r="17" class="box"/><text x="120" y="100" text-anchor="middle">A</text>
+            <circle cx="260" cy="95" r="17" class="box"/><text x="260" y="100" text-anchor="middle">B</text>
+            <circle cx="400" cy="95" r="17" class="box"/><text x="400" y="100" text-anchor="middle">C</text>
+            <circle cx="70" cy="160" r="17" class="box"/><text x="70" y="165" text-anchor="middle">A1</text>
+            <circle cx="170" cy="160" r="17" class="box"/><text x="170" y="165" text-anchor="middle">A2</text>
+            <circle cx="400" cy="160" r="17" class="box"/><text x="400" y="165" text-anchor="middle">C1</text>
+            <rect x="48" y="190" width="44" height="26" rx="13" class="box"/><text x="70" y="208" text-anchor="middle">A1a</text>
+          </g>
+          <text x="470" y="30" class="t-sm">depth 0</text><text x="470" y="95" class="t-sm">depth 1</text><text x="470" y="160" class="t-sm">depth 2</text><text x="470" y="205" class="t-sm">depth 3</text>
+        </svg></figure></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><i>Note:</i> the material's Video 4 models forum discussions through topic modelling; reply-structure analysis is a standard complementary method (and connects to earlier network-analysis weeks).</p>
+          <p><b>(a)</b> Posts = OP, A, B, C, A1, A2, C1, A1a = <b>8</b> (7 replies). Depths: OP 0; A, B, C 1; A1, A2, C1 2; A1a 3 → <b>max depth 3</b>. Leaves (no replies) = B, A2, A1a, C1 = <b>4</b>. Posts with replies: OP (3), A (2), A1 (1), C (1) → branching factor = 7 ÷ 4 = <b>1.75</b>. (Average reply depth = (1×3 + 2×3 + 3×1)/7 = 12/7 ≈ 1.71.)</p>
+          <p><b>(b) Combined modelling.</b> (1) <b>Collect</b> posts with their parent IDs by scraping (title, author, timestamp, text, reply-to). (2) <b>Structure</b>: build a reply tree per thread (depth, branching, size show how heated or deep a discussion is) and a user–thread or user–user reply network (who is central, who bridges sub-communities). (3) <b>Content</b>: preprocess and run LDA to get each post's θ; aggregate to thread level (dominant topic). (4) <b>Combine</b>: which topics generate the deepest/most-branched threads, which users drive which topics, and how topic shares change over time (trend analysis); add sentiment per branch. In this thread, the A-branch (depth 3) is the main sub-conversation and worth reading first. Business use: prioritise topics with large, negative, fast-growing discussions (brand monitoring, customer feedback).</p>
+          <p class="marking">Marking: (a) posts/depth/leaves/branching 4 × ½ = 2 · (b) structure 1 · topics 1 · combination/use 1.</p>
+        </div></details></div>
+
+      <div class="qa long"><div class="qq">Compare LSA, LSI and LDA as topic-modelling techniques. Why does the session focus on LDA for forum data? <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="table-wrap"><table>
+            <tr><th>Aspect</th><th>LSA</th><th>LSI</th><th>LDA</th></tr>
+            <tr><td>Basis</td><td>Statistical; SVD on the term–document matrix</td><td>Enhancement of LSA (per material): indexing documents by semantic content, not just keywords</td><td>Generative probabilistic model with Dirichlet priors</td></tr>
+            <tr><td>How topics arise</td><td>Word co-occurrence → latent dimensions</td><td>Context-aware semantic dimensions</td><td>Words assigned to topics by probability, iteratively refined</td></tr>
+            <tr><td>Strengths</td><td>Document clustering, information retrieval</td><td>Less noise, more nuanced topics</td><td>Interpretable topics; large, complex datasets</td></tr>
+            <tr><td>Weaknesses</td><td>Noisy/ambiguous text</td><td>Very large datasets; needs fine-tuning</td><td>Must choose K; ignores word order</td></tr>
+            <tr><td>Output</td><td>k dimensions (may be negative)</td><td>Semantic index</td><td>θ per document, π per topic (probabilities)</td></tr>
+          </table></div>
+          <p><b>Why LDA.</b> It offers the most interpretability (topics are ranked word lists with probabilities, and documents have clear topic proportions), handles large, diverse forum corpora well, and is widely used in practice for topic discovery.</p>
+          <p><b>Discrepancy to note.</b> In most textbooks and libraries (e.g., gensim's <code>LsiModel</code>), <b>LSI and LSA are the same SVD technique</b>: “LSI” is its name in information retrieval. The material presents LSI as an enhancement; you can reproduce that framing but should mention the standard view.</p>
+          <p class="marking">Marking: LSA 1 · LSI 1 · LDA 1 · comparison table/structure 1 · reason for LDA 1.</p>
+        </div></details></div>
+    </div>
+
+    <div class="pager"></div>
+    <footer class="note">Based on: VIT MSc DS · WSMA Week 12 study material, “Analysing and Visualising Data from Various Social Platforms: Part 2” (Videos 1–4). No class slides this week. Formulas and code marked as standard additions (engagement rate, ROI/CPA, VADER normalisation, TF-IDF, Scrapy/NLTK code, reply-tree metrics) come from standard references: Google YouTube Data API docs, NLTK/VADER (Hutto &amp; Gilbert, 2014), Scrapy docs, Blei, Ng &amp; Jordan (2003).</footer>
+
+
+  </main>
+</div>
+</body>
+</html>

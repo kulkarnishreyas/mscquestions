@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4 Practice Questions — Graph Essentials for SMA: Part 2 · WSMA Notes</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/notes.js"></script>
+<style>
+  .qfig { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .qfig > div { text-align: center; }
+  .qfig .cap { font-size: 12.5px; color: var(--muted); }
+  table.mini { font-size: 13.5px; }
+  table.mini td, table.mini th { padding: 5px 8px; text-align: center; }
+  table.mini td.hl { background: color-mix(in srgb, var(--c3) 22%, transparent); font-weight: 800; }
+  .wgrid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 760px) { .wgrid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .wgrid4 > div { border: 1px solid var(--border); border-radius: 8px; padding: 4px; text-align: center; font-size: 12.5px; }
+</style>
+<script>
+/* ==========================================================================
+   W4 — small graph toolkit used by the interactive figures on this page
+   (generators, metrics, layouts, an SVG renderer and a tiny chart helper)
+   ========================================================================== */
+window.W4 = (function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var PAL = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)"];
+  function S(tag, attrs, style) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (style) e.setAttribute("style", style); return e; }
+  function rng(seed) { var s = (seed >>> 0) || 1; return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
+  function key(a, b) { return a < b ? a + "-" + b : b + "-" + a; }
+
+  /* ---- graph structure: nodes 0..n-1, undirected adjacency lists ---- */
+  function G(n) { var g = { n: n, adj: [], edges: [] }; for (var i = 0; i < n; i++) g.adj.push([]); return g; }
+  function has(g, a, b) { return g.adj[a].indexOf(b) >= 0; }
+  function add(g, a, b) { if (a === b || has(g, a, b)) return false; g.adj[a].push(b); g.adj[b].push(a); g.edges.push([a, b]); return true; }
+  function del(g, a, b) {
+    g.adj[a] = g.adj[a].filter(function (x) { return x !== b; });
+    g.adj[b] = g.adj[b].filter(function (x) { return x !== a; });
+    g.edges = g.edges.filter(function (e) { return !((e[0] === a && e[1] === b) || (e[0] === b && e[1] === a)); });
+  }
+  function addNode(g) { g.adj.push([]); g.n++; return g.n - 1; }
+
+  /* ---- generators ---- */
+  function lattice(n, k) { var g = G(n); for (var j = 1; j <= Math.floor(k / 2); j++) for (var i = 0; i < n; i++) add(g, i, (i + j) % n); g.short = {}; return g; }
+  function er(n, p, r) { var g = G(n); for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) if (r() < p) add(g, i, j); return g; }
+  function ws(n, k, p, r) {
+    var g = lattice(n, k), short = {};
+    for (var j = 1; j <= Math.floor(k / 2); j++) for (var i = 0; i < n; i++) {
+      var b = (i + j) % n;
+      if (r() < p && has(g, i, b)) {
+        var c, t = 0;
+        do { c = Math.floor(r() * n); t++; } while ((c === i || has(g, i, c)) && t < 80);
+        if (t < 80) { del(g, i, b); add(g, i, c); short[key(i, c)] = 1; }
+      }
+    }
+    g.short = short; return g;
+  }
+  function baInit(m) { var g = G(m + 1); g.rep = []; for (var i = 0; i <= m; i++) for (var j = i + 1; j <= m; j++) { add(g, i, j); g.rep.push(i, j); } return g; }
+  function baStep(g, m, r) {
+    var targets = [];
+    while (targets.length < m) { var t = g.rep[Math.floor(r() * g.rep.length)]; if (targets.indexOf(t) < 0) targets.push(t); }
+    var v = addNode(g);
+    targets.forEach(function (t) { add(g, v, t); g.rep.push(v, t); });
+    return { v: v, targets: targets };
+  }
+  function ba(n, m, r) { var g = baInit(m); while (g.n < n) baStep(g, m, r); return g; }
+
+  /* ---- metrics ---- */
+  function deg(g) { return g.adj.map(function (a) { return a.length; }); }
+  function bfs(g, s, alive) {
+    var d = []; for (var i = 0; i < g.n; i++) d.push(-1);
+    var q = [s]; d[s] = 0;
+    for (var h = 0; h < q.length; h++) { var u = q[h]; g.adj[u].forEach(function (v) { if (d[v] < 0 && (!alive || alive[v])) { d[v] = d[u] + 1; q.push(v); } }); }
+    return d;
+  }
+  function pathStats(g) {
+    var sum = 0, cnt = 0, dia = 0, disc = false;
+    for (var s = 0; s < g.n; s++) { var d = bfs(g, s); for (var t = s + 1; t < g.n; t++) { if (d[t] > 0) { sum += d[t]; cnt++; if (d[t] > dia) dia = d[t]; } else disc = true; } }
+    return { L: cnt ? sum / cnt : 0, dia: dia, pairs: cnt, sum: sum, disconnected: disc };
+  }
+  function clust(g, i) {
+    var nb = g.adj[i], k = nb.length; if (k < 2) return 0; var e = 0;
+    for (var a = 0; a < k; a++) for (var b = a + 1; b < k; b++) if (has(g, nb[a], nb[b])) e++;
+    return 2 * e / (k * (k - 1));
+  }
+  function avgClust(g) { var s = 0; for (var i = 0; i < g.n; i++) s += clust(g, i); return g.n ? s / g.n : 0; }
+  function comps(g, alive) {
+    var seen = [], out = []; for (var i = 0; i < g.n; i++) seen.push(false);
+    for (var s = 0; s < g.n; s++) {
+      if (seen[s] || (alive && !alive[s])) continue;
+      var c = [s]; seen[s] = true;
+      for (var h = 0; h < c.length; h++) g.adj[c[h]].forEach(function (v) { if (!seen[v] && (!alive || alive[v])) { seen[v] = true; c.push(v); } });
+      out.push(c);
+    }
+    return out;
+  }
+  function hist(arr) { var h = {}; arr.forEach(function (x) { h[x] = (h[x] || 0) + 1; }); return h; }
+  function mean(a) { return a.length ? a.reduce(function (s, x) { return s + x; }, 0) / a.length : 0; }
+  function sd(a) { var m = mean(a); return Math.sqrt(mean(a.map(function (x) { return (x - m) * (x - m); }))); }
+
+  /* ---- layouts (return [{x,y}] indexed like nodes) ---- */
+  function circle(n, w, h, pad) { var R = Math.min(w, h) / 2 - (pad || 16), out = []; for (var i = 0; i < n; i++) { var a = -Math.PI / 2 + 2 * Math.PI * i / n; out.push({ x: w / 2 + R * Math.cos(a), y: h / 2 + R * Math.sin(a) }); } return out; }
+  function grid(n, w, h, pad) {
+    pad = pad || 20; var c = Math.max(1, Math.ceil(Math.sqrt(n * w / h))), rows = Math.ceil(n / c), out = [];
+    for (var i = 0; i < n; i++) out.push({ x: pad + (c === 1 ? .5 : (i % c) / (c - 1)) * (w - 2 * pad), y: pad + (rows === 1 ? .5 : Math.floor(i / c) / (rows - 1)) * (h - 2 * pad) });
+    return out;
+  }
+  function randomL(n, w, h, pad, r) { pad = pad || 16; r = r || rng(5); var out = []; for (var i = 0; i < n; i++) out.push({ x: pad + r() * (w - 2 * pad), y: pad + r() * (h - 2 * pad) }); return out; }
+  function force(g, w, h, o) {
+    o = o || {}; var r = rng(o.seed || 3), pad = o.pad || 14, it = o.iter || 300, n = g.n;
+    var P = (o.init || randomL(n, w, h, pad, r)).map(function (p) { return { x: p.x, y: p.y }; });
+    var k = Math.sqrt(w * h / Math.max(1, n)) * (o.kf || 0.75), grav = o.grav == null ? 0.06 : o.grav;
+    for (var t = 0; t < it; t++) {
+      var temp = (o.t0 || 0.1) * w * (1 - t / it) + 0.3, dx = new Float64Array(n), dy = new Float64Array(n);
+      for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) {
+        var ex = P[i].x - P[j].x, ey = P[i].y - P[j].y, d = Math.sqrt(ex * ex + ey * ey) + 0.01, f = k * k / d;
+        dx[i] += ex / d * f; dy[i] += ey / d * f; dx[j] -= ex / d * f; dy[j] -= ey / d * f;
+      }
+      g.edges.forEach(function (e) {
+        var a = e[0], b = e[1], ex = P[a].x - P[b].x, ey = P[a].y - P[b].y, d = Math.sqrt(ex * ex + ey * ey) + 0.01, f = d * d / k;
+        dx[a] -= ex / d * f; dy[a] -= ey / d * f; dx[b] += ex / d * f; dy[b] += ey / d * f;
+      });
+      for (i = 0; i < n; i++) {
+        dx[i] -= (P[i].x - w / 2) * grav * k / 10; dy[i] -= (P[i].y - h / 2) * grav * k / 10;
+        var dd = Math.sqrt(dx[i] * dx[i] + dy[i] * dy[i]) + 0.01;
+        P[i].x += dx[i] / dd * Math.min(dd, temp); P[i].y += dy[i] / dd * Math.min(dd, temp);
+        P[i].x = Math.max(pad, Math.min(w - pad, P[i].x)); P[i].y = Math.max(pad, Math.min(h - pad, P[i].y));
+      }
+    }
+    return P;
+  }
+  function crossings(P, edges) {
+    function ccw(a, b, c) { return (c.y - a.y) * (b.x - a.x) - (b.y - a.y) * (c.x - a.x); }
+    var n = 0;
+    for (var i = 0; i < edges.length; i++) for (var j = i + 1; j < edges.length; j++) {
+      var e = edges[i], f = edges[j];
+      if (e[0] === f[0] || e[0] === f[1] || e[1] === f[0] || e[1] === f[1]) continue;
+      var a = P[e[0]], b = P[e[1]], c = P[f[0]], d = P[f[1]];
+      if ((ccw(a, b, c) > 0) !== (ccw(a, b, d) > 0) && (ccw(c, d, a) > 0) !== (ccw(c, d, b) > 0)) n++;
+    }
+    return n;
+  }
+
+  /* ---- SVG renderer ----
+     nodes: [{id, x, y, r, fill, stroke, label, sub, op, sw}]   edges: [{a, b, w, color, op, dir, label, dash, bend, key}]
+     o: {w, h, vb, arrows, onNode(id), onEdge(edge), labelSize} */
+  function draw(host, nodes, edges, o) {
+    o = o || {}; var W = o.w || 520, H = o.h || 320;
+    host.innerHTML = "";
+    var svg = S("svg", { viewBox: o.vb || ("0 0 " + W + " " + H), width: W, role: "img" });
+    svg.style.maxWidth = "100%"; svg.style.height = "auto"; svg.style.touchAction = "manipulation";
+    var mid = "w4m" + Math.random().toString(36).slice(2, 8), defs = S("defs", {});
+    [["n", "var(--muted)"], ["a", "var(--c4)"], ["g", "var(--c2)"], ["b", "var(--c1)"]].forEach(function (m) {
+      var mk = S("marker", { id: mid + m[0], viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" });
+      mk.appendChild(S("path", { d: "M0,0 L10,5 L0,10 z" }, "fill:" + m[1])); defs.appendChild(mk);
+    });
+    svg.appendChild(defs);
+    var byId = {}; nodes.forEach(function (n) { byId[n.id] = n; });
+    var gE = S("g", {}), gL = S("g", {}), gN = S("g", {});
+    svg.appendChild(gE); svg.appendChild(gN); svg.appendChild(gL);
+    edges.forEach(function (e) {
+      var A = byId[e.a], B = byId[e.b]; if (!A || !B || A.hide || B.hide || e.hide) return;
+      var col = e.color || "var(--muted)", d;
+      if (e.a === e.b) { var rr = (A.r || 14); d = "M" + (A.x - 6) + "," + (A.y - rr) + " C" + (A.x - 30) + "," + (A.y - rr - 34) + " " + (A.x + 30) + "," + (A.y - rr - 34) + " " + (A.x + 6) + "," + (A.y - rr); }
+      else {
+        var dx = B.x - A.x, dy = B.y - A.y, L = Math.sqrt(dx * dx + dy * dy) || 1, ra = (A.r || 14), rb = (B.r || 14) + (e.dir ? 3 : 0);
+        var bend = e.bend || 0, x1 = A.x + dx / L * ra, y1 = A.y + dy / L * ra, x2 = B.x - dx / L * rb, y2 = B.y - dy / L * rb;
+        if (bend) { var mx = (A.x + B.x) / 2 - dy / L * bend, my = (A.y + B.y) / 2 + dx / L * bend; d = "M" + x1 + "," + y1 + " Q" + mx + "," + my + " " + x2 + "," + y2; e._lx = (A.x + B.x) / 2 - dy / L * bend * 0.6; e._ly = (A.y + B.y) / 2 + dx / L * bend * 0.6; }
+        else { d = "M" + x1 + "," + y1 + " L" + x2 + "," + y2; e._lx = (A.x + B.x) / 2 - dy / L * (e.loff == null ? 10 : e.loff); e._ly = (A.y + B.y) / 2 + dx / L * (e.loff == null ? 10 : e.loff); }
+      }
+      var p = S("path", { d: d, fill: "none" }, "stroke:" + col + ";stroke-width:" + (e.width || 2) + ";opacity:" + (e.op == null ? .8 : e.op) + (e.dash ? ";stroke-dasharray:" + e.dash : "") + ";stroke-linecap:round");
+      if (e.dir) { var mk = e.color === "var(--c4)" ? "a" : e.color === "var(--c2)" ? "g" : e.color === "var(--c1)" ? "b" : "n"; p.setAttribute("marker-end", "url(#" + mid + mk + ")"); }
+      if (e.cls) p.setAttribute("class", e.cls);
+      gE.appendChild(p);
+      if (o.onEdge) { var hp = S("path", { d: d, class: "hit" }); hp.addEventListener("click", function (ev) { ev.stopPropagation(); o.onEdge(e); }); gE.appendChild(hp); }
+      if (e.label != null && e.label !== "") {
+        var lx = e.a === e.b ? A.x : e._lx, ly = e.a === e.b ? A.y - (A.r || 14) - 30 : e._ly;
+        var t = S("text", { x: lx, y: ly, "text-anchor": "middle", "dominant-baseline": "central" }, "font-size:" + (o.edgeFont || 12) + "px;font-weight:800;fill:" + (e.lcolor || "var(--c3)") + ";paint-order:stroke;stroke:var(--surface);stroke-width:4px;pointer-events:none");
+        t.textContent = e.label; gL.appendChild(t);
+      }
+    });
+    nodes.forEach(function (n) {
+      if (n.hide) return;
+      var g = S("g", { transform: "translate(" + n.x + "," + n.y + ")", class: o.onNode ? "nd" : "" }, "opacity:" + (n.op == null ? 1 : n.op));
+      var r = n.r == null ? 14 : n.r, st = n.stroke || "var(--accent)";
+      if (n.shape === "rect") g.appendChild(S("rect", { x: -r * 1.5, y: -r, width: r * 3, height: r * 2, rx: 5 }, "fill:" + (n.fill || "color-mix(in srgb, " + st + " 14%, var(--surface))") + ";stroke:" + st + ";stroke-width:" + (n.sw || 2.2)));
+      else g.appendChild(S("circle", { r: r }, "fill:" + (n.fill || "color-mix(in srgb, " + st + " 14%, var(--surface))") + ";stroke:" + st + ";stroke-width:" + (n.sw || 2.2)));
+      if (n.label != null && n.label !== "") { var t = S("text", { "text-anchor": "middle", "dominant-baseline": "central", y: n.ly || 0 }, "font-size:" + (n.fs || o.labelSize || 12) + "px;font-weight:700;pointer-events:none"); t.textContent = n.label; g.appendChild(t); }
+      if (n.sub != null && n.sub !== "") { var s = S("text", { "text-anchor": "middle", y: r + 13 }, "font-size:11px;font-weight:700;fill:var(--muted);pointer-events:none"); s.textContent = n.sub; g.appendChild(s); }
+      if (n.title) { var ti = S("title", {}); ti.textContent = n.title; g.appendChild(ti); }
+      if (o.onNode) g.addEventListener("click", function (ev) { ev.stopPropagation(); o.onNode(n.id); });
+      gN.appendChild(g);
+    });
+    host.appendChild(svg);
+    return svg;
+  }
+  /* quick adaptor: W4 graph + positions -> draw() arrays */
+  function view(g, P, f) {
+    f = f || {};
+    var nodes = [], edges = [];
+    for (var i = 0; i < g.n; i++) nodes.push(Object.assign({ id: i, x: P[i].x, y: P[i].y, r: f.r || 5, label: "", sw: 1.5 }, f.node ? f.node(i) : {}));
+    g.edges.forEach(function (e) { edges.push(Object.assign({ a: e[0], b: e[1], width: 1.2, op: .55 }, f.edge ? f.edge(e) : {})); });
+    return { nodes: nodes, edges: edges };
+  }
+
+  /* ---- chart helper ----
+     o: {w,h, xlog, ylog, xmin,xmax,ymin,ymax, xlabel,ylabel, bars:[{x,y,color}], series:[{pts,color,dash,dots,line,label,r}], vline:{x,color,label}} */
+  function chart(host, o) {
+    var W = o.w || 420, H = o.h || 240, m = { l: 50, r: 14, t: 16, b: 40 };
+    host.innerHTML = "";
+    var svg = S("svg", { viewBox: "0 0 " + W + " " + H, width: W, role: "img" }); svg.style.maxWidth = "100%"; svg.style.height = "auto";
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    function lg(v) { return Math.log(v) / Math.LN10; }
+    var x0 = o.xlog ? lg(o.xmin) : o.xmin, x1 = o.xlog ? lg(o.xmax) : o.xmax, y0 = o.ylog ? lg(o.ymin) : o.ymin, y1 = o.ylog ? lg(o.ymax) : o.ymax;
+    function X(v) { var t = o.xlog ? lg(Math.max(v, 1e-12)) : v; return m.l + (t - x0) / ((x1 - x0) || 1) * pw; }
+    function Y(v) { var t = o.ylog ? lg(Math.max(v, 1e-12)) : v; return m.t + ph - (t - y0) / ((y1 - y0) || 1) * ph; }
+    var ax = S("g", {}); svg.appendChild(ax);
+    ax.appendChild(S("line", { x1: m.l, y1: m.t + ph, x2: m.l + pw, y2: m.t + ph }, "stroke:var(--border);stroke-width:1.5"));
+    ax.appendChild(S("line", { x1: m.l, y1: m.t, x2: m.l, y2: m.t + ph }, "stroke:var(--border);stroke-width:1.5"));
+    function ticks(lo, hi, isLog, count) {
+      var out = [];
+      if (isLog) { for (var e = Math.floor(lo); e <= Math.ceil(hi); e++) { var v = Math.pow(10, e); if (e >= lo - 1e-9 && e <= hi + 1e-9) out.push(v); } return out; }
+      var span = hi - lo, step = Math.pow(10, Math.floor(Math.log(span / (count || 5)) / Math.LN10)), err = span / (count || 5) / step;
+      if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+      for (var t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) out.push(+t.toFixed(10));
+      return out;
+    }
+    function fmt(v) { if (Math.abs(v) >= 1e4 || (Math.abs(v) < 1e-2 && v !== 0)) return v.toExponential(0).replace("e+", "e"); return String(+v.toFixed(3)); }
+    ticks(x0, x1, o.xlog, o.xticks).forEach(function (v) {
+      var x = X(v); ax.appendChild(S("line", { x1: x, y1: m.t + ph, x2: x, y2: m.t + ph + 4 }, "stroke:var(--muted)"));
+      var t = S("text", { x: x, y: m.t + ph + 15, "text-anchor": "middle" }, "font-size:10.5px;fill:var(--muted)"); t.textContent = fmt(v); ax.appendChild(t);
+    });
+    ticks(y0, y1, o.ylog, 4).forEach(function (v) {
+      var y = Y(v); ax.appendChild(S("line", { x1: m.l - 4, y1: y, x2: m.l + pw, y2: y }, "stroke:var(--border);stroke-dasharray:2 3"));
+      var t = S("text", { x: m.l - 6, y: y + 3.5, "text-anchor": "end" }, "font-size:10.5px;fill:var(--muted)"); t.textContent = fmt(v); ax.appendChild(t);
+    });
+    if (o.xlabel) { var xl = S("text", { x: m.l + pw / 2, y: H - 6, "text-anchor": "middle" }, "font-size:12px;font-weight:700;fill:var(--muted)"); xl.textContent = o.xlabel; svg.appendChild(xl); }
+    if (o.ylabel) { var yl = S("text", { x: 12, y: m.t + ph / 2, "text-anchor": "middle", transform: "rotate(-90 12 " + (m.t + ph / 2) + ")" }, "font-size:12px;font-weight:700;fill:var(--muted)"); yl.textContent = o.ylabel; svg.appendChild(yl); }
+    (o.bars || []).forEach(function (b) {
+      var bw = Math.max(2, pw / ((o.xmax - o.xmin) + 1) * 0.72), x = X(b.x) - bw / 2, y = Y(Math.max(b.y, o.ylog ? o.ymin : 0));
+      var rct = S("rect", { x: x, y: y, width: bw, height: Math.max(0, m.t + ph - y), rx: 2 }, "fill:" + (b.color || "var(--c1)") + ";opacity:.85");
+      if (b.title) { var tt = S("title", {}); tt.textContent = b.title; rct.appendChild(tt); }
+      svg.appendChild(rct);
+      if (b.text) { var tx = S("text", { x: X(b.x), y: y - 4, "text-anchor": "middle" }, "font-size:10.5px;font-weight:700;fill:var(--text)"); tx.textContent = b.text; svg.appendChild(tx); }
+    });
+    if (o.vline) { var vx = X(o.vline.x); svg.appendChild(S("line", { x1: vx, y1: m.t, x2: vx, y2: m.t + ph }, "stroke:" + (o.vline.color || "var(--c4)") + ";stroke-width:2;stroke-dasharray:5 4")); }
+    var ly = m.t + 4;
+    (o.series || []).forEach(function (s) {
+      var pts = s.pts.filter(function (p) { return (!o.xlog || p[0] > 0) && (!o.ylog || p[1] > 0); });
+      if (s.line !== false && pts.length > 1) svg.appendChild(S("path", { d: pts.map(function (p, i) { return (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); }).join(" "), fill: "none" }, "stroke:" + s.color + ";stroke-width:" + (s.width || 2.2) + (s.dash ? ";stroke-dasharray:" + s.dash : "")));
+      if (s.dots) pts.forEach(function (p) { svg.appendChild(S("circle", { cx: X(p[0]), cy: Y(p[1]), r: s.r || 3 }, "fill:" + s.color)); });
+      if (s.label) {
+        svg.appendChild(S("line", { x1: m.l + pw - 120, y1: ly + 6, x2: m.l + pw - 102, y2: ly + 6 }, "stroke:" + s.color + ";stroke-width:3" + (s.dash ? ";stroke-dasharray:" + s.dash : "")));
+        var lt = S("text", { x: m.l + pw - 98, y: ly + 10 }, "font-size:11px;font-weight:700;fill:var(--text)"); lt.textContent = s.label; svg.appendChild(lt); ly += 16;
+      }
+    });
+    host.appendChild(svg);
+    return { svg: svg, X: X, Y: Y };
+  }
+  function binom(n, k, p) { if (k < 0 || k > n) return 0; var lc = 0; for (var i = 1; i <= k; i++) lc += Math.log(n - k + i) - Math.log(i); return Math.exp(lc + k * Math.log(p || 1e-300) + (n - k) * Math.log(1 - p || 1e-300)); }
+  function poisson(l, k) { var lf = 0; for (var i = 2; i <= k; i++) lf += Math.log(i); return Math.exp(-l + k * Math.log(l) - lf); }
+  function $(id) { return document.getElementById(id); }
+  return { PAL: PAL, S: S, rng: rng, key: key, G: G, has: has, add: add, del: del, addNode: addNode, lattice: lattice, er: er, ws: ws, baInit: baInit, baStep: baStep, ba: ba,
+    deg: deg, bfs: bfs, pathStats: pathStats, clust: clust, avgClust: avgClust, comps: comps, hist: hist, mean: mean, sd: sd,
+    circle: circle, grid: grid, randomL: randomL, force: force, crossings: crossings, draw: draw, view: view, chart: chart, binom: binom, poisson: poisson, $: $ };
+})();
+</script></head>
+<body data-week="4" data-page="practice">
+<div class="layout">
+  <aside class="sidebar"></aside>
+  <main class="qbank-scope">
+
+    <div class="hero">
+      <div class="eyebrow">Week 4 · Practice question bank</div>
+      <h1>Graph Essentials for SMA Part 2: Practice Questions</h1>
+      <p>30 one-mark, 30 two-mark and 13 five-mark questions, all with full solutions. They cover degree and degree distribution, walks and connectivity, distance, small worlds and clustering, the random / small-world / scale-free models, network visualisation, and the graph algorithms of this week (BFS/DFS and Dijkstra from class; flow networks, Ford–Fulkerson and bridges from the study material).</p>
+      <div class="chips"><span>Part A · 1 mark × 30</span><span>Part B · 2 marks × 30</span><span>Part C · 5 marks × 13</span><span>Notes: <a href="week04.html" style="color:inherit">week04.html</a></span></div>
+    </div>
+
+    <div class="qbank-tools">
+      <button class="btn" data-answers-toggle>Show all answers</button>
+      <span>1-mark score: <span class="quiz-score" id="quizScore"></span></span>
+    </div>
+
+    <!-- ===================== PART A ===================== -->
+    <h2 id="part-a"><span class="num">A</span>One-mark questions</h2>
+    <p class="lead">Click an option to check your answer; the explanation appears below it.</p>
+    <div class="qbank">
+    <h3 id="a-degree">Degree, degree distribution and types of graphs</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">In a directed graph, the in-degree of a node is…</div>
+        <div class="opts"><button>the number of edges pointing away from it</button><button>the number of edges pointing towards it</button><button>the total number of its neighbours</button><button>the length of its longest path</button></div>
+        <div class="why">Class slide: d<sub>i</sub><sup>in</sup> = number of edges pointing towards a node (e.g. your follower count). Out-degree counts edges pointing away.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">An undirected graph has 9 edges. The sum of all node degrees is…</div>
+        <div class="opts"><button>9</button><button>4.5</button><button>18</button><button>81</button></div>
+        <div class="why">Theorem 1 (handshaking): Σd<sub>i</sub> = 2|E| = 2 × 9 = 18.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">In a directed graph the in-degrees add up to 12. The out-degrees add up to…</div>
+        <div class="opts"><button>12</button><button>24</button><button>6</button><button>cannot be determined</button></div>
+        <div class="why">Lemma 2: Σ d<sup>in</sup> = Σ d<sup>out</sup> (= |E|), because every arc has one head and one tail.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">In a 10-node network, 4 nodes have degree 2. What is P<sub>deg</sub>(2)?</div>
+        <div class="opts"><button>2</button><button>0.2</button><button>4</button><button>0.4</button></div>
+        <div class="why">P(k) = n<sub>k</sub>/N = 4/10 = 0.4.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">A null graph is a graph in which…</div>
+        <div class="opts"><button>the edge set is empty but nodes exist</button><button>both the node set and the edge set are empty</button><button>every node has degree 1</button><button>edges carry negative weights</button></div>
+        <div class="why">Slide: null graph G(V, E) with V = E = ∅. A graph with nodes but E = ∅ is an empty (edge-less) graph.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">The adjacency matrix of an undirected graph is always…</div>
+        <div class="opts"><button>diagonal</button><button>upper-triangular</button><button>symmetric</button><button>all ones</button></div>
+        <div class="why">Edge (i, j) is the same as (j, i), so A<sub>ij</sub> = A<sub>ji</sub>. Each row sum equals the node’s degree.</div>
+      </div>
+    <h3 id="a-walks">Walks, connectivity and distance</h3>
+      <div class="quiz" data-answer="a">
+        <div class="q">A walk in which no edge is repeated (vertices may repeat) is called a…</div>
+        <div class="opts"><button>trail</button><button>path</button><button>cycle</button><button>bridge</button></div>
+        <div class="why">Study material: trail = walk with no repeated edge. A path additionally forbids repeated vertices.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">What is the length of the walk v1 → v2 → v3 → v2 → v4?</div>
+        <div class="opts"><button>5</button><button>3</button><button>4</button><button>2</button></div>
+        <div class="why">Length = number of edges traversed = 4 (five vertices, four steps).</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">According to the class slides, a closed walk is one that…</div>
+        <div class="opts"><button>never repeats a vertex</button><button>returns to where it starts</button><button>uses every edge exactly once</button><button>has length zero</button></div>
+        <div class="why">Open walk: does not end where it starts. Closed walk: returns to its start.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">A directed graph in which every node can reach every other node by following arrow directions is…</div>
+        <div class="opts"><button>weakly connected</button><button>disconnected</button><button>a null graph</button><button>strongly connected</button></div>
+        <div class="why">Strongly connected = mutual reachability along arrows; weakly connected = connected only when directions are ignored.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">The diameter Dia(G) of a connected network is…</div>
+        <div class="opts"><button>the longest shortest-path distance between any pair of nodes</button><button>the average distance between pairs</button><button>the highest degree in the network</button><button>the number of nodes</button></div>
+        <div class="why">Compute all pairwise shortest paths, then take the maximum.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">How many distinct node pairs does a network of 6 nodes have (the denominator of L<sub>G</sub>)?</div>
+        <div class="opts"><button>6</button><button>30</button><button>15</button><button>36</button></div>
+        <div class="why">C(6, 2) = 6·5/2 = 15 — the material calls this E<sub>max</sub>.</div>
+      </div>
+    <h3 id="a-small">Small worlds and clustering</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">Milgram’s 1967 letters were sent from which cities to a target in Boston?</div>
+        <div class="opts"><button>New York and Chicago</button><button>Omaha (Nebraska) and Wichita (Kansas)</button><button>Seattle and Denver</button><button>London and Paris</button></div>
+        <div class="why">Starters in Omaha and Wichita forwarded letters through acquaintances to Boston; about 5.2 intermediaries were needed.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">The small-world property says that average path length grows with network size |G| as…</div>
+        <div class="opts"><button>|G|</button><button>|G|<sup>2</sup></button><button>√|G|</button><button>log |G|</button></div>
+        <div class="why">L<sub>G</sub> ∝ log(|G|): even huge networks have short typical distances.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">In May 2011, Facebook (721 million users) had an average distance of about…</div>
+        <div class="opts"><button>4.74</button><button>6.6</button><button>3.46</button><button>5.2</button></div>
+        <div class="why">4.74 in 2011 (falling to 4.57 in 2016); 6.6 was Microsoft Messenger (2008); 3.46 is the 2016 U.S. figure.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">A node has 3 neighbours, and exactly one pair of those neighbours is connected. Its local clustering coefficient is…</div>
+        <div class="opts"><button>1</button><button>0.5</button><button>1/3</button><button>2/3</button></div>
+        <div class="why">C = 2e/(k(k−1)) = 2·1/(3·2) = 1/3 (1 of 3 possible neighbour pairs).</div>
+      </div>
+    <h3 id="a-models">Network models and power laws</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">The Erdős–Rényi model G(N, p) is defined by…</div>
+        <div class="opts"><button>N and the rewiring probability</button><button>N and the probability p of a link between any two nodes</button><button>N and the number of links m per new node</button><button>the lattice dimensions</button></div>
+        <div class="why">Start with N isolated nodes and link each pair independently with probability p.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">The degree distribution of an ER random graph is…</div>
+        <div class="opts"><button>binomial (≈ Poisson for large N)</button><button>a power law</button><button>uniform</button><button>a single spike</button></div>
+        <div class="why">Each node has N−1 independent chances of a link → binomial; for large, sparse graphs it is approximately Poisson (the material uses both words).</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">The Watts–Strogatz model starts from a…</div>
+        <div class="opts"><button>star graph</button><button>random graph</button><button>complete graph</button><button>regular lattice</button></div>
+        <div class="why">A ring lattice (each node linked to its nearest neighbours) whose edges are then rewired with probability p.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">As the WS rewiring probability p → 1, the network shows…</div>
+        <div class="opts"><button>high clustering, long paths</button><button>high clustering, short paths</button><button>low clustering, short paths</button><button>low clustering, long paths</button></div>
+        <div class="why">At p ≈ 1 it is essentially a random network: low C and low L.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">The mechanism of the Barabási–Albert model is…</div>
+        <div class="opts"><button>random rewiring</button><button>growth with preferential attachment</button><button>fixed geometric neighbours</button><button>edge deletion</button></div>
+        <div class="why">New nodes link to existing nodes with probability proportional to their degree → hubs (“rich get richer”).</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">If a degree distribution follows p<sub>k</sub> = a·k<sup>−b</sup>, its log-log plot is…</div>
+        <div class="opts"><button>a straight line with slope −b</button><button>a bell curve</button><button>a horizontal line</button><button>a parabola opening upwards</button></div>
+        <div class="why">log p<sub>k</sub> = log a − b·log k.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">Compared with a random graph, a scale-free network has…</div>
+        <div class="opts"><button>higher homogeneity</button><button>no high-degree nodes</button><button>identical degrees for all nodes</button><button>lower homogeneity, because hubs dominate</button></div>
+        <div class="why">Random graphs: similar degrees (high homogeneity). Scale-free: a few hubs dominate (low homogeneity).</div>
+      </div>
+    <h3 id="a-viz">Network visualisation</h3>
+      <div class="quiz" data-answer="b">
+        <div class="q">Which tool was originally developed for biological research?</div>
+        <div class="opts"><button>Gephi</button><button>Cytoscape</button><button>Tableau</button><button>NodeXL</button></div>
+        <div class="why">Cytoscape began in biology and is now used in social science and web analytics, with many plugins.</div>
+      </div>
+      <div class="quiz" data-answer="c">
+        <div class="q">In a force-directed layout…</div>
+        <div class="opts"><button>nodes sit on a circle</button><button>nodes are placed in rows and columns</button><button>all nodes repel while connected nodes attract</button><button>nodes are placed at random</button></div>
+        <div class="why">The spring-and-repulsion model makes clusters visible; it is costly for large networks.</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">Removing edges whose weight is below a threshold, to show only strong relationships, is…</div>
+        <div class="opts"><button>edge weight filtering</button><button>node centrality filtering</button><button>topological filtering</button><button>zoom and pan</button></div>
+        <div class="why">The four filters: edge weight, node centrality, attribute-based, topological.</div>
+      </div>
+    <h3 id="a-algo">Graph algorithms</h3>
+      <div class="quiz" data-answer="c">
+        <div class="q">Depth-first search keeps its frontier in a…</div>
+        <div class="opts"><button>queue</button><button>priority queue</button><button>stack</button><button>matrix</button></div>
+        <div class="why">DFS uses a LIFO stack (or recursion); BFS uses a FIFO queue.</div>
+      </div>
+      <div class="quiz" data-answer="b">
+        <div class="q">An augmenting path has residual capacities 8, 2, 6 and 9. The flow can increase by…</div>
+        <div class="opts"><button>25</button><button>2</button><button>9</button><button>6</button></div>
+        <div class="why">Bottleneck = minimum residual capacity = 2.</div>
+      </div>
+      <div class="quiz" data-answer="d">
+        <div class="q">For an edge u → v with flow f and capacity c, the backward residual edge v → u has capacity…</div>
+        <div class="opts"><button>c</button><button>c − f</button><button>c + f</button><button>f</button></div>
+        <div class="why">Forward residual c − f (room left); backward residual f (flow that can be cancelled).</div>
+      </div>
+      <div class="quiz" data-answer="a">
+        <div class="q">An edge with neighbourhood overlap 0 is a…</div>
+        <div class="opts"><button>local bridge</button><button>strong tie</button><button>self-loop</button><button>saturated edge</button></div>
+        <div class="why">Overlap 0 ⇔ endpoints have no common neighbours ⇔ local bridge (it is a global bridge only if removal also disconnects the graph).</div>
+      </div>
+    </div>
+
+    <!-- ===================== PART B ===================== -->
+    <h2 id="part-b"><span class="num">B</span>Two-mark questions</h2>
+    <p class="lead">Answer in 2–5 sentences or a short calculation. Click “Show answer” for a model answer and the marking guide.</p>
+    <div class="qbank">
+    <h3 id="b-degree">Degree and graph types</h3>
+      <div class="qa"><div class="qq"><span>Define the degree of a node and the degree distribution of a network.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>The <b>degree</b> of a node is the number of edges connected to it (in a friendship network, the number of friends). The <b>degree distribution</b> P<sub>deg</sub>(k) is the fraction of nodes that have degree k, P(k) = n<sub>k</sub>/N. It shows how common each degree value is and reveals the network’s structure (e.g. narrow and bell-shaped vs long-tailed).</p>
+          <p class="marking">Marking: 1 mark for degree, 1 mark for degree distribution with the formula or an equivalent description.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>State Theorem 1 and Lemma 1 from the class slides and explain why they hold.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Theorem 1:</b> in an undirected graph Σd<sub>i</sub> = 2|E|, because every edge has two ends and is counted once at each end. <b>Lemma 1:</b> the number of odd-degree nodes is even. The total 2|E| is even, and the even-degree nodes contribute an even amount, so the odd degrees must also add up to an even number, which needs an even count of odd terms.</p>
+          <p class="marking">Marking: 1 mark for each statement with its reason.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Distinguish in-degree from out-degree, with a social-media example.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>In a directed graph, <b>in-degree</b> d<sup>in</sup> is the number of edges pointing towards a node and <b>out-degree</b> d<sup>out</sup> is the number of edges pointing away from it. On Instagram or X, in-degree = followers and out-degree = accounts followed. A celebrity has a huge in-degree and a small out-degree. Summed over all nodes, both equal |E| (Lemma 2).</p>
+          <p class="marking">Marking: 1 mark for the definitions, 1 mark for the example.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Differentiate a null graph from an empty graph.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A <b>null graph</b> has no nodes and therefore no edges: V = E = ∅. An <b>empty (edge-less) graph</b> has E = ∅, but its node set may be non-empty (isolated dots). Every null graph is also an empty graph, but not vice versa.</p>
+          <p class="marking">Marking: 1 mark for each definition.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Differentiate weighted and signed graphs with one example each.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A <b>weighted graph</b> attaches a number to each edge (distance, cost, capacity, messages per week), e.g. a road map with kilometres. A <b>signed graph</b> labels each edge + or − for positive or negative relations, e.g. trust/distrust or like/dislike between users.</p>
+          <p class="marking">Marking: 1 mark for each definition with an example.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>A graph has degree sequence 3, 2, 2, 1, 1, 1. Find the number of edges and the degree distribution.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Σd = 3+2+2+1+1+1 = 10 = 2|E| ⇒ <b>|E| = 5</b>. N = 6: P(1) = 3/6 = <b>0.5</b>, P(2) = 2/6 ≈ <b>0.333</b>, P(3) = 1/6 ≈ <b>0.167</b>, which sum to 1. (There are 4 odd-degree nodes, an even number, as Lemma 1 requires.)</p>
+          <p class="marking">Marking: 1 mark for |E| = 5, 1 mark for the distribution.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Distinguish the local and global properties of a network model.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Local properties</b> describe a node and its neighbourhood: node degree and the clustering coefficient (the tendency of nodes to cluster together). <b>Global properties</b> describe the whole network: diameter and degree distribution (also average path length).</p>
+          <p class="marking">Marking: 1 mark each, with at least one example property for each.</p></div></details></div>
+    <h3 id="b-walks">Walks, connectivity, distance</h3>
+      <div class="qa"><div class="qq"><span>Differentiate a walk, a trail and a path.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Walk:</b> a sequence of vertices joined by edges; both vertices and edges may repeat (v1→v2→v3→v2→v4). <b>Trail:</b> a walk with no repeated edge, though vertices may repeat (v1→v2→v3→v1→v5). <b>Path:</b> a trail with no repeated vertex (v1→v2→v3). Every path is a trail and every trail is a walk.</p>
+          <p class="marking">Marking: ½ mark for each definition, ½ mark for examples or the inclusion relation.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>What are open and closed walks? How is a cycle different from a closed walk?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>An <b>open walk</b> ends at a different vertex from where it started; a <b>closed walk</b> returns to its start. A <b>cycle</b> is a special closed walk in which no vertex other than the start/end, and no edge, is repeated (e.g. v1→v2→v3→v1). A closed walk like v1→v2→v1→v2→v1 is not a cycle.</p>
+          <p class="marking">Marking: 1 mark for open/closed, 1 mark for the cycle distinction.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Differentiate strongly connected and weakly connected directed graphs.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A directed graph is <b>strongly connected</b> if every node can reach every other node along the arrow directions. It is <b>weakly connected</b> if it is connected only when arrow directions are ignored. Example: on X you follow a celebrity who does not follow back: the two of you are weakly but not strongly connected.</p>
+          <p class="marking">Marking: 1 mark for each definition.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Define distance and diameter. How is the diameter computed?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>The <b>distance</b> d(v<sub>i</sub>, v<sub>j</sub>) is the length of the shortest path between two nodes. The <b>diameter</b> Dia(G) is the longest of these shortest paths. To compute it, find the shortest-path distance for every pair of nodes (e.g. BFS from every node) and take the maximum.</p>
+          <p class="marking">Marking: 1 mark for both definitions, 1 mark for the method.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>A connected 5-node network has shortest-path distances that sum to 16 over all unordered pairs. Find its average path length.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>L<sub>G</sub> = Σ<sub>i&lt;j</sub> d<sub>ij</sub> / C(n, 2). C(5, 2) = 10, so L<sub>G</sub> = 16/10 = <b>1.6</b>. (If the 16 had been summed over ordered pairs, you would divide by 2 × 10 = 20 instead; this is what the material’s example does with 44/(2 × 15).)</p>
+          <p class="marking">Marking: 1 mark for the formula and pair count, 1 mark for the answer.</p></div></details></div>
+    <h3 id="b-small">Small world and clustering</h3>
+      <div class="qa"><div class="qq"><span>Briefly describe Milgram’s small-world experiment and its finding.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>In 1967 Stanley Milgram gave letters to people in Omaha (Nebraska) and Wichita (Kansas) addressed to a target in Boston. Each person could forward the letter only to an acquaintance they thought was closer to the target. Completed chains needed about <b>5.2 intermediaries</b> on average, giving the idea of “six degrees of separation”, i.e. a short average path length in social networks.</p>
+          <p class="marking">Marking: 1 mark for the method, 1 mark for the result.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>State the small-world property mathematically and explain what it means.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>L<sub>G</sub> ∝ log(|G|): the average path length grows only logarithmically with the number of nodes. Even very large networks therefore have short typical distances. For example, with ⟨k⟩ ≈ 150, a population of 8 billion gives L ≈ ln(8×10<sup>9</sup>)/ln 150 ≈ 4.6, so communication through the network is efficient.</p>
+          <p class="marking">Marking: 1 mark for the formula, 1 mark for the interpretation.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>A node has 4 neighbours and 3 edges exist among those neighbours. Compute its clustering coefficient and interpret it.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>C = 2e/(k(k−1)) = 2·3/(4·3) = 6/12 = <b>0.5</b>. Half of the 6 possible neighbour pairs are connected: half of this person’s friend pairs are also friends with each other (moderate clustering).</p>
+          <p class="marking">Marking: 1 mark for the formula and substitution, 1 mark for the value and its meaning.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>List the three properties used to summarise real-world networks.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>Average vertex degree ⟨k⟩</b>: the sum of degrees divided by the number of vertices. (2) <b>Average characteristic path length L</b>: the average shortest distance between vertex pairs, which indicates how efficiently information spreads. (3) <b>Average clustering coefficient C</b>: the likelihood that two nodes with a mutual friend are directly connected.</p>
+          <p class="marking">Marking: about ⅔ mark per property.</p></div></details></div>
+    <h3 id="b-models">Network models</h3>
+      <div class="qa"><div class="qq"><span>Give three examples of network failures and vulnerabilities.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) <b>Computer viruses</b> exploit network connections to infect machines and steal or disrupt data. (2) <b>Power blackouts</b>: equipment faults, weather or cyber-attacks cascade through the grid. (3) <b>Epidemics</b>: pathogens spread through human contact networks, made worse by weak surveillance or healthcare. Each shows the need for robustness and redundancy.</p>
+          <p class="marking">Marking: about ⅔ mark per example with its explanation.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Write the steps of the Erdős–Rényi model. Find p for N = 51 and a desired average degree of 10.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Steps: start with N isolated nodes, then for each pair (i, j) independently create an edge with probability p. Choose p<sub>link</sub> = ⟨d⟩/(N−1) = 10/50 = <b>0.2</b>.</p>
+          <p class="marking">Marking: 1 mark for the steps, 1 mark for the calculation.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Why is clustering low in ER random graphs, and how does it change with network size?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Any two neighbours of a node are linked independently with probability p, so C ≈ p = ⟨d⟩/(N−1). For a fixed average degree, C is therefore inversely proportional to N: larger networks have lower clustering. C is also independent of the node’s degree, unlike real social networks, where triangles are common.</p>
+          <p class="marking">Marking: 1 mark for C ≈ p and the reason, 1 mark for the dependence on N.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Explain how the rewiring probability p controls a Watts–Strogatz network.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>When p ≈ 0 the network is a lattice: high clustering and long average path length. When p → 1 it becomes random: low clustering and short path length. For 0.01 &lt; p &lt; 0.1 a few shortcuts make the path length fall rapidly while clustering stays high. This is the small-world regime seen in real networks.</p>
+          <p class="marking">Marking: 1 mark for the two extremes, 1 mark for the small-world window.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>State two limitations of the Watts–Strogatz model.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>(1) Its long-range edges do not reproduce the varying edge lengths of real networks, and its path lengths may not get as short as those observed in reality. (2) Real networks also need edges to nodes a few hops away. In addition (a standard point), all nodes have nearly the same degree, so the model cannot produce hubs or a power-law degree distribution.</p>
+          <p class="marking">Marking: 1 mark per limitation.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Existing nodes have degrees 6, 3 and 1. Under preferential attachment, with what probability does a newcomer (m = 1) link to each?</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Π(k<sub>i</sub>) = k<sub>i</sub>/Σk with Σk = 10, giving <b>0.6, 0.3 and 0.1</b>. The richest node is six times as likely to be chosen as the poorest: this is the “rich-get-richer” effect that creates hubs.</p>
+          <p class="marking">Marking: 1 mark for the formula, 1 mark for the values.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Write the power-law formula, explain a and b, and find p<sub>5</sub> for a = 0.5, b = 2.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>p<sub>k</sub> = a·k<sup>−b</sup>, where a is the intercept constant (log a is the intercept on a log-log plot) and b is the exponent, i.e. the negative slope on a log-log plot; a lower b means a heavier tail. p<sub>5</sub> = 0.5 × 5<sup>−2</sup> = 0.5/25 = <b>0.02</b>.</p>
+          <p class="marking">Marking: 1 mark for the formula and meanings, 1 mark for the calculation.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>What is network homogeneity? Compare random and scale-free networks on it.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Homogeneity is how uniform the connections are across nodes. In <b>random graphs</b> nodes have similar degrees, so homogeneity is high. In <b>scale-free networks</b> a few hubs hold a large share of the links, so homogeneity is low. This matters for spotting influential nodes.</p>
+          <p class="marking">Marking: 1 mark for the definition, 1 mark for the comparison.</p></div></details></div>
+    <h3 id="b-viz">Visualisation</h3>
+      <div class="qa"><div class="qq"><span>List any four network-visualisation controls and their purpose.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Node size</b> shows importance (e.g. size by degree). <b>Edge thickness</b> shows the strength of a connection. <b>Colour</b> shows attributes or categories (e.g. community). <b>Layout</b> (force-directed, hierarchical, circular) arranges the elements clearly. Zoom/pan and labelling are also accepted.</p>
+          <p class="marking">Marking: ½ mark per control with its purpose.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Compare force-directed and circular layouts.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A <b>force-directed</b> layout makes nodes repel each other while edges pull connected nodes together, so clusters and relationships appear naturally. It is intuitive but computationally heavy for large networks. A <b>circular</b> layout places nodes evenly on a circle with edges across it. It is good for showing looping relationships but becomes messy for large networks.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+    <h3 id="b-algo">Graph algorithms</h3>
+      <div class="qa"><div class="qq"><span>State the two constraints a valid flow must satisfy.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>Capacity constraint:</b> 0 ≤ f(u, v) ≤ C<sub>uv</sub> on every edge. <b>Flow conservation:</b> at every node other than the source and sink, total inflow equals total outflow, so no flow is lost or created.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>An edge s → V1 has capacity 10 and current flow 7. Draw or describe its residual edges.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>Forward residual s → V1 = 10 − 7 = <b>3</b>, so 3 more units can be pushed. Backward residual V1 → s = f = <b>7</b>, so up to 7 units can be cancelled. Both edges appear in the residual network.</p>
+          <p class="marking">Marking: 1 mark for each residual edge.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Differentiate a bridge from a local bridge.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p>A <b>bridge</b> is an edge whose removal increases the number of connected components. A <b>local bridge</b> is an edge whose endpoints have no common neighbours, so removing it raises their distance above 2, even though the graph may stay connected. Its neighbourhood overlap is 0. Every bridge is a local bridge, but not vice versa.</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+      <div class="qa"><div class="qq"><span>Compare BFS and DFS in terms of data structure and visiting order.</span> <span class="marks">2 marks</span></div>
+        <details class="ans"><summary>Show answer</summary><div class="body">
+          <p><b>BFS</b> uses a FIFO queue and visits nodes layer by layer (on the slide’s tree: 0,1,2,3,4,5,6,7). It finds shortest paths in unweighted graphs. <b>DFS</b> uses a LIFO stack or recursion and goes as deep as possible before backtracking (0,1,4,5,2,6,3,7).</p>
+          <p class="marking">Marking: 1 mark each.</p></div></details></div>
+    </div>
+
+    <!-- ===================== PART C ===================== -->
+    <h2 id="part-c"><span class="num">C</span>Important five-mark questions</h2>
+    <p class="lead">These are exam-style long answers: numericals with full working, hand-traced algorithm runs with tables, and explain/compare questions with diagrams. Each solution ends with a suggested marking scheme.</p>
+    <div class="qbank">
+
+      <!-- C1 -->
+      <div class="qa long">
+        <div class="qq"><span>For the undirected graph shown, (a) find the degree of every node, (b) verify the handshaking theorem and Lemma 1, (c) compute the degree distribution P(k) and the average degree, and (d) draw the degree-distribution histogram and comment on its shape.</span> <span class="marks">5 marks</span></div>
+        <figure><div class="qfig"><div id="c1g"></div></div><figcaption>Edges: A–B, A–C, A–D, A–E, B–C, C–D, D–E, E–F, F–G (7 nodes, 9 edges).</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>(a) Degrees</b> (count the edges at each node):</p>
+          <div class="table-wrap"><table class="mini"><tr><th>Node</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>Σ</th></tr><tr><th>degree</th><td>4</td><td>2</td><td>3</td><td>3</td><td>3</td><td>2</td><td>1</td><td class="hl">18</td></tr></table></div>
+          <p><b>(b) Handshaking:</b> Σd = 18 = 2 × 9 = 2|E| ✓. <b>Lemma 1:</b> odd-degree nodes are C, D, E (3) and G (1), i.e. 4 nodes, which is even ✓.</p>
+          <p><b>(c) Degree distribution</b> (N = 7):</p>
+          <div class="table-wrap"><table class="mini"><tr><th>k</th><th>nodes</th><th>n<sub>k</sub></th><th>P(k) = n<sub>k</sub>/7</th></tr><tr><td>1</td><td>G</td><td>1</td><td>0.143</td></tr><tr><td>2</td><td>B, F</td><td>2</td><td>0.286</td></tr><tr><td>3</td><td>C, D, E</td><td>3</td><td>0.429</td></tr><tr><td>4</td><td>A</td><td>1</td><td>0.143</td></tr><tr><th>Σ</th><td></td><td>7</td><td>1.000 ✓</td></tr></table></div>
+          <p>Average degree ⟨k⟩ = Σd/N = 18/7 ≈ <b>2.57</b> (check: Σ k·P(k) = 1(0.143) + 2(0.286) + 3(0.429) + 4(0.143) = 2.57 ✓).</p>
+          <p><b>(d) Histogram</b>:</p>
+          <div class="qfig"><div id="c1h"></div></div>
+          <p><b>Comment:</b> the distribution has a single peak at k = 3 with a narrow spread (1 to 4). This small network is fairly homogeneous: there is no dominant hub and no long tail, so it looks more like a random graph than a scale-free one.</p>
+          <p class="marking">Marking: degrees 1 · handshake + lemma check 1 · P(k) table 1.5 · average degree 0.5 · histogram + comment 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C2 -->
+      <div class="qa long">
+        <div class="qq"><span>For the directed graph from the class slide (shown below), write the adjacency matrix, compute every node’s in-degree and out-degree, verify Lemma 2, and state whether the graph is strongly or weakly connected.</span> <span class="marks">5 marks</span></div>
+        <figure><div class="qfig"><div id="c2g"></div></div><figcaption>Arcs: v2→v1, v2→v3, v3→v2, v7→v4, v4→v5, v6→v5, v6→v3.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Adjacency matrix</b> (A<sub>ij</sub> = 1 if there is an arc v<sub>i</sub> → v<sub>j</sub>; row sum = out-degree, column sum = in-degree):</p>
+          <div class="table-wrap"><table class="matrix">
+            <tr><th></th><th>v1</th><th>v2</th><th>v3</th><th>v4</th><th>v5</th><th>v6</th><th>v7</th><th>out</th></tr>
+            <tr><th>v1</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="hl">0</td></tr>
+            <tr><th>v2</th><td class="one">1</td><td>0</td><td class="one">1</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="hl">2</td></tr>
+            <tr><th>v3</th><td>0</td><td class="one">1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="hl">1</td></tr>
+            <tr><th>v4</th><td>0</td><td>0</td><td>0</td><td>0</td><td class="one">1</td><td>0</td><td>0</td><td class="hl">1</td></tr>
+            <tr><th>v5</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="hl">0</td></tr>
+            <tr><th>v6</th><td>0</td><td>0</td><td class="one">1</td><td>0</td><td class="one">1</td><td>0</td><td>0</td><td class="hl">2</td></tr>
+            <tr><th>v7</th><td>0</td><td>0</td><td>0</td><td class="one">1</td><td>0</td><td>0</td><td>0</td><td class="hl">1</td></tr>
+            <tr><th>in</th><td class="hl">1</td><td class="hl">1</td><td class="hl">2</td><td class="hl">1</td><td class="hl">2</td><td class="hl">0</td><td class="hl">0</td><td></td></tr>
+          </table></div>
+          <p><b>Lemma 2:</b> Σ in = 1+1+2+1+2+0+0 = 7 and Σ out = 0+2+1+1+0+2+1 = 7, both equal to |E| = 7 ✓. The matrix is <b>not symmetric</b> (e.g. A<sub>21</sub> = 1 but A<sub>12</sub> = 0), as expected for a directed graph.</p>
+          <p><b>Connectivity:</b> ignoring directions, every node is joined (v1–v2–v3–v6–v5–v4–v7), so the graph is <b>weakly connected</b>. It is <b>not strongly connected</b>: v6 and v7 have in-degree 0, so no node can reach them, and v1 and v5 have out-degree 0, so they cannot reach anyone. The only mutually reachable pair is {v2, v3} (v2 ⇄ v3), so the strongly connected components are {v2, v3}, {v1}, {v4}, {v5}, {v6}, {v7}: 6 SCCs.</p>
+          <p class="marking">Marking: matrix 1.5 · in/out-degrees 1 · Lemma 2 verified 1 · weak/strong connectivity with reason 1.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C3 -->
+      <div class="qa long">
+        <div class="qq"><span>Define walk, trail, path and cycle (including open and closed walks and walk length). Then classify each sequence on the graph shown: (a) v1→v2→v4→v5→v1, (b) v1→v2→v3→v1→v5→v4, (c) v3→v2→v1→v2→v4, (d) v5→v4→v3, (e) v2→v4→v2.</span> <span class="marks">5 marks</span></div>
+        <figure><div class="qfig"><div id="c3g"></div></div><figcaption>Edges: v1–v2, v2–v3, v1–v3, v2–v4, v1–v5, v4–v5, v3–v4.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definitions.</b> A <b>walk</b> is a sequence of vertices in which consecutive vertices are adjacent; vertices and edges may repeat. Its <b>length</b> is the number of edges traversed. A walk is <b>open</b> if it ends at a different vertex from where it started and <b>closed</b> if it returns to the start. A <b>trail</b> is a walk with no repeated edge. A <b>path</b> is a trail with no repeated vertex. A <b>cycle</b> is a closed walk in which no vertex except the start/end repeats (and no edge repeats).</p>
+          <div class="table-wrap"><table class="mini">
+            <tr><th></th><th>Sequence</th><th>Length</th><th>Open/closed</th><th>Repeated edge?</th><th>Repeated vertex?</th><th>Classification</th></tr>
+            <tr><td>a</td><td>v1→v2→v4→v5→v1</td><td>4</td><td>closed</td><td>no</td><td>only start = end</td><td><b>Cycle</b></td></tr>
+            <tr><td>b</td><td>v1→v2→v3→v1→v5→v4</td><td>5</td><td>open</td><td>no</td><td>v1 twice</td><td><b>Trail</b> (not a path)</td></tr>
+            <tr><td>c</td><td>v3→v2→v1→v2→v4</td><td>4</td><td>open</td><td>v1–v2 twice</td><td>v2 twice</td><td><b>Walk</b> only</td></tr>
+            <tr><td>d</td><td>v5→v4→v3</td><td>2</td><td>open</td><td>no</td><td>no</td><td><b>Path</b> (also trail, walk)</td></tr>
+            <tr><td>e</td><td>v2→v4→v2</td><td>2</td><td>closed</td><td>v2–v4 twice</td><td>—</td><td><b>Closed walk</b>, not a cycle</td></tr>
+          </table></div>
+          <p>Hierarchy: path ⊂ trail ⊂ walk; cycle ⊂ closed walk. (Study-material examples: walk v1→v2→v3→v2→v4 of length 4, trail v1→v2→v3→v1→v5, path v1→v2→v3, cycle v1→v2→v3→v1.)</p>
+          <p class="marking">Marking: definitions 2 (walk/length/open-closed 1, trail/path/cycle 1) · 0.6 for each correct classification with reason.</p>
+        </div></details>
+      </div>
+
+      <!-- C4 -->
+      <div class="qa long">
+        <div class="qq"><span>For the “house” graph shown, compute (a) the all-pairs distance matrix, (b) the diameter, (c) the average path length L<sub>G</sub>, and (d) the local clustering coefficient of every node and the average clustering coefficient.</span> <span class="marks">5 marks</span></div>
+        <figure><div class="qfig"><div id="c4g"></div></div><figcaption>Edges: A–B, B–C, C–D, D–A (the square) and A–E, B–E (the roof).</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>(a) Distance matrix</b> (shortest number of hops, e.g. C→E: C–B–E = 2):</p>
+          <div class="table-wrap"><table class="matrix"><tr><th>d</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+            <tr><th>A</th><td>–</td><td>1</td><td class="hl">2</td><td>1</td><td>1</td></tr>
+            <tr><th>B</th><td>1</td><td>–</td><td>1</td><td class="hl">2</td><td>1</td></tr>
+            <tr><th>C</th><td class="hl">2</td><td>1</td><td>–</td><td>1</td><td class="hl">2</td></tr>
+            <tr><th>D</th><td>1</td><td class="hl">2</td><td>1</td><td>–</td><td class="hl">2</td></tr>
+            <tr><th>E</th><td>1</td><td>1</td><td class="hl">2</td><td class="hl">2</td><td>–</td></tr></table></div>
+          <p><b>(b) Diameter</b> = largest entry = <b>2</b> (A–C, B–D, C–E, D–E).</p>
+          <p><b>(c) Average path length:</b> the unordered pairs are A: 1+2+1+1 = 5; B: 1+2+1 = 4 (B–C, B–D, B–E); C: 1+2 = 3 (C–D, C–E); D: 2 (D–E). Total = 5+4+3+2 = 14 over C(5,2) = 10 pairs ⇒ L<sub>G</sub> = 14/10 = <b>1.4</b>.</p>
+          <p><b>(d) Clustering</b> C<sub>i</sub> = 2e<sub>i</sub>/(k<sub>i</sub>(k<sub>i</sub>−1)):</p>
+          <div class="table-wrap"><table class="mini"><tr><th>Node</th><th>neighbours</th><th>k</th><th>links among neighbours e</th><th>C<sub>i</sub></th></tr>
+            <tr><td>A</td><td>B, D, E</td><td>3</td><td>1 (B–E)</td><td>2/6 = 0.333</td></tr>
+            <tr><td>B</td><td>A, C, E</td><td>3</td><td>1 (A–E)</td><td>0.333</td></tr>
+            <tr><td>C</td><td>B, D</td><td>2</td><td>0</td><td>0</td></tr>
+            <tr><td>D</td><td>A, C</td><td>2</td><td>0</td><td>0</td></tr>
+            <tr><td>E</td><td>A, B</td><td>2</td><td>1 (A–B)</td><td>1</td></tr></table></div>
+          <p>Average C̄ = (0.333 + 0.333 + 0 + 0 + 1)/5 = 1.667/5 ≈ <b>0.333</b>. (Global transitivity: 1 triangle, 3+3+1+1+1 = 9 connected triples ⇒ 3·1/9 = 0.333 as well.)</p>
+          <p class="marking">Marking: distance matrix 1.5 · diameter 0.5 · L<sub>G</sub> with formula 1.5 · clustering table and average 1.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C5 -->
+      <div class="qa long">
+        <div class="qq"><span>Compare random graphs, regular lattices, small-world networks and scale-free networks in terms of description, size, number of connections, selection of neighbours, degree distribution, clustering and path length. Illustrate with diagrams.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <div class="wgrid4" id="c5grid"></div>
+          <div class="table-wrap"><table>
+            <tr><th></th><th>Random graph</th><th>Regular lattice</th><th>Small-world</th><th>Scale-free</th></tr>
+            <tr><th>Description</th><td>links formed purely by chance</td><td>regular repeating geometric pattern (grid/ring)</td><td>lattice + a few random long-range links</td><td>few hubs, many low-degree nodes</td></tr>
+            <tr><th>Size</th><td>number of nodes</td><td>lattice dimensions (rows × columns)</td><td>number of nodes</td><td>number of nodes</td></tr>
+            <tr><th>Connections</th><td>binomial, set by the link probability p</td><td>fixed per node</td><td>local + some long-range links</td><td>power law (hubs)</td></tr>
+            <tr><th>Neighbour selection</th><td>random, independent</td><td>fixed geometric neighbours</td><td>nearest neighbours + random shortcuts</td><td>preferential attachment to high-degree nodes</td></tr>
+            <tr><th>Degree distribution</th><td>binomial ≈ Poisson</td><td>all equal</td><td>narrow around k</td><td>power law p<sub>k</sub> = a·k<sup>−b</sup></td></tr>
+            <tr><th>Clustering</th><td>low (≈ p)</td><td>high</td><td>high</td><td>lowish</td></tr>
+            <tr><th>Path length</th><td>short (∝ log N)</td><td>long (∝ N)*</td><td>short</td><td>very short</td></tr>
+            <tr><th>Homogeneity</th><td>high</td><td>perfect</td><td>high</td><td>low</td></tr>
+            <tr><th>Model</th><td>Erdős–Rényi G(N,p)</td><td>—</td><td>Watts–Strogatz (1998)</td><td>Barabási–Albert (1999)</td></tr>
+            <tr><th>Example</th><td>early Internet (material)</td><td>grid of streets, bench neighbours</td><td>friendship networks, “six degrees”</td><td>Twitter followers, WWW, airports</td></tr>
+          </table></div>
+          <p>*Source note: section 3.2.3 of the study material says lattices have “short” path lengths. The standard result (and the material’s own WS discussion: p ≈ 0 gives high path length) is that lattice paths are <b>long</b>. Write “long” and add a one-line reason.</p>
+          <p class="marking">Marking: 4 diagrams 1 · each network type correctly characterised 1 × 4 (description, connections, degree distribution, C and L).</p>
+        </div></details>
+      </div>
+
+      <!-- C6 -->
+      <div class="qa long">
+        <div class="qq"><span>Explain the Erdős–Rényi random-graph model: its parameters, formation steps, degree distribution and clustering. For N = 1001 and a desired average degree of 8, compute p, the expected number of edges, the expected clustering coefficient and the probability that a node has exactly 8 links.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Model.</b> G(N, p): N = number of nodes, p = probability of a link between any two nodes. <b>Steps:</b> (1) begin with N isolated nodes; (2) for every pair (i, j) independently create an edge with probability p; (3) choose p<sub>link</sub> = ⟨d⟩/(N−1) to obtain average degree ⟨d⟩. Links ignore existing degrees or structure.</p>
+          <p><b>Degree distribution.</b> Each node has N−1 independent chances of a link, so its degree is binomial: P(k) = C(N−1, k) p<sup>k</sup>(1−p)<sup>N−1−k</sup>. For large N and small p this is ≈ Poisson with mean ⟨d⟩: most nodes have a similar degree and there are no hubs (high homogeneity).</p>
+          <p><b>Clustering.</b> Two neighbours of a node are themselves linked with probability p, so C ≈ p = ⟨d⟩/(N−1). This is inversely proportional to N for fixed ⟨d⟩ and independent of the node’s degree. Path lengths are short (≈ ln N/ln⟨d⟩).</p>
+          <p><b>Numerical:</b></p>
+          <ul>
+            <li>p = ⟨d⟩/(N−1) = 8/1000 = <b>0.008</b></li>
+            <li>Expected edges = p·N(N−1)/2 = 0.008 × 1001 × 1000/2 = 0.008 × 500,500 = <b>4004</b> (check: N⟨d⟩/2 = 1001 × 8/2 = 4004 ✓)</li>
+            <li>Expected clustering C ≈ p = <b>0.008</b>, very low compared with real social networks (often 0.1–0.5)</li>
+            <li>P(k = 8) = C(1000, 8)(0.008)<sup>8</sup>(0.992)<sup>992</sup> ≈ <b>0.140</b>; the Poisson approximation e<sup>−8</sup>8<sup>8</sup>/8! ≈ 0.1396 agrees</li>
+            <li>Expected path length ≈ ln 1001 / ln 8 ≈ 6.91/2.08 ≈ 3.3 hops (standard estimate)</li>
+          </ul>
+          <p>If N grows to 10,001 with ⟨d⟩ = 8 kept fixed, p and C fall to 0.0008, so a larger random network is even less clustered.</p>
+          <p class="marking">Marking: parameters + steps 1.5 · degree distribution 1 · clustering 0.5 · numerical (p, edges, C, P(8)) 2.</p>
+        </div></details>
+      </div>
+
+      <!-- C7 -->
+      <div class="qa long">
+        <div class="qq"><span>Explain the Watts–Strogatz small-world model with a neat diagram. Discuss the effect of the rewiring probability p on clustering and path length, and state its advantages and limitations.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Construction.</b> (1) Place N nodes on a ring and connect each to its k nearest neighbours (a regular ring lattice). (2) Visit each edge and, with probability p, rewire one end to a uniformly random node, avoiding self-loops and duplicates. The rewired edges become long-range <b>shortcuts</b>.</p>
+          <div class="qfig"><div><div id="c7r0"></div><div class="cap">p = 0: ring lattice</div></div><div><div id="c7r1"></div><div class="cap">p ≈ 0.1: small world</div></div><div><div id="c7r2"></div><div class="cap">p = 1: random</div></div></div>
+          <div class="qfig"><div id="c7c"></div></div>
+          <p><b>Effect of p</b> (curve above: C(p)/C(0) and L(p)/L(0), simulated with N = 100, k = 4):</p>
+          <ul><li>p ≈ 0: high clustering and long average path length (for N = 20, k = 4: C = 0.5, L ≈ 2.89, diameter 5).</li>
+          <li>0.01 &lt; p &lt; 0.1: L drops rapidly because a few shortcuts link distant parts, while C stays high. This is the small-world regime, like real networks.</li>
+          <li>p → 1: low clustering and low path length, i.e. a random network.</li></ul>
+          <p><b>Advantages:</b> it produces short average path lengths and high clustering together, and its parameters N and p (plus k) control the balance between local clustering and global connectivity.</p>
+          <p><b>Limitations</b> (study material): the long-range edges do not replicate the varying edge lengths of real networks, the path lengths may not be as short as in actual networks, and real networks need edges to nodes a few hops away. In addition, degrees are nearly uniform, so there are no hubs and no power law; the BA model addresses this.</p>
+          <p class="marking">Marking: construction + diagram 1.5 · effect of p (three regimes) 1.5 · advantages 1 · limitations 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C8 -->
+      <div class="qa long">
+        <div class="qq"><span>Explain the Barabási–Albert model and preferential attachment. (a) An existing network has degrees A = 4, B = 3, C = 2, D = 2, E = 1. Find the probability that a newcomer with m = 1 attaches to each node. (b) In a follower network P(2) = 0.125 and P(4) = 0.03125. Assuming p<sub>k</sub> = a·k<sup>−b</sup>, find a and b, predict P(8), and explain how a log-log plot is used to detect scale-free networks.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>BA model.</b> There are two ingredients. <b>Growth:</b> the network starts small and adds one node at a time. <b>Preferential attachment:</b> each new node links to m existing nodes with probability Π(k<sub>i</sub>) = k<sub>i</sub>/Σ<sub>j</sub>k<sub>j</sub>. Popular nodes therefore attract more links (“rich get richer”), which produces hubs and a power-law degree distribution (exponent ≈ 3 for the pure BA model).</p>
+          <p><b>(a)</b> Σk = 4+3+2+2+1 = 12.</p>
+          <div class="table-wrap"><table class="mini"><tr><th>Node</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>Σ</th></tr><tr><th>k</th><td>4</td><td>3</td><td>2</td><td>2</td><td>1</td><td>12</td></tr><tr><th>Π = k/12</th><td>0.333</td><td>0.250</td><td>0.167</td><td>0.167</td><td>0.083</td><td>1.000</td></tr></table></div>
+          <p>A is 4× as likely as E to receive the link. If A wins, its degree becomes 5 and its share rises further, so the gap between nodes grows.</p>
+          <p><b>(b)</b> Taking the ratio: P(2)/P(4) = (2/4)<sup>−b</sup> = 2<sup>b</sup> = 0.125/0.03125 = 4 ⇒ <b>b = 2</b>. Then a = P(2)·2<sup>2</sup> = 0.125 × 4 = <b>0.5</b>. Prediction: P(8) = 0.5 × 8<sup>−2</sup> = 0.5/64 ≈ <b>0.0078</b>.</p>
+          <div class="qfig"><div id="c8c"></div></div>
+          <p><b>Log-log test:</b> log p<sub>k</sub> = log a − b log k, so plotting log P(k) against log k gives a <b>straight line</b> of slope −b (here −2, passing through the three points above). A Poisson (random) distribution instead curves sharply downwards. A straight line over a wide range of k is the signature of a scale-free network. A lower b means a heavier tail and a greater disparity between hubs and ordinary nodes.</p>
+          <p class="marking">Marking: model explanation 1.5 · (a) probabilities 1 · (b) a, b and P(8) 1.5 · log-log explanation 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C9 -->
+      <div class="qa long">
+        <div class="qq"><span>Discuss network visualisation: its key aspects, visualisation controls, layout aesthetics and common layout techniques, naming suitable tools. Support your answer with a diagram.</span> <span class="marks">5 marks</span></div>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Meaning:</b> a graphical representation of how entities are connected (nodes plus lines). Examples are social-media maps (who follows whom) and web analytics (click paths between pages).</p>
+          <p><b>Key aspects:</b> (1) identifying significant nodes; (2) examining communities or clusters; (3) understanding information flow and bottlenecks; (4) exploring interaction patterns (the frequency and strength of ties).</p>
+          <p><b>Controls:</b> node size (importance), edge thickness (tie strength), colour (attributes or communities), layout, zoom and pan, labelling.</p>
+          <p><b>Layout aesthetics:</b> clarity and organisation, visual hierarchy, visual balance, fewer edge crossings, good use of space. Together they reduce cognitive load. The diagram shows the same 8-node graph with careless and tidy layouts:</p>
+          <div class="qfig"><div><div id="c9a"></div><div class="cap" id="c9at"></div></div><div><div id="c9b"></div><div class="cap" id="c9bt"></div></div></div>
+          <p><b>Layout techniques:</b> random (fast but cluttered), circular (shows cycles; messy when large), grid (hierarchies/spatial data; poor for dense graphs), force-directed (nodes repel, edges attract; shows clusters; computationally heavy), Yifan Hu (efficient, balanced force-based multilevel layout; needs tuning), Harel–Koren Fast Multiscale (rapid for large graphs; trades speed against quality).</p>
+          <p><b>Tools:</b> Gephi (open-source; centrality and communities), Cytoscape (from biology; plugins; large networks), Tableau (commercial BI), NodeXL (free Excel add-in; Twitter/Facebook import), Pajek (very large networks).</p>
+          <p class="marking">Marking: aspects 1 · controls 1 · aesthetics + diagram 1 · layout techniques 1 · tools 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C10 -->
+      <div class="qa long">
+        <div class="qq"><span>Traverse the graph shown starting from A using (a) breadth-first search and (b) depth-first search, visiting neighbours in alphabetical order. Show the queue/stack contents at every step and give the visiting order.</span> <span class="marks">5 marks</span></div>
+        <figure><div class="qfig"><div id="c10g"></div></div><figcaption>Edges: A–B, A–C, B–D, B–E, C–F, E–F.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>(a) BFS (FIFO queue; mark a node when it is enqueued):</b></p>
+          <div class="table-wrap"><table class="mini"><tr><th>Step</th><th>Dequeue / visit</th><th>Enqueue (new neighbours)</th><th>Queue after (front → back)</th></tr>
+            <tr><td>0</td><td>—</td><td>A</td><td>[A]</td></tr>
+            <tr><td>1</td><td>A</td><td>B, C</td><td>[B, C]</td></tr>
+            <tr><td>2</td><td>B</td><td>D, E</td><td>[C, D, E]</td></tr>
+            <tr><td>3</td><td>C</td><td>F</td><td>[D, E, F]</td></tr>
+            <tr><td>4</td><td>D</td><td>—</td><td>[E, F]</td></tr>
+            <tr><td>5</td><td>E</td><td>— (F already queued)</td><td>[F]</td></tr>
+            <tr><td>6</td><td>F</td><td>—</td><td>[ ]</td></tr></table></div>
+          <p>BFS order: <b>A, B, C, D, E, F</b>. Layers: {A}, {B, C}, {D, E, F}, so the distances from A are B = C = 1 and D = E = F = 2.</p>
+          <p><b>(b) DFS (LIFO stack; push unvisited neighbours in reverse alphabetical order so the smallest is on top):</b></p>
+          <div class="table-wrap"><table class="mini"><tr><th>Step</th><th>Pop / visit</th><th>Push</th><th>Stack after (bottom → top)</th></tr>
+            <tr><td>0</td><td>—</td><td>A</td><td>[A]</td></tr>
+            <tr><td>1</td><td>A</td><td>C, B</td><td>[C, B]</td></tr>
+            <tr><td>2</td><td>B</td><td>E, D</td><td>[C, E, D]</td></tr>
+            <tr><td>3</td><td>D</td><td>— (dead end, backtrack)</td><td>[C, E]</td></tr>
+            <tr><td>4</td><td>E</td><td>F</td><td>[C, F]</td></tr>
+            <tr><td>5</td><td>F</td><td>C</td><td>[C, C]</td></tr>
+            <tr><td>6</td><td>C</td><td>—</td><td>[C]</td></tr>
+            <tr><td>7</td><td>C (already visited → skip)</td><td>—</td><td>[ ]</td></tr></table></div>
+          <p>DFS order: <b>A, B, D, E, F, C</b> (recursive DFS gives the same order). DFS goes deep along A→B→D, backtracks to E, continues E→F→C, while BFS goes layer by layer. The class slide shows the same contrast on its tree: BFS 0,1,2,3,4,5,6,7 and DFS 0,1,4,5,2,6,3,7.</p>
+          <p class="marking">Marking: BFS table 2 · BFS order 0.5 · DFS table 2 · DFS order 0.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C11 -->
+      <div class="qa long">
+        <div class="qq"><span>Apply Dijkstra’s algorithm to the weighted graph shown to find the shortest distance from S to every node. Show the distance table after each step and give the shortest path from S to T.</span> <span class="marks">5 marks</span></div>
+        <figure><div class="qfig"><div id="c11g"></div></div><figcaption>Undirected edges: S–A 4, S–B 2, A–B 1, A–C 5, B–C 8, B–D 10, C–D 2, C–T 6, D–T 2.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p>Initialise dist(S) = 0 and all others ∞. Repeatedly finalise the unvisited node with the smallest tentative distance and relax its edges: if dist(u) + w &lt; dist(v), update dist(v) and record “via u”.</p>
+          <div class="table-wrap"><table class="mini"><tr><th>Step</th><th>Finalise</th><th>S</th><th>A</th><th>B</th><th>C</th><th>D</th><th>T</th></tr>
+            <tr><td>0</td><td>—</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr>
+            <tr><td>1</td><td>S (0)</td><td>0✔</td><td class="hl">4 (S)</td><td class="hl">2 (S)</td><td>∞</td><td>∞</td><td>∞</td></tr>
+            <tr><td>2</td><td>B (2)</td><td>✔</td><td class="hl">3 (B)</td><td>2✔</td><td class="hl">10 (B)</td><td class="hl">12 (B)</td><td>∞</td></tr>
+            <tr><td>3</td><td>A (3)</td><td>✔</td><td>3✔</td><td>✔</td><td class="hl">8 (A)</td><td>12 (B)</td><td>∞</td></tr>
+            <tr><td>4</td><td>C (8)</td><td>✔</td><td>✔</td><td>✔</td><td>8✔</td><td class="hl">10 (C)</td><td class="hl">14 (C)</td></tr>
+            <tr><td>5</td><td>D (10)</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>10✔</td><td class="hl">12 (D)</td></tr>
+            <tr><td>6</td><td>T (12)</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>12✔</td></tr></table></div>
+          <p>Relaxations: step 2 improves A from 4 to 3 (2 + 1); step 3 improves C from 10 to 8 (3 + 5); step 4 improves D from 12 to 10 (8 + 2); step 5 improves T from 14 to 12 (10 + 2).</p>
+          <p><b>Final distances:</b> S 0, B 2, A 3, C 8, D 10, T 12. Following the “via” pointers back from T: T ← D ← C ← A ← B ← S, so the <b>shortest path is S → B → A → C → D → T, length 2+1+5+2+2 = 12</b>. The routes S→A→C→T (4+5+6 = 15) and S→B→D→T (2+10+2 = 14) are longer.</p>
+          <p class="marking">Marking: initialisation and method 1 · correct table (all steps) 2.5 · final distances 0.5 · shortest path with length 1.</p>
+        </div></details>
+      </div>
+
+      <!-- C12 -->
+      <div class="qa long">
+        <div class="qq"><span>Using the Ford–Fulkerson algorithm, find the maximum flow from s to t in the network shown. Take s→a→b→t as the first augmenting path. Show the residual network after the first augmentation, every augmenting path with its bottleneck, the final flows, and verify the result with a cut.</span> <span class="marks">5 marks</span></div>
+        <figure><div class="qfig"><div id="c12g"></div></div><figcaption>Capacities: s→a 10, s→b 5, a→b 15, a→t 5, b→t 10.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Step 0:</b> all flows 0. The residual graph equals the original graph.</p>
+          <p><b>Iteration 1:</b> path s→a→b→t, residuals 10, 15, 10 ⇒ bottleneck <b>10</b>. Flows become s→a 10/10, a→b 10/15, b→t 10/10. |f| = 10.</p>
+          <p><b>Residual network after iteration 1</b> (forward = c − f in blue, backward = f in green):</p>
+          <div class="qfig"><div id="c12r"></div></div>
+          <p><b>Iteration 2:</b> s→a (0) and b→t (0) are full, but the residual graph has s→b (5), the <b>backward edge b→a</b> (10) and a→t (5). Path s→b→a→t ⇒ bottleneck min(5, 10, 5) = <b>5</b>. Pushing 5 along b→a <b>cancels</b> 5 units of the earlier a→b flow (10 → 5). |f| = 15.</p>
+          <p><b>Iteration 3:</b> from s, the residuals s→a = 0 and s→b = 0, so no augmenting path exists and the algorithm stops.</p>
+          <div class="table-wrap"><table class="mini"><tr><th>Edge</th><th>s→a</th><th>s→b</th><th>a→b</th><th>a→t</th><th>b→t</th></tr><tr><th>final f / c</th><td>10/10</td><td>5/5</td><td>5/15</td><td>5/5</td><td>10/10</td></tr></table></div>
+          <p>Conservation check: at a, in 10 = out 5 + 5 ✓; at b, in 5 + 5 = out 10 ✓. <b>Maximum flow = 15.</b></p>
+          <p><b>Verification by cut:</b> the cut S = {s}, T = {a, b, t} has capacity c(s→a) + c(s→b) = 10 + 5 = 15 = |f|. No flow can exceed any cut, so 15 is maximum (max-flow min-cut theorem). The cut {s, a, b} | {t} also has capacity 5 + 10 = 15.</p>
+          <p class="marking">Marking: method/initialisation 0.5 · iteration 1 + residual network 1.5 · iteration 2 using the backward edge 1.5 · termination and final flows 1 · cut verification 0.5.</p>
+        </div></details>
+      </div>
+
+      <!-- C13 -->
+      <div class="qa long">
+        <div class="qq"><span>Define bridge, local bridge and neighbourhood overlap. For the graph shown, compute the neighbourhood overlap of every edge, identify all bridges and local bridges, and relate your findings to tie strength.</span> <span class="marks">5 marks</span></div>
+        <figure><div class="qfig"><div id="c13g"></div></div><figcaption>Edges: A–B, A–C, B–C (triangle 1); D–E, D–F, E–F (triangle 2); C–D, B–E (links between the triangles); F–G.</figcaption></figure>
+        <details class="ans"><summary>Show full solution</summary><div class="body">
+          <p><b>Definitions.</b> A <b>bridge</b> is an edge whose removal increases the number of connected components. A <b>local bridge</b> is an edge whose endpoints have no common neighbours, so removing it raises their distance above 2. <b>Neighbourhood overlap</b> O<sub>ij</sub> = |N(i) ∩ N(j)| / (|N(i) ∪ N(j)| − 2), i.e. common neighbours over all neighbours of either endpoint excluding i and j. An edge is a local bridge ⇔ O = 0.</p>
+          <div class="table-wrap"><table class="mini"><tr><th>Edge</th><th>N(i)</th><th>N(j)</th><th>common</th><th>|∪| − 2</th><th>O</th><th>Type</th></tr>
+            <tr><td>A–B</td><td>B, C</td><td>A, C, E</td><td>C</td><td>2 (C, E)</td><td>0.50</td><td>embedded (strong)</td></tr>
+            <tr><td>A–C</td><td>B, C</td><td>A, B, D</td><td>B</td><td>2 (B, D)</td><td>0.50</td><td>embedded (strong)</td></tr>
+            <tr><td>B–C</td><td>A, C, E</td><td>A, B, D</td><td>A</td><td>3 (A, D, E)</td><td>0.33</td><td>—</td></tr>
+            <tr><td>D–E</td><td>C, E, F</td><td>B, D, F</td><td>F</td><td>3</td><td>0.33</td><td>—</td></tr>
+            <tr><td>D–F</td><td>C, E, F</td><td>D, E, G</td><td>E</td><td>3</td><td>0.33</td><td>—</td></tr>
+            <tr><td>E–F</td><td>B, D, F</td><td>D, E, G</td><td>D</td><td>3</td><td>0.33</td><td>—</td></tr>
+            <tr><td>C–D</td><td>A, B, D</td><td>C, E, F</td><td>—</td><td>4</td><td class="hl">0</td><td><b>local bridge</b> (C→B→E→D = 3 after removal)</td></tr>
+            <tr><td>B–E</td><td>A, C, E</td><td>B, D, F</td><td>—</td><td>4</td><td class="hl">0</td><td><b>local bridge</b> (B→C→D→E = 3)</td></tr>
+            <tr><td>F–G</td><td>D, E, G</td><td>F</td><td>—</td><td>2 (D, E)</td><td class="hl">0</td><td><b>bridge</b> (G is cut off)</td></tr></table></div>
+          <p><b>Bridges:</b> only F–G; removing it isolates G, so the components go from 1 to 2. <b>Local bridges that are not bridges:</b> C–D and B–E. The graph stays connected without either one, but their endpoints move to distance 3. Every bridge (F–G) is also a local bridge.</p>
+          <p><b>Tie strength.</b> Edges inside the triangles (high overlap, e.g. A–B = 0.5) are embedded <b>strong ties</b>: close friends who share friends. Local bridges (overlap 0) such as C–D and B–E link two friend circles and are typically <b>weak ties</b> (Granovetter’s “strength of weak ties”). They carry new information, such as job leads, between groups, and removing them sharply increases distances. Overlap is therefore a structural proxy for tie strength.</p>
+          <p class="marking">Marking: definitions 1.5 · overlap table 1.5 · bridges and local bridges identified 1 · tie-strength interpretation 1.</p>
+        </div></details>
+      </div>
+    </div>
+
+    <div class="pager"></div>
+    <footer class="note">Based on: VIT MSc DS · WSMA Week 4 study material “Graph Essentials for SMA: Part 2” (Videos 1–5) and Dr. B. Chandra Mohan’s class slides “w4 VITOL”. Numerical answers verified with NetworkX. Source discrepancies are flagged inside the answers: the study material’s average-path-length typo (4 instead of 44), the claim that lattices have short path lengths, and binomial vs Poisson. Full notes: <a href="week04.html">week04.html</a>.</footer>
+  </main>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var W = W4;
+  function drawNamed(id, names, P, E, o) {
+    o = o || {};
+    var nodes = names.map(function (n, i) { return { id: n, x: P[i][0], y: P[i][1], r: o.r || 17, label: n, stroke: o.col || "var(--accent)" }; });
+    var edges = E.map(function (e) { return { a: e[0], b: e[1], dir: !!o.dir, label: e[2] != null ? String(e[2]) : "", width: 2.2, bend: e[3] || 0, lcolor: e[4] || null, color: e[5] || null }; });
+    return W.draw(W.$(id), nodes, edges, { w: o.w || 380, h: o.h || 240, edgeFont: 13 });
+  }
+  // C1
+  drawNamed("c1g", ["A", "B", "C", "D", "E", "F", "G"], [[150, 120], [60, 40], [60, 200], [230, 210], [250, 60], [350, 90], [440, 140]],
+    [["A", "B"], ["A", "C"], ["A", "D"], ["A", "E"], ["B", "C"], ["C", "D"], ["D", "E"], ["E", "F"], ["F", "G"]], { w: 480, h: 240 });
+  W.chart(W.$("c1h"), { w: 340, h: 210, xmin: 0, xmax: 5, ymin: 0, ymax: 0.5, xticks: 5, xlabel: "degree k", ylabel: "P(k)",
+    bars: [{ x: 1, y: 1 / 7, text: "1/7" }, { x: 2, y: 2 / 7, text: "2/7" }, { x: 3, y: 3 / 7, text: "3/7" }, { x: 4, y: 1 / 7, text: "1/7" }] });
+  // C2
+  drawNamed("c2g", ["v1", "v2", "v3", "v7", "v4", "v5", "v6"], [[40, 45], [170, 45], [320, 45], [170, 125], [40, 205], [170, 205], [320, 205]],
+    [["v2", "v1"], ["v2", "v3", null, 14], ["v3", "v2", null, 14], ["v7", "v4"], ["v4", "v5"], ["v6", "v5"], ["v6", "v3"]], { dir: true, w: 380, h: 250 });
+  // C3
+  drawNamed("c3g", ["v1", "v2", "v3", "v4", "v5"], [[70, 60], [200, 150], [70, 250], [340, 240], [340, 50]],
+    [["v1", "v2"], ["v2", "v3"], ["v1", "v3"], ["v2", "v4"], ["v1", "v5"], ["v4", "v5"], ["v3", "v4"]], { w: 410, h: 300 });
+  // C4
+  drawNamed("c4g", ["A", "B", "C", "D", "E"], [[90, 110], [250, 110], [250, 240], [90, 240], [170, 35]],
+    [["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"], ["A", "E"], ["B", "E"]], { w: 340, h: 280 });
+  // C5
+  (function () {
+    var specs = [["Random (ER)", W.er(24, 4 / 23, W.rng(3)), "force", "var(--c1)"], ["Regular lattice", W.lattice(24, 4), "circle", "var(--c5)"], ["Small world (WS)", W.ws(24, 4, 0.12, W.rng(8)), "circle", "var(--c2)"], ["Scale-free (BA)", W.ba(24, 1, W.rng(5)), "force", "var(--c4)"]];
+    specs.forEach(function (s) {
+      var d = document.createElement("div"); d.innerHTML = "<div></div><b>" + s[0] + "</b>"; W.$("c5grid").appendChild(d);
+      var P = s[2] === "circle" ? W.circle(24, 180, 160, 12) : W.force(s[1], 180, 160, { seed: 4, iter: 250 }), dg = W.deg(s[1]);
+      var v = W.view(s[1], P, { node: function (i) { return { r: 2.5 + 1.3 * Math.sqrt(dg[i]), stroke: s[3], fill: "color-mix(in srgb," + s[3] + " 30%, var(--surface))", sw: 1.3 }; }, edge: function (e) { return { color: s[1].short && s[1].short[W.key(e[0], e[1])] ? "var(--c4)" : null, width: 1, op: .55 }; } });
+      W.draw(d.firstChild, v.nodes, v.edges, { w: 180, h: 160 });
+    });
+  })();
+  // C7
+  (function () {
+    [["c7r0", 0], ["c7r1", 0.1], ["c7r2", 1]].forEach(function (x) {
+      var g = W.ws(20, 4, x[1], W.rng(3)), v = W.view(g, W.circle(20, 170, 170, 12), { r: 4.5, node: function () { return { stroke: "var(--c2)", fill: "color-mix(in srgb, var(--c2) 25%, var(--surface))" }; }, edge: function (e) { var s = g.short[W.key(e[0], e[1])]; return { color: s ? "var(--c4)" : null, width: s ? 2 : 1.2, op: .75 }; } });
+      W.draw(W.$(x[0]), v.nodes, v.edges, { w: 170, h: 170 });
+    });
+    var C0 = W.avgClust(W.lattice(100, 4)), L0 = W.pathStats(W.lattice(100, 4)).L, Cc = [], Lc = [];
+    for (var e = -3.3; e <= 0.001; e += 0.3) { var p = Math.pow(10, e), cs = 0, ls = 0; for (var r = 0; r < 3; r++) { var g = W.ws(100, 4, p, W.rng(900 + r * 31 + Math.round(e * 100))); cs += W.avgClust(g); ls += W.pathStats(g).L; } Cc.push([p, cs / 3 / C0]); Lc.push([p, ls / 3 / L0]); }
+    W.chart(W.$("c7c"), { w: 420, h: 230, xlog: true, xmin: 0.0005, xmax: 1, ymin: 0, ymax: 1.05, xlabel: "rewiring probability p (log)", ylabel: "relative to p = 0", series: [{ pts: Cc, color: "var(--c2)", dots: true, label: "C(p)/C(0)" }, { pts: Lc, color: "var(--c1)", dots: true, label: "L(p)/L(0)" }] });
+  })();
+  // C8
+  (function () {
+    var line = []; for (var k = 1; k <= 20; k++) line.push([k, 0.5 * Math.pow(k, -2)]);
+    W.chart(W.$("c8c"), { w: 420, h: 240, xlog: true, ylog: true, xmin: 1, xmax: 20, ymin: 0.001, ymax: 1, xlabel: "k (log)", ylabel: "P(k) (log)",
+      series: [{ pts: line, color: "var(--c4)", label: "0.5·k^(−2)" }, { pts: [[2, 0.125], [4, 0.03125], [8, 0.0078125]], color: "var(--c1)", dots: true, line: false, r: 5, label: "P(2), P(4), P(8)" }] });
+  })();
+  // C9
+  (function () {
+    var g = W.G(8); [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(function (e) { W.add(g, e[0], e[1]); });
+    var bad = [{ x: 60, y: 40 }, { x: 200, y: 170 }, { x: 70, y: 150 }, { x: 210, y: 50 }, { x: 140, y: 175 }, { x: 40, y: 95 }, { x: 235, y: 110 }, { x: 130, y: 30 }];
+    var good = [{ x: 40, y: 25 }, { x: 240, y: 25 }, { x: 240, y: 175 }, { x: 40, y: 175 }, { x: 95, y: 70 }, { x: 185, y: 70 }, { x: 185, y: 130 }, { x: 95, y: 130 }];
+    [["c9a", bad, "careless layout"], ["c9b", good, "tidy layout"]].forEach(function (s) {
+      var v = W.view(g, s[1], { node: function (i) { return { r: 10, label: String.fromCharCode(65 + i), fs: 10, stroke: "var(--c5)" }; }, edge: function () { return { width: 2, op: .75 }; } });
+      W.draw(W.$(s[0]), v.nodes, v.edges, { w: 280, h: 200 });
+      W.$(s[0] + "t").textContent = s[2] + ": " + W.crossings(s[1], g.edges) + " edge crossings";
+    });
+  })();
+  // C10
+  drawNamed("c10g", ["A", "B", "C", "D", "E", "F"], [[200, 35], [110, 125], [290, 125], [50, 215], [170, 215], [290, 215]],
+    [["A", "B"], ["A", "C"], ["B", "D"], ["B", "E"], ["C", "F"], ["E", "F"]], { w: 360, h: 250 });
+  // C11
+  drawNamed("c11g", ["S", "A", "B", "C", "D", "T"], [[40, 140], [170, 50], [170, 230], [320, 50], [320, 230], [450, 140]],
+    [["S", "A", 4], ["S", "B", 2], ["A", "B", 1], ["A", "C", 5], ["B", "C", 8], ["B", "D", 10], ["C", "D", 2], ["C", "T", 6], ["D", "T", 2]], { w: 490, h: 280 });
+  // C12
+  drawNamed("c12g", ["s", "a", "b", "t"], [[45, 130], [200, 45], [200, 215], [355, 130]],
+    [["s", "a", 10], ["s", "b", 5], ["a", "b", 15], ["a", "t", 5], ["b", "t", 10]], { dir: true, w: 400, h: 260 });
+  drawNamed("c12r", ["s", "a", "b", "t"], [[45, 130], [200, 45], [200, 215], [355, 130]],
+    [["a", "s", 10, 0, "var(--c2)", "var(--c2)"], ["s", "b", 5, 0, "var(--c1)", "var(--c1)"], ["a", "b", 5, 16, "var(--c1)", "var(--c1)"], ["b", "a", 10, 16, "var(--c2)", "var(--c2)"], ["a", "t", 5, 0, "var(--c1)", "var(--c1)"], ["t", "b", 10, 0, "var(--c2)", "var(--c2)"]], { dir: true, w: 400, h: 260 });
+  // C13
+  drawNamed("c13g", ["A", "B", "C", "D", "E", "F", "G"], [[50, 60], [160, 40], [130, 170], [290, 170], [270, 40], [390, 110], [480, 200]],
+    [["A", "B"], ["A", "C"], ["B", "C"], ["D", "E"], ["D", "F"], ["E", "F"], ["C", "D"], ["B", "E"], ["F", "G"]], { w: 520, h: 240 });
+});
+</script>
+</body>
+</html>
