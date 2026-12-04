@@ -37,7 +37,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     var week = parseInt(document.body.getAttribute("data-week") || "0", 10);
-    var page = document.body.getAttribute("data-page") || "notes"; // notes | practice | integrated
+    var page = document.body.getAttribute("data-page") || "notes"; // notes | practice | integrated | papers
     var pad = function (n) { return String(n).padStart(2, "0"); };
     var weekHref = function (n) { return "week" + pad(n) + (page === "practice" ? "-practice" : "") + ".html"; };
 
@@ -45,7 +45,8 @@
     var bar = el("header", { class: "topbar" });
     var nav = WEEKS.map(function (w) {
       return '<a href="' + weekHref(w[0]) + '" title="' + w[1] + '"' + (w[0] === week ? ' class="active"' : "") + ">W" + w[0] + "</a>";
-    }).join("") + '<a href="practice-integrated.html" title="Questions spanning several weeks"' + (page === "integrated" ? ' class="active"' : "") + ">Mixed Qs</a>";
+    }).join("") + '<a href="practice-integrated.html" title="Questions spanning several weeks"' + (page === "integrated" ? ' class="active"' : "") + ">Mixed Qs</a>" +
+      '<a href="previous-papers.html" title="Previous year question papers, solved"' + (page === "papers" ? ' class="active"' : "") + ">Past Papers</a>";
     var swap = "";
     if (week && page === "notes") swap = '<a class="practice-link" href="week' + pad(week) + '-practice.html">📝 Practice Qs</a>';
     if (week && page === "practice") swap = '<a class="practice-link" href="week' + pad(week) + '.html">📖 Notes</a>';
@@ -247,7 +248,9 @@
       pg.innerHTML = '<a href="week' + pad(week) + '.html">← Week ' + week + " notes</a>" +
         (week < 12 ? '<a href="week' + pad(week + 1) + '-practice.html">Week ' + (week + 1) + " practice →</a>" : '<a href="practice-integrated.html">Mixed cross-week questions →</a>');
     } else if (pg && page === "integrated") {
-      pg.innerHTML = '<a href="week12-practice.html">← Week 12 practice</a><a href="index.html">All weeks →</a>';
+      pg.innerHTML = '<a href="week12-practice.html">← Week 12 practice</a><a href="previous-papers.html">Previous year papers →</a>';
+    } else if (pg && page === "papers") {
+      pg.innerHTML = '<a href="practice-integrated.html">← Mixed cross-week questions</a><a href="index.html">All weeks →</a>';
     } else if (pg && week) {
       var p = week > 1 ? '<a href="week' + String(week - 1).padStart(2, "0") + '.html">← Week ' + (week - 1) + ": " + WEEKS[week - 2][1] + "</a>" : '<a href="index.html">← All weeks</a>';
       var n = week < 12 ? '<a href="week' + String(week + 1).padStart(2, "0") + '.html">Week ' + (week + 1) + ": " + WEEKS[week][1] + " →</a>" : '<a href="index.html">All weeks →</a>';
