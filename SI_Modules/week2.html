@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 2: Introduction to Estimation – II (Properties of Estimators) | Statistical Inference</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .def { color:#f7c948; font-weight:700; }
+  .note-err { border-left:4px solid #ff6b6b; background:rgba(255,107,107,0.08); border-radius:0 8px 8px 0; padding:0.8rem 1rem; margin:0.8rem 0; font-size:0.92rem; }
+  .note-err b { color:#ff6b6b; }
+  .frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:0.92em; line-height:1.15; margin:0 0.15em; }
+  .frac > span:first-child { border-bottom:1px solid currentColor; padding:0 0.2em; }
+  .muted { color:var(--muted); }
+  .res-table td, .res-table th { padding:0.35rem 0.7rem; }
+  .ctr td, .ctr th { text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚖️ Week 2: Introduction to Estimation – II</h1>
+  <p>Properties of Estimators · Unbiasedness (S² vs S₁²) · Efficiency &amp; Most Efficient Estimator · Cramér–Rao bound · Sufficiency &amp; Factorization Theorem · MVUE &amp; its uniqueness · Mean Squared Error · Best linear unbiased weights · Likelihood Equivalence</p>
+</header>
+<nav>
+  <a href="#unbiased" class="active">Unbiasedness</a>
+  <a href="#efficiency">Efficiency</a>
+  <a href="#sufficiency">Sufficiency</a>
+  <a href="#mvue">MVUE</a>
+  <a href="#mse">MSE &amp; Best Weights</a>
+  <a href="#likelihood">Likelihood Equivalence</a>
+  <a href="#revision">Quick Revision</a>
+  <a href="#practice">Practice</a>
+  <a href="#interactive">Interactive Tools</a>
+</nav>
+
+<div class="container">
+
+<div class="exam-banner">
+  <div class="eb-label">⭐ Exam priority topics in this week</div>
+  <p style="margin:0;"><b>Unbiased estimator</b> (prove E(X̄) = μ, E(S²) = σ² but E(S₁²) ≠ σ², find λ to make an estimator unbiased), <b>Minimum Variance Unbiased Estimator (MVUE)</b> (definition, uniqueness proof, choosing the best of t₁, t₂, t₃) and the <b>Cramér–Rao Lower Bound</b> (Var(θ̂) ≥ 1/I(θ)) are on the professor's priority list. CRLB is worked fully in Week 4.</p>
+  <a href="exam_questions.html">→ See all important questions &amp; exam guidance</a>
+</div>
+
+<!-- ================= UNBIASEDNESS ================= -->
+<section id="unbiased">
+  <h2>🎯 Unbiasedness <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>An estimator is <span class="def">unbiased</span> if, <b>on average</b>, it gives the true parameter value. If we repeatedly took samples, computed the estimator each time and averaged those estimates, an unbiased estimator's average would equal the true parameter.</p>
+    <div class="formula" style="font-size:1.25rem;">θ̂ unbiased for θ  ⇔  E(θ̂) = θ        Bias(θ̂) = E(θ̂) − θ</div>
+    <div class="two-col">
+      <div class="highlight">E(θ̂) ≠ θ ⇒ <b>biased</b><br>E(θ̂) &gt; θ ⇒ <b>positively biased</b><br>E(θ̂) &lt; θ ⇒ <b>negatively biased</b></div>
+      <div class="highlight2"><b>Properties of unbiasedness</b><br>• Statistical accuracy – accurate on average<br>• Zero bias – no systematic over/under-estimation<br>• Sampling distribution is centred on θ<br>• Preferred in comparisons when efficiency is comparable<br>• Practical – reduces systematic error in decisions</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Problem 1 – Sample mean is unbiased for μ</h3>
+    <p><b>Let X<sub>1</sub>, …, X<sub>n</sub> be iid and X̄<sub>n</sub> = (1/n)ΣX<sub>i</sub>. Show that X̄<sub>n</sub> is an unbiased estimator of μ.</b></p>
+    <div class="worked-step">Take θ = μ and θ̂ = X̄<sub>n</sub> = (1/n)ΣX<sub>i</sub>.</div>
+    <div class="worked-step">E(X̄<sub>n</sub>) = E[(1/n)ΣX<sub>i</sub>] = (1/n)E[X<sub>1</sub> + X<sub>2</sub> + … + X<sub>n</sub>] = (1/n)[E(X<sub>1</sub>) + E(X<sub>2</sub>) + … + E(X<sub>n</sub>)]</div>
+    <div class="worked-step">= (1/n)(nμ) = μ   (each X<sub>i</sub> comes from a population with mean μ)</div>
+    <div class="big-result">E(X̄) = μ — the sample mean is unbiased for the mean of <b>any</b> population.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Problem 2 – f(x, θ) = ½(1 + θx)</h3>
+    <p><b>X<sub>1</sub>,…,X<sub>n</sub> iid from f(x, θ) = ½(1 + θx), −1 &lt; x &lt; 1, −1 &lt; θ &lt; 1. Show that 3X̄<sub>n</sub> is unbiased for θ.</b></p>
+    <div class="worked-step">E(X) = ∫<sub>−1</sub><sup>1</sup> ½(1 + θx)x dx = ½∫<sub>−1</sub><sup>1</sup>(x + θx²)dx = ½[x²/2 + θx³/3]<sub>−1</sub><sup>1</sup> = ½[(½ − ½) + (θ/3)(1 + 1)] = ½·(2θ/3) = <b>θ/3</b></div>
+    <div class="worked-step">E(X<sub>i</sub>) = θ/3 for all i  ⇒  E(3X<sub>i</sub>) = 3·θ/3 = θ</div>
+    <div class="worked-step">E(3X̄<sub>n</sub>) = 3E[(1/n)ΣX<sub>i</sub>] = (3/n)·E(ΣX<sub>i</sub>) = (3/n)·n·(θ/3) = <b>θ</b></div>
+    <div class="big-result">3X̄<sub>n</sub> is an unbiased estimator of θ.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Problem 3 – Mobile-phone lives: S² vs S₁² <span class="imp">IMPORTANT</span></h3>
+    <p><b>A population of 3 mobile phones has lives 2, 3 and 4 years. Construct the sampling distribution of the average life for samples of size 2 (with replacement); show that the sample mean is unbiased for the population mean, that S₁² is NOT unbiased for σ², whereas S² is, where</b></p>
+    <div class="formula">S₁² = (1/n) Σ(X<sub>i</sub> − X̄)²        S² = (1/(n−1)) Σ(X<sub>i</sub> − X̄)²</div>
+    <div class="worked-step"><b>Population values.</b> μ = (2 + 3 + 4)/3 = 9/3 = <b>3</b>;  σ² = (1/3)[(2−3)² + (3−3)² + (4−3)²] = (1/3)(1 + 0 + 1) = <b>2/3</b></div>
+    <div class="worked-step"><b>Number of samples.</b> N = 3, n = 2 ⇒ with replacement N<sup>n</sup> = 3² = <b>9</b> samples.</div>
+    <table class="ctr">
+      <tr><th>Sample</th><th>Observations</th><th>Mean X̄</th><th>Σ(X<sub>i</sub> − X̄)²</th><th>S₁² (÷2)</th><th>S² (÷1)</th></tr>
+      <tr><td>1</td><td>2, 2</td><td>2</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>2</td><td>2, 3</td><td>2.5</td><td>0.5</td><td>0.25</td><td>0.5</td></tr>
+      <tr><td>3</td><td>2, 4</td><td>3</td><td>2</td><td>1</td><td>2</td></tr>
+      <tr><td>4</td><td>3, 2</td><td>2.5</td><td>0.5</td><td>0.25</td><td>0.5</td></tr>
+      <tr><td>5</td><td>3, 3</td><td>3</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>6</td><td>3, 4</td><td>3.5</td><td>0.5</td><td>0.25</td><td>0.5</td></tr>
+      <tr><td>7</td><td>4, 2</td><td>3</td><td>2</td><td>1</td><td>2</td></tr>
+      <tr><td>8</td><td>4, 3</td><td>3.5</td><td>0.5</td><td>0.25</td><td>0.5</td></tr>
+      <tr><td>9</td><td>4, 4</td><td>4</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><th>Total</th><th></th><th>27</th><th></th><th>3</th><th>6</th></tr>
+    </table>
+    <div class="worked-step"><b>E(X̄)</b> = (1/k)ΣX̄<sub>i</sub> = (1/9)×27 = <b>3 = μ</b> ⇒ sample mean is unbiased for μ.</div>
+    <div class="worked-step"><b>E(S₁²)</b> = (1/9)×3 = <b>1/3 ≠ σ² = 2/3</b> ⇒ S₁² is a biased (negatively biased) estimator of σ².</div>
+    <div class="worked-step"><b>E(S²)</b> = (1/9)×6 = <b>2/3 = σ²</b> ⇒ S² is an unbiased estimator of σ².</div>
+    <div class="highlight3"><b>General result:</b> E(S₁²) = ((n−1)/n)σ² and E(S²) = σ². Check: ((2−1)/2)·(2/3) = 1/3 ✓. That is why the sample variance uses the divisor n − 1.</div>
+    <h4>Sampling distribution of X̄</h4>
+    <table class="ctr">
+      <tr><th>X̄</th><td>2</td><td>2.5</td><td>3</td><td>3.5</td><td>4</td></tr>
+      <tr><th>P(X̄)</th><td>1/9</td><td>2/9</td><td>3/9</td><td>2/9</td><td>1/9</td></tr>
+    </table>
+    <svg viewBox="0 0 520 170" width="100%" height="170" style="background:#12152a;border-radius:10px;">
+      <line x1="40" y1="140" x2="500" y2="140" stroke="#94a3b8"/>
+      <g fill="#6c63ff"><rect x="70" y="110" width="50" height="30"/><rect x="160" y="80" width="50" height="60"/><rect x="250" y="50" width="50" height="90" fill="#00d4aa"/><rect x="340" y="80" width="50" height="60"/><rect x="430" y="110" width="50" height="30"/></g>
+      <g fill="#e2e8f0" font-size="13" text-anchor="middle"><text x="95" y="158">2</text><text x="185" y="158">2.5</text><text x="275" y="158">3 = μ</text><text x="365" y="158">3.5</text><text x="455" y="158">4</text>
+      <text x="95" y="104">1/9</text><text x="185" y="74">2/9</text><text x="275" y="44">3/9</text><text x="365" y="74">2/9</text><text x="455" y="104">1/9</text></g>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Problem 4 – Poisson: X̄ unbiased for λ</h3>
+    <p><b>If X<sub>1</sub>,…,X<sub>n</sub> is a sample from a Poisson(λ) distribution, show that X̄ is an unbiased estimator of λ.</b></p>
+    <div class="worked-step">Mean of Poisson: E(X) = λ ⇒ E(X<sub>i</sub>) = λ for all i.</div>
+    <div class="worked-step">E(X̄) = E[(1/n)ΣX<sub>i</sub>] = (1/n)ΣE(X<sub>i</sub>) = (1/n)·nλ = <b>λ</b></div>
+    <div class="note-err"><b>Error in notes:</b> the question statement says "geometric distribution with parameter θ … unbiased estimator of λ", but the solution (correctly) uses the <b>Poisson</b> distribution. Read it as Poisson(λ). (For a geometric(θ) sample, X̄ is unbiased for 1/θ.)</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Observations &amp; Limitations</h3>
+    <div class="step"><div class="step-num">1</div><div><b>Unbiased estimators may not be unique.</b> E.g. for a normal population both the sample mean and the sample median are unbiased for μ.</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Unbiased estimators do not always exist.</b> E.g. for Bernoulli(θ) there is no unbiased estimator of θ² based on a single observation; for Poisson(λ) there exists no unbiased estimator of 1/λ.</div></div>
+    <div class="highlight3"><b>Limitation:</b> unbiasedness only requires the <i>average</i> of the estimator to equal θ; it does not require individual values to be reasonably close to θ. Hence we also need small variance → <b>efficiency</b>.</div>
+  </div>
+</section>
+
+<!-- ================= EFFICIENCY ================= -->
+<section id="efficiency">
+  <h2>🏎️ Efficiency &amp; the Most Efficient Estimator</h2>
+  <div class="card">
+    <p>An <span class="def">efficient</span> estimator achieves high precision – small sampling variability (small standard error). Efficiency can be expressed as the reciprocal of the variance. For two <b>unbiased</b> estimators θ̂<sub>1</sub>, θ̂<sub>2</sub> of θ:</p>
+    <div class="formula" style="font-size:1.25rem;">Eff(θ̂<sub>1</sub>, θ̂<sub>2</sub>) = Var(θ̂<sub>2</sub>) / Var(θ̂<sub>1</sub>)</div>
+    <p>Eff &gt; 1 ⇒ θ̂<sub>1</sub> is more efficient. Smaller variance ⇒ smaller mean squared error ⇒ preferred for precision.</p>
+    <h3>Most efficient estimator</h3>
+    <p>Among unbiased estimators, the one with the smallest variance is the most efficient – the <b>Minimum Variance Unbiased Estimator (MVUE)</b>. If an estimator attains the <b>Cramér–Rao lower bound</b> it is the MVUE.</p>
+    <h3>Cramér–Rao Inequality <span class="imp">IMPORTANT</span></h3>
+    <div class="formula" style="font-size:1.3rem;">Var(θ̂) ≥ 1 / I(θ)</div>
+    <p>for any unbiased θ̂ of θ, where <b>I(θ)</b> is the Fisher information – the amount of information the sample provides about θ: I(θ) = n·E[(∂/∂θ log f(X; θ))²] (details and problems in Week 4).</p>
+    <div class="highlight2">If T<sub>1</sub> is the most efficient estimator with variance V<sub>1</sub> and T<sub>2</sub> any other estimator with variance V<sub>2</sub>, the efficiency of T<sub>2</sub> is <b>E = V<sub>1</sub>/V<sub>2</sub></b>. Hence <b>E ≤ 1</b> (cannot exceed unity).</div>
+    <p class="muted">Efficiency is only one consideration – bias–variance trade-offs, robustness and computational feasibility may also matter.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Problem 1 – Mean vs median for a normal population</h3>
+    <p><b>Show that the sample mean is a more efficient estimator than the sample median for estimating the mean of a normal population.</b></p>
+    <div class="worked-step">X̄ ~ N(μ, σ²/n) ⇒ <b>Var(X̄) = σ²/n</b>.</div>
+    <div class="worked-step">For large n, the sample median X̃ from a normal population is approximately normal with mean μ and variance <b>(π/2)(σ²/n) = πσ²/(2n)</b>.</div>
+    <div class="worked-step">Since π/2 ≈ 1.571 &gt; 1:  πσ²/(2n) &gt; σ²/n ⇒ Var(X̄) &lt; Var(X̃).</div>
+    <div class="worked-step">Efficiency of median relative to mean = Var(X̄)/Var(X̃) = (σ²/n)/(πσ²/2n) = <b>2/π ≈ 0.637</b> (≈ 64%).</div>
+    <div class="big-result">The sample mean is more efficient than the sample median.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Problem 2 – Choosing among t₁, t₂, t₃ <span class="imp">IMPORTANT</span></h3>
+    <p><b>X<sub>1</sub>,…,X<sub>5</sub> is a sample from a normal population with unknown mean μ. Consider</b></p>
+    <div class="formula-sm">t<sub>1</sub> = (X<sub>1</sub> + X<sub>2</sub> + X<sub>3</sub> + X<sub>4</sub> + X<sub>5</sub>)/5;    t<sub>2</sub> = (X<sub>1</sub> + X<sub>2</sub>)/2 + X<sub>3</sub>;    t<sub>3</sub> = (2X<sub>1</sub> + X<sub>2</sub> + λX<sub>3</sub>)/3</div>
+    <p><b>where λ makes t<sub>3</sub> unbiased. (i) Are t<sub>1</sub>, t<sub>2</sub> unbiased? (ii) Find λ. (iii) Which is best?</b>  Given E(X<sub>i</sub>) = μ, Var(X<sub>i</sub>) = σ².</p>
+    <div class="worked-step"><b>(i)</b> E(t<sub>1</sub>) = (1/5)ΣE(X<sub>i</sub>) = (1/5)·5μ = μ ⇒ <b>t<sub>1</sub> unbiased</b>.<br>E(t<sub>2</sub>) = ½[E(X<sub>1</sub>) + E(X<sub>2</sub>)] + E(X<sub>3</sub>) = ½(2μ) + μ = 2μ ⇒ <b>t<sub>2</sub> biased</b>.</div>
+    <div class="worked-step"><b>(ii)</b> E(t<sub>3</sub>) = μ ⇒ (1/3)[2E(X<sub>1</sub>) + E(X<sub>2</sub>) + λE(X<sub>3</sub>)] = μ ⇒ 2μ + μ + λμ = 3μ ⇒ λμ = 0 ⇒ <b>λ = 0</b>.</div>
+    <div class="worked-step"><b>(iii) Variances</b> (independent X<sub>i</sub>):<br>
+      Var(t<sub>1</sub>) = (1/25)[5σ²] = <b>σ²/5</b> = 0.2σ²<br>
+      Var(t<sub>2</sub>) = (1/4)[2σ²] + σ² = <b>3σ²/2</b> = 1.5σ²<br>
+      Var(t<sub>3</sub>) = (1/9)[4σ² + σ²] = <b>5σ²/9</b> ≈ 0.556σ²  (λ = 0)</div>
+    <div class="big-result">Var(t<sub>1</sub>) is the least ⇒ <b>t<sub>1</sub> is the best estimator</b> (minimum variance; it is also unbiased).</div>
+    <p class="muted">Relative efficiency of t<sub>3</sub> w.r.t. t<sub>1</sub> = (σ²/5)/(5σ²/9) = 9/25 = 0.36.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Problem 3 – T′ = ΣX<sub>i</sub>/(n+1)</h3>
+    <p><b>X<sub>1</sub>,…,X<sub>n</sub> from a population with mean μ and variance σ². Is T′ = (1/(n+1))ΣX<sub>i</sub> biased? Is it more efficient than X̄?</b></p>
+    <div class="worked-step">E(T′) = (1/(n+1))ΣE(X<sub>i</sub>) = <b>nμ/(n+1) ≠ μ</b> ⇒ T′ is <b>biased</b> (bias = −μ/(n+1)).</div>
+    <div class="worked-step">Var(T′) = (1/(n+1)²)·nσ² = <b>nσ²/(n+1)²</b>;   Var(X̄) = nσ²/n² = <b>σ²/n</b>.</div>
+    <div class="worked-step">n/(n+1)² &lt; 1/n ⇔ n² &lt; (n+1)² (always true) ⇒ Var(T′) &lt; Var(X̄).</div>
+    <div class="big-result">Notes' conclusion: T′ has smaller variance, so it is "more efficient" than X̄.</div>
+    <div class="note-err"><b>Caution:</b> efficiency by variance is defined for <i>unbiased</i> estimators. For a biased T′ compare <b>MSE</b>: MSE(T′) = Var + Bias² = [nσ² + μ²]/(n+1)². This is smaller than σ²/n only when μ² &lt; σ²(2 + 1/n). So T′ is not uniformly better; X̄ remains the MVUE among unbiased estimators.</div>
+  </div>
+</section>
+
+<!-- ================= SUFFICIENCY ================= -->
+<section id="sufficiency">
+  <h2>📦 Sufficiency</h2>
+  <div class="card">
+    <p>Some statistics contain <b>all the information in the data relevant to a parameter</b>. A statistic is sufficient if it retains all the information about the parameter and discards nothing useful.</p>
+    <div class="highlight"><b>Sufficient statistic:</b> T is sufficient for θ if the <b>conditional distribution of the sample given T does not depend on θ</b>.</div>
+    <h3>Neyman–Fisher Factorization Theorem</h3>
+    <p>T = t(X) is sufficient for θ <b>if and only if</b> the likelihood (joint pdf/pmf) factors as</p>
+    <div class="formula" style="font-size:1.2rem;">L(θ | x) = f(x<sub>1</sub>, …, x<sub>n</sub>; θ) = g( t(x), θ ) · h( x<sub>1</sub>, …, x<sub>n</sub> )</div>
+    <p>g depends on the data <b>only through t(x)</b> (and on θ); h depends only on the data, <b>not on θ</b>.</p>
+    <h3>Invariance property of sufficient estimators</h3>
+    <div class="highlight2">If T is sufficient for θ and ψ(T) is a <b>one-to-one</b> function of T, then ψ(T) is sufficient for ψ(θ). (Knowing the sufficient statistic is as informative as having the whole dataset.)</div>
+    <h3>Importance of sufficiency</h3>
+    <div class="two-col">
+      <div class="worked-step"><b>Dimensionality reduction</b> – use the statistic instead of the whole dataset.</div>
+      <div class="worked-step"><b>Efficiency</b> – estimators based on sufficient statistics tend to have lower variance (Rao–Blackwell).</div>
+      <div class="worked-step"><b>Completeness</b> – sufficient statistics are often complete (used to find MVUEs).</div>
+      <div class="worked-step"><b>Decision making</b> – simplifies estimation and hypothesis testing by focusing on the relevant aspects of the data.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Problem 1 – Poisson: X̄ is sufficient for λ</h3>
+    <div class="worked-step">pmf: P(X = x) = e<sup>−λ</sup>λ<sup>x</sup>/x!, x = 0, 1, …, λ &gt; 0.</div>
+    <div class="worked-step">Joint pmf: f(x<sub>1</sub>,…,x<sub>n</sub>; λ) = ∏ P(X<sub>i</sub> = x<sub>i</sub>) = (e<sup>−λ</sup>λ<sup>x<sub>1</sub></sup>/x<sub>1</sub>!) · (e<sup>−λ</sup>λ<sup>x<sub>2</sub></sup>/x<sub>2</sub>!) ⋯ (e<sup>−λ</sup>λ<sup>x<sub>n</sub></sup>/x<sub>n</sub>!)</div>
+    <div class="worked-step">= e<sup>−nλ</sup> λ<sup>Σx<sub>i</sub></sup> / ∏x<sub>i</sub>!  = e<sup>−nλ</sup> λ<sup>n x̄</sup> · <span class="frac"><span>1</span><span>∏x<sub>i</sub>!</span></span>    (since Σx<sub>i</sub> = n x̄)</div>
+    <div class="worked-step">g(t(x), λ) = e<sup>−nλ</sup>λ<sup>n x̄</sup> with t(x) = x̄;   h(x) = 1/∏x<sub>i</sub>! (free of λ).</div>
+    <div class="big-result">By the factorization theorem, X̄ (equivalently ΣX<sub>i</sub>) is sufficient for λ.</div>
+    <div class="note-err"><b>Typo in notes:</b> the joint pmf is written with "+" between the factors; it must be a <b>product</b> (×) – independence multiplies probabilities.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Problem 2 – Exponential(θ): ΣX<sub>i</sub> is sufficient</h3>
+    <div class="worked-step">pdf: f(x, θ) = θe<sup>−θx</sup>, x &gt; 0, θ &gt; 0.</div>
+    <div class="worked-step">L(θ) = θe<sup>−θx<sub>1</sub></sup> · θe<sup>−θx<sub>2</sub></sup> ⋯ θe<sup>−θx<sub>n</sub></sup> = [θ<sup>n</sup> e<sup>−θΣx<sub>i</sub></sup>] · (1)</div>
+    <div class="worked-step">g(t(x), θ) = θ<sup>n</sup>e<sup>−θ t</sup> with t(x) = Σx<sub>i</sub>;   h(x) = 1 (independent of θ).</div>
+    <div class="big-result">Σx<sub>i</sub> is a sufficient statistic for θ (and so is x̄, a one-to-one function of it).</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Problem 3 – N(μ, 1): X̄ is sufficient for μ</h3>
+    <p><b>X<sub>1</sub>,…,X<sub>n</sub> from N(μ, σ² = 1): f(x, μ) = (1/√(2π)) e<sup>−(x−μ)²/2</sup>. Find a sufficient statistic for μ.</b></p>
+    <div class="worked-step">Joint pdf = ∏ (1/√(2π)) e<sup>−(x<sub>i</sub>−μ)²/2</sup> = <span class="frac"><span>1</span><span>(2π)<sup>n/2</sup></span></span> e<sup>−½Σ(x<sub>i</sub>−μ)²</sup>   … (1)</div>
+    <div class="worked-step"><b>Key identity:</b> Σ(x<sub>i</sub> − μ)² = Σ[(x<sub>i</sub> − x̄) + (x̄ − μ)]² = Σ(x<sub>i</sub> − x̄)² + n(x̄ − μ)² + 2(x̄ − μ)Σ(x<sub>i</sub> − x̄) = <b>Σ(x<sub>i</sub> − x̄)² + n(x̄ − μ)²</b>   … (2)  since Σ(x<sub>i</sub> − x̄) = 0.</div>
+    <div class="worked-step">Substitute (2) in (1): f = <span class="frac"><span>1</span><span>(2π)<sup>n/2</sup></span></span> e<sup>−½Σ(x<sub>i</sub>−x̄)²</sup> · e<sup>−n(x̄−μ)²/2</sup></div>
+    <div class="worked-step">g(x̄, μ) = e<sup>−n(x̄−μ)²/2</sup> (depends on data only via x̄);   h(x) = (2π)<sup>−n/2</sup> e<sup>−½Σ(x<sub>i</sub>−x̄)²</sup> (free of μ).</div>
+    <div class="big-result">X̄ is a sufficient statistic for μ.</div>
+    <div class="note-err"><b>Correction:</b> the notes drop the factor −½ in the exponent in the last steps (write e<sup>n(x̄−μ)²</sup>); the correct factor is <b>e<sup>−n(x̄−μ)²/2</sup></b>. The cross-term coefficient is (x̄ − μ), not (x<sub>i</sub> − μ). The conclusion is unchanged.</div>
+  </div>
+</section>
+
+<!-- ================= MVUE ================= -->
+<section id="mvue">
+  <h2>🏆 Minimum Variance Unbiased Estimator (MVUE) <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>An <span class="def">MVUE</span> has two properties: <b>unbiasedness</b> and <b>minimum variance</b> – it achieves the smallest possible variance among <b>all</b> unbiased estimators of the parameter.</p>
+    <div class="two-col">
+      <div class="highlight"><b>Unbiasedness:</b> E(θ̂) = θ for all θ.</div>
+      <div class="highlight2"><b>Minimum variance:</b> for any other unbiased θ̂<sub>2</sub>, Var(θ̂<sub>1</sub>) ≤ Var(θ̂<sub>2</sub>) <b>for all values of θ</b>.</div>
+    </div>
+    <div class="formula">T is MVUE of γ(θ) ⇔ E<sub>θ</sub>(T) = γ(θ) and Var<sub>θ</sub>(T) ≤ Var<sub>θ</sub>(T′) ∀θ ∈ Θ, ∀ unbiased T′</div>
+    <p>Optimal in the sense of least variability; among unbiased estimators it minimises the MSE (MSE = Bias² + Variance, and Bias = 0). Also called UMVUE (uniformly minimum variance). Used widely for optimal parameter estimation.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Theorem – An MVUE is unique <span class="imp">IMPORTANT</span></h3>
+    <p><b>If T<sub>1</sub> and T<sub>2</sub> are both MVU estimators of γ(θ), then T<sub>1</sub> = T<sub>2</sub>.</b></p>
+    <div class="step"><div class="step-num">1</div><div><b>Given:</b> E<sub>θ</sub>(T<sub>1</sub>) = E<sub>θ</sub>(T<sub>2</sub>) = γ(θ) and Var<sub>θ</sub>(T<sub>1</sub>) = Var<sub>θ</sub>(T<sub>2</sub>) ∀θ ∈ Θ   … (1)</div></div>
+    <div class="step"><div class="step-num">2</div><div>Define T = ½(T<sub>1</sub> + T<sub>2</sub>). It is unbiased: E(T) = ½[E(T<sub>1</sub>) + E(T<sub>2</sub>)] = γ(θ).</div></div>
+    <div class="step"><div class="step-num">3</div><div>Var(T) = ¼Var(T<sub>1</sub> + T<sub>2</sub>) = ¼[Var(T<sub>1</sub>) + Var(T<sub>2</sub>) + 2Cov(T<sub>1</sub>, T<sub>2</sub>)] = ¼[Var(T<sub>1</sub>) + Var(T<sub>2</sub>) + 2ρ√(Var(T<sub>1</sub>)Var(T<sub>2</sub>))], ρ = Karl Pearson correlation of T<sub>1</sub>, T<sub>2</sub>.</div></div>
+    <div class="step"><div class="step-num">4</div><div>Using (1): Var(T) = ¼[2Var(T<sub>1</sub>) + 2ρVar(T<sub>1</sub>)] = <b>½Var(T<sub>1</sub>)(1 + ρ)</b>   … (2)</div></div>
+    <div class="step"><div class="step-num">5</div><div>T<sub>1</sub> is MVU ⇒ Var(T) ≥ Var(T<sub>1</sub>) ⇒ ½(1 + ρ) ≥ 1 ⇒ <b>ρ ≥ 1</b>. But |ρ| ≤ 1, so <b>ρ = 1</b>.</div></div>
+    <div class="step"><div class="step-num">6</div><div>ρ = 1 ⇒ exact linear relation T<sub>1</sub> = α + βT<sub>2</sub>   … (3), with α, β free of the x's (may depend on θ).</div></div>
+    <div class="step"><div class="step-num">7</div><div>Expectation of (3): γ(θ) = α + βγ(θ)   … (4).  Variance of (3): Var(T<sub>1</sub>) = β²Var(T<sub>2</sub>) ⇒ β² = 1 ⇒ β = ±1.</div></div>
+    <div class="step"><div class="step-num">8</div><div>ρ = +1 ⇒ regression coefficient positive ⇒ <b>β = 1</b>; then (4) gives <b>α = 0</b>. Substituting in (3): <b>T<sub>1</sub> = T<sub>2</sub></b>. ∎</div></div>
+    <div class="note-err"><b>Typos in notes:</b> E(T) is written "= θ" (should be γ(θ)); "Since |ρ| ≥ 1" should read <b>|ρ| ≤ 1</b>; "MUV" = MVU.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Problem – Bernoulli: G(1 − G) is consistent for p(1 − p)</h3>
+    <p><b>X<sub>1</sub>,…,X<sub>n</sub> are observations on a Bernoulli variate (1 with prob. p, 0 with prob. 1 − p). Show that (Σx<sub>i</sub>/n)(1 − Σx<sub>i</sub>/n) is a consistent estimator of p(1 − p).</b></p>
+    <table class="ctr" style="max-width:300px;"><tr><th>x<sub>i</sub></th><td>1</td><td>0</td></tr><tr><th>P(x<sub>i</sub>)</th><td>p</td><td>1 − p</td></tr></table>
+    <div class="worked-step">E(X<sub>i</sub>) = 1·p + 0·(1 − p) = p;   E(X<sub>i</sub>²) = 1²·p + 0² = p ⇒ Var(X<sub>i</sub>) = p − p² = p(1 − p).</div>
+    <div class="worked-step">H = ΣX<sub>i</sub> ~ Binomial(n, p): E(H) = np, Var(H) = np(1 − p).</div>
+    <div class="worked-step">Let G = ΣX<sub>i</sub>/n = H/n. <b>Sufficient condition</b> for consistency: E(G) → p and Var(G) → 0.<br>E(G) = (1/n)E(H) = p.   Var(G) = (1/n²)·np(1 − p) = p(1 − p)/n → 0.</div>
+    <div class="worked-step">So G is consistent for p. Since g(u) = u(1 − u) is continuous, by the <b>invariance property of consistent estimators</b>, G(1 − G) is consistent for p(1 − p).</div>
+    <p class="muted">Remark: G(1 − G) is consistent but biased: E[G(1−G)] = p(1−p)(n−1)/n.</p>
+  </div>
+</section>
+
+<!-- ================= MSE ================= -->
+<section id="mse">
+  <h2>📉 Mean Squared Error &amp; Best Linear Unbiased Weights</h2>
+  <div class="card">
+    <h3 style="margin-top:0;">Theorem – MSE decomposition</h3>
+    <p><b>Let Y have density f<sub>Y</sub>(y; θ), θ unknown, and θ̂(Y) an estimator. Express its mean squared error.</b></p>
+    <div class="worked-step">MSE(θ̂) = E<sub>Y</sub>[(θ̂(Y) − θ)²]   (definition)</div>
+    <div class="worked-step">Add and subtract E(θ̂): = E[(θ̂ − E(θ̂) + E(θ̂) − θ)²] = E[(θ̂ − Eθ̂)²] + (Eθ̂ − θ)² + 2(Eθ̂ − θ)·E[θ̂ − Eθ̂]</div>
+    <div class="worked-step">The last term is 0 because E[θ̂ − Eθ̂] = 0.</div>
+    <div class="formula" style="font-size:1.25rem;">MSE(θ̂) = Var(θ̂) + [Bias(θ̂)]²</div>
+    <p>Hence to minimise MSE we minimise both the variance and the bias. Restricting attention to <b>unbiased</b> estimators (E θ̂ = θ), <b>MSE(θ̂) = Var(θ̂)</b> – so optimising MSE within the class of unbiased estimators means finding the minimum-variance one (the MVUE).</p>
+    <div class="note-err"><b>Note:</b> the derivation in the notes is garbled (it ends with "Var<sub>Y</sub>[(θ̂(Y) − Bias(θ))²]"). The correct, standard result is MSE = Var + Bias², shown above.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Problem – Minimum-variance unbiased linear combination</h3>
+    <p><b>Y<sub>1</sub>, Y<sub>2</sub>, Y<sub>3</sub>, Y<sub>4</sub> are uncorrelated with E(Y<sub>i</sub>) = iθ, Var(Y<sub>i</sub>) = i²σ², i = 1,…,4 (θ, σ &gt; 0 unknown). Find C<sub>1</sub>,…,C<sub>4</sub> so that ΣC<sub>i</sub>Y<sub>i</sub> is unbiased for θ with least variance.</b></p>
+    <div class="worked-step"><b>Unbiasedness:</b> E(ΣC<sub>i</sub>Y<sub>i</sub>) = ΣC<sub>i</sub>·iθ = θ ⇒ <b>Σ iC<sub>i</sub> = 1</b>   … (1)</div>
+    <div class="worked-step"><b>Variance:</b> Var(ΣC<sub>i</sub>Y<sub>i</sub>) = ΣC<sub>i</sub>²Var(Y<sub>i</sub>) = σ² Σ C<sub>i</sub>² i²   … (2)  (uncorrelated). Minimise ΣC<sub>i</sub>²i² subject to (1).</div>
+    <div class="worked-step"><b>Cauchy–Schwarz:</b> (Σ 1·(iC<sub>i</sub>))² ≤ (Σ1²)(Σ i²C<sub>i</sub>²) = 4 ΣC<sub>i</sub>²i² ⇒ ΣC<sub>i</sub>²i² ≥ 1/4   … (3)</div>
+    <div class="worked-step">Minimum ⇔ equality in (3) ⇔ iC<sub>i</sub> is constant: 1C<sub>1</sub> = 2C<sub>2</sub> = 3C<sub>3</sub> = 4C<sub>4</sub> = k ⇒ C<sub>i</sub> = k/i.</div>
+    <div class="worked-step">From (1): Σ iC<sub>i</sub> = 4k = 1 ⇒ <b>k = 1/4</b>.</div>
+    <div class="big-result">C<sub>1</sub> = 1/4, C<sub>2</sub> = 1/8, C<sub>3</sub> = 1/12, C<sub>4</sub> = 1/16;   estimator = ¼(Y<sub>1</sub> + Y<sub>2</sub>/2 + Y<sub>3</sub>/3 + Y<sub>4</sub>/4), minimum variance = σ²/4</div>
+    <p class="muted">The notes write the bound as "≥ 1/n" — here n = 4 (number of terms), giving 1/4. The notes stop at k = 1/4; the explicit C<sub>i</sub> and the minimum variance σ²·(1/4) follow directly.</p>
+  </div>
+</section>
+
+<!-- ================= LIKELIHOOD ================= -->
+<section id="likelihood">
+  <h2>🔗 Likelihood Equivalence</h2>
+  <div class="card">
+    <p><b>Likelihood principle (likelihood equivalence):</b> all relevant information for estimating a parameter or making inferences is summarised in the <b>likelihood function</b>.</p>
+    <div class="highlight"><b>Likelihood function</b> L(θ | x) measures how well a particular parameter value θ explains the observed data x: L(θ | x) = ∏ f(x<sub>i</sub>; θ).</div>
+    <div class="highlight2"><b>Likelihood equivalence:</b> if two statistical procedures give the same likelihood function for a given dataset, they are equivalent in the information they provide about θ.</div>
+    <p>If θ is re-parameterised as g(θ) with g one-to-one, the MLE of g(θ) is g(θ̂) – consistent with the MLE of θ (invariance of MLE).</p>
+    <div class="worked-step"><b>Example:</b> a simple linear regression with parameters (β<sub>0</sub>, β<sub>1</sub>) re-parameterised in slope-intercept form (α, β) with α = β<sub>0</sub>, β = β<sub>1</sub>: the MLE of (α, β) is the same as the MLE of (β<sub>0</sub>, β<sub>1</sub>).</div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;">Likelihood Equivalence – link with sufficiency</h3>
+    <p>If X<sub>1</sub>,…,X<sub>n</sub> is a random sample with pdf f(x; θ) and T = T(X<sub>1</sub>,…,X<sub>n</sub>) is a statistic such that the conditional distribution of the X<sub>i</sub>'s given T = t does not depend on θ, then T is a <b>sufficient statistic</b> for θ.</p>
+    <div class="highlight3"><b>Note:</b> if g is a real-valued one-to-one function on the range of T, then T is equivalent to T* = g(T); thus if T is sufficient for θ, so is T*.</div>
+    <div class="worked-step"><b>Example:</b> if ΣX<sub>i</sub>, (1/n)Σ(X<sub>i</sub> − μ)², (1/n)Σ(X<sub>i</sub> − X̄)² are sufficient statistics, then X̄, Σ(X<sub>i</sub> − μ)², Σ(X<sub>i</sub> − X̄)² (one-to-one transforms) are also sufficient.</div>
+    <div class="formula">Sufficiency Principle + Conditionality Principle ≡ Likelihood Principle</div>
+    <p class="muted">[Birnbaum, A. (1962). On the Foundations of Statistical Inference. JASA, 57, 269–306.]</p>
+  </div>
+</section>
+
+<!-- ================= REVISION ================= -->
+<section id="revision">
+  <h2>⚡ Quick Revision / Key Formulas</h2>
+  <div class="card">
+    <table>
+      <tr><th>Concept</th><th>Formula / Fact</th></tr>
+      <tr><td>Unbiased</td><td>E(θ̂) = θ;  Bias = E(θ̂) − θ</td></tr>
+      <tr><td>Sample mean</td><td>E(X̄) = μ,  Var(X̄) = σ²/n</td></tr>
+      <tr><td>Sample variances</td><td>E(S²) = σ² (÷(n−1));   E(S₁²) = (n−1)σ²/n (÷n, biased)</td></tr>
+      <tr><td>Mobile phones (2,3,4; n=2)</td><td>μ = 3, σ² = 2/3, E(S₁²) = 1/3, E(S²) = 2/3</td></tr>
+      <tr><td>Relative efficiency</td><td>Eff(θ̂<sub>1</sub>, θ̂<sub>2</sub>) = Var(θ̂<sub>2</sub>)/Var(θ̂<sub>1</sub>);  E = V<sub>1</sub>/V<sub>2</sub> ≤ 1</td></tr>
+      <tr><td>Mean vs median (normal)</td><td>σ²/n vs πσ²/(2n); efficiency of median = 2/π ≈ 0.637</td></tr>
+      <tr><td>t₁, t₂, t₃</td><td>σ²/5, 3σ²/2, 5σ²/9; λ = 0; t₁ best</td></tr>
+      <tr><td>Cramér–Rao</td><td>Var(θ̂) ≥ 1/I(θ)</td></tr>
+      <tr><td>Factorization theorem</td><td>f(x; θ) = g(t(x), θ)·h(x) ⇔ T sufficient</td></tr>
+      <tr><td>Sufficient statistics</td><td>Poisson: Σx<sub>i</sub> (x̄); Exponential: Σx<sub>i</sub>; N(μ,1): x̄</td></tr>
+      <tr><td>MVUE</td><td>unbiased + Var ≤ Var of every unbiased estimator ∀θ; unique</td></tr>
+      <tr><td>MSE</td><td>MSE = Var + Bias²</td></tr>
+      <tr><td>Best linear weights</td><td>E(Y<sub>i</sub>) = iθ, Var = i²σ² ⇒ C<sub>i</sub> = 1/(4i), Var<sub>min</sub> = σ²/4</td></tr>
+      <tr><td>Bernoulli</td><td>G = ΣX<sub>i</sub>/n consistent for p ⇒ G(1−G) consistent for p(1−p)</td></tr>
+      <tr><td>Likelihood principle</td><td>Sufficiency + Conditionality ≡ Likelihood (Birnbaum 1962)</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= PRACTICE ================= -->
+<section id="practice">
+  <h2>📝 Practice Questions</h2>
+  <div class="card">
+    <p><b>Q1.</b> A population consists of 1, 3, 5. Draw all samples of size 2 with replacement and verify that E(X̄) = μ, E(S₁²) ≠ σ², E(S²) = σ².</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>μ = 3, σ² = (4 + 0 + 4)/3 = 8/3. The 9 sample means: 1, 2, 3, 2, 3, 4, 3, 4, 5 → sum 27 → E(X̄) = 3 = μ. Σ(x − x̄)² per sample: 0, 2, 8, 2, 0, 2, 8, 2, 0 (total 24). E(S₁²) = (24/2)/9 = 4/3 ≠ 8/3; E(S²) = 24/9 = 8/3 = σ² ✓. (Use the first interactive tool to verify.)</p>
+    </details>
+  </div>
+  <div class="card">
+    <p><b>Q2.</b> X<sub>1</sub>, X<sub>2</sub>, X<sub>3</sub> iid with mean μ, variance σ². T<sub>1</sub> = (X<sub>1</sub> + X<sub>2</sub> + X<sub>3</sub>)/3, T<sub>2</sub> = (X<sub>1</sub> + 2X<sub>2</sub> + kX<sub>3</sub>)/4. Find k for T<sub>2</sub> unbiased and the efficiency of T<sub>2</sub> relative to T<sub>1</sub>.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>E(T<sub>2</sub>) = (1 + 2 + k)μ/4 = μ ⇒ k = 1. Var(T<sub>1</sub>) = σ²/3; Var(T<sub>2</sub>) = (1 + 4 + 1)σ²/16 = 3σ²/8. Efficiency of T<sub>2</sub> = Var(T<sub>1</sub>)/Var(T<sub>2</sub>) = (1/3)/(3/8) = 8/9 ≈ 0.889. T<sub>1</sub> is better.</p>
+    </details>
+  </div>
+  <div class="card">
+    <p><b>Q3.</b> State the Neyman–Fisher factorization theorem and find a sufficient statistic for θ in an exponential(θ) sample.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>T is sufficient for θ iff f(x<sub>1</sub>,…,x<sub>n</sub>; θ) = g(t(x), θ)·h(x) with h free of θ. For exp(θ): L = θ<sup>n</sup>e<sup>−θΣx<sub>i</sub></sup>·1 ⇒ T = Σx<sub>i</sub> is sufficient.</p>
+    </details>
+  </div>
+  <div class="card">
+    <p><b>Q4.</b> Prove that the MVUE, if it exists, is unique.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>Take T = ½(T<sub>1</sub> + T<sub>2</sub>) (unbiased). Var(T) = ½Var(T<sub>1</sub>)(1 + ρ) ≥ Var(T<sub>1</sub>) ⇒ ρ ≥ 1 ⇒ ρ = 1 ⇒ T<sub>1</sub> = α + βT<sub>2</sub>. Equal variances ⇒ β = 1 (ρ = +1), equal means ⇒ α = 0 ⇒ T<sub>1</sub> = T<sub>2</sub>. (Full steps above.)</p>
+    </details>
+  </div>
+  <div class="card">
+    <p><b>Q5.</b> Show that MSE(θ̂) = Var(θ̂) + Bias². Compute the MSE of T′ = ΣX<sub>i</sub>/(n+1).</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>Expand E[(θ̂ − Eθ̂ + Eθ̂ − θ)²]; cross term vanishes. For T′: Var = nσ²/(n+1)², Bias = −μ/(n+1) ⇒ MSE = (nσ² + μ²)/(n+1)².</p>
+    </details>
+  </div>
+  <div class="card">
+    <p><b>Q6.</b> Y<sub>1</sub>, Y<sub>2</sub> uncorrelated with E(Y<sub>i</sub>) = θ, Var(Y<sub>1</sub>) = σ², Var(Y<sub>2</sub>) = 4σ². Find the unbiased linear combination c<sub>1</sub>Y<sub>1</sub> + c<sub>2</sub>Y<sub>2</sub> with least variance.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>Weights ∝ a<sub>i</sub>/b<sub>i</sub> = 1/1, 1/4 ⇒ normalised by Σa<sub>i</sub>²/b<sub>i</sub> = 1 + 1/4 = 5/4: c<sub>1</sub> = 4/5, c<sub>2</sub> = 1/5. Minimum variance = σ²/(5/4) = 0.8σ². (Check with Tool 3.)</p>
+    </details>
+  </div>
+  <div class="card">
+    <p><b>Q7.</b> Why is the sample mean preferred over the median for a normal population? Give the efficiency.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>Var(X̄) = σ²/n &lt; Var(median) ≈ πσ²/(2n). Efficiency of median = 2/π ≈ 63.7%, i.e. the median needs about 57% more observations to match the mean's precision.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= INTERACTIVE ================= -->
+<section id="interactive">
+  <h2>🧪 Interactive Tools</h2>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0;color:#f7c948;">1. Sampling-Distribution Enumerator (S² vs S₁²)</h3>
+    <p>Enter a small population and sample size; all N<sup>n</sup> samples (with replacement) are listed and E(X̄), E(S₁²), E(S²) compared with μ and σ².</p>
+    <div class="calc-row">
+      <div style="grid-column:span 2;"><label>Population values</label><input type="text" id="sd_pop" value="2, 3, 4"></div>
+      <div><label>Sample size n (2–4)</label><input type="number" id="sd_n" value="2" min="2" max="4"></div>
+    </div>
+    <button onclick="sampDist()">Enumerate</button>
+    <div class="result-box" id="sd_out" style="font-weight:400;max-height:420px;overflow:auto;">Results will appear here…</div>
+  </div>
+
+  <div class="interactive-box" style="border-color:#00d4aa;">
+    <h3 style="margin-top:0;color:#00d4aa;">2. Linear Estimator Analyser (bias, variance, efficiency, MSE)</h3>
+    <p>For T = Σ c<sub>i</sub>X<sub>i</sub> with iid X<sub>i</sub> (mean μ, variance σ²): E(T) = (Σc<sub>i</sub>)μ, Var(T) = (Σc<sub>i</sub>²)σ². Enter one estimator per line as comma-separated weights (fractions allowed).</p>
+    <textarea id="le_w" rows="4" style="width:100%;background:var(--code);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:0.5rem;font-family:monospace;">1/5,1/5,1/5,1/5,1/5
+1/2,1/2,1
+2/3,1/3,0</textarea>
+    <div class="calc-row">
+      <div><label>μ (for MSE)</label><input type="number" id="le_mu" value="10" step="any"></div>
+      <div><label>σ²</label><input type="number" id="le_s2" value="4" step="any" min="0"></div>
+    </div>
+    <button onclick="linEst()">Analyse</button>
+    <div class="result-box" id="le_out" style="font-weight:400;">Results will appear here…</div>
+  </div>
+
+  <div class="interactive-box" style="border-color:#f7c948;">
+    <h3 style="margin-top:0;color:#f7c948;">3. Best Linear Unbiased Weights</h3>
+    <p>Uncorrelated Y<sub>i</sub> with E(Y<sub>i</sub>) = a<sub>i</sub>θ, Var(Y<sub>i</sub>) = b<sub>i</sub>σ². Minimising Σc<sub>i</sub>²b<sub>i</sub> subject to Σc<sub>i</sub>a<sub>i</sub> = 1 gives c<sub>i</sub> = (a<sub>i</sub>/b<sub>i</sub>) / Σ(a<sub>j</sub>²/b<sub>j</sub>). Default = the problem in the notes.</p>
+    <div class="calc-row">
+      <div><label>a<sub>i</sub> (mean multipliers)</label><input type="text" id="bw_a" value="1,2,3,4"></div>
+      <div><label>b<sub>i</sub> (variance multipliers)</label><input type="text" id="bw_b" value="1,4,9,16"></div>
+    </div>
+    <button onclick="bestW()">Find weights</button>
+    <div class="result-box" id="bw_out" style="font-weight:400;">Results will appear here…</div>
+  </div>
+</section>
+
+</div>
+
+<nav class="week-pagination" aria-label="Week navigation"><!--PAGINATION-->
+<a class="pg pg-prev" href="week1.html"><span class="pg-dir">← Previous</span><span class="pg-title">Week 1 – Introduction to Estimation – I</span></a>
+<a class="pg pg-index" href="index.html">⌂ All Weeks</a>
+<a class="pg pg-next" href="week3.html"><span class="pg-dir">Next →</span><span class="pg-title">Week 3 – Point Estimation – I</span></a>
+</nav>
+
+<script>
+function fmt(v,d){ d=(d===undefined)?4:d; return (Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toString(); }
+function parseNum(t){ t=t.trim(); if(t.indexOf('/')>=0){ var p=t.split('/'); return parseFloat(p[0])/parseFloat(p[1]); } return parseFloat(t); }
+function parseList(s){ return s.split(/[\s,;]+/).filter(function(t){return t.length;}).map(parseNum); }
+function gcd(a,b){ return b? gcd(b,a%b) : a; }
+function frac(v){ // nice fraction display for small denominators
+  for(var d=1; d<=400; d++){ var n=Math.round(v*d); if(Math.abs(n/d - v)<1e-9){ var g=gcd(Math.abs(n),d); n/=g; var dd=d/g; return dd===1? String(n) : n+'/'+dd; } }
+  return fmt(v,5);
+}
+
+function sampDist(){
+  var pop=parseList(document.getElementById('sd_pop').value).filter(function(v){return !isNaN(v);}), n=parseInt(document.getElementById('sd_n').value,10), out=document.getElementById('sd_out');
+  if(pop.length<2||pop.length>8){ out.innerHTML='Enter 2–8 population values.'; return; }
+  if(!(n>=2&&n<=4)){ out.innerHTML='n must be 2, 3 or 4.'; return; }
+  var N=pop.length, mu=pop.reduce(function(a,b){return a+b;},0)/N, s2=pop.reduce(function(a,b){return a+(b-mu)*(b-mu);},0)/N;
+  var K=Math.pow(N,n); if(K>4096){ out.innerHTML='Too many samples ('+K+'). Reduce N or n.'; return; }
+  var rows='', sm=0, s1=0, ss=0;
+  for(var k=0;k<K;k++){
+    var idx=k, obs=[]; for(var j=0;j<n;j++){ obs.unshift(pop[idx%N]); idx=Math.floor(idx/N); }
+    var m=obs.reduce(function(a,b){return a+b;},0)/n, d=obs.reduce(function(a,b){return a+(b-m)*(b-m);},0);
+    sm+=m; s1+=d/n; ss+=d/(n-1);
+    if(k<200) rows+='<tr><td>'+(k+1)+'</td><td>'+obs.join(', ')+'</td><td>'+fmt(m)+'</td><td>'+fmt(d)+'</td><td>'+fmt(d/n)+'</td><td>'+fmt(d/(n-1))+'</td></tr>';
+  }
+  out.innerHTML='μ = '+frac(mu)+',  σ² = '+frac(s2)+',  number of samples N<sup>n</sup> = '+K+
+   '<table class="res-table"><tr><th>#</th><th>Sample</th><th>X̄</th><th>Σ(X−X̄)²</th><th>S₁²</th><th>S²</th></tr>'+rows+
+   (K>200?'<tr><td colspan="6">… ('+(K-200)+' more rows not shown)</td></tr>':'')+
+   '<tr><th colspan="2">Total</th><th>'+fmt(sm)+'</th><th></th><th>'+fmt(s1)+'</th><th>'+fmt(ss)+'</th></tr></table>'+
+   'E(X̄) = '+frac(sm/K)+' '+(Math.abs(sm/K-mu)<1e-9?'= μ ✓ unbiased':'')+'<br>'+
+   'E(S₁²) = '+frac(s1/K)+' '+(Math.abs(s1/K-s2)<1e-9?'= σ²':'≠ σ² = '+frac(s2)+' ✗ biased (= (n−1)σ²/n)')+'<br>'+
+   'E(S²) = '+frac(ss/K)+' '+(Math.abs(ss/K-s2)<1e-9?'= σ² ✓ unbiased':'');
+}
+
+function linEst(){
+  var lines=document.getElementById('le_w').value.split('\n').map(function(l){return l.trim();}).filter(function(l){return l.length;});
+  var mu=parseFloat(document.getElementById('le_mu').value), s2=parseFloat(document.getElementById('le_s2').value), out=document.getElementById('le_out');
+  if(!lines.length||isNaN(mu)||!(s2>=0)){ out.innerHTML='Enter weights, μ and σ² ≥ 0.'; return; }
+  var rows='', best=null, bestMse=Infinity, bestUnb=null, bestVar=Infinity;
+  lines.forEach(function(l,i){
+    var c=parseList(l); if(c.some(isNaN)){ rows+='<tr><td>T'+(i+1)+'</td><td colspan="6">could not parse</td></tr>'; return; }
+    var S=c.reduce(function(a,b){return a+b;},0), Q=c.reduce(function(a,b){return a+b*b;},0), n=c.length;
+    var unb=Math.abs(S-1)<1e-9, v=Q*s2, bias=(S-1)*mu, mse=v+bias*bias;
+    var eff = unb ? (1/n)/Q : NaN;
+    rows+='<tr><td>T'+(i+1)+'</td><td>'+n+'</td><td>'+frac(S)+'·μ '+(unb?'✓':'✗')+'</td><td>'+frac(Q)+'·σ²</td><td>'+(unb?fmt(eff,4):'— (biased)')+'</td><td>'+fmt(bias,4)+'</td><td>'+fmt(mse,4)+'</td></tr>';
+    if(mse<bestMse){bestMse=mse;best=i+1;} if(unb&&v<bestVar){bestVar=v;bestUnb=i+1;}
+  });
+  out.innerHTML='<table class="res-table"><tr><th>Est.</th><th>n</th><th>E(T)</th><th>Var(T)</th><th>Eff. vs X̄ of same n</th><th>Bias</th><th>MSE</th></tr>'+rows+'</table>'+
+   (bestUnb?'Best <b>unbiased</b> (min variance): <b>T'+bestUnb+'</b>. ':'No unbiased estimator in the list. ')+'Smallest MSE at μ = '+mu+', σ² = '+s2+': <b>T'+best+'</b>.';
+}
+
+function bestW(){
+  var a=parseList(document.getElementById('bw_a').value), b=parseList(document.getElementById('bw_b').value), out=document.getElementById('bw_out');
+  if(a.length!==b.length||!a.length||a.some(isNaN)||b.some(function(x){return isNaN(x)||x<=0;})){ out.innerHTML='a and b must have equal length; all b &gt; 0.'; return; }
+  var D=0; for(var i=0;i<a.length;i++) D+=a[i]*a[i]/b[i];
+  var rows=''; var chk=0;
+  for(i=0;i<a.length;i++){ var c=(a[i]/b[i])/D; chk+=c*a[i]; rows+='<tr><td>C<sub>'+(i+1)+'</sub></td><td>'+frac(c)+'</td><td>'+fmt(c,5)+'</td></tr>'; }
+  out.innerHTML='Σ a<sub>i</sub>²/b<sub>i</sub> = '+frac(D)+'<table class="res-table"><tr><th>Weight</th><th>Exact</th><th>Decimal</th></tr>'+rows+'</table>'+
+   'Check Σc<sub>i</sub>a<sub>i</sub> = '+fmt(chk,6)+' (unbiased).  <b>Minimum variance = σ² / '+frac(D)+' = '+frac(1/D)+'·σ²</b>';
+}
+
+(function(){
+  var links=document.querySelectorAll('body > nav:not(.week-pagination) a');
+  window.addEventListener('scroll',function(){
+    var cur=''; document.querySelectorAll('section[id]').forEach(function(s){ if(window.scrollY>=s.offsetTop-150) cur=s.id; });
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+cur); });
+  });
+})();
+</script>
+</body>
+</html>

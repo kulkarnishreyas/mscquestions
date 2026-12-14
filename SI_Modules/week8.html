@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 8 – Large Sample Tests</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .fix { border-left:4px solid #ff6b6b; background:rgba(255,107,107,0.08); border-radius:0 8px 8px 0; padding:0.9rem 1rem 0.9rem 1.2rem; margin:1rem 0; }
+  .fix b.t { color:#ff6b6b; }
+  .prob { background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:10px; padding:1.2rem 1.3rem; margin:1.2rem 0; }
+  .prob h4 { font-size:1.05rem; margin-top:0; }
+  .q { color:#e2e8f0; font-style:italic; border-left:3px solid #94a3b8; padding-left:0.8rem; margin-bottom:0.8rem; }
+  .verdict { display:inline-block; padding:0.15rem 0.7rem; border-radius:20px; font-weight:700; font-size:0.85rem; }
+  .rej { background:rgba(255,107,107,0.2); color:#ff6b6b; }
+  .acc { background:rgba(0,212,170,0.2); color:#00d4aa; }
+  td.num, th.num { text-align:right; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📏 Week 8: Large Sample Tests</h1>
+  <p>CLT · Z-test · Conditions &amp; Notation · General Procedure · Single Mean · Difference of Two Means · Single Proportion · Difference of Two Proportions</p>
+</header>
+<nav>
+  <a href="#intro" class="active">Introduction</a>
+  <a href="#basics">Conditions &amp; Notation</a>
+  <a href="#procedure">General Procedure</a>
+  <a href="#mean1">Single Mean</a>
+  <a href="#mean2">Two Means</a>
+  <a href="#prop1">Single Proportion</a>
+  <a href="#prop2">Two Proportions</a>
+  <a href="#errata">Corrections</a>
+  <a href="#revision">Quick Revision</a>
+  <a href="#practice">Practice</a>
+  <a href="#interactive">Interactive Tools</a>
+</nav>
+
+<div class="container">
+
+<div class="exam-banner">
+  <div class="eb-label">⭐ High exam priority</div>
+  <p style="margin:0;color:#e2e8f0;line-height:1.65;">This week covers <b>Z test</b> and <b>Large Sample tests</b> — both on the professor's priority list. Expect a numerical on a <b>single mean, two means, a single proportion or two proportions</b>: state H₀/H₁, α, the Z statistic, compute it, compare with the table value, and write the conclusion. Every problem in the notes is fully worked below (with corrected arithmetic where the notes slip).</p>
+  <a href="exam_questions.html">→ See all important questions &amp; exam guidance</a>
+</div>
+
+<!-- ============ INTRO ============ -->
+<section id="intro">
+  <h2>📘 Introduction to Large Sample Tests <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p><b>Large sample tests</b>, also known as <b>asymptotic tests</b> or <b>z-tests</b>, are hypothesis tests designed for situations where the sample size is sufficiently large. They rely on the <b>Central Limit Theorem</b>: the distribution of the sample mean of a sufficiently large sample is approximately normal, <b>regardless of the shape of the original population distribution</b>.</p>
+    <p>What counts as "large" depends on the test, the research question, the desired precision and the context. There isn't a universal threshold, but general guidelines exist (n ≥ 30 is the usual rule).</p>
+
+    <div class="grid3">
+      <div class="card" style="border-top:4px solid #6c63ff; background:#1e1b3a;">
+        <h4>Central Limit Theorem</h4>
+        <p style="margin:0">As n increases, the sampling distribution of X̄ becomes approximately normal: X̄ ≈ N(μ, σ²/n). A sample size of around <b>30</b> is often considered sufficient; larger is preferred for greater assurance. Holds even if the population is not normal.</p>
+      </div>
+      <div class="card" style="border-top:4px solid #00d4aa; background:#0d2b1e;">
+        <h4>Z-test</h4>
+        <p style="margin:0">Large sample tests often use the Z-test, based on the <b>standard normal distribution</b>. The Z-test is applicable when the population SD is known (for large n the sample SD may replace it).</p>
+      </div>
+      <div class="card" style="border-top:4px solid #f7c948; background:#1f1a00;">
+        <h4>Consistency</h4>
+        <p style="margin:0">Large sample tests are <b>consistent</b>: as n increases, the probability of rejecting a false H₀ approaches 1 — reliable with substantial data.</p>
+      </div>
+    </div>
+    <p>Large samples are preferred when estimating population parameters (mean or proportion) with high precision. In hypothesis testing the test statistic is compared to <b>critical values</b> or <b>p-values</b> to decide about H₀. Large-sample tests are widely used in finance, economics, biology and social sciences — but researchers should verify the assumptions, especially with real-world data.</p>
+
+    <div class="highlight">
+      <b>The single idea behind every test on this page.</b> If T is a statistic with E(T) = θ and standard error SE(T), then for large n
+      <div class="formula">Z = (T − E(T)) / SE(T) &nbsp;~&nbsp; N(0, 1) approximately</div>
+      <table>
+        <tr><th>Test</th><th>T</th><th>SE(T) under H₀</th></tr>
+        <tr><td>Single mean</td><td>x̄</td><td>σ/√n (or s/√n)</td></tr>
+        <tr><td>Two means</td><td>x̄₁ − x̄₂</td><td>√(σ₁²/n₁ + σ₂²/n₂)</td></tr>
+        <tr><td>Single proportion</td><td>p</td><td>√(PQ/n)</td></tr>
+        <tr><td>Two proportions</td><td>p₁ − p₂</td><td>√(P̂Q̂(1/n₁ + 1/n₂)) with pooled P̂</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BASICS ============ -->
+<section id="basics">
+  <h2>📋 Conditions, Notation &amp; Hypotheses</h2>
+  <div class="card">
+    <h3>Conditions for Z-tests</h3>
+    <ul>
+      <li>Data are drawn using a <b>simple random sample (SRS)</b> from the population.</li>
+      <li>Sample size is large (n ≥ 30); the <b>population</b> should be at least 10 times as large as the sample (so that sampling without replacement behaves like independent draws).</li>
+      <li><b>Population variance (standard deviation) is known.</b></li>
+    </ul>
+    <p><b>Note:</b> If the population variance is unknown, the <b>sample SD can be used</b> (valid because n is large).</p>
+    <div class="fix"><b class="t">Wording fix.</b> The notes say "Sample size is large (at least 10 times as large as the sample)". The standard condition is that the <b>population</b> is at least 10 times as large as the sample.</div>
+
+    <h3>General notations used</h3>
+    <table>
+      <tr><th>Population Parameters</th><th>Sample Statistics</th></tr>
+      <tr><td>Population mean (μ)</td><td>Sample mean (X̄)</td></tr>
+      <tr><td>Population standard deviation (σ)</td><td>Sample standard deviation (S)</td></tr>
+      <tr><td>Population size (N)</td><td>Sample size (n)</td></tr>
+      <tr><td>Population proportion (P)</td><td>Sample proportion (p)</td></tr>
+    </table>
+
+    <h3>Points to note for a hypothesis test</h3>
+    <div class="two-col">
+      <div class="highlight">
+        <b>Null Hypothesis H₀</b>
+        <ul style="margin-bottom:0"><li>Statement about the value of a population parameter</li><li>Contains a condition of equality: =, ≥ or ≤</li></ul>
+      </div>
+      <div class="highlight2">
+        <b>Alternative Hypothesis H₁</b>
+        <ul style="margin-bottom:0"><li>The hypothesis the researcher wishes to support</li><li>Must be true if H₀ is false</li><li>Contains ≠, &lt; or &gt;</li><li>Opposite of the null</li></ul>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="highlight3"><b>Rejection Region</b><br>Set of all values of the test statistic that would cause rejection of the null hypothesis.</div>
+      <div class="highlight3"><b>Test Statistic</b><br>A value computed from the sample data used in deciding whether to reject the null hypothesis.</div>
+    </div>
+
+    <h3>Tests for large samples</h3>
+    <div class="grid3">
+      <div class="card" style="border-top:4px solid #6c63ff;"><b>1.</b> Test of significance for a <b>mean</b></div>
+      <div class="card" style="border-top:4px solid #00d4aa;"><b>2.</b> Test of significance for the <b>difference between two means</b></div>
+      <div class="card" style="border-top:4px solid #f7c948;"><b>3.</b> Test of significance for a <b>proportion</b></div>
+    </div>
+    <div class="card" style="border-top:4px solid #ff6b6b; max-width:360px;"><b>4.</b> Test of significance for the <b>difference between two proportions</b></div>
+  </div>
+</section>
+
+<!-- ============ PROCEDURE ============ -->
+<section id="procedure">
+  <h2>🪜 General Procedure for Large-Sample Tests <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <div class="step"><div class="step-num">1</div><div>Describe the population and its parameters. Frame the <b>null hypothesis H₀</b> and the <b>alternative hypothesis H₁</b>.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Describe the sample data.</div></div>
+    <div class="step"><div class="step-num">3</div><div>Specify the desired <b>level of significance α</b>.</div></div>
+    <div class="step"><div class="step-num">4</div><div>Specify the <b>test statistic</b> and its sampling distribution under H₀ for the given data.</div></div>
+    <div class="step"><div class="step-num">5</div><div>Calculate the value of the test statistic under H₀ for the given data.</div></div>
+    <div class="step"><div class="step-num">6</div><div>Find the <b>critical value (table value)</b> from the statistical table of the sampling distribution under H₀ corresponding to α.</div></div>
+    <div class="step"><div class="step-num">7</div><div><b>Decide</b> on rejecting or not rejecting H₀ by comparing the calculated value with the table value.</div></div>
+
+    <h3>Critical values and rejection rules</h3>
+    <table>
+      <tr><th>Alternative hypothesis</th><th>μ ≠ μ₀ (two-tailed)</th><th>μ &gt; μ₀ (right-tailed)</th><th>μ &lt; μ₀ (left-tailed)</th></tr>
+      <tr><td>Critical value</td><td>Z<sub>α/2</sub></td><td>Z<sub>α</sub></td><td>−Z<sub>α</sub></td></tr>
+      <tr><td>Reject H₀ if</td><td>|Z₀| ≥ Z<sub>α/2</sub></td><td>Z₀ &gt; Z<sub>α</sub></td><td>Z₀ &lt; −Z<sub>α</sub></td></tr>
+    </table>
+    <p>In other words: if |test statistic| ≤ table value, H₀ is <b>accepted</b> (not rejected); if |test statistic| &gt; table value, H₀ is <b>rejected</b>.</p>
+
+    <h3>Table of critical values of Z (level of significance)</h3>
+    <table>
+      <tr><th>Level of significance α</th><th class="num">One-tailed</th><th class="num">Two-tailed</th></tr>
+      <tr><td>10% (0.10)</td><td class="num">1.28</td><td class="num">1.645</td></tr>
+      <tr><td>5% (0.05)</td><td class="num">1.645</td><td class="num">1.96</td></tr>
+      <tr><td>2.5% (0.025)</td><td class="num">1.96</td><td class="num">2.24</td></tr>
+      <tr><td>1% (0.01)</td><td class="num">2.33</td><td class="num">2.58</td></tr>
+      <tr><td>0.1% (0.001)</td><td class="num">3.09</td><td class="num">3.30</td></tr>
+    </table>
+    <div class="fix"><b class="t">⚠ Error in the notes' table.</b> The notes list "10% (0.1): 3.09 one-tailed, 3.30 two-tailed". Those values belong to <b>0.1% (α = 0.001)</b>. For <b>10%</b> the critical values are <b>1.28 (one-tailed)</b> and <b>1.645 (two-tailed)</b>. The 5% and 1% rows in the notes (1.645/1.96 and 2.33/2.58) are correct.</div>
+
+    <h3>Rejection regions (picture)</h3>
+    <svg viewBox="0 0 700 245" width="100%" height="245" style="background:#12152a;border-radius:10px;"><path d="M15.4,189.9 L18.1,189.9 L20.7,189.8 L23.4,189.8 L26,189.7 L28.7,189.7 L31.4,189.6 L34,189.5 L36.7,189.3 L39.3,189.2 L42,189 L44.7,188.8 L47.3,188.5 L50,188.2 L52.6,187.9 L55.3,187.5 L58,187 L60.6,186.4 L63.3,185.7 L65.9,184.9 L68.6,184 L71.3,183 L73.9,181.8 L76.6,180.5 L79.2,179 L81.9,177.3 L84.6,175.5 L87.2,173.4 L89.9,171.1 L92.5,168.5 L95.2,165.7 L97.9,162.7 L100.5,159.4 L103.2,155.8 L105.8,152 L108.5,147.9 L111.2,143.5 L113.8,138.9 L116.5,134.1 L119.1,129 L121.8,123.8 L124.5,118.4 L127.1,112.9 L129.8,107.3 L132.4,101.7 L135.1,96 L137.8,90.4 L140.4,84.8 L143.1,79.4 L145.7,74.2 L148.4,69.2 L151.1,64.5 L153.7,60.2 L156.4,56.2 L159,52.7 L161.7,49.6 L164.4,47.1 L167,45 L169.7,43.6 L172.3,42.7 L175,42.4 L177.7,42.7 L180.3,43.6 L183,45 L185.6,47.1 L188.3,49.6 L191,52.7 L193.6,56.2 L196.3,60.2 L198.9,64.5 L201.6,69.2 L204.3,74.2 L206.9,79.4 L209.6,84.8 L212.2,90.4 L214.9,96 L217.6,101.7 L220.2,107.3 L222.9,112.9 L225.5,118.4 L228.2,123.8 L230.9,129 L233.5,134.1 L236.2,138.9 L238.8,143.5 L241.5,147.9 L244.2,152 L246.8,155.8 L249.5,159.4 L252.1,162.7 L254.8,165.7 L257.5,168.5 L260.1,171.1 L262.8,173.4 L265.4,175.5 L268.1,177.3 L270.8,179 L273.4,180.5 L276.1,181.8 L278.7,183 L281.4,184 L284.1,184.9 L286.7,185.7 L289.4,186.4 L292,187 L294.7,187.5 L297.4,187.9 L300,188.2 L302.7,188.5 L305.3,188.8 L308,189 L310.7,189.2 L313.3,189.3 L316,189.5 L318.6,189.6 L321.3,189.7 L324,189.7 L326.6,189.8 L329.3,189.8 L331.9,189.9 L334.6,189.9" fill="none" stroke="#6c63ff" stroke-width="2.5"/><path d="M15.4,189.9 L16.4,189.9 L17.3,189.9 L18.3,189.9 L19.3,189.8 L20.2,189.8 L21.2,189.8 L22.2,189.8 L23.1,189.8 L24.1,189.8 L25.1,189.7 L26,189.7 L27,189.7 L28,189.7 L28.9,189.7 L29.9,189.6 L30.9,189.6 L31.8,189.6 L32.8,189.5 L33.8,189.5 L34.7,189.4 L35.7,189.4 L36.7,189.3 L37.6,189.3 L38.6,189.2 L39.6,189.2 L40.5,189.1 L41.5,189.1 L42.4,189 L43.4,188.9 L44.4,188.8 L45.3,188.7 L46.3,188.6 L47.3,188.6 L48.2,188.4 L49.2,188.3 L50.2,188.2 L51.1,188.1 L52.1,188 L53.1,187.8 L54,187.7 L55,187.5 L56,187.3 L56.9,187.2 L57.9,187 L58.9,186.8 L59.8,186.6 L60.8,186.3 L61.8,186.1 L62.7,185.9 L63.7,185.6 L64.7,185.3 L65.6,185 L66.6,184.7 L67.6,184.4 L68.5,184.1 L69.5,183.7 L70.5,183.3 L71.4,182.9 L72.4,182.5 L73.4,182.1 L74.3,181.7 L75.3,181.2 L76.3,180.7 L77.2,180.2 L78.2,179.6 L79.2,179.1 L80.1,178.5 L81.1,177.9 L82.1,177.2 L83,176.6 L84,175.9 L85,175.2 L85.9,174.4 L86.9,173.7 L87.9,172.9 L88.8,172 L89.8,171.2 L90.7,170.3 L91.7,169.3 L92.7,168.4 L92.7,190 L15.4,190 Z" fill="rgba(255,107,107,0.6)"/><line x1="92.68" y1="60" x2="92.68" y2="195" stroke="#ff6b6b" stroke-dasharray="4,3"/><text x="92.68" y="210" fill="#ff6b6b" font-size="12" text-anchor="middle">-1.96</text><path d="M257.3,168.4 L258.3,169.3 L259.3,170.3 L260.2,171.2 L261.2,172 L262.2,172.9 L263.1,173.7 L264.1,174.4 L265,175.2 L266,175.9 L267,176.6 L267.9,177.2 L268.9,177.9 L269.9,178.5 L270.8,179.1 L271.8,179.6 L272.8,180.2 L273.7,180.7 L274.7,181.2 L275.7,181.7 L276.6,182.1 L277.6,182.5 L278.6,182.9 L279.5,183.3 L280.5,183.7 L281.5,184.1 L282.4,184.4 L283.4,184.7 L284.4,185 L285.3,185.3 L286.3,185.6 L287.3,185.9 L288.2,186.1 L289.2,186.3 L290.2,186.6 L291.1,186.8 L292.1,187 L293.1,187.2 L294,187.3 L295,187.5 L296,187.7 L296.9,187.8 L297.9,188 L298.9,188.1 L299.8,188.2 L300.8,188.3 L301.8,188.4 L302.7,188.6 L303.7,188.6 L304.7,188.7 L305.6,188.8 L306.6,188.9 L307.6,189 L308.5,189.1 L309.5,189.1 L310.5,189.2 L311.4,189.2 L312.4,189.3 L313.3,189.3 L314.3,189.4 L315.3,189.4 L316.2,189.5 L317.2,189.5 L318.2,189.6 L319.1,189.6 L320.1,189.6 L321.1,189.7 L322,189.7 L323,189.7 L324,189.7 L324.9,189.7 L325.9,189.8 L326.9,189.8 L327.8,189.8 L328.8,189.8 L329.8,189.8 L330.7,189.8 L331.7,189.9 L332.7,189.9 L333.6,189.9 L334.6,189.9 L334.6,190 L257.3,190 Z" fill="rgba(255,107,107,0.6)"/><line x1="257.32" y1="60" x2="257.32" y2="195" stroke="#ff6b6b" stroke-dasharray="4,3"/><text x="257.32" y="210" fill="#ff6b6b" font-size="12" text-anchor="middle">1.96</text><line x1="15" y1="190" x2="335" y2="190" stroke="#94a3b8"/><text x="175" y="28" fill="#e2e8f0" font-size="13" text-anchor="middle">Two-tailed, α = 0.05 (H₁: μ ≠ μ₀)</text><text x="175" y="232" fill="#94a3b8" font-size="11" text-anchor="middle">reject if |Z| ≥ 1.96 (2.5% in each tail)</text><text x="175" y="150" fill="#00d4aa" font-size="12" text-anchor="middle">accept H₀</text><path d="M365.4,189.9 L368.1,189.9 L370.7,189.8 L373.4,189.8 L376,189.7 L378.7,189.7 L381.4,189.6 L384,189.5 L386.7,189.3 L389.3,189.2 L392,189 L394.7,188.8 L397.3,188.5 L400,188.2 L402.6,187.9 L405.3,187.5 L408,187 L410.6,186.4 L413.3,185.7 L415.9,184.9 L418.6,184 L421.3,183 L423.9,181.8 L426.6,180.5 L429.2,179 L431.9,177.3 L434.6,175.5 L437.2,173.4 L439.9,171.1 L442.5,168.5 L445.2,165.7 L447.9,162.7 L450.5,159.4 L453.2,155.8 L455.8,152 L458.5,147.9 L461.2,143.5 L463.8,138.9 L466.5,134.1 L469.1,129 L471.8,123.8 L474.5,118.4 L477.1,112.9 L479.8,107.3 L482.4,101.7 L485.1,96 L487.8,90.4 L490.4,84.8 L493.1,79.4 L495.7,74.2 L498.4,69.2 L501.1,64.5 L503.7,60.2 L506.4,56.2 L509,52.7 L511.7,49.6 L514.4,47.1 L517,45 L519.7,43.6 L522.3,42.7 L525,42.4 L527.7,42.7 L530.3,43.6 L533,45 L535.6,47.1 L538.3,49.6 L541,52.7 L543.6,56.2 L546.3,60.2 L548.9,64.5 L551.6,69.2 L554.3,74.2 L556.9,79.4 L559.6,84.8 L562.2,90.4 L564.9,96 L567.6,101.7 L570.2,107.3 L572.9,112.9 L575.5,118.4 L578.2,123.8 L580.9,129 L583.5,134.1 L586.2,138.9 L588.8,143.5 L591.5,147.9 L594.2,152 L596.8,155.8 L599.5,159.4 L602.1,162.7 L604.8,165.7 L607.5,168.5 L610.1,171.1 L612.8,173.4 L615.4,175.5 L618.1,177.3 L620.8,179 L623.4,180.5 L626.1,181.8 L628.7,183 L631.4,184 L634.1,184.9 L636.7,185.7 L639.4,186.4 L642,187 L644.7,187.5 L647.4,187.9 L650,188.2 L652.7,188.5 L655.3,188.8 L658,189 L660.7,189.2 L663.3,189.3 L666,189.5 L668.6,189.6 L671.3,189.7 L674,189.7 L676.6,189.8 L679.3,189.8 L681.9,189.9 L684.6,189.9" fill="none" stroke="#6c63ff" stroke-width="2.5"/><path d="M594.1,151.8 L595.2,153.5 L596.4,155.1 L597.5,156.7 L598.6,158.2 L599.7,159.7 L600.9,161.1 L602,162.5 L603.1,163.9 L604.3,165.1 L605.4,166.4 L606.5,167.6 L607.7,168.7 L608.8,169.8 L609.9,170.9 L611.1,171.9 L612.2,172.9 L613.3,173.8 L614.5,174.7 L615.6,175.6 L616.7,176.4 L617.8,177.2 L619,177.9 L620.1,178.6 L621.2,179.3 L622.4,180 L623.5,180.6 L624.6,181.1 L625.8,181.7 L626.9,182.2 L628,182.7 L629.2,183.2 L630.3,183.6 L631.4,184 L632.6,184.4 L633.7,184.8 L634.8,185.2 L636,185.5 L637.1,185.8 L638.2,186.1 L639.3,186.4 L640.5,186.6 L641.6,186.9 L642.7,187.1 L643.9,187.3 L645,187.5 L646.1,187.7 L647.3,187.9 L648.4,188 L649.5,188.2 L650.7,188.3 L651.8,188.5 L652.9,188.6 L654.1,188.7 L655.2,188.8 L656.3,188.9 L657.4,189 L658.6,189.1 L659.7,189.1 L660.8,189.2 L662,189.3 L663.1,189.3 L664.2,189.4 L665.4,189.4 L666.5,189.5 L667.6,189.5 L668.8,189.6 L669.9,189.6 L671,189.6 L672.2,189.7 L673.3,189.7 L674.4,189.7 L675.5,189.8 L676.7,189.8 L677.8,189.8 L678.9,189.8 L680.1,189.8 L681.2,189.9 L682.3,189.9 L683.5,189.9 L684.6,189.9 L684.6,190 L594.1,190 Z" fill="rgba(255,107,107,0.6)"/><line x1="594.09" y1="60" x2="594.09" y2="195" stroke="#ff6b6b" stroke-dasharray="4,3"/><text x="594.09" y="210" fill="#ff6b6b" font-size="12" text-anchor="middle">1.645</text><line x1="365" y1="190" x2="685" y2="190" stroke="#94a3b8"/><text x="525" y="28" fill="#e2e8f0" font-size="13" text-anchor="middle">Right-tailed, α = 0.05 (H₁: μ &gt; μ₀)</text><text x="525" y="232" fill="#94a3b8" font-size="11" text-anchor="middle">reject if Z &gt; 1.645 (5% in right tail)</text><text x="525" y="150" fill="#00d4aa" font-size="12" text-anchor="middle">accept H₀</text></svg>
+
+    <div class="highlight3">
+      <b>Exam answer template (use for every problem):</b>
+      <ol style="margin-bottom:0">
+        <li><b>Given:</b> list n, x̄, σ or s, p, etc.</li>
+        <li><b>H₀:</b> … &nbsp; <b>H₁:</b> … (say one- or two-tailed)</li>
+        <li><b>Level of significance:</b> α = …</li>
+        <li><b>Test statistic:</b> formula, substitute, compute Z.</li>
+        <li><b>Critical value:</b> Z<sub>α</sub> or Z<sub>α/2</sub> from table.</li>
+        <li><b>Decision:</b> compare |Z| with the table value → reject / accept H₀.</li>
+        <li><b>Conclusion</b> in words of the problem.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SINGLE MEAN ============ -->
+<section id="mean1">
+  <h2>🎯 Test of Hypothesis for a Single Population Mean <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <h3>General procedure (population variance known or unknown)</h3>
+    <div class="step"><div class="step-num">1</div><div>Let μ and σ² be the mean and variance of the population. If μ₀ is an admissible value of μ, frame <b>H₀: μ = μ₀</b> and choose the alternative from (i) H₁: μ ≠ μ₀ (ii) H₁: μ &gt; μ₀ (iii) H₁: μ &lt; μ₀.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Let X₁, X₂, …, Xₙ be a random sample of n observations where n is large (<b>n ≥ 30</b>).</div></div>
+    <div class="step"><div class="step-num">3</div><div>Let the level of significance be α.</div></div>
+    <div class="step"><div class="step-num">4</div><div>
+      (i) If the population variance is <b>known</b>:
+      <div class="formula">Z = (X̄ − μ₀) / (σ/√n) &nbsp;~&nbsp; N(0,1), &nbsp;&nbsp; X̄ = (1/n) Σ Xᵢ</div>
+      (ii) If the population variance is <b>unknown</b>:
+      <div class="formula">Z = (X̄ − μ₀) / (S/√n), &nbsp;&nbsp; S² = (1/(n−1)) Σ (Xᵢ − X̄)²</div>
+      <span style="color:var(--muted);font-size:0.9rem">(The notes print "S = 1/(n−1) Σ(Xᵢ − X̄)²" — that expression is S², the sample variance; S is its square root.)</span>
+    </div></div>
+    <div class="step"><div class="step-num">5</div><div>Calculate Z for the sample.</div></div>
+    <div class="step"><div class="step-num">6</div><div>Find the critical (table) value corresponding to α.</div></div>
+    <div class="step"><div class="step-num">7</div><div>Decide using the rejection rule.</div></div>
+
+    <!-- Problem 1 -->
+    <div class="prob">
+      <h4>Problem 1 – Fluorescent bulbs (two-tailed, α = 1%)</h4>
+      <p class="q">The average lifespan of fluorescent light bulbs, according to the company that makes them, is 1570 hours. A sample of 200 bulbs was found to have a mean life of 1600 hours with a standard deviation of 150 hours. Is the company's claim acceptable at the 1% level of significance?</p>
+      <div class="worked-step"><b>Given:</b> n = 200, X̄ = 1600 h, s = 150 h, μ₀ = 1570 h.</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: μ = 1570 (mean life is 1570 h) &nbsp; H₁: μ ≠ 1570 (two-tailed). <b>α = 0.01.</b></div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">SE = s/√n = 150/√200 = 150/14.1421 = 10.6066</div>
+        <div class="formula-sm">Z = (X̄ − μ₀)/(s/√n) = (1600 − 1570)/10.6066 = 30/10.6066 = <b>2.83</b></div></div>
+      <div class="worked-step"><b>Critical value:</b> Z<sub>α/2</sub> = 2.58 (1%, two-tailed).</div>
+      <div class="worked-step"><b>Decision:</b> |Z| = 2.83 &gt; 2.58 ⇒ <span class="verdict rej">Reject H₀</span></div>
+      <p><b>Conclusion:</b> the mean life of the bulbs is not 1570 hours; the difference between the sample mean and the claimed mean is significant.</p>
+      <div class="fix"><b class="t">⚠ Arithmetic slip in notes.</b> The notes report Z = 10.60 — that is actually the standard error 150/√200 = 10.61, not Z. The correct value is Z = 30/10.61 ≈ <b>2.83</b>. The conclusion (reject H₀ at 1%) is unchanged.</div>
+    </div>
+
+    <!-- Problem 2 -->
+    <div class="prob">
+      <h4>Problem 2 – Thermal conductivity of cement bricks (two-tailed, α = 5%)</h4>
+      <p class="q">The thermal conductivity of a certain kind of cement brick is claimed to be 0.340. From similar studies the variability is σ = 0.01, and the sample mean obtained is 0.343. Test the claim on the basis of n = 35 at the 0.05 level.</p>
+      <div class="worked-step"><b>Given:</b> n = 35, X̄ = 0.343, σ = 0.01, μ₀ = 0.340 (claimed value).</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: μ = 0.340 &nbsp; H₁: μ ≠ 0.340 (two-tailed). <b>α = 0.05.</b></div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">σ/√n = 0.01/√35 = 0.01/5.9161 = 0.0016903</div>
+        <div class="formula-sm">Z = (X̄ − μ₀)/(σ/√n) = (0.343 − 0.340)/0.0016903 = 0.003/0.0016903 = <b>1.77</b></div>
+        <span style="color:var(--muted);font-size:0.9rem">(The notes write (0.340 − 0.343)/… = −1.77; only the sign differs because the numbers are swapped. |Z| = 1.77 either way.)</span></div>
+      <div class="worked-step"><b>Critical value:</b> Z<sub>α/2</sub> = 1.96 (5%, two-tailed).</div>
+      <div class="worked-step"><b>Decision:</b> |Z| = 1.77 &lt; 1.96 ⇒ <span class="verdict acc">Accept H₀</span></div>
+      <p><b>Conclusion:</b> the thermal conductivity of the cement bricks can be taken as 0.340; the difference between sample mean and claimed mean is not significant.</p>
+    </div>
+
+    <!-- Problem 3 -->
+    <div class="prob">
+      <h4>Problem 3 – Travel time of workers (right-tailed, α = 0.025)</h4>
+      <p class="q">In a random sample of 60 workers, the average time taken to get to work is 33.8 minutes with a standard deviation of 6.1 minutes. Can we reject H₀: μ = 32.6 minutes in favour of H₁: μ &gt; 32.6 at α = 0.025?</p>
+      <div class="worked-step"><b>Given:</b> n = 60, X̄ = 33.8, σ ≈ s = 6.1, μ₀ = 32.6.</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: μ = 32.6 &nbsp; H₁: μ &gt; 32.6 (one-tailed, right). <b>α = 0.025.</b></div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">σ/√n = 6.1/√60 = 6.1/7.7460 = 0.7875</div>
+        <div class="formula-sm">Z = (33.8 − 32.6)/0.7875 = 1.2/0.7875 = <b>1.52</b></div></div>
+      <div class="worked-step"><b>Critical value:</b> for α = 0.025 one-tailed, Z<sub>α</sub> = <b>1.96</b>.</div>
+      <div class="worked-step"><b>Decision:</b> Z = 1.52 &lt; 1.96 ⇒ <span class="verdict acc">Accept H₀</span></div>
+      <p><b>Conclusion:</b> we cannot reject H₀: μ = 32.6 minutes in favour of μ &gt; 32.6 at the 0.025 level.</p>
+      <div class="fix"><b class="t">⚠ Wrong critical value in notes.</b> The notes compare with 1.645 ("for 5% and one-tailed"), but the problem asks for α = 0.025, whose one-tailed critical value is <b>1.96</b>. Since 1.52 is below both 1.645 and 1.96, the conclusion (accept H₀) is unchanged.</div>
+    </div>
+
+    <!-- Problem 4 -->
+    <div class="prob">
+      <h4>Problem 4 – Age of policy holders (grouped data, α = 5%)</h4>
+      <p class="q">An insurance agent claims that the average age of policy holders who insure through him is less than the average for all agents, which is 30.5 years. A random sample of 100 policy holders who insured through him gave the following age distribution. Calculate the arithmetic mean and standard deviation of this distribution and use them to test his claim at the 5% level.</p>
+      <table>
+        <tr><th>Age</th><td>16–20</td><td>21–25</td><td>26–30</td><td>31–35</td><td>36–40</td></tr>
+        <tr><th>No. of persons</th><td>12</td><td>22</td><td>20</td><td>30</td><td>16</td></tr>
+      </table>
+      <div class="worked-step"><b>Step 1 – mean &amp; SD by step-deviation</b> with assumed mean A = 28, class width h = 5, N = 100, d = (x − 28)/5:
+        <table>
+          <tr><th>Age (class boundaries)</th><th class="num">f</th><th class="num">x (mid)</th><th class="num">d = (x−28)/5</th><th class="num">fd</th><th class="num">fd²</th></tr>
+          <tr><td>15.5 – 20.5</td><td class="num">12</td><td class="num">18</td><td class="num">−2</td><td class="num">−24</td><td class="num">48</td></tr>
+          <tr><td>20.5 – 25.5</td><td class="num">22</td><td class="num">23</td><td class="num">−1</td><td class="num">−22</td><td class="num">22</td></tr>
+          <tr><td>25.5 – 30.5</td><td class="num">20</td><td class="num">28</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td>30.5 – 35.5</td><td class="num">30</td><td class="num">33</td><td class="num">1</td><td class="num">30</td><td class="num">30</td></tr>
+          <tr><td>35.5 – 40.5</td><td class="num">16</td><td class="num">38</td><td class="num">2</td><td class="num">32</td><td class="num">64</td></tr>
+          <tr><td><b>Total</b></td><td class="num"><b>100</b></td><td></td><td></td><td class="num"><b>16</b></td><td class="num"><b>164</b></td></tr>
+        </table>
+        <span style="color:var(--muted);font-size:0.9rem">(The notes' table prints d as 2, 1, 0, 1, 2 — the minus signs on the first two rows are lost, but the fd column (−24, −22) shows they are −2, −1.)</span>
+        <div class="formula-sm">X̄ = A + h·Σfd/N = 28 + 5(16)/100 = 28 + 0.8 = <b>28.8</b></div>
+        <div class="formula-sm">s = h·√( Σfd²/N − (Σfd/N)² ) = 5√(164/100 − (16/100)²) = 5√(1.64 − 0.0256) = 5√1.6144 = 5 × 1.2706 = <b>6.35</b></div>
+      </div>
+      <div class="worked-step"><b>Step 2 – hypotheses:</b> H₀: μ = 30.5 (sample drawn from a population with mean 30.5; X̄ and μ do not differ significantly) &nbsp; H₁: μ &lt; 30.5 (agent's claim; left-tailed). <b>α = 0.05.</b></div>
+      <div class="worked-step"><b>Step 3 – test statistic:</b>
+        <div class="formula-sm">s/√n = 6.35/√100 = 6.35/10 = 0.635</div>
+        <div class="formula-sm">Z = (28.8 − 30.5)/0.635 = −1.7/0.635 = <b>−2.68</b>, &nbsp; |Z| = 2.68</div></div>
+      <div class="worked-step"><b>Critical value:</b> Z<sub>α</sub> = 1.645 (5%, one-tailed) → reject if Z &lt; −1.645.</div>
+      <div class="worked-step"><b>Decision:</b> Z = −2.68 &lt; −1.645 ⇒ <span class="verdict rej">Reject H₀</span></div>
+      <p><b>Conclusion:</b> the mean age of his policy holders is significantly less than 30.5 years — the agent's claim is supported. (Even a two-tailed test at 5%, |Z| = 2.68 &gt; 1.96, rejects H₀.)</p>
+      <div class="fix"><b class="t">⚠ Typos in notes.</b> (a) H₁ is printed as "μ &lt; 32.6" — it should be <b>μ &lt; 30.5</b> (32.6 belongs to Problem 3). (b) The denominator is printed as 6.35/√10; it must be 6.35/√<b>100</b> (n = 100) — the printed value −2.68 is the one obtained with √100.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TWO MEANS ============ -->
+<section id="mean2">
+  <h2>⚖️ Test of Significance for the Difference Between Two Means <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <h3>General procedure</h3>
+    <div class="step"><div class="step-num">1</div><div>Let μₓ, σₓ² be the mean and variance of the 1st population and μᵧ, σᵧ² those of the 2nd population. Frame <b>H₀: μₓ = μᵧ</b> and choose H₁ from (i) μₓ ≠ μᵧ (ii) μₓ &gt; μᵧ (iii) μₓ &lt; μᵧ.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Let X₁, …, Xₙ be a random sample of n observations from the 1st population and Y₁, …, Yₘ a random sample of m observations from the 2nd, where n and m are large (n, m ≥ 30).</div></div>
+    <div class="step"><div class="step-num">3</div><div>Let the level of significance be α.</div></div>
+    <div class="step"><div class="step-num">4</div><div>
+      (i) Population variances <b>known</b>:
+      <div class="formula">Z = (X̄ − Ȳ) / √( σₓ²/n + σᵧ²/m ) &nbsp;~&nbsp; N(0,1)</div>
+      (ii) When σₓ² = σᵧ² = σ² (common SD σ):
+      <div class="formula">Z = (X̄ − Ȳ) / ( σ √(1/n + 1/m) )</div>
+      (iii) Population variances <b>unknown</b> (use sample SDs):
+      <div class="formula">Z = [ (X̄ − Ȳ) − (μₓ − μᵧ) ] / √( Sₓ²/n + Sᵧ²/m ) &nbsp;&nbsp; (under H₀, μₓ − μᵧ = 0)</div>
+    </div></div>
+    <div class="step"><div class="step-num">5</div><div>Calculate Z for the sample.</div></div>
+    <div class="step"><div class="step-num">6</div><div>Find the table value corresponding to α.</div></div>
+    <div class="step"><div class="step-num">7</div><div>Decide: |Z| ≤ table value ⇒ accept H₀; |Z| &gt; table value ⇒ reject H₀.</div></div>
+    <div class="highlight"><b>Why the variances add:</b> X̄ and Ȳ are independent, so Var(X̄ − Ȳ) = Var(X̄) + Var(Ȳ) = σₓ²/n + σᵧ²/m. Never subtract variances!</div>
+
+    <!-- P1 -->
+    <div class="prob">
+      <h4>Problem 1 – Two brands of bulbs (two-tailed, α = 0.05)</h4>
+      <p class="q">A buyer buys 200 bulbs of each of two brands A and B. Brand A has a mean life of 1400 hours with SD 60 hours; brand B has mean life 1250 hours with SD 50 hours. Do the two brands differ significantly in quality? Use α = 0.05.</p>
+      <div class="worked-step"><b>Given:</b> X̄₁ = 1400, X̄₂ = 1250, σ₁ = 60, σ₂ = 50, n₁ = n₂ = 200. Let μ₁, μ₂ be the mean lives of brands A and B.</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: μ₁ = μ₂ (brands do not differ in quality) &nbsp; H₁: μ₁ ≠ μ₂ (two-tailed). <b>α = 0.05.</b></div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">σ₁²/n₁ = 3600/200 = 18, &nbsp; σ₂²/n₂ = 2500/200 = 12.5</div>
+        <div class="formula-sm">SE = √(18 + 12.5) = √30.5 = 5.5227</div>
+        <div class="formula-sm">Z = (1400 − 1250)/5.5227 = 150/5.5227 = <b>27.16</b></div></div>
+      <div class="worked-step"><b>Critical value:</b> Z<sub>α/2</sub> = 1.96. &nbsp; <b>Decision:</b> 27.16 &gt; 1.96 ⇒ <span class="verdict rej">Reject H₀</span></div>
+      <p><b>Conclusion:</b> the bulbs of the two brands differ significantly in quality (brand A lasts longer). (Notes: 27.17 — rounding only.)</p>
+    </div>
+
+    <!-- P2 -->
+    <div class="prob">
+      <h4>Problem 2 – Two samples from a population with SD 2.5 cm (two-tailed, α = 5%)</h4>
+      <p class="q">The means of two large samples of 500 and 1000 items are 47.5 cm and 48.0 cm respectively. Can the samples be regarded as drawn from the same population with standard deviation 2.5 cm? Test at the 5% level.</p>
+      <div class="worked-step"><b>Given:</b> X̄₁ = 47.5, X̄₂ = 48.0, σ₁ = σ₂ = σ = 2.5, n₁ = 500, n₂ = 1000.</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: μ₁ = μ₂ &nbsp; H₁: μ₁ ≠ μ₂ (two-tailed). <b>α = 0.05.</b></div>
+      <div class="worked-step"><b>Test statistic</b> (common σ):
+        <div class="formula-sm">1/n₁ + 1/n₂ = 1/500 + 1/1000 = 0.002 + 0.001 = 0.003, &nbsp; √0.003 = 0.054772</div>
+        <div class="formula-sm">SE = σ√(1/n₁ + 1/n₂) = 2.5 × 0.054772 = 0.13693</div>
+        <div class="formula-sm">Z = (47.5 − 48.0)/0.13693 = −0.5/0.13693 = <b>−3.65</b>, &nbsp; |Z| = 3.65</div></div>
+      <div class="worked-step"><b>Critical value:</b> Z<sub>α/2</sub> = 1.96. &nbsp; <b>Decision:</b> 3.65 &gt; 1.96 ⇒ <span class="verdict rej">Reject H₀</span></div>
+      <p><b>Conclusion:</b> reject H₀ at 5%; the samples have not come from the same population (with SD 2.5 cm).</p>
+      <div class="fix"><b class="t">⚠ Notes.</b> (a) The solution line says "Level of significance α = 0.01" but the question and the critical value used (1.96) are for 5%. (b) Z is printed as +3.62; the correct value is −0.5/0.13693 = <b>−3.65</b> (|Z| = 3.65). Conclusion unchanged — it would also be rejected at 1% (3.65 &gt; 2.58).</div>
+    </div>
+
+    <!-- P3 -->
+    <div class="prob">
+      <h4>Problem 3 – Bulbs of companies X and Y (two-tailed, α = 1%)</h4>
+      <p class="q">Electric bulbs manufactured by X and Y gave the following results. Using the standard error of the difference between means, state whether there is any significant difference in the mean life of the two makes.</p>
+      <table>
+        <tr><th></th><th class="num">X company</th><th class="num">Y company</th></tr>
+        <tr><td>No. of bulbs used</td><td class="num">100</td><td class="num">100</td></tr>
+        <tr><td>Mean life in hours</td><td class="num">1300</td><td class="num">1248</td></tr>
+        <tr><td>S.D. in hours</td><td class="num">82</td><td class="num">93</td></tr>
+      </table>
+      <div class="worked-step"><b>Given:</b> n₁ = n₂ = 100, x̄₁ = 1300, x̄₂ = 1248, s₁ = 82, s₂ = 93.</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: μ₁ = μ₂ (no significant difference in mean life) &nbsp; H₁: μ₁ ≠ μ₂.</div>
+      <div class="worked-step"><b>Test statistic</b> (variances unknown → sample SDs):
+        <div class="formula-sm">s₁²/n₁ = 6724/100 = 67.24, &nbsp; s₂²/n₂ = 8649/100 = 86.49</div>
+        <div class="formula-sm">SE = √(67.24 + 86.49) = √153.73 = 12.399</div>
+        <div class="formula-sm">z = (1300 − 1248)/12.399 = 52/12.399 = <b>4.19</b></div></div>
+      <div class="worked-step"><b>Critical value:</b> 2.58 (1% level, two-tailed). &nbsp; <b>Decision:</b> 4.19 &gt; 2.58 ⇒ <span class="verdict rej">Reject H₀</span></div>
+      <p><b>Conclusion:</b> there is a significant difference in the mean life of the two makes (significant even at 1%).</p>
+    </div>
+
+    <!-- P4 -->
+    <div class="prob">
+      <h4>Problem 4 – Are athletes taller? (right-tailed, α = 5%)</h4>
+      <p class="q">The mean height of 50 male students who showed above-average participation in college athletics was 68.2 inches with SD 2.5 inches, while 50 male students who showed no interest in such participation had mean height 67.5 inches with SD 2.8 inches. Test the hypothesis that male students who participate in athletics are taller than other students.</p>
+      <table>
+        <tr><th></th><th class="num">Athletic</th><th class="num">Non-athletic</th></tr>
+        <tr><td>n</td><td class="num">50</td><td class="num">50</td></tr>
+        <tr><td>x̄ (inches)</td><td class="num">68.2</td><td class="num">67.5</td></tr>
+        <tr><td>s (inches)</td><td class="num">2.5</td><td class="num">2.8</td></tr>
+      </table>
+      <div class="worked-step"><b>Hypotheses:</b> The samples are large. H₀: μ₁ = μ₂ (no difference in mean height) &nbsp; H₁: μ₁ &gt; μ₂ (one-tailed, right). <b>α = 0.05.</b></div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">z = (68.2 − 67.5)/√(2.5²/50 + 2.8²/50) = 0.7/√((6.25 + 7.84)/50) = 0.7√50/√14.09</div>
+        <div class="formula-sm">= (0.7 × 7.0711)/3.7537 = 4.9497/3.7537 = <b>1.32</b></div></div>
+      <div class="worked-step"><b>Critical value:</b> 1.645 (5%, one-tailed). &nbsp; <b>Decision:</b> 1.32 &lt; 1.645 ⇒ <span class="verdict acc">Accept H₀</span></div>
+      <p><b>Conclusion:</b> we cannot say that athletes are taller than non-athletes. (The notes' H₀ wording "no significant difference in the mean life of the two makes" is copied from Problem 3 — read it as "mean height of the two groups".)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ONE PROPORTION ============ -->
+<section id="prop1">
+  <h2>🎲 Test of Hypothesis for a Population Proportion <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <h3>General procedure</h3>
+    <div class="step"><div class="step-num">1</div><div>Let P be the proportion in the population possessing an attribute. If p₀ is an admissible value, frame <b>H₀: P = p₀</b> and choose H₁ from (i) P ≠ p₀ (ii) P &gt; p₀ (iii) P &lt; p₀.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Let p be the proportion of sample observations possessing the attribute (p = x/n).</div></div>
+    <div class="step"><div class="step-num">3</div><div>Specify the level of significance α.</div></div>
+    <div class="step"><div class="step-num">4</div><div>Test statistic:
+      <div class="formula">z = (p − P) / √(PQ/n), &nbsp;&nbsp; where P + Q = 1</div></div></div>
+    <div class="step"><div class="step-num">5</div><div>Calculate z for the sample.</div></div>
+    <div class="step"><div class="step-num">6</div><div>Find the table value for α.</div></div>
+    <div class="step"><div class="step-num">7</div><div>Decide: |z| ≤ table value ⇒ accept H₀, otherwise reject.</div></div>
+    <div class="highlight2"><b>Why √(PQ/n)?</b> The number of successes X ~ Binomial(n, P), so Var(p) = Var(X/n) = PQ/n. Under H₀ we use the <b>hypothesised</b> P (not the sample p) in the standard error. For large n, by the CLT, p ≈ N(P, PQ/n).</div>
+
+    <!-- P1 -->
+    <div class="prob">
+      <h4>Problem 1 – Throwing dice (two-tailed, α = 5%)</h4>
+      <p class="q">While throwing 5 dice 30 times, a person obtained success 23 times (securing a 6 is a success). Can we consider the difference between the observed and expected results as significant?</p>
+      <div class="worked-step"><b>Given:</b> n = 5 × 30 = 150 throws of a die; x = 23 sixes; p = 23/150 = 0.1533; P = 1/6 = 0.1667, Q = 5/6.</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: P = 1/6 &nbsp; H₁: P ≠ 1/6 (two-tailed). α = 0.05.</div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">p − P = 23/150 − 1/6 = 23/150 − 25/150 = −2/150 = −0.01333</div>
+        <div class="formula-sm">√(PQ/n) = √( (1/6)(5/6)(1/150) ) = √(5/5400) = √0.00092593 = 0.030429</div>
+        <div class="formula-sm">z = −0.01333/0.030429 = <b>−0.438</b>, &nbsp; |z| = 0.438</div>
+        <span style="color:var(--muted);font-size:0.9rem">(Notes simplify to −2×6√30/150 = −0.438 ✔; the "1/50" inside the root in the notes is a typo for 1/150.)</span></div>
+      <div class="worked-step"><b>Critical value:</b> 1.96. &nbsp; <b>Decision:</b> 0.438 &lt; 1.96 ⇒ <span class="verdict acc">Accept H₀</span></div>
+      <p><b>Conclusion:</b> the difference between the sample proportion and the population proportion is not significant — the die behaves as expected.</p>
+    </div>
+
+    <!-- P2 -->
+    <div class="prob">
+      <h4>Problem 2 – Manufacturer's 95% claim (right-tailed, α = 5% and 1%)</h4>
+      <p class="q">A manufacturer claimed that at least 95% of the equipment he supplied to a factory conformed to specifications. An examination of a sample of 200 pieces revealed 18 were faulty. Test his claim at significance levels 0.01 and 0.05.</p>
+      <div class="worked-step"><b>Given:</b> n = 200. Sample proportion of defectives p = 18/200 = 0.09. Claimed population proportion of defectives P = 5/100 = 0.05, Q = 0.95.</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: P = 0.05 (claim holds; ≤ 5% defective) &nbsp; H₁: P &gt; 0.05 (one-tailed, right).</div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">√(PQ/n) = √(0.05 × 0.95/200) = √0.0002375 = 0.015411</div>
+        <div class="formula-sm">z = (0.09 − 0.05)/0.015411 = 0.04√200/√(0.05 × 0.95) = <b>2.596</b></div></div>
+      <div class="worked-step"><b>Critical values (one-tailed):</b> 1.645 at 5%, 2.33 at 1%. &nbsp; <b>Decision:</b> 2.596 &gt; 1.645 and 2.596 &gt; 2.33 ⇒ <span class="verdict rej">Reject H₀ at both levels</span></div>
+      <p><b>Conclusion:</b> the manufacturer's claim is not acceptable. (The line "|z| = 0.438" that appears in the notes here is a leftover from Problem 1 — ignore it.)</p>
+    </div>
+
+    <!-- P3 -->
+    <div class="prob">
+      <h4>Problem 3 – Tea vs coffee in Kerala (two-tailed, α = 5%)</h4>
+      <p class="q">In a sample of 500 people in Kerala, 280 are tea drinkers and the rest coffee drinkers. Can we assume that coffee and tea are equally popular in the state at the 5% level?</p>
+      <div class="worked-step"><b>Given:</b> n = 500, p = 280/500 = 0.56, P = 1/2, Q = 1/2.</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: P = 1/2 (equally popular) &nbsp; H₁: P ≠ 1/2 (two-tailed).</div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">√(PQ/n) = √(0.25/500) = 0.022361</div>
+        <div class="formula-sm">z = (0.56 − 0.5)/0.022361 = 0.06 × 2√500 = 0.06 × 44.721 = <b>2.68</b></div></div>
+      <div class="worked-step"><b>Critical value:</b> 1.96. &nbsp; <b>Decision:</b> 2.68 &gt; 1.96 ⇒ <span class="verdict rej">Reject H₀</span></div>
+      <p><b>Conclusion:</b> coffee and tea are not equally popular in the state (tea is more popular).</p>
+    </div>
+
+    <!-- P4 -->
+    <div class="prob">
+      <h4>Problem 4 – Is the coin unbiased? (two-tailed, α = 1%)</h4>
+      <p class="q">A coin was tossed 900 times and heads appeared 490 times. Does the result support the hypothesis that the coin is unbiased at the 1% level?</p>
+      <div class="worked-step"><b>Given:</b> n = 900, p = 490/900 = 0.5444, P = Q = 1/2.</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: P = 1/2 (coin unbiased) &nbsp; H₁: P ≠ 1/2.</div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">p − P = 490/900 − 450/900 = <b>40/900</b> = 0.04444</div>
+        <div class="formula-sm">√(PQ/n) = √(0.25/900) = 0.5/30 = 0.016667</div>
+        <div class="formula-sm">z = (40/900) × 2√900 = (40/900) × 60 = <b>2.67</b></div></div>
+      <div class="worked-step"><b>Critical value:</b> 2.58 (1%, two-tailed). &nbsp; <b>Decision:</b> 2.67 &gt; 2.58 ⇒ <span class="verdict rej">Reject H₀</span></div>
+      <p><b>Conclusion:</b> the result does <b>not</b> support the hypothesis — the coin is <b>biased</b>.</p>
+      <div class="fix"><b class="t">⚠ Two slips in notes.</b> (a) The numerator is printed as 49/900; it is 490/900 − 1/2 = <b>40/900</b> (49/900 × 60 would give 3.27, not the printed 2.67). (b) The notes reject H₀ but then write "Therefore the conclusion is coin is unbiased" — rejecting H₀ (P = ½) means the coin is <b>biased</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TWO PROPORTIONS ============ -->
+<section id="prop2">
+  <h2>👥 Test of Hypothesis for Equality of Two Population Proportions <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p style="color:var(--muted);font-size:0.9rem">(The heading in the notes reads "Equality of means of two population", but the procedure and all problems concern two <b>proportions</b>.)</p>
+    <h3>General procedure</h3>
+    <div class="step"><div class="step-num">1</div><div>Let Pₓ and Pᵧ be the proportions in population 1 and population 2. Frame <b>H₀: Pₓ = Pᵧ</b> and choose H₁ from (i) Pₓ ≠ Pᵧ (ii) Pₓ &gt; Pᵧ (iii) Pₓ &lt; Pᵧ.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Let p₁ and p₂ be the sample proportions from samples of sizes n₁ and n₂ drawn from populations 1 and 2, where n₁, n₂ are large (&gt; 30).</div></div>
+    <div class="step"><div class="step-num">3</div><div>Specify the level of significance α.</div></div>
+    <div class="step"><div class="step-num">4</div><div>Test statistic:
+      <div class="formula">z = (p₁ − p₂) / √( P Q (1/n₁ + 1/n₂) ) &nbsp;~&nbsp; N(0,1)</div>
+      where the best (pooled) estimate of the common population proportion is
+      <div class="formula">P = (n₁p₁ + n₂p₂)/(n₁ + n₂) = (x₁ + x₂)/(n₁ + n₂), &nbsp;&nbsp; Q = 1 − P</div></div></div>
+    <div class="step"><div class="step-num">5</div><div>Calculate z for the given data.</div></div>
+    <div class="step"><div class="step-num">6</div><div>Find the critical value Z<sub>α</sub> corresponding to α and H₁.</div></div>
+    <div class="step"><div class="step-num">7</div><div>Decide on H₀ using the rejection rule corresponding to H₁.</div></div>
+    <div class="highlight"><b>Why pool?</b> Under H₀ both populations share one proportion P, so the best estimate of it uses all n₁ + n₂ observations. The pooled P is simply (total successes)/(total sample size).</div>
+
+    <!-- P1 -->
+    <div class="prob">
+      <h4>Problem 1 – Smokers in two cities (two-tailed, α = 1%)</h4>
+      <p class="q">In a sample of 600 men from a certain city, 450 are smokers. In a sample of 900 from another city, 450 are smokers. Do the data indicate that the two cities are significantly different with respect to the prevalence of smoking among men?</p>
+      <div class="worked-step"><b>Given:</b> n₁ = 600, p₁ = 450/600 = 0.75; n₂ = 900, p₂ = 450/900 = 0.5.</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: P₁ = P₂ (equal proportion of smokers) &nbsp; H₁: P₁ ≠ P₂ (the notes print "H₀" twice; the second is H₁).</div>
+      <div class="worked-step"><b>Pooled estimate:</b>
+        <div class="formula-sm">P = (600 × 450/600 + 900 × 450/900)/(600 + 900) = (450 + 450)/1500 = 900/1500 = 0.6, &nbsp; Q = 0.4</div></div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">1/600 + 1/900 = 3/1800 + 2/1800 = 5/1800 = 0.0027778</div>
+        <div class="formula-sm">SE = √(0.6 × 0.4 × 5/1800) = √(0.24 × 0.0027778) = √0.00066667 = 0.02582</div>
+        <div class="formula-sm">z = (0.75 − 0.5)/0.02582 = 0.25/0.02582 = <b>9.68</b></div></div>
+      <div class="worked-step"><b>Critical value:</b> 2.58 (1%). &nbsp; <b>Decision:</b> 9.68 &gt; 2.58 ⇒ <span class="verdict rej">Reject H₀</span></div>
+      <p><b>Conclusion:</b> there is a significant difference between the two cities in the prevalence of smoking among men.</p>
+      <div class="highlight3" style="margin-bottom:0"><b>Rounding note:</b> the notes round the SE to 0.026 and get 0.25/0.026 = 9.62. Unrounded, SE = 0.02582 and z = 9.68. Either way, far beyond 2.58.</div>
+    </div>
+
+    <!-- P2 -->
+    <div class="prob">
+      <h4>Problem 2 – Has the machine improved? (left-tailed, α = 5%)</h4>
+      <p class="q">A machine produced 20 defective articles in a batch of 400. After overhauling it produced 10 defectives in a batch of 300. Has the machine improved?</p>
+      <div class="worked-step"><b>Given:</b> P₁, P₂ = proportions defective before and after overhauling. n₁ = 400, p₁ = 20/400 = 0.05; n₂ = 300, p₂ = 10/300 = <b>0.0333</b> (notes print 0.333 — a typo; 0.033 is used in the calculation).</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: P₁ = P₂ &nbsp; H₁: P₂ &lt; P₁ (machine improved; one-tailed). α = 0.05.</div>
+      <div class="worked-step"><b>Pooled estimate:</b>
+        <div class="formula-sm">P = (20 + 10)/(400 + 300) = 30/700 = 3/70 = 0.042857, &nbsp; Q = 67/70 = 0.957143</div></div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">1/400 + 1/300 = 0.0025 + 0.0033333 = 0.0058333</div>
+        <div class="formula-sm">SE = √( (3/70)(67/70)(0.0058333) ) = √(0.041020 × 0.0058333) = √0.00023929 = 0.015469</div>
+        <div class="formula-sm">z = (0.05 − 0.03333)/0.015469 = 0.016667/0.015469 = <b>1.08</b></div></div>
+      <div class="worked-step"><b>Critical value:</b> 1.645 (5%, one-tailed). &nbsp; <b>Decision:</b> 1.08 &lt; 1.645 ⇒ <span class="verdict acc">Accept H₀</span></div>
+      <p><b>Conclusion:</b> the machine has not improved significantly due to overhauling.</p>
+      <div class="fix"><b class="t">⚠ Rounding in notes.</b> The notes compute 0.017/0.015 = 1.13. With unrounded values z = 0.016667/0.015469 ≈ <b>1.08</b>. Conclusion unchanged.</div>
+    </div>
+
+    <!-- P3 -->
+    <div class="prob">
+      <h4>Problem 3 – Fly-over: men vs women (two-tailed, α = 5%)</h4>
+      <p class="q">Random samples of 400 men and 600 women were asked whether they would like a fly-over near their residence; 200 men and 325 women were in favour. Test the equality of proportions of men and women in favour of the proposal.</p>
+      <div class="worked-step"><b>Given:</b> n₁ = 400, p₁ = 200/400 = 0.5; n₂ = 600, p₂ = 325/600 = 0.5417.</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: P₁ = P₂ &nbsp; H₁: P₁ ≠ P₂. α = 0.05.</div>
+      <div class="worked-step"><b>Pooled estimate:</b>
+        <div class="formula-sm">P = (200 + 325)/(400 + 600) = 525/1000 = 0.525, &nbsp; Q = 0.475</div></div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">SE = √(0.525 × 0.475 × (1/400 + 1/600)) = √(0.249375 × 0.0041667) = √0.0010391 = 0.03223</div>
+        <div class="formula-sm">z = (0.5 − 0.5417)/0.03223 = −0.04167/0.03223 = <b>−1.29</b>, &nbsp; |z| ≈ 1.3</div></div>
+      <div class="worked-step"><b>Critical value:</b> 1.96. &nbsp; <b>Decision:</b> 1.29 &lt; 1.96 ⇒ <span class="verdict acc">Accept H₀</span></div>
+      <p><b>Conclusion:</b> men and women favour the proposal equally. (Notes' "since the table value of z &lt; 1.96" should read "since the <b>calculated</b> value of z &lt; 1.96".)</p>
+    </div>
+
+    <!-- P4 -->
+    <div class="prob">
+      <h4>Problem 4 – Male births in towns A and B (two-tailed, α = 1%)</h4>
+      <p class="q">In a year there are 956 births in town A, of which 52.5% were males, whereas in towns A and B combined this proportion in a total of 1406 births was 0.496. Is there any significant difference in the proportion of male births in the two towns?</p>
+      <div class="worked-step"><b>Step 1 – recover town B's data:</b>
+        <div class="formula-sm">n₁ = 956, males in A = 0.525 × 956 = 501.9 ≈ 502, &nbsp; p₁ = 0.525</div>
+        <div class="formula-sm">n₂ = 1406 − 956 = 450; &nbsp; males in A + B = 0.496 × 1406 = 697.4</div>
+        <div class="formula-sm">males in B = 697.4 − 501.9 = 195.5 ⇒ p₂ = 195.5/450 = <b>0.434</b></div></div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: P₁ = P₂ &nbsp; H₁: P₁ ≠ P₂.</div>
+      <div class="worked-step"><b>Pooled estimate</b> is given directly: P = 0.496, Q = 0.504 (check: (956 × 0.525 + 450 × 0.434)/1406 = 0.496 ✔).</div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">1/956 + 1/450 = 0.001046 + 0.002222 = 0.003268</div>
+        <div class="formula-sm">SE = √(0.496 × 0.504 × 0.003268) = √0.00081700 = 0.02858</div>
+        <div class="formula-sm">z = (0.525 − 0.434)/0.02858 = 0.0906/0.02858 = <b>3.17</b></div></div>
+      <div class="worked-step"><b>Critical value:</b> 2.58 (1%, two-tailed). &nbsp; <b>Decision:</b> 3.17 &gt; 2.58 ⇒ <span class="verdict rej">Reject H₀</span></div>
+      <p><b>Conclusion:</b> there is a significant difference in the proportion of male births in the two towns.</p>
+      <div class="fix"><b class="t">⚠ Arithmetic in notes.</b> The notes take 192 male births in B (p₂ = 192/450 = 0.427), whereas 0.496 × 1406 − 502 ≈ 195 (p₂ ≈ 0.434). They also round 1/956 + 1/450 to 0.001 + 0.002 and SE to 0.027, giving z = 0.098/0.027 = 3.63, and quote the 1% table value as "2.50" (it is <b>2.58</b>). Using the notes' own p₂ = 0.427 with the exact SE 0.02858 gives z = 3.43; with the consistent p₂ = 0.434 z ≈ 3.17. In every version z &gt; 2.58, so H₀ is rejected.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ERRATA ============ -->
+<section id="errata">
+  <h2>🛠️ Corrections Summary (notes vs correct values)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Item</th><th>Notes</th><th>Correct</th><th>Conclusion changes?</th></tr>
+      <tr><td>Critical value table, 10% row</td><td>3.09 / 3.30</td><td>1.28 / 1.645 (3.09/3.30 are for 0.1%)</td><td>—</td></tr>
+      <tr><td>Mean P1 (bulbs)</td><td>Z = 10.60</td><td>Z = 2.83</td><td>No (reject)</td></tr>
+      <tr><td>Mean P3 (workers)</td><td>Critical 1.645</td><td>Critical 1.96 (α = 0.025)</td><td>No (accept)</td></tr>
+      <tr><td>Mean P4 (ages)</td><td>H₁: μ &lt; 32.6, 6.35/√10</td><td>H₁: μ &lt; 30.5, 6.35/√100</td><td>No (reject)</td></tr>
+      <tr><td>Two means P2</td><td>α = 0.01, Z = 3.62</td><td>α = 0.05, Z = −3.65</td><td>No (reject)</td></tr>
+      <tr><td>Proportion P4 (coin)</td><td>49/900; "coin is unbiased"</td><td>40/900; coin is <b>biased</b></td><td><b>Yes – wording</b></td></tr>
+      <tr><td>Two props P1</td><td>z = 9.62</td><td>z = 9.68</td><td>No</td></tr>
+      <tr><td>Two props P2</td><td>p₂ = 0.333, z = 1.13</td><td>p₂ = 0.0333, z = 1.08</td><td>No</td></tr>
+      <tr><td>Two props P4</td><td>p₂ = 0.427, z = 3.63, table 2.50</td><td>p₂ ≈ 0.434, z ≈ 3.17, table 2.58</td><td>No (reject)</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ REVISION ============ -->
+<section id="revision">
+  <h2>📝 Quick Revision / Key Formulas</h2>
+  <div class="card">
+    <table>
+      <tr><th>Test</th><th>H₀</th><th>Test statistic Z (≈ N(0,1))</th></tr>
+      <tr><td>Single mean, σ known</td><td>μ = μ₀</td><td>(x̄ − μ₀)/(σ/√n)</td></tr>
+      <tr><td>Single mean, σ unknown</td><td>μ = μ₀</td><td>(x̄ − μ₀)/(s/√n)</td></tr>
+      <tr><td>Two means, σ₁, σ₂ known</td><td>μ₁ = μ₂</td><td>(x̄₁ − x̄₂)/√(σ₁²/n₁ + σ₂²/n₂)</td></tr>
+      <tr><td>Two means, common σ</td><td>μ₁ = μ₂</td><td>(x̄₁ − x̄₂)/(σ√(1/n₁ + 1/n₂))</td></tr>
+      <tr><td>Two means, σ's unknown</td><td>μ₁ = μ₂</td><td>(x̄₁ − x̄₂)/√(s₁²/n₁ + s₂²/n₂)</td></tr>
+      <tr><td>Single proportion</td><td>P = p₀</td><td>(p − P)/√(PQ/n)</td></tr>
+      <tr><td>Two proportions</td><td>P₁ = P₂</td><td>(p₁ − p₂)/√(PQ(1/n₁ + 1/n₂)), P = (x₁ + x₂)/(n₁ + n₂)</td></tr>
+    </table>
+    <div class="two-col">
+      <div class="highlight3"><b>Critical values</b><br>5%: 1.645 (one), 1.96 (two)<br>1%: 2.33 (one), 2.58 (two)<br>10%: 1.28 (one), 1.645 (two)</div>
+      <div class="highlight2"><b>Decision</b><br>Two-tailed: reject if |Z| ≥ Z<sub>α/2</sub><br>Right: reject if Z &gt; Z<sub>α</sub><br>Left: reject if Z &lt; −Z<sub>α</sub></div>
+    </div>
+    <div class="highlight"><b>Large sample:</b> n ≥ 30 (CLT). Use σ if known, else s. Proportions use the <b>hypothesised</b> P in the SE; two-proportion test uses the <b>pooled</b> P.</div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice">
+  <h2>✍️ Practice Questions</h2>
+  <div class="card">
+    <p><b>Q1.</b> A sample of 64 students has mean weight 70 kg. Can it be regarded as a sample from a population with mean 68 kg and SD 6 kg at 5%?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>H₀: μ = 68, H₁: μ ≠ 68. Z = (70 − 68)/(6/√64) = 2/0.75 = 2.67 &gt; 1.96 ⇒ reject H₀; the sample is not from that population.</p>
+    </details>
+
+    <p><b>Q2.</b> Recompute the notes' bulb problem: n = 200, x̄ = 1600, s = 150, μ₀ = 1570, α = 1%.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>SE = 150/√200 = 10.61; Z = 30/10.61 = 2.83 &gt; 2.58 ⇒ reject H₀. (Notes report 10.60 by mistake — that is the SE.)</p>
+    </details>
+
+    <p><b>Q3.</b> Samples of sizes 1000 and 2000 have means 67.5 and 68.0 inches. Can they be regarded as from the same population with SD 2.5 inches at 5%?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>SE = 2.5√(1/1000 + 1/2000) = 2.5 × 0.03873 = 0.0968. Z = −0.5/0.0968 = −5.16; |Z| &gt; 1.96 ⇒ reject H₀; not from the same population.</p>
+    </details>
+
+    <p><b>Q4.</b> In 600 throws of a die, 6 appeared 120 times. Is the die biased at 1%?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>P = 1/6, p = 0.2, SE = √((1/6)(5/6)/600) = 0.01521. z = (0.2 − 0.1667)/0.01521 = 2.19 &lt; 2.58 ⇒ accept H₀ at 1%; the die cannot be called biased at 1% (it would be at 5%).</p>
+    </details>
+
+    <p><b>Q5.</b> A coin is tossed 900 times, giving 490 heads. Test at 1% whether the coin is unbiased, and state the correct conclusion.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>z = (490/900 − 0.5)/√(0.25/900) = (40/900)/(1/60) = 2.67 &gt; 2.58 ⇒ reject H₀: P = ½ — the coin is <b>biased</b> at 1%.</p>
+    </details>
+
+    <p><b>Q6.</b> In city A, 20% of a random sample of 900 schoolboys had a defect; in city B, 18.5% of 1600 boys had it. Is the difference significant at 5%?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>x₁ = 180, x₂ = 296; P = 476/2500 = 0.1904, Q = 0.8096. SE = √(0.1904 × 0.8096 × (1/900 + 1/1600)) = √(0.15414 × 0.0017361) = 0.01636. z = 0.015/0.01636 = 0.92 &lt; 1.96 ⇒ not significant.</p>
+    </details>
+
+    <p><b>Q7.</b> State the conditions for a Z-test and explain why the standard error for a single proportion uses P (hypothesised) rather than p.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>SRS; n large (≥ 30) and population ≥ 10× sample; σ known (else s for large n). Under H₀ the distribution of p is fully specified as approx. N(P, PQ/n) with the hypothesised P — the test statistic's null distribution must be computed assuming H₀ is true.</p>
+    </details>
+
+    <p><b>Q8.</b> Why is a large-sample test called "consistent"?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>Because as n → ∞ the probability of rejecting a false H₀ (the power) tends to 1: the SE σ/√n → 0, so any fixed true difference μ − μ₀ ≠ 0 produces |Z| → ∞.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE ============ -->
+<section id="interactive">
+  <h2>🧪 Interactive Tools</h2>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0; color:#f7c948;">Z-test for Means (single mean / two means)</h3>
+    <div class="calc-row">
+      <div><label>Test</label><select id="zm_type" onchange="zmToggle()"><option value="one">Single mean</option><option value="two">Difference of two means</option></select></div>
+      <div><label>Alternative</label><select id="zm_alt"><option value="ne">≠ (two-tailed)</option><option value="gt">&gt; (right-tailed)</option><option value="lt">&lt; (left-tailed)</option></select></div>
+      <div><label>α</label><input type="number" id="zm_a" value="0.05" step="any"></div>
+    </div>
+    <div class="calc-row">
+      <div><label>x̄₁</label><input type="number" id="zm_x1" value="1600" step="any"></div>
+      <div><label>σ₁ or s₁</label><input type="number" id="zm_s1" value="150" step="any"></div>
+      <div><label>n₁</label><input type="number" id="zm_n1" value="200"></div>
+    </div>
+    <div class="calc-row" id="zm_one_row">
+      <div><label>μ₀ (hypothesised mean)</label><input type="number" id="zm_mu" value="1570" step="any"></div>
+    </div>
+    <div class="calc-row" id="zm_two_row" style="display:none">
+      <div><label>x̄₂</label><input type="number" id="zm_x2" value="1250" step="any"></div>
+      <div><label>σ₂ or s₂</label><input type="number" id="zm_s2" value="50" step="any"></div>
+      <div><label>n₂</label><input type="number" id="zm_n2" value="200"></div>
+    </div>
+    <button onclick="zmCalc()">Run Z-test</button>
+    <div class="result-box" id="zm_out">Results will appear here...</div>
+  </div>
+
+  <div class="interactive-box" style="border-color:#00d4aa;">
+    <h3 style="margin-top:0; color:#00d4aa;">Z-test for Proportions (single / two proportions)</h3>
+    <div class="calc-row">
+      <div><label>Test</label><select id="zp_type" onchange="zpToggle()"><option value="one">Single proportion</option><option value="two">Two proportions (pooled)</option></select></div>
+      <div><label>Alternative</label><select id="zp_alt"><option value="ne">≠ (two-tailed)</option><option value="gt">&gt; (right-tailed)</option><option value="lt">&lt; (left-tailed)</option></select></div>
+      <div><label>α</label><input type="number" id="zp_a" value="0.01" step="any"></div>
+    </div>
+    <div class="calc-row">
+      <div><label>x₁ (successes)</label><input type="number" id="zp_x1" value="490"></div>
+      <div><label>n₁</label><input type="number" id="zp_n1" value="900"></div>
+      <div id="zp_P_box"><label>P (hypothesised)</label><input type="number" id="zp_P" value="0.5" step="any"></div>
+    </div>
+    <div class="calc-row" id="zp_two_row" style="display:none">
+      <div><label>x₂ (successes)</label><input type="number" id="zp_x2" value="450"></div>
+      <div><label>n₂</label><input type="number" id="zp_n2" value="900"></div>
+    </div>
+    <button onclick="zpCalc()">Run Z-test</button>
+    <div class="result-box" id="zp_out">Results will appear here...</div>
+  </div>
+
+  <div class="interactive-box" style="border-color:#f7c948;">
+    <h3 style="margin-top:0; color:#f7c948;">Z ↔ p-value / Critical Value Lookup</h3>
+    <div class="calc-row">
+      <div><label>Observed z (for p-value)</label><input type="number" id="zl_z" value="2.67" step="any"></div>
+      <div><label>α (for critical values)</label><input type="number" id="zl_a" value="0.05" step="any"></div>
+    </div>
+    <button onclick="zlCalc()">Look up</button>
+    <div class="result-box" id="zl_out">Results will appear here...</div>
+  </div>
+</section>
+
+</div>
+
+<nav class="week-pagination" aria-label="Week navigation"><!--PAGINATION-->
+<a class="pg pg-prev" href="week7.html"><span class="pg-dir">← Previous</span><span class="pg-title">Week 7 – Testing of Hypothesis – Neyman–Pearson Lemma</span></a>
+<a class="pg pg-index" href="index.html">⌂ All Weeks</a>
+<a class="pg pg-next" href="week9.html"><span class="pg-dir">Next →</span><span class="pg-title">Week 9 – Small Sample Tests – I</span></a>
+</nav>
+
+<script>
+function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y;}
+function Phi(z){return 0.5*(1+erf(z/Math.SQRT2));}
+function invPhi(p){const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416];const pl=0.02425;let q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}q=p-0.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
+function v(id){return parseFloat(document.getElementById(id).value);}
+function fx(x,d){return x.toFixed(d===undefined?4:d);}
+function decide(z,alt,a){
+  let crit,rej,p,rule;
+  if(alt==='ne'){crit=invPhi(1-a/2);rej=Math.abs(z)>=crit;p=2*(1-Phi(Math.abs(z)));rule='|Z| ≥ '+fx(crit,3);}
+  else if(alt==='gt'){crit=invPhi(1-a);rej=z>crit;p=1-Phi(z);rule='Z &gt; '+fx(crit,3);}
+  else{crit=invPhi(1-a);rej=z<-crit;p=Phi(z);rule='Z &lt; −'+fx(crit,3);}
+  return '<br>Reject H₀ if '+rule+' &nbsp;|&nbsp; p-value = '+fx(p,5)+'<br><b>Decision: '+(rej?'<span style="color:#ff6b6b">Reject H₀</span>':'Do not reject (accept) H₀')+'</b> at α = '+a;
+}
+function zmToggle(){const two=document.getElementById('zm_type').value==='two';document.getElementById('zm_two_row').style.display=two?'grid':'none';document.getElementById('zm_one_row').style.display=two?'none':'grid';}
+function zpToggle(){const two=document.getElementById('zp_type').value==='two';document.getElementById('zp_two_row').style.display=two?'grid':'none';document.getElementById('zp_P_box').style.display=two?'none':'block';}
+function zmCalc(){
+  const o=document.getElementById('zm_out'),t=document.getElementById('zm_type').value,alt=document.getElementById('zm_alt').value,a=v('zm_a');
+  const x1=v('zm_x1'),s1=v('zm_s1'),n1=v('zm_n1');
+  if(!(a>0&&a<1&&s1>0&&n1>0)||isNaN(x1)){o.innerHTML='Please enter valid values (σ&gt;0, n&gt;0, 0&lt;α&lt;1).';return;}
+  let h,z;
+  if(t==='one'){const mu=v('zm_mu');if(isNaN(mu)){o.innerHTML='Enter μ₀.';return;}const se=s1/Math.sqrt(n1);z=(x1-mu)/se;
+    h='SE = σ/√n = '+s1+'/√'+n1+' = '+fx(se)+'<br>Z = ('+x1+' − '+mu+')/'+fx(se)+' = <b>'+fx(z,3)+'</b>';}
+  else{const x2=v('zm_x2'),s2=v('zm_s2'),n2=v('zm_n2');if(!(s2>0&&n2>0)||isNaN(x2)){o.innerHTML='Enter valid sample-2 values.';return;}
+    const a1=s1*s1/n1,a2=s2*s2/n2,se=Math.sqrt(a1+a2);z=(x1-x2)/se;
+    h='σ₁²/n₁ = '+fx(a1)+', σ₂²/n₂ = '+fx(a2)+'<br>SE = √('+fx(a1)+' + '+fx(a2)+') = '+fx(se)+'<br>Z = ('+x1+' − '+x2+')/'+fx(se)+' = <b>'+fx(z,3)+'</b>';}
+  if(Math.min(n1,t==='two'?v('zm_n2'):n1)<30)h+='<br><span style="color:#f7c948">Note: n &lt; 30 — a large-sample Z test may not be appropriate (see Week 9 t-test).</span>';
+  o.innerHTML=h+decide(z,alt,a);
+}
+function zpCalc(){
+  const o=document.getElementById('zp_out'),t=document.getElementById('zp_type').value,alt=document.getElementById('zp_alt').value,a=v('zp_a');
+  const x1=v('zp_x1'),n1=v('zp_n1');
+  if(!(a>0&&a<1&&n1>0&&x1>=0&&x1<=n1)){o.innerHTML='Please enter 0 ≤ x₁ ≤ n₁ and 0&lt;α&lt;1.';return;}
+  const p1=x1/n1;let h,z;
+  if(t==='one'){const P=v('zp_P');if(!(P>0&&P<1)){o.innerHTML='Enter 0&lt;P&lt;1.';return;}const se=Math.sqrt(P*(1-P)/n1);z=(p1-P)/se;
+    h='p = '+x1+'/'+n1+' = '+fx(p1)+', P = '+P+', Q = '+fx(1-P)+'<br>SE = √(PQ/n) = '+fx(se,5)+'<br>z = ('+fx(p1)+' − '+P+')/'+fx(se,5)+' = <b>'+fx(z,3)+'</b>';}
+  else{const x2=v('zp_x2'),n2=v('zp_n2');if(!(n2>0&&x2>=0&&x2<=n2)){o.innerHTML='Enter 0 ≤ x₂ ≤ n₂.';return;}
+    const p2=x2/n2,P=(x1+x2)/(n1+n2),Q=1-P,se=Math.sqrt(P*Q*(1/n1+1/n2));z=(p1-p2)/se;
+    h='p₁ = '+fx(p1)+', p₂ = '+fx(p2)+'<br>Pooled P = ('+x1+' + '+x2+')/('+n1+' + '+n2+') = '+fx(P)+', Q = '+fx(Q)+'<br>SE = √(PQ(1/n₁ + 1/n₂)) = '+fx(se,5)+'<br>z = ('+fx(p1)+' − '+fx(p2)+')/'+fx(se,5)+' = <b>'+fx(z,3)+'</b>';}
+  o.innerHTML=h+decide(z,alt,a);
+}
+function zlCalc(){
+  const z=v('zl_z'),a=v('zl_a'),o=document.getElementById('zl_out');
+  if(isNaN(z)||!(a>0&&a<1)){o.innerHTML='Enter a z value and 0&lt;α&lt;1.';return;}
+  o.innerHTML='Φ(z) = '+fx(Phi(z),5)+'<br>Right-tail p = P(Z &gt; z) = '+fx(1-Phi(z),5)+' &nbsp;|&nbsp; Left-tail p = '+fx(Phi(z),5)+' &nbsp;|&nbsp; Two-tailed p = '+fx(2*(1-Phi(Math.abs(z))),5)+
+   '<br><br>Critical values at α = '+a+': one-tailed Z<sub>α</sub> = <b>'+fx(invPhi(1-a),3)+'</b>, two-tailed Z<sub>α/2</sub> = <b>'+fx(invPhi(1-a/2),3)+'</b>';
+}
+</script>
+</body>
+</html>

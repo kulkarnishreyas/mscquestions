@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Important Questions — Statistical Inference</title>
+<style>
+  :root { --bg:#0f1117; --card:#1a1d2e; --card2:#1e2235; --accent:#6c63ff; --accent2:#00d4aa; --accent3:#f7c948; --text:#e2e8f0; --muted:#94a3b8; --border:#2d3748; --code:#2d3748; --red:#f87171; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,sans-serif; line-height:1.7; }
+  header { background:linear-gradient(135deg,#f7c948,#6c63ff 60%,#00d4aa); padding:3rem 2rem; text-align:center; position:relative; }
+  header .badge { display:inline-block; background:rgba(0,0,0,0.25); color:#fff; border:1px solid rgba(255,255,255,0.4); padding:5px 16px; border-radius:20px; font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:14px; }
+  header h1 { font-size:2.4rem; font-weight:800; color:#fff; }
+  header p { font-size:1.05rem; color:rgba(255,255,255,0.9); margin-top:0.5rem; max-width:680px; margin-left:auto; margin-right:auto; }
+  nav { background:var(--card); border-bottom:2px solid var(--accent3); display:flex; flex-wrap:wrap; gap:0.25rem; padding:0.75rem 1rem; position:sticky; top:0; z-index:100; }
+  nav a { color:var(--muted); text-decoration:none; padding:0.4rem 1rem; border-radius:6px; font-size:0.9rem; transition:all 0.2s; }
+  nav a:hover, nav a.active { background:var(--accent3); color:#000; }
+  .container { max-width:1050px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+  section { margin-bottom:2.5rem; scroll-margin-top:70px; }
+  h2 { font-size:1.7rem; color:var(--accent3); margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem; }
+  h3 { font-size:1.15rem; color:var(--accent2); margin:1.2rem 0 0.6rem; }
+  p { margin-bottom:0.8rem; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.5rem; }
+  .source-note { background:rgba(108,99,255,0.08); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin:1rem 0; color:var(--muted); font-size:0.92rem; }
+  .source-note b { color:var(--text); }
+
+  /* Compulsory topic cards */
+  .topic { border-radius:12px; padding:1.3rem 1.4rem; margin-bottom:1.1rem; border:1px solid var(--border); background:var(--card); position:relative; overflow:hidden; }
+  .topic::before { content:''; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--t,#6c63ff); }
+  .topic h3 { margin-top:0; color:#fff; font-size:1.15rem; display:flex; align-items:center; gap:0.6rem; }
+  .topic .pill { font-size:0.66rem; letter-spacing:1px; font-weight:700; text-transform:uppercase; padding:3px 10px; border-radius:20px; }
+  .pill.comp { background:rgba(247,201,72,0.18); color:var(--accent3); border:1px solid var(--accent3); }
+  .pill.imp { background:rgba(0,212,170,0.15); color:var(--accent2); border:1px solid var(--accent2); }
+  .topic ul { padding-left:1.3rem; margin:0.6rem 0 0; }
+  .topic li { margin-bottom:0.35rem; }
+  .topic .links { margin-top:0.8rem; font-size:0.85rem; }
+  .topic .links a { color:var(--accent2); text-decoration:none; font-weight:600; margin-right:1rem; }
+  .topic .links a:hover { text-decoration:underline; }
+
+  .qbox { background:var(--card2); border:1px dashed var(--accent); border-radius:8px; padding:0.8rem 1rem; margin:0.7rem 0; font-size:0.93rem; }
+  .qbox b { color:var(--accent3); }
+
+  table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:0.9rem; }
+  th { background:var(--accent); color:#fff; padding:0.7rem 1rem; text-align:left; }
+  td { padding:0.6rem 1rem; border-bottom:1px solid var(--border); vertical-align:top; }
+  tr:nth-child(even) td { background:rgba(255,255,255,0.03); }
+  .formula { background:var(--code); border-radius:8px; padding:0.7rem 1rem; font-family:monospace; color:var(--accent3); margin:0.4rem 0; overflow-x:auto; }
+  .do, .dont { border-radius:8px; padding:1rem 1.2rem; margin:0.6rem 0; }
+  .do { background:rgba(0,212,170,0.08); border-left:4px solid var(--accent2); }
+  .dont { background:rgba(248,113,113,0.08); border-left:4px solid var(--red); }
+  .do b { color:var(--accent2); } .dont b { color:var(--red); }
+  .backlink { display:inline-block; margin-bottom:1rem; color:var(--muted); text-decoration:none; font-size:0.9rem; }
+  .backlink:hover { color:var(--accent2); }
+  @media(max-width:700px){ header h1{font-size:1.7rem;} }
+  .formula { text-align:left; }
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">VIT · MSc Data Science · Statistical Inference</div>
+  <h1>⭐ Important Questions &amp; Topics</h1>
+  <p>The 11 topics flagged as important for the exam, each with what to know, the key formulas, the typical question, and links to the full theory and the solved numericals.</p>
+</header>
+
+<nav>
+  <a href="index.html">← All Modules</a>
+  <a href="#priority" class="active">Priority List</a>
+  <a href="#testing">Hypothesis Tests</a>
+  <a href="#estimation">Estimation</a>
+  <a href="#steps">How to Write a Test</a>
+  <a href="#tables">Critical Values</a>
+  <a href="#choose">Which Test?</a>
+</nav>
+
+<div class="container">
+
+  <div class="source-note">
+    <b>Source:</b> the important-topics list for Statistical Inference and the solved numericals from the class PDF.
+    Each card links to the week page that has the full theory, derivations and worked examples, and to the
+    <a href="Numerical_Problems.html" style="color:var(--accent2)">📖 Solved Numericals</a> /
+    <a href="Numerical_Practice.html" style="color:var(--accent2)">🧮 Practice</a> pages.
+  </div>
+
+  <section id="priority">
+    <h2>📋 Priority List</h2>
+    <div class="card">
+      <table>
+        <tr><th>#</th><th>Topic</th><th>Where</th></tr>
+        <tr><td>1</td><td><b>Week 12 Solved Problems (weekday batch)</b>: runs test and the other non-parametric problems</td><td><a href="week12.html" style="color:var(--accent2)">Week 12</a></td></tr>
+        <tr><td>2</td><td><b>Z test</b></td><td><a href="week8.html" style="color:var(--accent2)">Week 8</a></td></tr>
+        <tr><td>3</td><td><b>Large sample tests</b>: mean, two means, proportion, two proportions</td><td><a href="week8.html" style="color:var(--accent2)">Week 8</a></td></tr>
+        <tr><td>4</td><td><b>Small sample tests</b></td><td><a href="week9.html" style="color:var(--accent2)">Week 9</a> · <a href="week10.html" style="color:var(--accent2)">Week 10</a></td></tr>
+        <tr><td>5</td><td><b>t test</b>: one-sample, two-sample, paired</td><td><a href="week9.html" style="color:var(--accent2)">Week 9</a></td></tr>
+        <tr><td>6</td><td><b>Chi-square test</b>: goodness of fit, independence, variance</td><td><a href="week10.html" style="color:var(--accent2)">Week 10</a></td></tr>
+        <tr><td>7</td><td><b>Interval estimation</b>: confidence intervals</td><td><a href="week5.html" style="color:var(--accent2)">Week 5</a></td></tr>
+        <tr><td>8</td><td><b>Method of least squares</b></td><td><a href="week4.html" style="color:var(--accent2)">Week 4</a></td></tr>
+        <tr><td>9</td><td><b>Cramér–Rao lower bound</b></td><td><a href="week4.html" style="color:var(--accent2)">Week 4</a></td></tr>
+        <tr><td>10</td><td><b>Unbiased estimator</b></td><td><a href="week2.html" style="color:var(--accent2)">Week 2</a> · <a href="week3.html" style="color:var(--accent2)">Week 3</a></td></tr>
+        <tr><td>11</td><td><b>Minimum variance unbiased estimator (MVUE)</b></td><td><a href="week4.html" style="color:var(--accent2)">Week 4</a></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="testing">
+    <h2>🧪 Hypothesis Testing Topics</h2>
+
+    <div class="topic" style="--t:#f7c948;">
+      <h3>1 · Week 12 Solved Problems (weekday batch) <span class="pill comp">Top Priority</span></h3>
+      <ul>
+        <li><b>Runs test</b> for randomness: count runs R, n₁, n₂, then E(R) and Var(R), then Z.</li>
+        <li>Work through every solved problem in the Week 12 notes and the class PDF: coin-toss sequence, defective/good items.</li>
+        <li>Also revise the other non-parametric procedures: sign test, Wilcoxon signed-rank, Mann–Whitney U, Kruskal–Wallis H, median test, K–S test.</li>
+      </ul>
+      <div class="formula">E(R) = 2n₁n₂/(n₁+n₂) + 1<br>Var(R) = 2n₁n₂(2n₁n₂ − n₁ − n₂) / [(n₁+n₂)²(n₁+n₂−1)]<br>Z = (R − E(R)) / √Var(R)</div>
+      <div class="qbox"><b>Likely Q:</b> "Test whether the following sequence of H/T (or D/G) is random at 5% level."</div>
+      <div class="links">📘 <a href="week12.html">Week 12: Non-Parametric II</a> <a href="week11.html">Week 11: Non-Parametric I</a> <a href="Numerical_Problems.html">📖 Solved numericals</a></div>
+    </div>
+
+    <div class="topic" style="--t:#f7c948;">
+      <h3>2 &amp; 3 · Z Test / Large Sample Tests (n ≥ 30) <span class="pill comp">Important</span></h3>
+      <ul>
+        <li>The CLT justifies the normal approximation. When σ is unknown, use the sample s in its place.</li>
+        <li>Four cases: single mean, difference of means, single proportion, difference of proportions.</li>
+        <li>Know one-tailed vs two-tailed tests, Type I/II errors, and the p-value.</li>
+      </ul>
+      <div class="formula">Single mean: Z = (x̄ − μ₀) / (σ/√n)<br>Two means: Z = (x̄₁ − x̄₂) / √(σ₁²/n₁ + σ₂²/n₂)<br>Proportion: Z = (p − P₀) / √(P₀Q₀/n)<br>Two proportions: Z = (p₁ − p₂) / √(p̂q̂(1/n₁ + 1/n₂)),  p̂ = (n₁p₁ + n₂p₂)/(n₁+n₂)</div>
+      <div class="qbox"><b>Likely Q:</b> "A sample of 200 has mean 1600, μ = 1570, s = 150. Test at 1%." Here Z = 30/(150/√200) = 30/10.61 = <b>2.83</b> &gt; 2.576, so reject H₀. Don't stop at the denominator, as the handwritten solution did.</div>
+      <div class="links">📘 <a href="week8.html">Week 8: Large Sample Tests</a> <a href="week6.html">Week 6: Testing Basics</a> <a href="Numerical_Problems.html">📖 Solved numericals</a></div>
+    </div>
+
+    <div class="topic" style="--t:#f7c948;">
+      <h3>4 &amp; 5 · Small Sample Tests / t Test (n &lt; 30) <span class="pill comp">Important</span></h3>
+      <ul>
+        <li>Use when σ is unknown and n &lt; 30, assuming a normal population. The t distribution has ν degrees of freedom.</li>
+        <li>Cases: one-sample (ν = n−1), two independent samples with pooled variance (ν = n₁+n₂−2), and paired (ν = n−1).</li>
+        <li>F test for equality of variances: F = s₁²/s₂², with the larger variance in the numerator.</li>
+      </ul>
+      <div class="formula">One-sample: t = (x̄ − μ) / (s/√n),  s² = Σ(x − x̄)²/(n−1)<br>Two-sample: t = (x̄₁ − x̄₂) / (S·√(1/n₁ + 1/n₂)),  S² = [Σ(x₁−x̄₁)² + Σ(x₂−x̄₂)²]/(n₁+n₂−2)<br>Paired: t = d̄ / (s_d/√n)</div>
+      <div class="qbox"><b>Likely Q:</b> washer thickness, IQ of 10 boys, Diet A vs Diet B (all solved in the class PDF).</div>
+      <div class="links">📘 <a href="week9.html">Week 9: Small Sample Tests I</a> <a href="week10.html">Week 10: Small Sample Tests II</a> <a href="Numerical_Problems.html">📖 Solved numericals</a></div>
+    </div>
+
+    <div class="topic" style="--t:#f7c948;">
+      <h3>6 · Chi-Square Test <span class="pill comp">Important</span></h3>
+      <ul>
+        <li><b>Goodness of fit:</b> ν = k − 1 − (number of parameters estimated).</li>
+        <li><b>Independence of attributes</b> (contingency table): Eᵢⱼ = (row total × column total)/N, ν = (r−1)(c−1).</li>
+        <li><b>Test for variance:</b> χ² = (n−1)s²/σ₀² = Σ(x−x̄)²/σ₀².</li>
+        <li>Conditions: N ≥ 50 and each expected frequency ≥ 5 (pool classes otherwise).</li>
+      </ul>
+      <div class="formula">χ² = Σ (O − E)² / E<br>2×2 shortcut: χ² = N(ad − bc)² / [(a+b)(c+d)(a+c)(b+d)]</div>
+      <div class="links">📘 <a href="week10.html">Week 10: Chi-Square</a> <a href="Numerical_Practice.html">🧮 Practice</a></div>
+    </div>
+  </section>
+
+  <section id="estimation">
+    <h2>📐 Estimation Topics</h2>
+
+    <div class="topic" style="--t:#00d4aa;">
+      <h3>7 · Interval Estimation <span class="pill imp">Important</span></h3>
+      <ul>
+        <li>A confidence interval is point estimate ± (critical value) × (standard error).</li>
+        <li>Know the cases: σ known (z), σ unknown and small n (t, ν = n−1), proportion, and difference of means.</li>
+        <li>Interpretation: 95% of such intervals contain the true parameter. It does <i>not</i> mean "a 95% probability that μ is in this interval."</li>
+        <li>Sample size: n = (z·σ/E)².</li>
+      </ul>
+      <div class="formula">μ: x̄ ± z_{α/2}·σ/√n   |   x̄ ± t_{α/2,n−1}·s/√n<br>P: p ± z_{α/2}·√(pq/n)<br>Example: x̄ = 2.2, σ = 0.35, n = 11 at 95% gives 2.2 ± 1.96(0.1055) = (1.99, 2.41)</div>
+      <div class="links">📘 <a href="week5.html">Week 5: Interval Estimation</a> <a href="Numerical_Problems.html">📖 Solved numericals</a></div>
+    </div>
+
+    <div class="topic" style="--t:#00d4aa;">
+      <h3>8 · Method of Least Squares <span class="pill imp">Important</span></h3>
+      <ul>
+        <li>Minimise S = Σ(yᵢ − a − bxᵢ)². Setting ∂S/∂a = 0 and ∂S/∂b = 0 gives the normal equations.</li>
+        <li>Lay the working out as a table with columns x, y, x², xy, then solve the two equations.</li>
+      </ul>
+      <div class="formula">Σy = na + bΣx<br>Σxy = aΣx + bΣx²<br>b = [nΣxy − ΣxΣy] / [nΣx² − (Σx)²],   a = ȳ − b·x̄</div>
+      <div class="links">📘 <a href="week4.html">Week 4: MVUE, CRLB &amp; Least Squares</a></div>
+    </div>
+
+    <div class="topic" style="--t:#00d4aa;">
+      <h3>9 · Cramér–Rao Lower Bound <span class="pill imp">Important</span></h3>
+      <ul>
+        <li>The CRLB is a lower bound on the variance of <i>any</i> unbiased estimator of θ.</li>
+        <li>An estimator that attains the bound is <b>efficient</b>, and is therefore the MVUE.</li>
+        <li>Steps: write log f, differentiate twice, take −E[·] to get I(θ) for one observation, multiply by n, then invert.</li>
+        <li>Standard results: Poisson(λ) gives λ/n; Bernoulli(p) gives p(1−p)/n; N(μ, σ²) for μ gives σ²/n; Exponential with mean θ gives θ²/n.</li>
+      </ul>
+      <div class="formula">Var(T) ≥ 1 / [n·I(θ)],   I(θ) = E[(∂ log f/∂θ)²] = −E[∂² log f/∂θ²]<br>For an unbiased estimator of τ(θ): Var(T) ≥ [τ'(θ)]² / [n·I(θ)]</div>
+      <div class="links">📘 <a href="week4.html">Week 4: MVUE, CRLB &amp; Least Squares</a> <a href="Numerical_Practice.html">🧮 Practice</a></div>
+    </div>
+
+    <div class="topic" style="--t:#00d4aa;">
+      <h3>10 · Unbiased Estimator <span class="pill imp">Important</span></h3>
+      <ul>
+        <li>T is unbiased for θ if E(T) = θ. Bias = E(T) − θ.</li>
+        <li>x̄ is unbiased for μ. S² = Σ(x−x̄)²/(n−1) is unbiased for σ², but S₁² = Σ(x−x̄)²/n is biased, since E(S₁²) = (n−1)σ²/n.</li>
+        <li>To prove unbiasedness, use linearity of expectation, E(Xᵢ) = μ, and Var(X) = E(X²) − [E(X)]².</li>
+        <li>Related properties: consistency (Var → 0 as n → ∞), efficiency, and sufficiency (factorisation theorem).</li>
+      </ul>
+      <div class="links">📘 <a href="week2.html">Week 2: Properties of Estimators</a> <a href="week3.html">Week 3: Point Estimation I</a> <a href="Numerical_Problems.html">📖 Solved numericals</a></div>
+    </div>
+
+    <div class="topic" style="--t:#00d4aa;">
+      <h3>11 · Minimum Variance Unbiased Estimator (MVUE) <span class="pill imp">Important</span></h3>
+      <ul>
+        <li>The MVUE is unbiased and has the smallest variance among all unbiased estimators. It need not exist, but when it does it is unique.</li>
+        <li>To find the MVUE among given estimators t₁, t₂, t₃: (1) check which are unbiased; (2) compute their variances; (3) the unbiased one with the smallest variance is the MVUE.</li>
+        <li>If an unbiased estimator attains the CRLB, it is the MVUE.</li>
+        <li>Efficiency of T₁ relative to T₂ is Var(T₂)/Var(T₁).</li>
+      </ul>
+      <div class="links">📘 <a href="week4.html">Week 4: MVUE, CRLB &amp; Least Squares</a> <a href="Numerical_Problems.html">📖 Solved numericals</a></div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <h2>✍️ How to Write Any Test of Significance</h2>
+    <div class="card">
+      <div class="do"><b>Step 1: Hypotheses.</b> H₀: no difference (μ = μ₀). H₁: μ ≠ μ₀ for a two-tailed test, or μ &gt; μ₀ / μ &lt; μ₀ for a one-tailed test.</div>
+      <div class="do"><b>Step 2: Level of significance.</b> α = 5% or 1%, as given.</div>
+      <div class="do"><b>Step 3: Test statistic.</b> Write the formula (Z, t, χ² or F) and its degrees of freedom.</div>
+      <div class="do"><b>Step 4: Computation.</b> Substitute the values and show the table of Σx, Σx² and so on.</div>
+      <div class="do"><b>Step 5: Decision.</b> Compare the calculated value with the table value. If |calc| &gt; table, reject H₀; otherwise do not reject H₀. Finish with a one-line conclusion in the context of the problem.</div>
+      <div class="dont"><b>Common mistakes:</b> using n instead of n−1 for s in a t test; forgetting to pool classes with E &lt; 5 in χ²; the wrong number of degrees of freedom; stopping at the standard error instead of computing the statistic.</div>
+    </div>
+  </section>
+
+  <section id="tables">
+    <h2>📊 Critical Values to Memorise</h2>
+    <div class="card">
+      <table>
+        <tr><th>Z</th><th>α = 5%</th><th>α = 1%</th></tr>
+        <tr><td>Two-tailed</td><td>1.96</td><td>2.58</td></tr>
+        <tr><td>One-tailed</td><td>1.645</td><td>2.33</td></tr>
+      </table>
+      <table>
+        <tr><th>ν</th><th>t₀.₀₅ (two-tailed)</th><th>t₀.₀₁ (two-tailed)</th><th>χ²₀.₀₅ (upper)</th></tr>
+        <tr><td>1</td><td>12.71</td><td>63.66</td><td>3.841</td></tr>
+        <tr><td>2</td><td>4.30</td><td>9.92</td><td>5.991</td></tr>
+        <tr><td>3</td><td>3.18</td><td>5.84</td><td>7.815</td></tr>
+        <tr><td>4</td><td>2.78</td><td>4.60</td><td>9.488</td></tr>
+        <tr><td>5</td><td>2.57</td><td>4.03</td><td>11.070</td></tr>
+        <tr><td>6</td><td>2.45</td><td>3.71</td><td>12.592</td></tr>
+        <tr><td>8</td><td>2.31</td><td>3.36</td><td>15.507</td></tr>
+        <tr><td>9</td><td>2.26</td><td>3.25</td><td>16.919</td></tr>
+        <tr><td>10</td><td>2.23</td><td>3.17</td><td>18.307</td></tr>
+        <tr><td>15</td><td>2.13</td><td>2.95</td><td>24.996</td></tr>
+        <tr><td>20</td><td>2.09</td><td>2.85</td><td>31.410</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="choose">
+    <h2>🧭 Which Test Should I Use?</h2>
+    <div class="card">
+      <table>
+        <tr><th>Situation</th><th>Test</th></tr>
+        <tr><td>Mean, n ≥ 30 (or σ known)</td><td>Z test</td></tr>
+        <tr><td>Proportion(s), large n</td><td>Z test for proportions</td></tr>
+        <tr><td>Mean, n &lt; 30, σ unknown</td><td>t test (one-sample)</td></tr>
+        <tr><td>Two independent small samples</td><td>t test, pooled (check variances with F)</td></tr>
+        <tr><td>Before/after on the same subjects</td><td>Paired t test, or Wilcoxon signed-rank if not normal</td></tr>
+        <tr><td>Observed vs expected frequencies</td><td>χ² goodness of fit</td></tr>
+        <tr><td>Two categorical attributes</td><td>χ² test of independence</td></tr>
+        <tr><td>A single variance</td><td>χ² test for variance</td></tr>
+        <tr><td>Two variances</td><td>F test</td></tr>
+        <tr><td>Is the sequence random?</td><td>Runs test</td></tr>
+        <tr><td>Median / paired signs, no normality</td><td>Sign test</td></tr>
+        <tr><td>Two independent groups, ordinal data</td><td>Mann–Whitney U</td></tr>
+        <tr><td>Three or more independent groups, ordinal data</td><td>Kruskal–Wallis H</td></tr>
+      </table>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

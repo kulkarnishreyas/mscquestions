@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 5 – Interval Estimation</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .note-fix { border-left:4px solid #ff6b6b; background:rgba(255,107,107,0.08); border-radius:0 8px 8px 0; padding:0.8rem 1rem; margin:0.8rem 0; font-size:0.92rem; }
+  .note-fix b:first-child { color:#ff6b6b; }
+  .frac { display:inline-block; vertical-align:middle; text-align:center; margin:0 0.2rem; }
+  .frac > span { display:block; padding:0 0.2rem; }
+  .frac > span:first-child { border-bottom:1px solid currentColor; }
+  .mono { font-family:monospace; }
+  .calc-row textarea { width:100%; background:var(--code); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:0.5rem; font-family:monospace; }
+  td.hl { background:rgba(0,212,170,0.25)!important; font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📐 Week 5: Interval Estimation</h1>
+  <p>Point vs Interval Estimates · Confidence Level, Coefficient &amp; Margin of Error · Two-sided / One-sided CIs · Methods of Interval Estimation · CI for μ (σ known – Z, σ unknown – t) · CI for a Proportion &amp; Difference of Proportions · Sample-Size Determination</p>
+</header>
+<nav>
+  <a href="#intro" class="active">Introduction</a>
+  <a href="#width">Empirical Rule &amp; Width</a>
+  <a href="#ci-def">CI Defined</a>
+  <a href="#one-two">Two/One-sided</a>
+  <a href="#methods">Methods</a>
+  <a href="#sigma-known">CI: σ Known</a>
+  <a href="#sigma-unknown">CI: σ Unknown</a>
+  <a href="#proportion">CI: Proportion</a>
+  <a href="#diff-prop">CI: Difference of Proportions</a>
+  <a href="#sample-size">Sample Size</a>
+  <a href="#choose">Which Formula?</a>
+  <a href="#revision">Quick Revision</a>
+  <a href="#practice">Practice Questions</a>
+  <a href="#interactive">Interactive Tools</a>
+</nav>
+
+<div class="container">
+
+<div class="exam-banner">
+  <div class="eb-label">⭐ High exam priority (professor's list)</div>
+  <p style="margin:0;"><b>Interval Estimation</b> is on the professor's important-topics list, and it uses the same machinery as the <b>Z test</b>, <b>T test</b>, <b>large-sample</b> and <b>small-sample</b> tests. Expect numericals: CI for a mean (σ known → Z; σ unknown, n &lt; 30 → t with n−1 d.f.; n ≥ 30 → Z with S), CI for a proportion and for a difference of proportions, finding the confidence coefficient from given limits, and minimum sample size.</p>
+  <a href="exam_questions.html">→ See all important questions &amp; exam guidance</a>
+</div>
+
+<!-- ============================ INTRO ============================ -->
+<section id="intro">
+  <h2>🧭 Introduction <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p><b>Interval estimation</b> is a statistical technique used to estimate a <b>range of values</b> within which a population parameter is likely to fall. Instead of a single point estimate it gives an interval believed to contain the true value of the parameter, usually expressed with a <b>confidence level</b> indicating the level of certainty associated with the interval.</p>
+    <svg viewBox="0 0 700 110" width="100%" height="110" style="background:#12152a;border-radius:10px;">
+      <line x1="60" y1="35" x2="640" y2="35" stroke="#6c63ff" stroke-width="4"/>
+      <circle cx="230" cy="35" r="9" fill="#ff6b6b"/><circle cx="470" cy="35" r="9" fill="#ff6b6b"/>
+      <path d="M230,48 v12 q0,8 8,8 h100 q12,0 12,14 q0,-14 12,-14 h100 q8,0 8,-8 v-12" fill="none" stroke="#ff6b6b" stroke-width="2.5"/>
+      <text x="230" y="22" text-anchor="middle" fill="#e2e8f0" font-size="13">a</text><text x="470" y="22" text-anchor="middle" fill="#e2e8f0" font-size="13">b</text>
+      <text x="350" y="100" text-anchor="middle" fill="#94a3b8" font-size="12">Two numbers between which a population parameter is said to lie:  a &lt; μ &lt; b</text>
+    </svg>
+    <p>Ex: <span class="mono">a &lt; μ &lt; b</span> — the population mean is greater than a but less than b.</p>
+
+    <div class="two-col">
+      <div class="highlight2">
+        <h4 style="margin-top:0;">Importance of interval estimation</h4>
+        <p style="margin:0;">It gives a more comprehensive picture of the <b>uncertainty</b> of an estimate than a point estimate alone. It acknowledges the inherent <b>variability in sampling</b> and offers a range that likely contains the true parameter — crucial for informed decisions and for conveying the <b>reliability</b> of estimates.</p>
+      </div>
+      <div class="highlight3">
+        <h4 style="margin-top:0;">Limitation of point estimation</h4>
+        <ul style="margin:0;">
+          <li>No information is available regarding its <b>reliability</b>.</li>
+          <li>It does not say how <b>confident</b> we can be that the estimate is close to the true value.</li>
+          <li>This limitation is overcome by <b>interval estimation</b>: a range within which the true value is expected to lie with a certain level of confidence — the <b>confidence interval</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EMPIRICAL / WIDTH ============================ -->
+<section id="width">
+  <h2>📊 Empirical Rule &amp; Width of a Confidence Interval</h2>
+  <div class="card">
+    <h3>Empirical rule (normal distribution)</h3>
+    <div id="svg_emp"></div>
+    <p>In a normal distribution about <b>68%</b> of observations fall within one standard deviation (μ ± σ), <b>95%</b> within two (μ ± 2σ) and <b>99.7%</b> within three (μ ± 3σ) of the mean (exact: 68.26%, 95.44%, 99.72%).</p>
+    <div class="note-fix"><b>Note on the notes:</b> the text says "99% within μ ± 3σ" but the figure shows 99.72% — the correct value is <b>≈ 99.7%</b>. (For exactly 95% and 99% you need ±1.96σ and ±2.58σ — these are the critical values used for CIs.)</div>
+
+    <h3>Factors that determine the width of a confidence interval</h3>
+    <div class="grid3">
+      <div class="card" style="border-top:4px solid #6c63ff;background:#1e1b3a;"><h4 style="margin-top:0;">Sample size n</h4><p style="margin:0;">Width ∝ 1/√n. Larger n ⇒ narrower interval (4× the data halves the width).</p></div>
+      <div class="card" style="border-top:4px solid #00d4aa;background:#0d2b1e;"><h4 style="margin-top:0;">Population variability σ</h4><p style="margin:0;">Width ∝ σ. More spread ⇒ wider interval.</p></div>
+      <div class="card" style="border-top:4px solid #f7c948;background:#1f1a00;"><h4 style="margin-top:0;">Confidence level</h4><p style="margin:0;">Higher confidence ⇒ larger critical value ⇒ wider interval (99% wider than 95% wider than 90%).</p></div>
+    </div>
+    <div class="formula">Width = 2 × Z<sub>α/2</sub> × σ/√n</div>
+
+    <h3>Example: throwing darts at a dart board</h3>
+    <div class="two-col">
+      <div>
+        <p>A dart board has two rings and a bullseye. The outermost ring is the <b>double ring</b>, the inner one the <b>triple ring</b>; the radius from the centre is the <b>width of the confidence interval</b>. The number of darts you can throw is the <b>sample size</b>.</p>
+        <ul>
+          <li>95% confident — inside the double ring</li>
+          <li>90% confident — inside the triple ring</li>
+          <li>A 95% CI is <b>wider</b> than a 90% CI.</li>
+          <li>The width depends on the number of darts (n) and the chosen confidence level.</li>
+        </ul>
+      </div>
+      <svg viewBox="0 0 260 240" width="100%" height="240" style="background:#12152a;border-radius:10px;">
+        <circle cx="130" cy="115" r="100" fill="#1a1d2e" stroke="#94a3b8"/>
+        <circle cx="130" cy="115" r="100" fill="none" stroke="#00d4aa" stroke-width="8" opacity="0.6"/>
+        <circle cx="130" cy="115" r="60" fill="none" stroke="#f7c948" stroke-width="8" opacity="0.6"/>
+        <circle cx="130" cy="115" r="10" fill="#ff6b6b"/>
+        <text x="130" y="228" text-anchor="middle" fill="#00d4aa" font-size="11">double ring ≈ 95% CI</text>
+        <text x="130" y="65" text-anchor="middle" fill="#f7c948" font-size="11">triple ring ≈ 90% CI</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CI DEFINED ============================ -->
+<section id="ci-def">
+  <h2>🧩 Confidence Interval Defined <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>The confidence interval equation consists of <b>3 parts</b>:</p>
+    <ol>
+      <li><b>Point estimate</b> — a statistic (from the sample) used to estimate a parameter (of the population), e.g. x̄.</li>
+      <li><b>Confidence level</b> — the percentage of certainty that, in any given sample, the confidence interval will contain the population mean.</li>
+      <li><b>Margin of error</b> — the maximum expected difference between the actual population parameter and a sample estimate, i.e. the range of values above and below the sample statistic.</li>
+    </ol>
+    <svg viewBox="0 0 640 130" width="100%" height="130" style="background:#12152a;border-radius:10px;">
+      <text x="320" y="85" text-anchor="middle" fill="#f7c948" font-size="26" font-family="monospace">μ = x̄ ± Z<tspan font-size="15" dy="6">α/2</tspan><tspan dy="-6"> · σ/√n</tspan></text>
+      <line x1="225" y1="35" x2="243" y2="62" stroke="#6c63ff" stroke-width="2"/><text x="215" y="28" text-anchor="middle" fill="#6c63ff" font-size="13">Point estimate</text>
+      <line x1="330" y1="35" x2="320" y2="62" stroke="#00d4aa" stroke-width="2"/><text x="340" y="28" text-anchor="middle" fill="#00d4aa" font-size="13">Confidence level (critical value)</text>
+      <line x1="470" y1="112" x2="440" y2="92" stroke="#ff6b6b" stroke-width="2"/><text x="520" y="120" text-anchor="middle" fill="#ff6b6b" font-size="13">Margin of error</text>
+    </svg>
+    <table>
+      <tr><th>Symbol</th><th>Meaning</th></tr>
+      <tr><td>x̄</td><td>sample mean (point estimate)</td></tr>
+      <tr><td>Z<sub>α/2</sub></td><td>critical value ("confidence coefficient" in the notes) — leaves area α/2 in each tail</td></tr>
+      <tr><td>α</td><td>level of significance; the <b>confidence level</b> is 1 − α</td></tr>
+      <tr><td>σ</td><td>population standard deviation</td></tr>
+      <tr><td>n</td><td>sample size</td></tr>
+    </table>
+    <div class="note-fix"><b>Terminology fix:</b> the notes list "α is the Confidence Level". Strictly, <b>α is the significance level</b> and <b>1 − α is the confidence level / confidence coefficient</b> (e.g. α = 0.05 ⇒ 95%). Z<sub>α/2</sub> is the <b>critical value</b>; the notes' table later (correctly) calls 1 − α the confidence coefficient.</div>
+
+    <h3>Formal definition</h3>
+    <p>Let X<sub>1</sub>, …, X<sub>n</sub> be a random sample from f(x, θ). Consider two statistics T<sub>1</sub> = t<sub>1</sub>(X<sub>1</sub>, …, X<sub>n</sub>) and T<sub>2</sub> = t<sub>2</sub>(X<sub>1</sub>, …, X<sub>n</sub>) with T<sub>1</sub> ≤ T<sub>2</sub> such that the probability that the <b>random interval</b> [T<sub>1</sub>, T<sub>2</sub>] includes the true θ is 1 − α:</p>
+    <div class="formula" style="font-size:1.3rem;">P[ T<sub>1</sub> ≤ θ ≤ T<sub>2</sub> ] = 1 − α</div>
+    <p>A <b>confidence interval</b> for θ is an interval (θ<sub>0</sub>, θ<sub>1</sub>) computed from the sample such that it includes the unknown true θ with a specified high probability 1 − α, usually taken as <b>0.90, 0.95 or 0.99</b>. Confidence limits can be <b>two-sided</b> or <b>one-sided</b> (left tail or right tail).</p>
+
+    <h3>Deriving the interval for μ (pivotal method)</h3>
+    <div class="step"><div class="step-num">1</div><div>X̄ ~ N(μ, σ²/n) ⇒ the <b>pivot</b> Z = (X̄ − μ)/(σ/√n) ~ N(0, 1), whose distribution does not depend on μ.</div></div>
+    <div class="step"><div class="step-num">2</div><div>P( −Z<sub>α/2</sub> ≤ (X̄ − μ)/(σ/√n) ≤ Z<sub>α/2</sub> ) = 1 − α.</div></div>
+    <div class="step"><div class="step-num">3</div><div>Multiply by σ/√n, subtract X̄, multiply by −1 (reversing inequalities):
+      <div class="formula-sm">P( X̄ − Z<sub>α/2</sub> σ/√n ≤ μ ≤ X̄ + Z<sub>α/2</sub> σ/√n ) = 1 − α</div></div></div>
+  </div>
+</section>
+
+<!-- ============================ TWO / ONE SIDED ============================ -->
+<section id="one-two">
+  <h2>↔️ Two-sided and One-sided Confidence Intervals <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <h3>Two-sided confidence interval</h3>
+    <div id="svg_two"></div>
+    <p>Consider a 95% CI: 1 − α = 0.95 so α = 0.05 and α/2 = 0.025 in each tail; Z<sub>α/2</sub> = ±1.96 in Z units, which correspond (in X units) to the <b>lower confidence limit T<sub>1</sub></b> and <b>upper confidence limit T<sub>2</sub></b> either side of the point estimate.</p>
+    <div class="highlight2"><b>Interpretation (frequency):</b> if 100 samples of the same size n are drawn from f(x, θ) and [T<sub>1</sub>, T<sub>2</sub>] is computed for each, then about <b>95 out of 100</b> intervals will contain the true θ. The higher 1 − α, the more confident we are that [T<sub>1</sub>, T<sub>2</sub>] includes θ. T<sub>1</sub> and T<sub>2</sub> are the <b>lower and upper confidence limits (bounds)</b>; this is a <b>two-sided</b> CI.</div>
+    <div class="formula">Length of CI:  L = Upper confidence limit − Lower confidence limit = T<sub>2</sub> − T<sub>1</sub></div>
+    <div class="highlight3"><b>Careful wording:</b> once an interval is computed (e.g. 1.99 to 2.41) it either contains μ or not. "95% confident" refers to the <b>procedure</b>: 95% of intervals constructed this way contain μ. It is <i>not</i> "P(μ in this particular interval) = 0.95".</div>
+
+    <div class="two-col">
+      <div>
+        <h3>One-sided (left) CI — lower bound</h3>
+        <div id="svg_left"></div>
+        <p><b>Example:</b> the average life of bulbs is <i>no less than</i> one year — we want a lower bound with 95% confidence. Let T<sub>1</sub> be a statistic with</p>
+        <div class="formula">P[ θ ≥ T<sub>1</sub> ] = 1 − α</div>
+        <p>T<sub>1</sub> = <b>lower confidence bound</b> with confidence coefficient 1 − α; <b>[T<sub>1</sub>, ∞)</b> = lower one-sided CI. For a mean: T<sub>1</sub> = x̄ − Z<sub>α</sub> σ/√n.</p>
+      </div>
+      <div>
+        <h3>One-sided (right) CI — upper bound</h3>
+        <div id="svg_right"></div>
+        <p>Similarly let T<sub>2</sub> be a statistic with</p>
+        <div class="formula">P[ θ ≤ T<sub>2</sub> ] = 1 − α</div>
+        <p>T<sub>2</sub> = <b>upper confidence bound</b> with confidence coefficient 1 − α; <b>(−∞, T<sub>2</sub>]</b> = upper one-sided CI. For a mean: T<sub>2</sub> = x̄ + Z<sub>α</sub> σ/√n.</p>
+      </div>
+    </div>
+    <div class="highlight"><b>Key difference:</b> two-sided uses Z<sub>α/2</sub> (α split between two tails: 1.96 for 95%); one-sided uses Z<sub>α</sub> (all α in one tail: 1.645 for 95%).</div>
+
+    <h3>Problems (from the notes)</h3>
+    <div class="worked-step">
+      <p><b>1. Find the length of the confidence intervals:</b> (i) P[−1.65 ≤ μ ≤ 3.0] = 0.95  (ii) P[−1.96 ≤ μ ≤ 1.96] = 0.95</p>
+      <p>Length of [T<sub>1</sub>, T<sub>2</sub>] is L = T<sub>2</sub> − T<sub>1</sub>.</p>
+      <p>(i) L = 3.0 − (−1.65) = <b>4.65</b>   (ii) L = 1.96 − (−1.96) = <b>3.92</b></p>
+    </div>
+    <div class="worked-step">
+      <p><b>2. Find the lower and upper confidence limits and the confidence coefficient:</b> (i) P[0 ≤ θ ≤ 1.5] = 0.90  (ii) P[−2.5 ≤ θ ≤ 2.5] = 0.99</p>
+      <p>From P[T<sub>1</sub> ≤ θ ≤ T<sub>2</sub>] = 1 − α: LCL = T<sub>1</sub>, UCL = T<sub>2</sub>, CC = 1 − α.</p>
+      <p>(i) LCL = <b>0</b>, UCL = <b>1.5</b>, CC = <b>0.90</b>   (ii) LCL = <b>−2.5</b>, UCL = <b>2.5</b>, CC = <b>0.99</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ METHODS ============================ -->
+<section id="methods">
+  <h2>🗂️ Methods of Interval Estimation</h2>
+  <div class="card">
+    <table>
+      <tr><th>#</th><th>Method</th><th>What it does</th></tr>
+      <tr><td>1</td><td><b>Confidence Intervals</b></td><td>Range within which a population <b>parameter</b> is likely to fall with a specified confidence; uses sample data, a point estimate, a margin of error and a critical value (t or normal).</td></tr>
+      <tr><td>2</td><td><b>Prediction Intervals</b></td><td>Range in which a <b>future individual observation</b> is expected to fall; accounts for the parameter estimate <i>and</i> variability of individual observations (so wider than a CI).</td></tr>
+      <tr><td>3</td><td><b>Tolerance Intervals</b></td><td>Range within which a specified <b>proportion of the population</b> is expected to fall; a central interval capturing a certain percentage of the population.</td></tr>
+      <tr><td>4</td><td><b>Bayesian Credible Intervals</b></td><td>Range of parameter values from the <b>posterior distribution</b> (prior beliefs updated with data).</td></tr>
+      <tr><td>5</td><td><b>Bootstrap Confidence Intervals</b></td><td>When the estimator's distribution is unknown/complex: <b>resample</b> the observed data to estimate the sampling distribution, then compute CIs.</td></tr>
+      <tr><td>6</td><td><b>Percentile Intervals</b></td><td>Use <b>percentiles</b> of the sample/data distribution, e.g. median or quartile intervals.</td></tr>
+      <tr><td>7</td><td><b>Simultaneous Intervals</b></td><td>Several parameters estimated together; intervals are <b>adjusted</b> (e.g. Bonferroni) to control the <b>overall</b> coverage probability.</td></tr>
+    </table>
+    <p>Each method has its strengths, limitations and applications. The choice depends on <b>the specific problem</b>, <b>the nature of the data</b> and <b>the underlying assumptions</b>.</p>
+    <svg viewBox="0 0 600 170" width="100%" height="170" style="background:#12152a;border-radius:10px;">
+      <rect x="230" y="10" width="140" height="40" rx="6" fill="#1e1b3a" stroke="#6c63ff"/><text x="300" y="35" text-anchor="middle" fill="#e2e8f0" font-size="13">Confidence Intervals</text>
+      <path d="M300,50 V70 M150,70 H450 M150,70 V85 M450,70 V85" stroke="#94a3b8" fill="none"/>
+      <rect x="85" y="85" width="130" height="36" rx="6" fill="#1e1b3a" stroke="#6c63ff"/><text x="150" y="108" text-anchor="middle" fill="#e2e8f0" font-size="13">Population Mean</text>
+      <rect x="380" y="85" width="140" height="36" rx="6" fill="#1e1b3a" stroke="#6c63ff"/><text x="450" y="108" text-anchor="middle" fill="#e2e8f0" font-size="13">Population Proportion</text>
+      <path d="M150,121 V135 M90,135 H210 M90,135 V145 M210,135 V145" stroke="#94a3b8" fill="none"/>
+      <rect x="40" y="145" width="100" height="22" rx="5" fill="#1f1a00" stroke="#f7c948"/><text x="90" y="161" text-anchor="middle" fill="#f7c948" font-size="12">σ Known (Z)</text>
+      <rect x="160" y="145" width="110" height="22" rx="5" fill="#0d2b1e" stroke="#00d4aa"/><text x="215" y="161" text-anchor="middle" fill="#00d4aa" font-size="12">σ Unknown (t)</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================ SIGMA KNOWN ============================ -->
+<section id="sigma-known">
+  <h2>🅩 Confidence Interval for μ when σ is Known <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>When the population standard deviation σ is known, the CI for the population mean μ uses the <b>normal distribution</b>:</p>
+    <div class="formula" style="font-size:1.35rem;">μ = x̄ ± Z<sub>α/2</sub> · <span class="frac"><span>σ</span><span>√n</span></span></div>
+    <ul>
+      <li><b>x̄</b> — point estimate</li>
+      <li><b>Z<sub>α/2</sub></b> — normal critical value for probability α/2 in each tail</li>
+      <li><b>σ/√n</b> — standard error of x̄</li>
+    </ul>
+    <h3>Assumptions</h3>
+    <ul>
+      <li>Population standard deviation σ is <b>known</b>.</li>
+      <li>Population is <b>normally distributed</b>.</li>
+      <li>If the population is not normal, use a <b>large sample (n &gt; 30)</b> (Central Limit Theorem).</li>
+    </ul>
+    <h3>Commonly used confidence levels</h3>
+    <table>
+      <tr><th>Confidence level</th><th>Confidence coefficient 1 − α</th><th>α</th><th>α/2</th><th>Z<sub>α/2</sub></th><th>Z<sub>α</sub> (one-sided)</th></tr>
+      <tr><td>80%</td><td>0.80</td><td>0.20</td><td>0.10</td><td>1.28</td><td>0.84</td></tr>
+      <tr><td>90%</td><td>0.90</td><td>0.10</td><td>0.05</td><td>1.645</td><td>1.28</td></tr>
+      <tr><td>95%</td><td>0.95</td><td>0.05</td><td>0.025</td><td>1.96</td><td>1.645</td></tr>
+      <tr><td>99%</td><td>0.99</td><td>0.01</td><td>0.005</td><td>2.58 (2.576)</td><td>2.33</td></tr>
+    </table>
+    <div class="note-fix"><b>Two typos in the notes' table:</b> for 90% the notes print Z = 1.646 (correct: <b>1.645</b>), and for 99% they print α = 1.01 (correct: <b>α = 0.01</b>).</div>
+    <p><b>Note:</b> "confidence interval" means a <b>two-sided</b> CI unless it is stated as one-sided.</p>
+
+    <h3>Procedure</h3>
+    <div class="step"><div class="step-num">1</div><div><b>Select the confidence level</b> — commonly 90%, 95% or 99%.</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Find the critical value Z</b> — for 95%, the Z leaving 2.5% in each tail of N(0,1): 1.96 (Z-tables or software).</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Margin of error</b> E = Z<sub>α/2</sub> · σ/√n.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Construct the CI</b>: x̄ ± E.</div></div>
+
+    <h3>Example (notes): 95% CI with σ = 10, x̄ = 50, n = 100</h3>
+    <div class="worked-step">
+      <p>Critical value Z ≈ 1.96. Margin of error E = 1.96 × (10/√100) = 1.96 × 1 = 1.96. CI = 50 ± 1.96.</p>
+      <div class="big-result">95% CI = <b>(48.04, 51.96)</b></div>
+      <div class="note-fix"><b>Error in notes:</b> the notes state the interval as (47.04, 52.96). Since 50 − 1.96 = 48.04 and 50 + 1.96 = 51.96, the correct interval is <b>(48.04, 51.96)</b>.</div>
+      <p>We are 95% confident that the true population mean lies in this range. The key assumption is normality with σ known. If σ is unknown, the <b>t-distribution</b> is used instead, giving a slightly <b>wider</b> interval to account for the extra uncertainty from estimating σ.</p>
+    </div>
+
+    <h3>Problem 1 — Circuit resistance</h3>
+    <div class="worked-step">
+      <p><i>A sample of 11 circuits from a large normal population has a mean resistance of 2.20 ohms. From past testing, the population standard deviation is 0.35 ohms. Determine a 95% CI for the true mean resistance.</i></p>
+      <div class="step"><div class="step-num">1</div><div>Given: X̄ = 2.20, σ = 0.35, n = 11, Z<sub>α/2</sub> = 1.96 (σ known ⇒ Z even though n is small; population is normal).</div></div>
+      <div class="step"><div class="step-num">2</div><div>SE = 0.35/√11 = 0.35/3.3166 = 0.10553.</div></div>
+      <div class="step"><div class="step-num">3</div><div>E = 1.96 × 0.10553 = 0.2068.</div></div>
+      <div class="step"><div class="step-num">4</div><div>X̄ ± E = 2.20 ± 0.2068.</div></div>
+      <div class="big-result"><b>1.9932 ≤ μ ≤ 2.4068</b> ohms</div>
+      <p><b>Interpretation:</b> we are 95% confident the true mean resistance is between 1.9932 and 2.4068 ohms. Although the true mean may or may not be in this interval, 95% of intervals formed this way will contain it.</p>
+    </div>
+
+    <h3>Problem 2 — Tyre life (99%)</h3>
+    <div class="worked-step">
+      <p><i>The life of tyres is normal with SD 3200 km. A sample of 250 tyres has average life 50000 km with SD 3500 km. Establish the 99% CI for the mean life.</i></p>
+      <div class="step"><div class="step-num">1</div><div>Given n = 250, σ = 3200, X̄ = 50000, S = 3500. 1 − α = 0.99 ⇒ α = 0.01 ⇒ Z<sub>α/2</sub> = Z<sub>0.005</sub> = 2.58.</div></div>
+      <div class="step"><div class="step-num">2</div><div>Since the <b>population</b> SD (σ = 3200) is known, use it (not S = 3500): limits X̄ ∓ Z<sub>α/2</sub> σ/√n.</div></div>
+      <div class="step"><div class="step-num">3</div><div>σ/√n = 3200/√250 = 3200/15.8114 = 202.386; E = 2.58 × 202.386 ≈ 522.2.</div></div>
+      <div class="step"><div class="step-num">4</div><div>50000 ∓ 522.20 = 49477.80 and 50522.20.</div></div>
+      <div class="big-result">99% CI = <b>[49477.80, 50522.20]</b> km</div>
+      <p style="color:var(--muted);font-size:0.9rem;">(Unrounded E = 522.16, giving [49477.84, 50522.16] — the difference is only rounding.)</p>
+    </div>
+
+    <h3>Problem 3 — Finding the confidence coefficient <span class="imp">IMPORTANT</span></h3>
+    <div class="worked-step">
+      <p><i>A CI is constructed from a sample of size 25 for the mean of a normal population with σ = 50. The limits are 110.2 and 135.8. What confidence coefficient was used?</i></p>
+      <div class="step"><div class="step-num">1</div><div>The 100(1 − α)% limits are X̄ − Z<sub>α/2</sub> σ/√n and X̄ + Z<sub>α/2</sub> σ/√n, with σ/√n = 50/√25 = 10.</div></div>
+      <div class="step"><div class="step-num">2</div><div>X̄ − 10 Z<sub>α/2</sub> = 110.2 … (1)   X̄ + 10 Z<sub>α/2</sub> = 135.8 … (2)</div></div>
+      <div class="step"><div class="step-num">3</div><div>(2) − (1): 2Z<sub>α/2</sub>(10) = 135.8 − 110.2 = 25.6 ⇒ Z<sub>α/2</sub> = 25.6/20 = <b>1.28</b>. (Adding: X̄ = 123.)</div></div>
+      <div class="step"><div class="step-num">4</div><div>From the normal area table, area between 0 and 1.28 = 0.3997 ≈ 0.40. Area to the right of Z<sub>α/2</sub> = 0.5 − 0.4 = 0.1 = α/2 ⇒ α = 0.2.</div></div>
+      <div class="step"><div class="step-num">5</div><div>1 − α = 1 − 0.2 = 0.8.</div></div>
+      <div class="big-result">An <b>80%</b> confidence coefficient was used.</div>
+      <div class="note-fix"><b>Typo in notes:</b> the subtraction line is printed as "135.5 − 110.2"; it should be <b>135.8 − 110.2 = 25.6</b> (the notes' next line correctly uses 25.6).</div>
+      <p><b>Normal distribution table (area from 0 to z) — excerpt used above:</b></p>
+      <table>
+        <tr><th>z</th><th>.00</th><th>.01</th><th>.02</th><th>.03</th><th>.04</th><th>.05</th><th>.06</th><th>.07</th><th>.08</th><th>.09</th></tr>
+        <tr><td>1.1</td><td>.3643</td><td>.3665</td><td>.3686</td><td>.3708</td><td>.3729</td><td>.3749</td><td>.3770</td><td>.3790</td><td>.3810</td><td>.3830</td></tr>
+        <tr><td>1.2</td><td>.3849</td><td>.3869</td><td>.3888</td><td>.3907</td><td>.3925</td><td>.3944</td><td>.3962</td><td>.3980</td><td class="hl">.3997</td><td>.4015</td></tr>
+        <tr><td>1.3</td><td>.4032</td><td>.4049</td><td>.4066</td><td>.4082</td><td>.4099</td><td>.4115</td><td>.4131</td><td>.4147</td><td>.4162</td><td>.4177</td></tr>
+        <tr><td>1.4</td><td>.4192</td><td>.4207</td><td>.4222</td><td>.4236</td><td>.4251</td><td>.4265</td><td>.4279</td><td>.4292</td><td>.4306</td><td>.4319</td></tr>
+        <tr><td>1.5</td><td>.4332</td><td>.4345</td><td>.4357</td><td>.4370</td><td>.4382</td><td>.4394</td><td>.4406</td><td>.4418</td><td>.4429</td><td>.4441</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SIGMA UNKNOWN ============================ -->
+<section id="sigma-unknown">
+  <h2>🅣 Confidence Interval for μ when σ is Unknown <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <ul>
+      <li>If σ is unknown we substitute the <b>sample standard deviation S</b>.</li>
+      <li>This introduces <b>extra uncertainty</b>, since S varies from sample to sample.</li>
+      <li>So (for small samples) we use the <b>t distribution</b> instead of the normal.</li>
+    </ul>
+
+    <h3>Case A — Large sample (n ≥ 30): use Z with S</h3>
+    <p>By the Central Limit Theorem, X̄ is approximately normal with mean μ and SD S/√n:</p>
+    <div class="formula-sm">P( X̄ − Z<sub>α/2</sub> S/√n &lt; μ &lt; X̄ + Z<sub>α/2</sub> S/√n ) = 1 − α</div>
+    <div class="formula">100(1 − α)% CI:  X̄ ∓ Z<sub>α/2</sub> · S/√n</div>
+
+    <h3>Case B — Small sample (n &lt; 30), normal population: use t</h3>
+    <p>When σ is unknown and n is small, the standardised mean (X̄ − μ)/(S/√n) follows <b>Student's t distribution</b> with n − 1 degrees of freedom.</p>
+    <div class="note-fix"><b>Typo in notes:</b> "When α is unknown and sample size is small" should read "When <b>σ</b> is unknown…". Also, strictly, X̄ itself is still normal when the population is normal; it is the <i>studentised</i> statistic (X̄ − μ)/(S/√n) that follows t<sub>n−1</sub>.</div>
+    <p><b>Assumptions:</b> σ unknown; population normally distributed; (if the population is not normal, use a large sample n &gt; 30).</p>
+    <div class="formula" style="font-size:1.35rem;">X̄ ± t<sub>α/2, n−1</sub> · <span class="frac"><span>S</span><span>√n</span></span>,   S = √[ Σ(X<sub>i</sub> − X̄)² / (n − 1) ]</div>
+    <p>t<sub>α/2</sub> is the critical value of the t distribution with <b>n − 1 degrees of freedom</b> and area α/2 in each tail.</p>
+
+    <h3>Student's t distribution</h3>
+    <div class="two-col">
+      <div>
+        <ul>
+          <li>t is a <b>family</b> of distributions, indexed by d.f.</li>
+          <li>The t<sub>α/2</sub> value depends on the <b>degrees of freedom</b>.</li>
+          <li>Symmetric, bell-shaped, but with <b>heavier tails</b> than N(0,1) ⇒ larger critical values ⇒ wider intervals.</li>
+          <li><b>t → Z as n increases</b>.</li>
+        </ul>
+        <h4>Degrees of freedom</h4>
+        <p>Number of observations that are <b>free to vary</b> after the sample mean has been calculated: <b>d.f. = n − 1</b>.</p>
+        <div class="highlight2"><b>Example:</b> the mean of 3 numbers is 8.0; X<sub>1</sub> = 7, X<sub>2</sub> = 8. Then X<sub>3</sub> must be 9 (sum must be 24) — X<sub>3</sub> is not free to vary. n = 3 ⇒ d.f. = 3 − 1 = 2.</div>
+      </div>
+      <div id="svg_t"></div>
+    </div>
+    <h4>Selected t values compared with Z</h4>
+    <table>
+      <tr><th>Confidence level</th><th>t (10 d.f.)</th><th>t (20 d.f.)</th><th>t (30 d.f.)</th><th>Z (∞ d.f.)</th></tr>
+      <tr><td>0.80</td><td>1.372</td><td>1.325</td><td>1.310</td><td>1.28</td></tr>
+      <tr><td>0.90</td><td>1.812</td><td>1.725</td><td>1.697</td><td>1.645</td></tr>
+      <tr><td>0.95</td><td>2.228</td><td>2.086</td><td>2.042</td><td>1.96</td></tr>
+      <tr><td>0.99</td><td>3.169</td><td>2.845</td><td>2.750</td><td>2.58</td></tr>
+    </table>
+    <p>Other useful two-sided 95% values: t<sub>7</sub> = 2.365, t<sub>9</sub> = 2.262, t<sub>24</sub> = 2.064.</p>
+
+    <h3>Problem 1 — n = 25, X̄ = 50, S = 8, 95%</h3>
+    <div class="worked-step">
+      <div class="step"><div class="step-num">1</div><div>σ unknown, n = 25 &lt; 30 ⇒ t with d.f. = n − 1 = 24; t<sub>0.025</sub> = 2.0639.</div></div>
+      <div class="step"><div class="step-num">2</div><div>SE = S/√n = 8/√25 = 1.6; E = 2.0639 × 1.6 = 3.302.</div></div>
+      <div class="step"><div class="step-num">3</div><div>50 ± 3.302.</div></div>
+      <div class="big-result"><b>46.698 ≤ μ ≤ 53.302</b></div>
+      <p><b>Interpretation:</b> this interval requires the assumption that the population is approximately normal (especially since n is only 25).</p>
+    </div>
+
+    <h3>Problem 2 — Weights of 10 people (raw data, 95%)</h3>
+    <div class="worked-step">
+      <p><i>Weights (kg): 48, 50, 62, 75, 80, 60, 70, 56, 52, 77. Population normal, variance unknown. Find a 95% CI for the mean weight.</i></p>
+      <p>Since σ² is unknown and n = 10 is small: limits X̄ ∓ t<sub>(n−1), α/2</sub> S/√n, with X̄ = ΣX/n and S = √[Σ(X − X̄)²/(n − 1)].</p>
+      <table>
+        <tr><th>S.No.</th><th>Weight X</th><th>X − X̄</th><th>(X − X̄)²</th></tr>
+        <tr><td>1</td><td>48</td><td>−15</td><td>225</td></tr><tr><td>2</td><td>50</td><td>−13</td><td>169</td></tr>
+        <tr><td>3</td><td>62</td><td>−1</td><td>1</td></tr><tr><td>4</td><td>75</td><td>12</td><td>144</td></tr>
+        <tr><td>5</td><td>80</td><td>17</td><td>289</td></tr><tr><td>6</td><td>60</td><td>−3</td><td>9</td></tr>
+        <tr><td>7</td><td>70</td><td>7</td><td>49</td></tr><tr><td>8</td><td>56</td><td>−7</td><td>49</td></tr>
+        <tr><td>9</td><td>52</td><td>−11</td><td>121</td></tr><tr><td>10</td><td>77</td><td>14</td><td>196</td></tr>
+        <tr><th>Sum</th><th>ΣX = 630</th><th>0</th><th>Σ(X − X̄)² = 1252</th></tr>
+      </table>
+      <div class="step"><div class="step-num">1</div><div>X̄ = 630/10 = <b>63</b>.</div></div>
+      <div class="step"><div class="step-num">2</div><div>S² = 1252/9 = 139.11 ⇒ S = √139.11 = <b>11.79</b>.</div></div>
+      <div class="step"><div class="step-num">3</div><div>1 − α = 0.95 ⇒ α = 0.05; t<sub>(9), 0.025</sub> = <b>2.306</b> (from the notes).</div></div>
+      <div class="step"><div class="step-num">4</div><div>E = 2.306 × 11.79/√10 = 2.306 × 3.728 = 8.60. Limits 63 ∓ 8.60.</div></div>
+      <div class="big-result">95% CI = <b>[54.40, 71.60]</b> kg</div>
+      <div class="note-fix"><b>Two issues in the notes:</b> (1) the subscript is printed t<sub>(9)0.0025</sub> — it should be <b>t<sub>(9), 0.025</sub></b>. (2) The tabulated two-tailed 95% value for 9 d.f. is actually <b>2.262</b>; 2.306 is the value for <b>8</b> d.f. Using 2.262: E = 2.262 × 3.728 = 8.43 ⇒ CI = <b>[54.57, 71.43]</b>. Use the correct table value in exams (the method is identical).</div>
+    </div>
+
+    <h3>Problem 3 — Bulb life, large sample</h3>
+    <div class="worked-step">
+      <p><i>Mean life of 100 bulbs is 2550 h with SD 54 h. Find 95% confidence limits for the population mean life.</i></p>
+      <div class="step"><div class="step-num">1</div><div>n = 100, X̄ = 2550, S = 54. σ unknown but n &gt; 30 ⇒ use X̄ ∓ Z<sub>α/2</sub> S/√n with Z<sub>0.025</sub> = 1.96.</div></div>
+      <div class="step"><div class="step-num">2</div><div>S/√n = 54/10 = 5.4; E = 1.96 × 5.4 = 10.58.</div></div>
+      <div class="step"><div class="step-num">3</div><div>2550 ∓ 10.58.</div></div>
+      <div class="big-result">95% limits: <b>2539.42 and 2560.58</b> hours</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROPORTION ============================ -->
+<section id="proportion">
+  <h2>🥧 Confidence Interval for a Population Proportion <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>Take a large random sample (n &gt; 30) from a population with unknown proportion of successes p. The sample proportion is <span class="mono">P̂ = X/n</span>. For large n (and p not too close to 0 or 1), P̂ is approximately normal with mean p and SD √(pq/n), q = 1 − p.</p>
+    <h3>Derivation</h3>
+    <div class="step"><div class="step-num">1</div><div>Z = (P̂ − p)/√(pq/n) ≈ N(0, 1), so P( −Z<sub>α/2</sub> &lt; (P̂ − p)/√(pq/n) &lt; Z<sub>α/2</sub> ) = 1 − α.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Multiply all terms by √(pq/n), subtract P̂, multiply by −1 (reversing the inequalities):
+      <div class="formula-sm">P( P̂ − Z<sub>α/2</sub>√(pq/n) &lt; p &lt; P̂ + Z<sub>α/2</sub>√(pq/n) ) = 1 − α</div></div></div>
+    <div class="step"><div class="step-num">3</div><div>The standard error contains the unknown p. For large samples replace p by p̂ (and q by q̂ = 1 − p̂):</div></div>
+    <div class="formula" style="font-size:1.3rem;">p̂ − Z<sub>α/2</sub> √(p̂q̂/n)  &lt;  p  &lt;  p̂ + Z<sub>α/2</sub> √(p̂q̂/n)</div>
+    <p style="color:var(--muted);">Rule of thumb for validity: np̂ ≥ 5 and nq̂ ≥ 5.</p>
+
+    <h3>Problem 1 — Left-handers (95%)</h3>
+    <div class="worked-step">
+      <p><i>A random sample of 100 people shows 25 are left-handed. Form a 95% CI for the true proportion.</i></p>
+      <div class="step"><div class="step-num">1</div><div>p̂ = 25/100 = 0.25, q̂ = 0.75, Z<sub>0.025</sub> = 1.96.</div></div>
+      <div class="step"><div class="step-num">2</div><div>SE = √(0.25 × 0.75/100) = √0.001875 = 0.0433.</div></div>
+      <div class="step"><div class="step-num">3</div><div>E = 1.96 × 0.0433 = 0.0849; 0.25 ± 0.0849.</div></div>
+      <div class="big-result"><b>0.1651 ≤ p ≤ 0.3349</b></div>
+      <p><b>Interpretation:</b> we are 95% confident that the true percentage of left-handers is between <b>16.51% and 33.49%</b>.</p>
+    </div>
+
+    <h3>Problem 2 — Bluetooth TV sets (90%)</h3>
+    <div class="worked-step">
+      <p><i>Of 400 families sampled, 275 owned Bluetooth-connected TV sets. Find an approximate 90% CI for the true proportion.</i></p>
+      <div class="step"><div class="step-num">1</div><div>p̂ = 275/400 = 0.6875 ≈ 0.69 (the notes round to 0.69); q̂ = 1 − 0.69 = 0.31. 90% ⇒ Z<sub>0.05</sub> = 1.645.</div></div>
+      <div class="step"><div class="step-num">2</div><div>SE = √(0.69 × 0.31/400) = √0.000535 = 0.023.</div></div>
+      <div class="step"><div class="step-num">3</div><div>E = 1.645 × 0.023 = 0.038; 0.69 ± 0.038.</div></div>
+      <div class="big-result">90% CI ≈ <b>(0.652, 0.728)</b></div>
+      <p style="color:var(--muted);font-size:0.9rem;">Without rounding p̂ (0.6875): E = 0.0381 ⇒ (0.649, 0.726). The notes' answer is fine given their rounding.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DIFF PROPORTIONS ============================ -->
+<section id="diff-prop">
+  <h2>⚖️ CI for the Difference Between Two Population Proportions <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>Let p<sub>1</sub>, p<sub>2</sub> be unknown success proportions of two populations; P̂<sub>1</sub> from a sample of size n<sub>1</sub> from population 1 and P̂<sub>2</sub> from a sample of size n<sub>2</sub> from population 2. For large samples, P̂<sub>1</sub> − P̂<sub>2</sub> is approximately normal with</p>
+    <ul>
+      <li>mean p<sub>1</sub> − p<sub>2</sub>, and</li>
+      <li>standard deviation √( p<sub>1</sub>q<sub>1</sub>/n<sub>1</sub> + p<sub>2</sub>q<sub>2</sub>/n<sub>2</sub> ).</li>
+    </ul>
+    <div class="formula">Z = <span class="frac"><span>(P̂<sub>1</sub> − P̂<sub>2</sub>) − (p<sub>1</sub> − p<sub>2</sub>)</span><span>√( p<sub>1</sub>q<sub>1</sub>/n<sub>1</sub> + p<sub>2</sub>q<sub>2</sub>/n<sub>2</sub> )</span></span> ≈ N(0, 1),   P(−Z<sub>α/2</sub> &lt; Z &lt; Z<sub>α/2</sub>) = 1 − α</div>
+    <div class="note-fix"><b>Typo in notes:</b> the numerator is printed as "(P̂<sub>1</sub> − P̂<sub>2</sub>)(p<sub>1</sub> − p<sub>2</sub>)" — a minus sign is missing: it is <b>(P̂<sub>1</sub> − P̂<sub>2</sub>) − (p<sub>1</sub> − p<sub>2</sub>)</b>. Also "replace p<sub>1</sub> − p<sub>2</sub>" means replace <b>p<sub>1</sub> and p<sub>2</sub></b> (in the SE) by p̂<sub>1</sub> and p̂<sub>2</sub>.</div>
+    <p>The SE involves the unknown p<sub>1</sub>, p<sub>2</sub>; replace them by the sample estimates. For sufficiently large samples, an approximate 100(1 − α)% CI for p<sub>1</sub> − p<sub>2</sub> is</p>
+    <div class="formula" style="font-size:1.25rem;">(p̂<sub>1</sub> − p̂<sub>2</sub>) ± Z<sub>α/2</sub> √( p̂<sub>1</sub>q̂<sub>1</sub>/n<sub>1</sub> + p̂<sub>2</sub>q̂<sub>2</sub>/n<sub>2</sub> )</div>
+
+    <h3>Problem 1 — Paying-guest students (90%)</h3>
+    <div class="worked-step">
+      <p><i>300 of 400 students living as paying guests (PG) approved a course of action; 200 of 300 not living as PG approved it. Estimate the difference and compute a 90% CI.</i></p>
+      <div class="step"><div class="step-num">1</div><div>p̂<sub>1</sub> = 300/400 = 0.75, p̂<sub>2</sub> = 200/300 = 0.67. Difference = 0.75 − 0.67 = <b>0.08</b>.</div></div>
+      <div class="step"><div class="step-num">2</div><div>90% ⇒ Z<sub>0.05</sub> = 1.645.</div></div>
+      <div class="step"><div class="step-num">3</div><div>SE = √( (0.75)(0.25)/400 + (0.67)(0.33)/300 ) = √(0.000469 + 0.000737) = √0.001206 = 0.0347.</div></div>
+      <div class="step"><div class="step-num">4</div><div>E = 1.645 × 0.0347 = 0.057; 0.08 ± 0.057.</div></div>
+      <div class="big-result">90% CI for p<sub>1</sub> − p<sub>2</sub>: <b>(0.023, 0.137)</b></div>
+      <p>The interval lies entirely above 0 ⇒ the PG students' approval rate is plausibly higher.</p>
+    </div>
+
+    <h3>Problem 2 — Faulty toys before/after the manager's claim (95%)</h3>
+    <div class="worked-step">
+      <p><i>Before the claim: 20 of 1000 toys broken. After the claim: 42 of 1000 defective. Construct and interpret a 95% CI for the difference in proportions.</i></p>
+      <div class="step"><div class="step-num">1</div><div>p̂<sub>1</sub> = 20/1000 = 0.02, q̂<sub>1</sub> = 0.98; p̂<sub>2</sub> = 42/1000 = 0.042, q̂<sub>2</sub> = 0.958; n<sub>1</sub> = n<sub>2</sub> = 1000. 95% ⇒ Z<sub>0.025</sub> = <b>1.96</b>.</div></div>
+      <div class="step"><div class="step-num">2</div><div>SE = √( (0.02)(0.98)/1000 + (0.042)(0.958)/1000 ) = √(0.0000196 + 0.00004024) = √0.00005984 = 0.007735.</div></div>
+      <div class="step"><div class="step-num">3</div><div>E = 1.96 × 0.007735 = 0.0152; (0.02 − 0.042) ± 0.0152 = −0.022 ± 0.0152.</div></div>
+      <div class="big-result">95% CI for p<sub>1</sub> − p<sub>2</sub>: <b>(−0.0372, −0.0068)</b></div>
+      <p><b>Interpretation:</b> the whole interval is <b>below 0</b>, so the proportion of defective toys <b>after</b> the claim is higher (by about 0.7 to 3.7 percentage points). The data do not support the manager's claim that the problem was fixed.</p>
+      <div class="note-fix"><b>Errors in notes:</b> the general formula line is written with 1.645, but a 95% CI needs <b>1.96</b> (which the notes then correctly use in the substitution). The upper limit is printed "−0068"; it is <b>−0.0068</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SAMPLE SIZE ============================ -->
+<section id="sample-size">
+  <h2>🔢 Determining Sample Size <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>Before finding the sample size, decide:</p>
+    <ul>
+      <li>The allowable difference between the estimate and the true parameter — the <b>sampling error / margin of error, E (or e)</b>.</li>
+      <li>The <b>confidence level</b> (90%, 95%, 99%, …) with which the difference should be ≤ E.</li>
+      <li>The <b>population variance</b> (for a mean) or <b>population proportion</b> (for a proportion).</li>
+    </ul>
+    <h3>Derivation</h3>
+    <p>Set the margin of error equal to e: e = Z<sub>α/2</sub>·σ/√n ⇒ √n = Z<sub>α/2</sub>σ/e ⇒</p>
+    <div class="two-col">
+      <div class="formula">Mean:  n = <span class="frac"><span>Z<sub>α/2</sub>² σ²</span><span>e²</span></span></div>
+      <div class="formula">Proportion:  n = <span class="frac"><span>Z<sub>α/2</sub>² p(1 − p)</span><span>e²</span></span></div>
+    </div>
+    <div class="highlight3"><b>Always round UP</b> to the next whole number (rounding down would give a margin slightly larger than e).</div>
+    <ul>
+      <li><b>Mean, σ unknown:</b> estimate σ from a pilot sample (use S) or past studies.</li>
+      <li><b>Proportion:</b> p can be estimated from a pilot sample; if nothing is known use <b>p = 0.5</b> (maximises p(1 − p) = 0.25 ⇒ the most conservative / largest n).</li>
+    </ul>
+
+    <h3>Problem 1 — Mean: σ = 40, within ±5, 90%</h3>
+    <div class="worked-step">
+      <p>σ = 40, e = 5, Z = 1.645.</p>
+      <div class="formula-sm">n = (1.645)²(40)² / 5² = 2.706 × 1600 / 25 = 173.18</div>
+      <div class="big-result">Required n = <b>174</b> (rounding up)</div>
+    </div>
+
+    <h3>Problem 2 — Mean: birth weights, ±0.4 lb, 99%, σ = 0.5 lb</h3>
+    <div class="worked-step">
+      <p>e = 0.4, 1 − α = 0.99 ⇒ α/2 = 0.005 ⇒ Z<sub>0.005</sub> = 2.58, σ = 0.5.</p>
+      <div class="formula-sm">n = (2.58)²(0.5)² / (0.4)² = 6.6564 × 0.25 / 0.16 = 10.40</div>
+      <div class="big-result">Sample at least <b>11</b> babies (rounding up)</div>
+    </div>
+
+    <h3>Problem 3 — Proportion: defectives within ±3%, 95%, pilot p = 0.12</h3>
+    <div class="worked-step">
+      <p>Z = 1.96, e = 0.03, p = 0.12.</p>
+      <div class="formula-sm">n = (1.96)²(0.12)(0.88) / (0.03)² = 3.8416 × 0.1056 / 0.0009 = 450.74</div>
+      <div class="big-result">Required n = <b>451</b> (rounding up)</div>
+    </div>
+
+    <h3>Problem 4 — Proportion: bank depositors within ±0.10, 95%, guess p = 0.08</h3>
+    <div class="worked-step">
+      <p>Given e = 0.10, Z = 1.96, p = 0.08.</p>
+      <div class="formula-sm">n = (1.96)²(0.08)(0.92) / (0.10)² = 3.8416 × 0.0736 / 0.01 = 28.27</div>
+      <div class="big-result">Required n = <b>29</b> depositors (rounding up)</div>
+      <div class="note-fix"><b>Error in notes:</b> the notes state e = 0.1 but substitute (0.05)² in the denominator and report 115.56 ⇒ 116. With e = 0.10 the correct answer is <b>n = 28.27 ⇒ 29</b>. Even with e = 0.05 the value would be 3.8416 × 0.0736/0.0025 = <b>113.10 ⇒ 114</b>, not 115.56.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WHICH FORMULA ============================ -->
+<section id="choose">
+  <h2>🧭 Which Formula Do I Use?</h2>
+  <div class="card">
+    <svg viewBox="0 0 760 270" width="100%" height="270" style="background:#12152a;border-radius:10px;">
+      <g font-size="12" text-anchor="middle">
+        <rect x="300" y="10" width="160" height="36" rx="8" fill="#1e1b3a" stroke="#6c63ff"/><text x="380" y="33" fill="#e2e8f0">What parameter?</text>
+        <path d="M380,46 V60 M160,60 H600 M160,60 V75 M600,60 V75" stroke="#94a3b8" fill="none"/>
+        <rect x="90" y="75" width="140" height="34" rx="8" fill="#1e1b3a" stroke="#6c63ff"/><text x="160" y="97" fill="#e2e8f0">Mean μ</text>
+        <rect x="520" y="75" width="160" height="34" rx="8" fill="#1e1b3a" stroke="#6c63ff"/><text x="600" y="97" fill="#e2e8f0">Proportion p / p₁ − p₂</text>
+        <path d="M160,109 V122 M60,122 H300 M60,122 V135 M300,122 V135" stroke="#94a3b8" fill="none"/>
+        <rect x="5" y="135" width="110" height="34" rx="8" fill="#1f1a00" stroke="#f7c948"/><text x="60" y="157" fill="#f7c948">σ known</text>
+        <rect x="235" y="135" width="130" height="34" rx="8" fill="#0d2b1e" stroke="#00d4aa"/><text x="300" y="157" fill="#00d4aa">σ unknown</text>
+        <path d="M60,169 V195" stroke="#94a3b8"/>
+        <rect x="5" y="195" width="110" height="50" rx="8" fill="#1a1d2e" stroke="#f7c948"/><text x="60" y="216" fill="#e2e8f0">x̄ ± Z·σ/√n</text><text x="60" y="234" fill="#94a3b8" font-size="10">(any n if normal)</text>
+        <path d="M300,169 V182 M220,182 H380 M220,182 V195 M380,182 V195" stroke="#94a3b8" fill="none"/>
+        <rect x="150" y="195" width="140" height="50" rx="8" fill="#1a1d2e" stroke="#00d4aa"/><text x="220" y="216" fill="#e2e8f0">n ≥ 30: x̄ ± Z·S/√n</text><text x="220" y="234" fill="#94a3b8" font-size="10">(CLT)</text>
+        <rect x="310" y="195" width="150" height="50" rx="8" fill="#1a1d2e" stroke="#00d4aa"/><text x="385" y="216" fill="#e2e8f0">n &lt; 30: x̄ ± t·S/√n</text><text x="385" y="234" fill="#94a3b8" font-size="10">d.f. = n − 1, normal pop.</text>
+        <path d="M600,109 V195" stroke="#94a3b8"/>
+        <rect x="490" y="195" width="260" height="50" rx="8" fill="#1a1d2e" stroke="#6c63ff"/><text x="620" y="216" fill="#e2e8f0">p̂ ± Z√(p̂q̂/n)</text><text x="620" y="234" fill="#e2e8f0">(p̂₁−p̂₂) ± Z√(p̂₁q̂₁/n₁ + p̂₂q̂₂/n₂)</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================ REVISION ============================ -->
+<section id="revision">
+  <h2>⚡ Quick Revision / Key Formulas</h2>
+  <div class="card">
+    <div class="two-col">
+      <div>
+        <div class="formula-sm">P[T₁ ≤ θ ≤ T₂] = 1 − α ;  L = T₂ − T₁</div>
+        <div class="formula-sm">Lower bound: P[θ ≥ T₁] = 1 − α → [T₁, ∞)</div>
+        <div class="formula-sm">Upper bound: P[θ ≤ T₂] = 1 − α → (−∞, T₂]</div>
+        <div class="formula-sm">σ known: x̄ ± Z<sub>α/2</sub> σ/√n</div>
+        <div class="formula-sm">σ unknown, n ≥ 30: x̄ ± Z<sub>α/2</sub> S/√n</div>
+        <div class="formula-sm">σ unknown, n &lt; 30: x̄ ± t<sub>α/2, n−1</sub> S/√n</div>
+        <div class="formula-sm">S² = Σ(x − x̄)²/(n − 1)</div>
+      </div>
+      <div>
+        <div class="formula-sm">p: p̂ ± Z<sub>α/2</sub> √(p̂q̂/n)</div>
+        <div class="formula-sm">p₁ − p₂: (p̂₁ − p̂₂) ± Z<sub>α/2</sub> √(p̂₁q̂₁/n₁ + p̂₂q̂₂/n₂)</div>
+        <div class="formula-sm">n (mean) = Z²σ²/e² ;  n (prop.) = Z²p(1−p)/e²  ↑ round up</div>
+        <div class="formula-sm">Z: 80% 1.28 · 90% 1.645 · 95% 1.96 · 99% 2.58</div>
+        <div class="formula-sm">t(10): 1.812 / 2.228 / 3.169 (90/95/99%)</div>
+        <div class="formula-sm">Find CC from limits: Z = (UCL − LCL)/(2σ/√n)</div>
+        <div class="formula-sm">Width ↑ with confidence, σ ; ↓ with n (∝ 1/√n)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PRACTICE ============================ -->
+<section id="practice">
+  <h2>📝 Practice Questions</h2>
+  <div class="card">
+    <p><b>Q1.</b> A sample of 36 items from a population with σ = 9 has mean 72. Construct a 95% confidence interval for μ and state its length.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>σ known ⇒ Z. SE = 9/√36 = 1.5; E = 1.96 × 1.5 = 2.94. CI = 72 ± 2.94 = <b>(69.06, 74.94)</b>. Length L = 2 × 2.94 = <b>5.88</b>.</p>
+    </details>
+
+    <p><b>Q2.</b> The following are 8 measurements from a normal population: 12, 15, 11, 14, 13, 16, 12, 15. Find a 95% confidence interval for the population mean.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>x̄ = 108/8 = 13.5. Deviations: −1.5, 1.5, −2.5, 0.5, −0.5, 2.5, −1.5, 1.5; squares sum to 22. S² = 22/7 = 3.1429, S = 1.7728. SE = 1.7728/√8 = 0.6268. σ unknown and n = 8 &lt; 30 ⇒ t with 7 d.f.: t<sub>0.025,7</sub> = 2.365. E = 2.365 × 0.6268 = 1.482. CI = <b>(12.02, 14.98)</b>.</p>
+    </details>
+
+    <p><b>Q3.</b> A CI for the mean of a normal population with σ = 8 is computed from a sample of 64. The limits are 48.4 and 51.6. Find the confidence coefficient.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>σ/√n = 8/8 = 1. 2Z<sub>α/2</sub>(1) = 51.6 − 48.4 = 3.2 ⇒ Z<sub>α/2</sub> = 1.6. Table area 0 → 1.6 = 0.4452 ⇒ α/2 = 0.5 − 0.4452 = 0.0548 ⇒ α = 0.1096. Confidence coefficient = 1 − α ≈ <b>0.89 (89%)</b>. (x̄ = 50.)</p>
+    </details>
+
+    <p><b>Q4.</b> In a survey, 120 of 400 voters favoured a candidate. Find a 99% CI for the true proportion.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>p̂ = 0.30, q̂ = 0.70. SE = √(0.21/400) = 0.02291. E = 2.58 × 0.02291 = 0.0591. CI = 0.30 ± 0.0591 = <b>(0.2409, 0.3591)</b>.</p>
+    </details>
+
+    <p><b>Q5.</b> In city A, 60 of 200 sampled households use solar water heaters; in city B, 45 of 250 do. Find a 95% CI for p<sub>A</sub> − p<sub>B</sub>. Is there a significant difference?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>p̂<sub>A</sub> = 0.30, p̂<sub>B</sub> = 0.18, difference 0.12. SE = √(0.30·0.70/200 + 0.18·0.82/250) = √(0.00105 + 0.0005904) = √0.0016404 = 0.0405. E = 1.96 × 0.0405 = 0.0794. CI = <b>(0.0406, 0.1994)</b>. Zero is not in the interval ⇒ city A's proportion is significantly higher at the 5% level.</p>
+    </details>
+
+    <p><b>Q6.</b> How large a sample is needed to estimate a proportion to within ±0.04 with 95% confidence if no prior estimate of p is available?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>Use p = 0.5 (worst case). n = 1.96² × 0.25 / 0.04² = 3.8416 × 0.25 / 0.0016 = 600.25 ⇒ <b>n = 601</b>.</p>
+    </details>
+
+    <p><b>Q7.</b> A random sample of 50 batteries has mean life 1020 hours and SD 60 hours. Find a 95% <i>lower</i> confidence bound for the mean life.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>One-sided ⇒ Z<sub>α</sub> = Z<sub>0.05</sub> = 1.645 (large n, S in place of σ). T<sub>1</sub> = 1020 − 1.645 × 60/√50 = 1020 − 1.645 × 8.485 = 1020 − 13.96 = <b>1006.04</b>. One-sided 95% CI: <b>[1006.04, ∞)</b>.</p>
+    </details>
+
+    <p><b>Q8.</b> (Theory) Explain (a) why a 99% CI is wider than a 95% CI, (b) what happens to the width if n is quadrupled, and (c) why the t-interval is wider than the Z-interval for the same data.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>(a) Higher confidence requires a larger critical value (2.58 vs 1.96), so the margin Z·σ/√n grows. (b) Width ∝ 1/√n: quadrupling n halves the width. (c) Estimating σ by S adds uncertainty; the t distribution has heavier tails, so t<sub>α/2,n−1</sub> &gt; Z<sub>α/2</sub> (e.g. 2.228 vs 1.96 for 10 d.f.), making the interval wider; t → Z as n → ∞.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============================ INTERACTIVE ============================ -->
+<section id="interactive">
+  <h2>🧪 Interactive Tools</h2>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0;color:#f7c948;">CI for a Mean (Z or t) — from summary statistics or raw data</h3>
+    <p>Leave the raw-data box empty to use the summary values. The tool picks Z (σ known, or σ unknown with n ≥ 30) or t (σ unknown, n &lt; 30), unless you force a method.</p>
+    <div class="calc-row">
+      <div><label>x̄ (sample mean)</label><input type="number" id="m_xbar" value="2.20" step="any"></div>
+      <div><label>n</label><input type="number" id="m_n" value="11" step="1"></div>
+      <div><label>Confidence level (%)</label><input type="number" id="m_cl" value="95" step="any"></div>
+    </div>
+    <div class="calc-row">
+      <div><label>σ (population SD, blank if unknown)</label><input type="number" id="m_sigma" value="0.35" step="any"></div>
+      <div><label>S (sample SD, used if σ blank)</label><input type="number" id="m_s" value="" step="any"></div>
+      <div><label>Method</label><select id="m_method"><option value="auto">Auto</option><option value="z">Force Z</option><option value="t">Force t</option></select></div>
+    </div>
+    <div class="calc-row" style="grid-template-columns:2fr 1fr;">
+      <div><label>Raw data (optional, comma/space separated)</label><textarea id="m_raw" rows="2" placeholder="e.g. 48, 50, 62, 75, 80, 60, 70, 56, 52, 77"></textarea></div>
+      <div><label>Interval type</label><select id="m_side"><option value="two">Two-sided</option><option value="lower">One-sided lower bound [T₁, ∞)</option><option value="upper">One-sided upper bound (−∞, T₂]</option></select></div>
+    </div>
+    <button onclick="ciMean()">Compute CI</button>
+    <button onclick="loadMean('weights')">Load: weights (t)</button>
+    <button onclick="loadMean('tyres')">Load: tyres (99%)</button>
+    <button onclick="loadMean('bulbs')">Load: bulbs (large n)</button>
+    <div class="result-box" id="m_out" style="font-weight:400;">Results will appear here...</div>
+    <div id="m_svg"></div>
+  </div>
+
+  <div class="interactive-box" style="border-color:#00d4aa;">
+    <h3 style="margin-top:0;color:#00d4aa;">CI for a Proportion / Difference of Proportions</h3>
+    <div class="calc-row">
+      <div><label>x₁ (successes, sample 1)</label><input type="number" id="p_x1" value="300" step="1"></div>
+      <div><label>n₁</label><input type="number" id="p_n1" value="400" step="1"></div>
+      <div><label>Confidence level (%)</label><input type="number" id="p_cl" value="90" step="any"></div>
+    </div>
+    <div class="calc-row">
+      <div><label>x₂ (blank for one proportion)</label><input type="number" id="p_x2" value="200" step="1"></div>
+      <div><label>n₂</label><input type="number" id="p_n2" value="300" step="1"></div>
+      <div><label>Round p̂ to 2 dp (as in notes)?</label><select id="p_round"><option value="no">No</option><option value="yes">Yes</option></select></div>
+    </div>
+    <button onclick="ciProp()">Compute CI</button>
+    <button onclick="loadProp(25,100,'','',95)">Load: left-handers</button>
+    <button onclick="loadProp(20,1000,42,1000,95)">Load: faulty toys</button>
+    <div class="result-box" id="p_out" style="font-weight:400;">Results will appear here...</div>
+  </div>
+
+  <div class="interactive-box" style="border-color:#f7c948;">
+    <h3 style="margin-top:0;color:#f7c948;">Sample-Size &amp; Critical-Value Calculator</h3>
+    <div class="calc-row">
+      <div><label>Estimating</label><select id="s_type"><option value="mean">Mean (needs σ)</option><option value="prop">Proportion (needs p)</option></select></div>
+      <div><label>σ (mean) or p (proportion; 0.5 if unknown)</label><input type="number" id="s_par" value="40" step="any"></div>
+      <div><label>Margin of error e</label><input type="number" id="s_e" value="5" step="any"></div>
+    </div>
+    <div class="calc-row">
+      <div><label>Confidence level (%)</label><input type="number" id="s_cl" value="90" step="any"></div>
+      <div><label>Critical value</label><select id="s_zmode"><option value="table">Table value (1.645/1.96/2.58)</option><option value="exact">Exact</option></select></div>
+      <div><label>t d.f. (for critical-value lookup)</label><input type="number" id="s_df" value="9" step="1"></div>
+    </div>
+    <button onclick="sampleSize()">Compute n</button>
+    <button onclick="critVals()">Show critical values</button>
+    <div class="result-box" id="s_out" style="font-weight:400;">Results will appear here...</div>
+  </div>
+</section>
+
+</div><!-- end container -->
+
+<nav class="week-pagination" aria-label="Week navigation"><!--PAGINATION-->
+<a class="pg pg-prev" href="week4.html"><span class="pg-dir">← Previous</span><span class="pg-title">Week 4 – Point Estimation – II (MVUE, CRLB &amp; Least Squares)</span></a>
+<a class="pg pg-index" href="index.html">⌂ All Weeks</a>
+<a class="pg pg-next" href="week6.html"><span class="pg-dir">Next →</span><span class="pg-title">Week 6 – Introduction to Testing of Hypothesis</span></a>
+</nav>
+
+<script>
+// ---------- small offline stats library ----------
+function normCdf(z){var a=Math.abs(z),p=0;if(a<7){var t=1/(1+0.2316419*a),d=0.3989422804014327*Math.exp(-a*a/2);p=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));}return z>=0?1-p:p;}
+function normInv(p){if(p<=0)return -Infinity;if(p>=1)return Infinity;
+  var a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00],
+      b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01],
+      c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00],
+      d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00],pl=0.02425,q,r;
+  if(p<pl){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  if(p<=1-pl){q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
+  q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+function lgamma(x){var g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if(x<0.5)return Math.log(Math.PI/Math.sin(Math.PI*x))-lgamma(1-x);x-=1;var a=c[0],t=x+g+0.5;for(var i=1;i<9;i++)a+=c[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a);}
+function betacf(a,b,x){var qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;var h=d;
+  for(var m=1;m<=300;m++){var m2=2*m,aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;var del=d*c;h*=del;if(Math.abs(del-1)<1e-12)break;}return h;}
+function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;var bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+function tCdf(t,df){var x=df/(df+t*t),p=0.5*ibeta(x,df/2,0.5);return t>=0?1-p:p;}
+function tInv(p,df){var lo=-1000,hi=1000;for(var i=0;i<200;i++){var m=(lo+hi)/2;if(tCdf(m,df)<p)lo=m;else hi=m;}return (lo+hi)/2;}
+function tPdf(t,df){return Math.exp(lgamma((df+1)/2)-lgamma(df/2))/Math.sqrt(df*Math.PI)*Math.pow(1+t*t/df,-(df+1)/2);}
+function nPdf(z){return Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);}
+function fmt(v,d){if(!isFinite(v))return String(v);return (+v.toFixed(d===undefined?4:d)).toString();}
+function parseList(s){return s.split(/[\s,;]+/).filter(function(t){return t!=='';}).map(Number);}
+function tableZ(cl){var m={80:1.28,90:1.645,95:1.96,99:2.58};return m[cl];}
+
+// ---------- normal-curve SVG helper ----------
+// shade: array of [from,to,color]; marks: array of [z,label,color]
+function curveSVG(opts){
+  var W=opts.W||640,H=opts.H||200,L=20,R=20,T=20,B=45,zmin=-3.8,zmax=3.8,pdf=opts.pdf||nPdf,peak=pdf(0);
+  function X(z){return L+(z-zmin)/(zmax-zmin)*(W-L-R);} function Y(y){return H-B-y/peak*(H-T-B);}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="background:#12152a;border-radius:10px;">';
+  (opts.shade||[]).forEach(function(sh){var a=Math.max(sh[0],zmin),b=Math.min(sh[1],zmax),p='M'+X(a)+','+Y(0);
+    for(var z=a;z<=b+1e-9;z+=0.02)p+=' L'+X(z).toFixed(1)+','+Y(pdf(z)).toFixed(1);p+=' L'+X(b)+','+Y(0)+' Z';s+='<path d="'+p+'" fill="'+sh[2]+'" opacity="'+(sh[3]||0.45)+'"/>';});
+  (opts.extra||[]).forEach(function(ex){var p='';for(var z=zmin;z<=zmax;z+=0.02)p+=(p?' L':'M')+X(z).toFixed(1)+','+Y(ex.pdf(z)).toFixed(1);s+='<path d="'+p+'" fill="none" stroke="'+ex.color+'" stroke-width="2" stroke-dasharray="'+(ex.dash||'')+'"/>';
+    if(ex.label)s+='<text x="'+(W-R-5)+'" y="'+ex.ly+'" text-anchor="end" fill="'+ex.color+'" font-size="12">'+ex.label+'</text>';});
+  var p='';for(var z=zmin;z<=zmax;z+=0.02)p+=(p?' L':'M')+X(z).toFixed(1)+','+Y(pdf(z)).toFixed(1);
+  s+='<path d="'+p+'" fill="none" stroke="'+(opts.color||'#38bdf8')+'" stroke-width="2.5"/>';
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#94a3b8"/>';
+  (opts.marks||[]).forEach(function(m){s+='<line x1="'+X(m[0])+'" x2="'+X(m[0])+'" y1="'+Y(0)+'" y2="'+(T+5)+'" stroke="'+(m[2]||'#f7c948')+'" stroke-dasharray="4,3"/>';
+    s+='<text x="'+X(m[0])+'" y="'+(H-B+16)+'" text-anchor="middle" fill="'+(m[2]||'#f7c948')+'" font-size="12">'+m[1]+'</text>';
+    if(m[3])s+='<text x="'+X(m[0])+'" y="'+(H-B+32)+'" text-anchor="middle" fill="#94a3b8" font-size="11">'+m[3]+'</text>';});
+  (opts.texts||[]).forEach(function(t){s+='<text x="'+X(t[0])+'" y="'+t[1]+'" text-anchor="middle" fill="'+(t[3]||'#e2e8f0')+'" font-size="'+(t[4]||12)+'">'+t[2]+'</text>';});
+  if(opts.title)s+='<text x="'+(W/2)+'" y="16" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">'+opts.title+'</text>';
+  return s+'</svg>';
+}
+document.getElementById('svg_emp').innerHTML=curveSVG({H:230,shade:[[-3,3,'#6c63ff',0.18],[-2,2,'#00d4aa',0.25],[-1,1,'#f7c948',0.35]],
+  marks:[[-3,'μ−3σ'],[-2,'μ−2σ'],[-1,'μ−σ'],[0,'μ'],[1,'μ+σ'],[2,'μ+2σ'],[3,'μ+3σ']],
+  texts:[[0,120,'68.26%','#000',13],[1.5,150,'95.44%','#00d4aa'],[2.65,170,'99.72%','#a5a1ff']]});
+document.getElementById('svg_two').innerHTML=curveSVG({shade:[[-1.96,1.96,'#f7c948',0.3],[-3.8,-1.96,'#ff6b6b',0.6],[1.96,3.8,'#ff6b6b',0.6]],
+  marks:[[-1.96,'Z = −1.96','#38bdf8','Lower limit T₁'],[0,'0','#e2e8f0','Point estimate'],[1.96,'Z = 1.96','#38bdf8','Upper limit T₂']],
+  texts:[[0,90,'1 − α = 0.95'],[-2.9,130,'α/2 = 0.025','#ff6b6b'],[2.9,130,'α/2 = 0.025','#ff6b6b']],title:'Two-sided 95% CI'});
+document.getElementById('svg_left').innerHTML=curveSVG({W:400,H:200,shade:[[-3.8,-1.645,'#ff6b6b',0.6],[-1.645,3.8,'#00d4aa',0.2]],marks:[[-1.645,'−Z_α','#ff6b6b']],texts:[[-3,120,'α','#ff6b6b'],[0.5,100,'1 − α']],title:'Critical region α in the left tail'});
+document.getElementById('svg_right').innerHTML=curveSVG({W:400,H:200,shade:[[1.645,3.8,'#ff6b6b',0.6],[-3.8,1.645,'#00d4aa',0.2]],marks:[[1.645,'Z_α','#ff6b6b']],texts:[[3,120,'α','#ff6b6b'],[-0.5,100,'1 − α']],title:'Critical region α in the right tail'});
+document.getElementById('svg_t').innerHTML=curveSVG({W:420,H:230,color:'#38bdf8',extra:[{pdf:function(z){return tPdf(z,2);},color:'#ff6b6b',dash:'5,3',label:'t, 2 d.f.',ly:40},{pdf:function(z){return tPdf(z,5);},color:'#f7c948',dash:'2,2',label:'t, 5 d.f.',ly:58}],texts:[[2.9,76,'Z (t, ∞ d.f.)','#38bdf8']],title:'t has heavier tails; t → Z as d.f. ↑'});
+
+// ---------- CI for mean ----------
+function loadMean(k){var S={weights:['','', '95','','','auto','48, 50, 62, 75, 80, 60, 70, 56, 52, 77'],tyres:['50000','250','99','3200','3500','auto',''],bulbs:['2550','100','95','','54','auto','']}[k];
+  ['m_xbar','m_n','m_cl','m_sigma','m_s','m_method','m_raw'].forEach(function(id,i){document.getElementById(id).value=S[i];});document.getElementById('m_side').value='two';ciMean();}
+function ciMean(){
+  var out=document.getElementById('m_out'), raw=document.getElementById('m_raw').value.trim(), xbar,n,S,sigma=parseFloat(document.getElementById('m_sigma').value), cl=parseFloat(document.getElementById('m_cl').value), meth=document.getElementById('m_method').value, side=document.getElementById('m_side').value, h='';
+  if(!(cl>0&&cl<100)){out.innerHTML='<span style="color:#ff6b6b;">Confidence level must be between 0 and 100.</span>';return;}
+  if(raw){var xs=parseList(raw);if(xs.length<2||xs.some(isNaN)){out.innerHTML='<span style="color:#ff6b6b;">Enter at least 2 numeric values.</span>';return;}
+    n=xs.length;xbar=xs.reduce(function(a,b){return a+b;},0)/n;var ss=xs.reduce(function(a,b){return a+(b-xbar)*(b-xbar);},0);S=Math.sqrt(ss/(n-1));
+    h+='From data: n = '+n+', Σx = '+fmt(xbar*n)+', x̄ = '+fmt(xbar)+', Σ(x − x̄)² = '+fmt(ss)+', S² = '+fmt(ss/(n-1))+', S = '+fmt(S)+'<br>';}
+  else{xbar=parseFloat(document.getElementById('m_xbar').value);n=parseInt(document.getElementById('m_n').value,10);S=parseFloat(document.getElementById('m_s').value);}
+  if(!isFinite(xbar)||!(n>=2)){out.innerHTML='<span style="color:#ff6b6b;">Enter x̄ and n ≥ 2 (or raw data).</span>';return;}
+  var useSigma=sigma>0, sd=useSigma?sigma:S;
+  if(!(sd>0)){out.innerHTML='<span style="color:#ff6b6b;">Enter σ (known) or S (sample SD).</span>';return;}
+  var alpha=1-cl/100, method=meth==='auto'?(useSigma||n>=30?'z':'t'):meth, tail=side==='two'?alpha/2:alpha, crit, cname;
+  if(method==='z'){var tz=side==='two'?tableZ(cl):({90:1.28,95:1.645,99:2.33})[cl];crit=tz||normInv(1-tail);cname='Z<sub>'+fmt(tail,4)+'</sub>'+(tz?' (table)':'');}else{crit=tInv(1-tail,n-1);cname='t<sub>'+fmt(tail,4)+', '+(n-1)+' d.f.</sub>';}
+  var se=sd/Math.sqrt(n), E=crit*se;
+  h+='Method: <b>'+(method==='z'?'Z (normal)':'t (Student)')+'</b> — '+(useSigma?'σ known':'σ unknown, S used')+(method==='z'&&!useSigma?' (large sample)':'')+'<br>';
+  h+='α = '+fmt(alpha,4)+' ⇒ '+cname+' = <b>'+fmt(crit,4)+'</b>'+(method==='z'?' (exact: '+fmt(normInv(1-tail),4)+')':'')+'<br>';
+  h+='SE = '+(useSigma?'σ':'S')+'/√n = '+fmt(sd)+'/√'+n+' = '+fmt(se,5)+';  margin E = '+fmt(crit,4)+' × '+fmt(se,5)+' = <b>'+fmt(E,4)+'</b><br>';
+  var lo=xbar-E, hi=xbar+E;
+  if(side==='two')h+='<span style="color:#00d4aa;font-size:1.1rem;font-weight:700;">'+cl+'% CI: ('+fmt(lo,4)+', '+fmt(hi,4)+')</span>  length = '+fmt(2*E,4);
+  else if(side==='lower')h+='<span style="color:#00d4aa;font-size:1.1rem;font-weight:700;">'+cl+'% lower bound: μ ≥ '+fmt(lo,4)+'  ⇒ ['+fmt(lo,4)+', ∞)</span>';
+  else h+='<span style="color:#00d4aa;font-size:1.1rem;font-weight:700;">'+cl+'% upper bound: μ ≤ '+fmt(hi,4)+'  ⇒ (−∞, '+fmt(hi,4)+']</span>';
+  if(method==='t'&&n>=30)h+='<br><span style="color:#f7c948;">Note: n ≥ 30, Z is also acceptable.</span>';
+  if(method==='z'&&!useSigma&&n<30)h+='<br><span style="color:#f7c948;">Note: σ unknown with n &lt; 30 — the t interval is more appropriate.</span>';
+  out.innerHTML=h;
+  var c=crit, shade=side==='two'?[[-c,c,'#00d4aa',0.3]]:(side==='lower'?[[-c,3.8,'#00d4aa',0.3]]:[[-3.8,c,'#00d4aa',0.3]]);
+  var marks=side==='two'?[[-c,fmt(lo,3)],[0,fmt(xbar,3),'#e2e8f0'],[c,fmt(hi,3)]]:(side==='lower'?[[-c,fmt(lo,3)],[0,fmt(xbar,3),'#e2e8f0']]:[[0,fmt(xbar,3),'#e2e8f0'],[c,fmt(hi,3)]]);
+  document.getElementById('m_svg').innerHTML=curveSVG({shade:shade,marks:marks,pdf:method==='t'?function(z){return tPdf(z,n-1);}:nPdf,texts:[[0,100,cl+'%']],title:'Sampling distribution of x̄ — interval shown in X units'});
+}
+// ---------- CI for proportion(s) ----------
+function loadProp(x1,n1,x2,n2,cl){document.getElementById('p_x1').value=x1;document.getElementById('p_n1').value=n1;document.getElementById('p_x2').value=x2;document.getElementById('p_n2').value=n2;document.getElementById('p_cl').value=cl;ciProp();}
+function ciProp(){
+  var g=function(id){return parseFloat(document.getElementById(id).value);}, x1=g('p_x1'),n1=g('p_n1'),x2=g('p_x2'),n2=g('p_n2'),cl=g('p_cl'),rd=document.getElementById('p_round').value==='yes',out=document.getElementById('p_out');
+  if(!(n1>0)||!(x1>=0)||x1>n1||!(cl>0&&cl<100)){out.innerHTML='<span style="color:#ff6b6b;">Need 0 ≤ x₁ ≤ n₁ and 0 &lt; CL &lt; 100.</span>';return;}
+  var alpha=1-cl/100, z=tableZ(cl)||normInv(1-alpha/2), r=function(p){return rd?Math.round(p*100)/100:p;};
+  var p1=r(x1/n1),h='Z<sub>α/2</sub> = '+fmt(z,4)+'<br>p̂₁ = '+x1+'/'+n1+' = '+fmt(p1,4)+', q̂₁ = '+fmt(1-p1,4)+'<br>';
+  if(isNaN(x2)||isNaN(n2)||document.getElementById('p_x2').value===''){
+    var se=Math.sqrt(p1*(1-p1)/n1),E=z*se;
+    h+='SE = √(p̂q̂/n) = √('+fmt(p1*(1-p1),5)+'/'+n1+') = '+fmt(se,5)+'; E = '+fmt(E,4)+'<br><span style="color:#00d4aa;font-size:1.1rem;font-weight:700;">'+cl+'% CI for p: ('+fmt(p1-E,4)+', '+fmt(p1+E,4)+')</span>';
+    if(n1*p1<5||n1*(1-p1)<5)h+='<br><span style="color:#f7c948;">Warning: np̂ or nq̂ &lt; 5 — normal approximation is poor.</span>';
+  } else {
+    if(!(n2>0)||x2<0||x2>n2){out.innerHTML='<span style="color:#ff6b6b;">Need 0 ≤ x₂ ≤ n₂.</span>';return;}
+    var p2=r(x2/n2),v1=p1*(1-p1)/n1,v2=p2*(1-p2)/n2,se2=Math.sqrt(v1+v2),E2=z*se2,d=p1-p2;
+    h+='p̂₂ = '+x2+'/'+n2+' = '+fmt(p2,4)+', q̂₂ = '+fmt(1-p2,4)+'<br>p̂₁ − p̂₂ = '+fmt(d,4)+'<br>SE = √('+fmt(v1,7)+' + '+fmt(v2,7)+') = '+fmt(se2,5)+'; E = '+fmt(E2,4)+'<br>';
+    h+='<span style="color:#00d4aa;font-size:1.1rem;font-weight:700;">'+cl+'% CI for p₁ − p₂: ('+fmt(d-E2,4)+', '+fmt(d+E2,4)+')</span><br>';
+    h+=(d-E2>0||d+E2<0)?'0 is <b>not</b> in the interval ⇒ the proportions differ significantly at this level.':'0 lies inside the interval ⇒ no significant difference at this level.';
+  }
+  out.innerHTML=h;
+}
+// ---------- sample size ----------
+function sampleSize(){
+  var t=document.getElementById('s_type').value,par=parseFloat(document.getElementById('s_par').value),e=parseFloat(document.getElementById('s_e').value),cl=parseFloat(document.getElementById('s_cl').value),out=document.getElementById('s_out');
+  if(!(e>0)||!(cl>0&&cl<100)||!(par>0)||(t==='prop'&&par>=1)){out.innerHTML='<span style="color:#ff6b6b;">Check inputs (e &gt; 0; σ &gt; 0 or 0 &lt; p &lt; 1).</span>';return;}
+  var z=(document.getElementById('s_zmode').value==='table'&&tableZ(cl))?tableZ(cl):normInv(1-(1-cl/100)/2), n;
+  if(t==='mean'){n=z*z*par*par/(e*e);out.innerHTML='n = Z²σ²/e² = ('+fmt(z,4)+')²('+par+')²/('+e+')² = '+fmt(z*z,4)+' × '+fmt(par*par)+' / '+fmt(e*e,6)+' = <b>'+fmt(n,2)+'</b><br><span style="color:#00d4aa;font-size:1.1rem;font-weight:700;">Required n = '+Math.ceil(n-1e-9)+'</span> (round up)';}
+  else{n=z*z*par*(1-par)/(e*e);out.innerHTML='n = Z²p(1−p)/e² = ('+fmt(z,4)+')²('+par+')('+fmt(1-par,4)+')/('+e+')² = '+fmt(z*z*par*(1-par),5)+' / '+fmt(e*e,6)+' = <b>'+fmt(n,2)+'</b><br><span style="color:#00d4aa;font-size:1.1rem;font-weight:700;">Required n = '+Math.ceil(n-1e-9)+'</span> (round up)'+(par===0.5?'<br>p = 0.5 is the conservative (largest-n) choice.':'');}
+}
+function critVals(){
+  var cl=parseFloat(document.getElementById('s_cl').value),df=parseInt(document.getElementById('s_df').value,10),out=document.getElementById('s_out');
+  if(!(cl>0&&cl<100)||!(df>=1)){out.innerHTML='<span style="color:#ff6b6b;">Need 0 &lt; CL &lt; 100 and d.f. ≥ 1.</span>';return;}
+  var a=1-cl/100;
+  out.innerHTML='Confidence '+cl+'% (α = '+fmt(a,4)+')<br>Two-sided: Z<sub>α/2</sub> = <b>'+fmt(normInv(1-a/2),4)+'</b>,  t<sub>α/2, '+df+'</sub> = <b>'+fmt(tInv(1-a/2,df),4)+'</b><br>One-sided: Z<sub>α</sub> = <b>'+fmt(normInv(1-a),4)+'</b>,  t<sub>α, '+df+'</sub> = <b>'+fmt(tInv(1-a,df),4)+'</b>';
+}
+ciMean();
+</script>
+</body>
+</html>

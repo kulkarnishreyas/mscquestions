@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numerical Practice — Statistical Inference</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  header .breadcrumb { margin-top:0.8rem; font-size:0.95rem; }
+  header .breadcrumb a { color:#fff; font-weight:600; text-decoration:none; border-bottom:1px dashed rgba(255,255,255,0.7); }
+  .scorebar { position:sticky; top:0; z-index:100; background:var(--card); border-bottom:2px solid var(--accent); padding:0.6rem 1rem; display:flex; flex-wrap:wrap; gap:0.8rem; align-items:center; font-weight:600; }
+  .scorebar .sc { color:var(--accent2); }
+  .scorebar .bar { flex:1 1 160px; height:8px; background:var(--border); border-radius:4px; overflow:hidden; min-width:120px; }
+  .scorebar .bar div { height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .3s; }
+  .scorebar button { padding:0.35rem 0.9rem; font-size:0.85rem; background:#475569; }
+  .filters { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0 0 1.5rem; }
+  .filters .flt { background:transparent; border:1px solid var(--border); color:var(--muted); padding:0.35rem 0.9rem; font-size:0.85rem; border-radius:20px; }
+  .filters .flt.active, .filters .flt:hover { background:var(--accent); color:#fff; border-color:var(--accent); opacity:1; }
+  .topic-h { margin-top:2rem; }
+  .topic-h .cnt { font-size:0.95rem; color:var(--muted); font-weight:400; }
+  .qhead { display:flex; align-items:center; gap:0.5rem; margin-bottom:0.3rem; }
+  .qno { font-weight:800; color:var(--accent2); font-size:1.05rem; }
+  .prob h3 { margin-top:0.2rem; }
+  .ansbox { padding:1rem 1.2rem; margin:1rem 0; }
+  .ansrow { display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem; margin:0.35rem 0; }
+  .ansrow label { min-width:130px; font-weight:600; font-family:'Cambria Math','Segoe UI',serif; }
+  .ansrow input[type=text] { width:150px; margin:0; }
+  .ansrow button { padding:0.4rem 1rem; font-size:0.88rem; }
+  .fb { font-weight:700; font-size:0.9rem; }
+  .fb.ok { color:#22c55e; }
+  .fb.no { color:#f87171; }
+  .ansrow input.ok { border-color:#22c55e; }
+  .ansrow input.no { border-color:#f87171; }
+  .solbtn { background:#475569; padding:0.45rem 1.1rem; font-size:0.88rem; }
+  .sol { display:none; margin-top:0.8rem; }
+  .sol.open { display:block; }
+  .sol table { font-size:0.85rem; }
+  .sol td, .sol th, .prob td, .prob th { padding:0.35rem 0.6rem; }
+  .prob table { display:block; overflow-x:auto; }
+  .sol .big-result { font-weight:600; }
+  .tip { font-size:0.92rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Numerical Practice — Statistical Inference</h1>
+  <p>41 new self-test problems · enter an answer, check it, then open the full working</p>
+  <div class="breadcrumb"><a href="index.html">← SI Weekly Modules</a> &nbsp;·&nbsp; <a href="Numerical_Problems.html">Solved Numerical Problems</a></div>
+</header>
+
+<div class="scorebar">
+  <span>Score: <span class="sc" id="sc-ok">0</span> / <span id="sc-tot">61</span> parts correct</span>
+  <span style="color:var(--muted);font-weight:400">attempted <span id="sc-att">0</span></span>
+  <div class="bar"><div id="sc-bar"></div></div>
+  <button id="btn-expand">Show all solutions</button>
+  <button id="btn-reset">Reset</button>
+</div>
+
+<div class="container">
+  <div class="highlight3 tip">
+    <strong>How to use.</strong> For hypothesis tests, enter the <strong>test statistic</strong> (Z, t, χ², T, U, H …) to 2–3 decimals; the solution shows H₀/H₁, the statistic, the critical value and the decision. Answers within the stated tolerance are accepted (about ±0.01 for statistics). Your score counts a part as correct on the first correct check. Critical values used: z = 1.645 / 1.96 / 2.33 / 2.576; t and χ² from standard tables. These are <strong>fresh</strong> problems — the class's own worked examples are on the <a href="Numerical_Problems.html" style="color:var(--accent2)">Numerical Problems</a> page.
+  </div>
+  <div class="filters" id="filters"><button class="flt active" data-f="all">All (41)</button><button class="flt" data-f="np">Non-parametric (7)</button><button class="flt" data-f="z">Z test (large sample) (7)</button><button class="flt" data-f="t">t test (small sample) (6)</button><button class="flt" data-f="chi">Chi-square (5)</button><button class="flt" data-f="ci">Interval estimation (5)</button><button class="flt" data-f="ls">Least squares (3)</button><button class="flt" data-f="crlb">Cramér–Rao bound (4)</button><button class="flt" data-f="ub">Unbiasedness / MVUE (4)</button></div>
+<h2 class="topic-h" data-topic="np" id="sec-np">Non-parametric <span class="cnt">(7)</span></h2>
+<div class="card prob" data-topic="np" id="q1">
+<div class="qhead"><span class="qno">Q1</span> <span class="tag">Non-parametric</span><span class="imp">EXAM</span></div>
+<h3>Runs test — order of arrivals at a bank counter</h3>
+<p>The gender of 26 consecutive customers arriving at a bank counter was recorded (M = male, F = female):</p><div class="formula-sm">M M M F F F F M M M M F F M M M F F F F F M M M F F</div><p>Test at α = 0.05 whether the order of arrival is random. Enter the <strong>Z statistic</strong> (large-sample runs test).</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q1_0">Z =</label><input type="text" id="q1_0" data-ans="-2.401922307076307" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q1_0">Check</button><span class="fb" id="q1_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q1_sol">Show solution</button>
+<div class="sol" id="q1_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: the sequence is random &nbsp; H₁: the sequence is not random (two-tailed).</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Count</strong><br>Runs: MMM | FFFF | MMMM | FF | MMM | FFFFF | MMM | FF<br>n₁ (M) = 13, n₂ (F) = 13, N = 26, <strong>R = 8</strong></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Mean of R</strong><br><div class="formula-sm">E(R) = 1 + 2n₁n₂/(n₁+n₂) = 1 + 2(13)(13)/26 = 14.0000</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Variance of R</strong><br><div class="formula-sm">σ_R² = 2n₁n₂(2n₁n₂ − n₁ − n₂) / [N²(N−1)] = 338(312) / (26²·25) = 6.2400<br>σ_R = 2.4980</div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Statistic</strong><br><div class="formula-sm">Z = (R − E(R))/σ_R = (8 − 14.0000)/2.4980 = <strong>−2.402</strong></div></div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Critical value</strong><br>Two-tailed, α = 0.05 → z = 1.96</div></div>
+<div class="step"><div class="step-num">7</div><div><strong>Decision</strong><br>|Z| = 2.402 > 1.96</div></div><div class="big-result">Reject H₀ — the order is not random.</div></div></div>
+</div>
+<div class="card prob" data-topic="np" id="q2">
+<div class="qhead"><span class="qno">Q2</span> <span class="tag">Non-parametric</span><span class="imp">EXAM</span></div>
+<h3>Sign test (small sample) — packet weights</h3>
+<p>A filling machine is supposed to fill packets with a <strong>median</strong> weight of 500 g. A consumer group suspects under-filling. Twelve packets weigh (g):</p><div class="formula-sm">498, 503, 495, 497, 501, 494, 500, 496, 499, 492, 497, 502</div><p>Use the sign test at α = 0.05. Enter the <strong>exact one-tailed P-value</strong> P(X ≤ x) under H₀ (4 dp).</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q2_0">P-value =</label><input type="text" id="q2_0" data-ans="0.11328125" data-tol="0.0005" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q2_0">Check</button><span class="fb" id="q2_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q2_sol">Show solution</button>
+<div class="sol" id="q2_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: median M = 500 (P(+) = P(−) = ½) &nbsp; H₁: M &lt; 500 (left-tailed).</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Signs (x − 500)</strong><br><table><tr><th>x</th><th>498</th><th>503</th><th>495</th><th>497</th><th>501</th><th>494</th><th>500</th><th>496</th><th>499</th><th>492</th><th>497</th><th>502</th></tr><tr><td>sign</td><td>−</td><td>+</td><td>−</td><td>−</td><td>+</td><td>−</td><td>0</td><td>−</td><td>−</td><td>−</td><td>−</td><td>+</td></tr></table>One zero (x = 500) is dropped → n = 11; plus signs = 3, minus signs = 8.</div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Test statistic</strong><br>X = number of + signs = 3. Under H₀, X ~ Bin(11, ½). Small values of X support H₁.</div></div>
+<div class="step"><div class="step-num">4</div><div><strong>P-value</strong><br><div class="formula-sm">P(X ≤ 3) = [C(11,0) + C(11,1) + C(11,2) + C(11,3)] / 2^11 = (1 + 11 + 55 + 165) / 2048 = <strong>0.1133</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Decision</strong><br>P = 0.1133 &gt; α = 0.05</div></div><div class="big-result">Accept (do not reject) H₀ — there is no significant evidence of under-filling.</div></div></div>
+</div>
+<div class="card prob" data-topic="np" id="q3">
+<div class="qhead"><span class="qno">Q3</span> <span class="tag">Non-parametric</span></div>
+<h3>Sign test (large sample) — taste preference</h3>
+<p>40 tasters each compared two cola brands A and B. 26 preferred A (+), 11 preferred B (−) and 3 could not decide. At α = 0.05, is there a difference in preference? Use the normal approximation (no continuity correction) and enter <strong>Z</strong>.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q3_0">Z =</label><input type="text" id="q3_0" data-ans="2.4659848095803594" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q3_0">Check</button><span class="fb" id="q3_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q3_sol">Show solution</button>
+<div class="sol" id="q3_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: P(+) = P(−) = ½ (no preference) &nbsp; H₁: P(+) ≠ ½ (two-tailed).</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Effective n</strong><br>Ties are dropped: n = 26 + 11 = 37; X = number of + signs = 26.</div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Mean and SD under H₀</strong><br><div class="formula-sm">E(X) = n/2 = 18.5 &nbsp;&nbsp; σ = √n / 2 = √37/2 = 3.0414</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Statistic</strong><br><div class="formula-sm">Z = (X − n/2)/(√n/2) = (26 − 18.5)/3.0414 = <strong>2.466</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>Two-tailed, α = 0.05 → z = 1.96</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>|Z| = 2.466 &gt; 1.96. (With continuity correction Z = (26−0.5−18.5)/3.0414 = 2.302, same conclusion.)</div></div><div class="big-result">Reject H₀ — tasters show a significant preference (for A).</div></div></div>
+</div>
+<div class="card prob" data-topic="np" id="q4">
+<div class="qhead"><span class="qno">Q4</span> <span class="tag">Non-parametric</span><span class="imp">EXAM</span></div>
+<h3>Wilcoxon signed-rank test — blood-pressure drug</h3>
+<p>Systolic blood pressure (mm Hg) of 11 patients before and after a month on a new drug:</p><table><tr><th>Patient</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr><tr><td>Before</td><td>142</td><td>150</td><td>138</td><td>160</td><td>155</td><td>147</td><td>152</td><td>165</td><td>149</td><td>158</td><td>144</td></tr><tr><td>After</td><td>135</td><td>147</td><td>140</td><td>148</td><td>150</td><td>139</td><td>145</td><td>158</td><td>150</td><td>149</td><td>140</td></tr></table><p>Use the Wilcoxon signed-rank test (α = 0.05, two-tailed) to test whether the drug changes blood pressure. Enter <strong>T = min(T⁺, T⁻)</strong>.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q4_0">T =</label><input type="text" id="q4_0" data-ans="3.0" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q4_0">Check</button><span class="fb" id="q4_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q4_sol">Show solution</button>
+<div class="sol" id="q4_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: the drug has no effect (median difference = 0) &nbsp; H₁: it has an effect (two-tailed).</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Differences D = After − Before</strong><br>−7, −3, 2, −12, −5, −8, −7, −7, 1, −9, −4 &nbsp; (no zeros, n = 11)</div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Rank |D| (ties get average rank)</strong><br><table><tr><th>|D|</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>7</th><th>7</th><th>7</th><th>8</th><th>9</th><th>12</th></tr><tr><td>sign</td><td>+</td><td>+</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td></tr><tr><td>rank</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>7</td><td>7</td><td>7</td><td>9</td><td>10</td><td>11</td></tr></table></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Rank sums</strong><br><div class="formula-sm">T⁺ = 1 + 2 = 3<br>T⁻ = 3 + 4 + 5 + 7 + 7 + 7 + 9 + 10 + 11 = 63<br>Check: T⁺ + T⁻ = n(n+1)/2 = 66 ✓<br>T = min(T⁺, T⁻) = <strong>3</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>Wilcoxon table, n = 11, two-tailed α = 0.05 → T_crit = 10. Reject H₀ if T ≤ 10.</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>T = 3 ≤ 10</div></div><div class="big-result">Reject H₀ — the drug significantly changes (lowers) blood pressure.</div></div></div>
+</div>
+<div class="card prob" data-topic="np" id="q5">
+<div class="qhead"><span class="qno">Q5</span> <span class="tag">Non-parametric</span><span class="imp">EXAM</span></div>
+<h3>Mann–Whitney U test — two teaching methods</h3>
+<p>Test scores of students taught by Method A (7 students) and Method B (8 students):</p><table><tr><th>Method A</th><th>68</th><th>74</th><th>59</th><th>81</th><th>77</th><th>63</th><th>70</th><th></th></tr><tr><td>Method B</td><td>79</td><td>85</td><td>72</td><td>88</td><td>90</td><td>76</td><td>83</td><td>86</td></tr></table><p>At α = 0.05 (two-tailed), do the two methods differ? Enter <strong>U = min(U₁, U₂)</strong>.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q5_0">U =</label><input type="text" id="q5_0" data-ans="6.0" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q5_0">Check</button><span class="fb" id="q5_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q5_sol">Show solution</button>
+<div class="sol" id="q5_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: the two score distributions are identical &nbsp; H₁: they differ (two-tailed).</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Rank the combined sample (1 = smallest)</strong><br><table><tr><th>score</th><th>59</th><th>63</th><th>68</th><th>70</th><th>72</th><th>74</th><th>76</th><th>77</th><th>79</th><th>81</th><th>83</th><th>85</th><th>86</th><th>88</th><th>90</th></tr><tr><td>group</td><td>A</td><td>A</td><td>A</td><td>A</td><td>B</td><td>A</td><td>B</td><td>A</td><td>B</td><td>A</td><td>B</td><td>B</td><td>B</td><td>B</td><td>B</td></tr><tr><td>rank</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr></table></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Rank sums</strong><br><div class="formula-sm">R₁ (A) = 34, &nbsp; R₂ (B) = 86 &nbsp; (check: N(N+1)/2 = 120 ✓)</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>U statistics</strong><br><div class="formula-sm">U₁ = n₁n₂ + n₁(n₁+1)/2 − R₁ = 56 + 28 − 34 = 50<br>U₂ = n₁n₂ − U₁ = 6<br>U = min = <strong>6</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>Mann–Whitney table, n₁ = 7, n₂ = 8, two-tailed α = 0.05 → U_crit = 10. Reject H₀ if U ≤ 10.</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>U = 6 ≤ 10</div></div><div class="big-result">Reject H₀ — the methods differ significantly (B scores higher).</div></div></div>
+</div>
+<div class="card prob" data-topic="np" id="q6">
+<div class="qhead"><span class="qno">Q6</span> <span class="tag">Non-parametric</span><span class="imp">EXAM</span></div>
+<h3>Kruskal–Wallis H test — three fertilisers</h3>
+<p>Crop yields (kg per plot) under three fertilisers:</p><table><tr><th>Fertiliser</th><th></th><th></th><th></th><th></th><th></th></tr><tr><td>Fertiliser P</td><td>21</td><td>25</td><td>19</td><td>28</td><td>23</td></tr><tr><td>Fertiliser Q</td><td>30</td><td>27</td><td>33</td><td>26</td><td>31</td></tr><tr><td>Fertiliser R</td><td>18</td><td>22</td><td>17</td><td>24</td><td>20</td></tr></table><p>Test at α = 0.05 whether the median yields differ. Enter the <strong>H statistic</strong>.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q6_0">H =</label><input type="text" id="q6_0" data-ans="9.060000000000002" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q6_0">Check</button><span class="fb" id="q6_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q6_sol">Show solution</button>
+<div class="sol" id="q6_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: the three populations have the same median &nbsp; H₁: at least one differs.</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Rank all N = 15 observations together</strong><br><table><tr><th>Group</th><th></th><th></th><th></th><th></th><th></th><th>Rᵢ</th></tr><tr><td>Fertiliser P</td><td>21 (5)</td><td>25 (9)</td><td>19 (3)</td><td>28 (12)</td><td>23 (7)</td><td>36</td></tr><tr><td>Fertiliser Q</td><td>30 (13)</td><td>27 (11)</td><td>33 (15)</td><td>26 (10)</td><td>31 (14)</td><td>63</td></tr><tr><td>Fertiliser R</td><td>18 (2)</td><td>22 (6)</td><td>17 (1)</td><td>24 (8)</td><td>20 (4)</td><td>21</td></tr></table>(rank in brackets)</div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Statistic</strong><br><div class="formula-sm">H = 12/[N(N+1)] · Σ Rᵢ²/nᵢ − 3(N+1)<br>= 12/(15·16) · (36² + 63² + 21²)/5 − 48<br>= 0.05 × 1141.2 − 48 = <strong>9.060</strong></div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Critical value</strong><br>H ≈ χ² with k − 1 = 2 d.f.; χ²₀.₀₅(2) = 5.991</div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Decision</strong><br>H = 9.060 &gt; 5.991</div></div><div class="big-result">Reject H₀ — yields differ significantly between fertilisers.</div></div></div>
+</div>
+<div class="card prob" data-topic="np" id="q7">
+<div class="qhead"><span class="qno">Q7</span> <span class="tag">Non-parametric</span></div>
+<h3>Median test — reaction times in two age groups</h3>
+<p>Reaction-time scores for two independent groups:</p><table><tr><th>Group I (n=10)</th><th>34</th><th>41</th><th>28</th><th>45</th><th>39</th><th>52</th><th>30</th><th>47</th><th>36</th><th>50</th><th></th><th></th></tr><tr><td>Group II (n=12)</td><td>25</td><td>31</td><td>22</td><td>38</td><td>27</td><td>33</td><td>29</td><td>44</td><td>24</td><td>35</td><td>26</td><td>32</td></tr></table><p>Use the median test at α = 0.05 to decide whether the two groups have the same median. Enter the <strong>χ² statistic</strong> (2×2 table, no Yates correction).</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q7_0">χ² =</label><input type="text" id="q7_0" data-ans="6.6" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q7_0">Check</button><span class="fb" id="q7_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q7_sol">Show solution</button>
+<div class="sol" id="q7_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: both groups come from populations with the same median &nbsp; H₁: medians differ.</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Combined median</strong><br>Arrange all N = 22 values: 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 41, 44, 45, 47, 50, 52<br>Median = average of 11th and 12th = (33 + 34)/2 = <strong>33.5</strong></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>2×2 table</strong><br><table><tr><th></th><th>Group I</th><th>Group II</th><th>Total</th></tr><tr><td>Above median</td><td>8</td><td>3</td><td>11</td></tr><tr><td>Below median</td><td>2</td><td>9</td><td>11</td></tr><tr><td>Total</td><td>10</td><td>12</td><td>22</td></tr></table></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Statistic</strong><br><div class="formula-sm">χ² = N(ad − bc)² / [(a+b)(c+d)(a+c)(b+d)]<br>= 22(8·9 − 3·2)² / (11·11·10·12) = 95832 / 14520 = <strong>6.600</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>d.f. = 1, α = 0.05 → χ² = 3.841</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>χ² = 6.600 &gt; 3.841</div></div><div class="big-result">Reject H₀ — the medians differ significantly.</div></div></div>
+</div>
+<h2 class="topic-h" data-topic="z" id="sec-z">Z test (large sample) <span class="cnt">(7)</span></h2>
+<div class="card prob" data-topic="z" id="q8">
+<div class="qhead"><span class="qno">Q8</span> <span class="tag">Z test (large sample)</span><span class="imp">EXAM</span></div>
+<h3>Z test, single mean — diameter of ball bearings</h3>
+<p>A machine is set to produce ball bearings of mean diameter 20.00 mm. A sample of 64 bearings gives mean 20.12 mm and standard deviation 0.40 mm. Test at the 5% level whether the machine is working properly.</p><p>Enter the <strong>Z statistic</strong>.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q8_0">Z =</label><input type="text" id="q8_0" data-ans="2.40000000000002" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q8_0">Check</button><span class="fb" id="q8_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q8_sol">Show solution</button>
+<div class="sol" id="q8_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: μ = 20.0 &nbsp; H₁: μ ≠ 20 (two-tailed)</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Given</strong><br>n = 64 (large), x̄ = 20.12, s = 0.4, α = 0.05; σ unknown → use s.</div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Standard error</strong><br><div class="formula-sm">SE = s/√n = 0.4/√64 = 0.0500</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Statistic</strong><br><div class="formula-sm">Z = (x̄ − μ₀)/SE = (20.12 − 20.0)/0.0500 = <strong>2.400</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>Two-tailed, α = 0.05 → z = ±1.96</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>|Z| = 2.400 &gt; 1.96</div></div><div class="big-result">Reject H₀ — the machine needs adjustment.</div></div></div>
+</div>
+<div class="card prob" data-topic="z" id="q9">
+<div class="qhead"><span class="qno">Q9</span> <span class="tag">Z test (large sample)</span><span class="imp">EXAM</span></div>
+<h3>Z test, single mean (one-tailed) — battery life</h3>
+<p>A manufacturer claims its batteries last <strong>at least</strong> 1200 hours on average. A sample of 100 batteries gives x̄ = 1178 h and s = 95 h. Test the claim at α = 0.05.</p><p>Enter the <strong>Z statistic</strong>.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q9_0">Z =</label><input type="text" id="q9_0" data-ans="-2.3157894736842106" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q9_0">Check</button><span class="fb" id="q9_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q9_sol">Show solution</button>
+<div class="sol" id="q9_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: μ = 1200 &nbsp; H₁: μ &lt; 1200 (left-tailed)</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Given</strong><br>n = 100 (large), x̄ = 1178, s = 95, α = 0.05; σ unknown → use s.</div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Standard error</strong><br><div class="formula-sm">SE = s/√n = 95/√100 = 9.5000</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Statistic</strong><br><div class="formula-sm">Z = (x̄ − μ₀)/SE = (1178 − 1200)/9.5000 = <strong>−2.316</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>One-tailed, α = 0.05 → z = −1.645</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>Z = −2.316 &lt; −1.645</div></div><div class="big-result">Reject H₀ — the claim is not supported; mean life is below 1200 h.</div></div></div>
+</div>
+<div class="card prob" data-topic="z" id="q10">
+<div class="qhead"><span class="qno">Q10</span> <span class="tag">Z test (large sample)</span><span class="imp">EXAM</span></div>
+<h3>Z test, two means — heights in two cities</h3>
+<p>A sample of 150 adult men from City A has mean height 168.2 cm (s = 6.5 cm); a sample of 120 men from City B has mean 166.4 cm (s = 7.2 cm). At the 5% level, is there a significant difference in mean height?</p><p>Enter the <strong>Z statistic</strong> (sample 1 − sample 2).</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q10_0">Z =</label><input type="text" id="q10_0" data-ans="2.130712230686078" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q10_0">Check</button><span class="fb" id="q10_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q10_sol">Show solution</button>
+<div class="sol" id="q10_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: μ₁ = μ₂ &nbsp; H₁: μ₁ ≠ μ₂</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Standard error</strong><br><div class="formula-sm">SE = √(s₁²/n₁ + s₂²/n₂) = √(6.5²/150 + 7.2²/120) = √(0.2817 + 0.4320) = 0.8448</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Statistic</strong><br><div class="formula-sm">Z = (x̄₁ − x̄₂)/SE = (168.2 − 166.4)/0.8448 = <strong>2.131</strong></div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Critical value</strong><br>Two-tailed, α = 0.05 → z = 1.96</div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Decision</strong><br>|Z| = 2.131 &gt; 1.96</div></div><div class="big-result">Reject H₀ — mean heights differ.</div></div></div>
+</div>
+<div class="card prob" data-topic="z" id="q11">
+<div class="qhead"><span class="qno">Q11</span> <span class="tag">Z test (large sample)</span></div>
+<h3>Z test, two means (one-tailed, 1%) — new vs old fertiliser</h3>
+<p>Yield (quintals/acre) on 80 plots with a new fertiliser: mean 32.6, s = 4.1. On 90 plots with the old fertiliser: mean 30.9, s = 3.8. Test at α = 0.01 whether the new fertiliser gives a <strong>higher</strong> mean yield.</p><p>Enter the <strong>Z statistic</strong> (sample 1 − sample 2).</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q11_0">Z =</label><input type="text" id="q11_0" data-ans="2.7926346235453794" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q11_0">Check</button><span class="fb" id="q11_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q11_sol">Show solution</button>
+<div class="sol" id="q11_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: μ₁ = μ₂ &nbsp; H₁: μ₁ &gt; μ₂ (right-tailed)</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Standard error</strong><br><div class="formula-sm">SE = √(s₁²/n₁ + s₂²/n₂) = √(4.1²/80 + 3.8²/90) = √(0.2101 + 0.1604) = 0.6087</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Statistic</strong><br><div class="formula-sm">Z = (x̄₁ − x̄₂)/SE = (32.6 − 30.9)/0.6087 = <strong>2.793</strong></div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Critical value</strong><br>One (right)-tailed, α = 0.01 → z = 2.33</div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Decision</strong><br>Z = 2.793 &gt; 2.33</div></div><div class="big-result">Reject H₀ — the new fertiliser gives a higher mean yield.</div></div></div>
+</div>
+<div class="card prob" data-topic="z" id="q12">
+<div class="qhead"><span class="qno">Q12</span> <span class="tag">Z test (large sample)</span><span class="imp">EXAM</span></div>
+<h3>Z test, single proportion — election survey</h3>
+<p>A party claims that 55% of voters support it. In a random sample of 400 voters, 198 support the party. Test the claim at α = 0.05 (two-tailed).</p><p>Enter the <strong>Z statistic</strong>.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q12_0">Z =</label><input type="text" id="q12_0" data-ans="-2.2110831935702686" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q12_0">Check</button><span class="fb" id="q12_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q12_sol">Show solution</button>
+<div class="sol" id="q12_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: P = 0.55 &nbsp; H₁: P ≠ 0.55</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Sample proportion</strong><br><div class="formula-sm">p = x/n = 198/400 = 0.4950, &nbsp; Q₀ = 1 − P₀ = 0.4500</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Standard error (under H₀)</strong><br><div class="formula-sm">SE = √(P₀Q₀/n) = √(0.5500 × 0.4500 / 400) = 0.02487</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Statistic</strong><br><div class="formula-sm">Z = (p − P₀)/SE = (0.4950 − 0.5500)/0.02487 = <strong>−2.211</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>Two-tailed, α = 0.05 → z = 1.96</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>|Z| = 2.211 &gt; 1.96</div></div><div class="big-result">Reject H₀ — the claim of 55% is not supported.</div></div></div>
+</div>
+<div class="card prob" data-topic="z" id="q13">
+<div class="qhead"><span class="qno">Q13</span> <span class="tag">Z test (large sample)</span></div>
+<h3>Z test, single proportion — is the die fair?</h3>
+<p>A die is thrown 600 times and a six appears 120 times. At the 1% level, can the die be regarded as unbiased (P(six) = 1/6)?</p><p>Enter the <strong>Z statistic</strong>.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q13_0">Z =</label><input type="text" id="q13_0" data-ans="2.1908902300206656" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q13_0">Check</button><span class="fb" id="q13_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q13_sol">Show solution</button>
+<div class="sol" id="q13_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: P = 1/6 &nbsp; H₁: P ≠ 1/6</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Sample proportion</strong><br><div class="formula-sm">p = x/n = 120/600 = 0.2000, &nbsp; Q₀ = 1 − P₀ = 0.8333</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Standard error (under H₀)</strong><br><div class="formula-sm">SE = √(P₀Q₀/n) = √(0.1667 × 0.8333 / 600) = 0.01521</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Statistic</strong><br><div class="formula-sm">Z = (p − P₀)/SE = (0.2000 − 0.1667)/0.01521 = <strong>2.191</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>Two-tailed, α = 0.01 → z = 2.576</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>|Z| = 2.191 ≤ 2.576</div></div><div class="big-result">Accept (do not reject) H₀ — the die may be regarded as unbiased.</div></div></div>
+</div>
+<div class="card prob" data-topic="z" id="q14">
+<div class="qhead"><span class="qno">Q14</span> <span class="tag">Z test (large sample)</span><span class="imp">EXAM</span></div>
+<h3>Z test, two proportions — defectives from two machines</h3>
+<p>Machine I produced 54 defectives in a batch of 300; Machine II produced 38 defectives in a batch of 320. At α = 0.05, is there a significant difference in the proportion of defectives? Enter <strong>Z</strong> (I − II), using the pooled proportion.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q14_0">Z =</label><input type="text" id="q14_0" data-ans="2.1440093716611295" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q14_0">Check</button><span class="fb" id="q14_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q14_sol">Show solution</button>
+<div class="sol" id="q14_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: P₁ = P₂ &nbsp; H₁: P₁ ≠ P₂ (two-tailed).</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Sample proportions</strong><br><div class="formula-sm">p₁ = 54/300 = 0.1800, &nbsp; p₂ = 38/320 = 0.1187</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Pooled estimate</strong><br><div class="formula-sm">P̂ = (x₁ + x₂)/(n₁ + n₂) = 92/620 = 0.1484, &nbsp; Q̂ = 0.8516</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Standard error</strong><br><div class="formula-sm">SE = √[P̂Q̂(1/n₁ + 1/n₂)] = √[0.1484 × 0.8516 × (1/300 + 1/320)] = 0.02857</div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Statistic</strong><br><div class="formula-sm">Z = (p₁ − p₂)/SE = 0.0612/0.02857 = <strong>2.144</strong></div></div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Critical value</strong><br>Two-tailed, α = 0.05 → z = 1.96</div></div>
+<div class="step"><div class="step-num">7</div><div><strong>Decision</strong><br>|Z| = 2.144 &gt; 1.96</div></div><div class="big-result">Reject H₀ — the machines differ in defective rate.</div></div></div>
+</div>
+<h2 class="topic-h" data-topic="t" id="sec-t">t test (small sample) <span class="cnt">(6)</span></h2>
+<div class="card prob" data-topic="t" id="q15">
+<div class="qhead"><span class="qno">Q15</span> <span class="tag">t test (small sample)</span><span class="imp">EXAM</span></div>
+<h3>One-sample t test — volume of juice bottles (raw data)</h3>
+<p>Bottles are labelled as containing 12.0 units of juice. Nine bottles contain:</p><div class="formula-sm">12.4, 11.8, 12.9, 12.1, 11.6, 12.7, 12.3, 11.9, 12.8</div><p>Test at α = 0.05 (two-tailed) whether the mean content differs from 12.0. Enter <strong>t</strong>.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q15_0">t =</label><input type="text" id="q15_0" data-ans="1.7995393768717414" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q15_0">Check</button><span class="fb" id="q15_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q15_sol">Show solution</button>
+<div class="sol" id="q15_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: μ = 12.0 &nbsp; H₁: μ ≠ 12.0</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Sample mean</strong><br><div class="formula-sm">x̄ = Σx/n = 110.5/9 = 12.2778</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Sample SD (divisor n − 1)</strong><br><div class="formula-sm">Σ(x − x̄)² = 1.7156 &nbsp;⇒&nbsp; s = √(1.7156/8) = 0.4631</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Statistic</strong><br><div class="formula-sm">t = (x̄ − μ₀)/(s/√n) = (12.2778 − 12)/(0.4631/3) = 0.2778/0.1544 = <strong>1.800</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>d.f. = n − 1 = 8, two-tailed α = 0.05 → t = 2.306</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>|t| = 1.800 &lt; 2.306</div></div><div class="big-result">Accept (do not reject) H₀ — the mean content is consistent with the label.</div></div></div>
+</div>
+<div class="card prob" data-topic="t" id="q16">
+<div class="qhead"><span class="qno">Q16</span> <span class="tag">t test (small sample)</span></div>
+<h3>One-sample t test (one-tailed) — new training programme</h3>
+<p>Workers previously assembled an average of 40 units per shift. After a training programme, a sample of 16 workers averages 41.8 units with s = 3.6 (divisor n − 1). Test at α = 0.05 whether the programme <strong>increased</strong> output.</p><p>Enter <strong>t</strong>.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q16_0">t =</label><input type="text" id="q16_0" data-ans="1.999999999999997" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q16_0">Check</button><span class="fb" id="q16_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q16_sol">Show solution</button>
+<div class="sol" id="q16_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: μ = 40 &nbsp; H₁: μ &gt; 40 (right-tailed)</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Statistic</strong><br><div class="formula-sm">t = (x̄ − μ₀)/(s/√n) = (41.8 − 40)/(3.6/4) = 1.8/0.9 = <strong>2.000</strong></div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Critical value</strong><br>d.f. = 15, one-tailed α = 0.05 → t = 1.753</div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Decision</strong><br>t = 2.000 &gt; 1.753</div></div><div class="big-result">Reject H₀ — the programme has increased mean output.</div></div></div>
+</div>
+<div class="card prob" data-topic="t" id="q17">
+<div class="qhead"><span class="qno">Q17</span> <span class="tag">t test (small sample)</span><span class="imp">EXAM</span></div>
+<h3>Two-sample t test (pooled) — two brands of tyres</h3>
+<p>Tread life (thousand km): Brand X, n₁ = 12, x̄₁ = 78.5, s₁ = 6.2; Brand Y, n₂ = 10, x̄₂ = 72.9, s₂ = 5.4 (s computed with divisor n − 1). Assuming equal population variances, test at α = 0.05 whether mean lives differ. Enter <strong>t</strong>.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q17_0">t =</label><input type="text" id="q17_0" data-ans="2.234334950072318" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q17_0">Check</button><span class="fb" id="q17_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q17_sol">Show solution</button>
+<div class="sol" id="q17_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: μ₁ = μ₂ &nbsp; H₁: μ₁ ≠ μ₂</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Pooled variance</strong><br><div class="formula-sm">S_p² = [(n₁−1)s₁² + (n₂−1)s₂²]/(n₁+n₂−2) = [11(6.2²) + 9(5.4²)]/20 = (422.84 + 262.44)/20 = 34.2640<br>S_p = 5.8535</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Standard error</strong><br><div class="formula-sm">SE = S_p √(1/n₁ + 1/n₂) = 5.8535 × √(1/12 + 1/10) = 2.5063</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Statistic</strong><br><div class="formula-sm">t = (x̄₁ − x̄₂)/SE = 5.6/2.5063 = <strong>2.234</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>d.f. = n₁ + n₂ − 2 = 20, two-tailed α = 0.05 → t = 2.086</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>|t| = 2.234 &gt; 2.086</div></div><div class="big-result">Reject H₀ — the brands differ in mean tread life.</div></div></div>
+</div>
+<div class="card prob" data-topic="t" id="q18">
+<div class="qhead"><span class="qno">Q18</span> <span class="tag">t test (small sample)</span></div>
+<h3>Two-sample t test (raw data) — fuel efficiency</h3>
+<p>Mileage (km/l) of cars using two fuel additives:</p><table><tr><th>Additive A</th><th>24</th><th>27</th><th>21</th><th>30</th><th>26</th><th>23</th><th>28</th></tr><tr><td>Additive B</td><td>19</td><td>22</td><td>25</td><td>18</td><td>21</td><td>20</td><td></td></tr></table><p>Assuming normal populations with equal variances, test at α = 0.05 whether the additives differ. Enter <strong>t</strong> (A − B).</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q18_0">t =</label><input type="text" id="q18_0" data-ans="3.001681811525686" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q18_0">Check</button><span class="fb" id="q18_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q18_sol">Show solution</button>
+<div class="sol" id="q18_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: μ_A = μ_B &nbsp; H₁: μ_A ≠ μ_B</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Means</strong><br><div class="formula-sm">x̄_A = 179/7 = 25.5714, &nbsp; x̄_B = 125/6 = 20.8333</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Sums of squares</strong><br><div class="formula-sm">Σ(x − x̄_A)² = 57.7143, &nbsp; Σ(y − x̄_B)² = 30.8333</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Pooled variance</strong><br><div class="formula-sm">S² = [Σ(x−x̄)² + Σ(y−ȳ)²]/(n₁+n₂−2) = (57.7143 + 30.8333)/11 = 8.0498</div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Statistic</strong><br><div class="formula-sm">t = (x̄_A − x̄_B)/√[S²(1/n₁ + 1/n₂)] = 4.7381/√[8.0498(1/7 + 1/6)] = 4.7381/1.5785 = <strong>3.002</strong></div></div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Critical value</strong><br>d.f. = 7 + 6 − 2 = 11, two-tailed α = 0.05 → t = 2.201</div></div>
+<div class="step"><div class="step-num">7</div><div><strong>Decision</strong><br>|t| = 3.002 &gt; 2.201</div></div><div class="big-result">Reject H₀ — the additives differ significantly.</div></div></div>
+</div>
+<div class="card prob" data-topic="t" id="q19">
+<div class="qhead"><span class="qno">Q19</span> <span class="tag">t test (small sample)</span><span class="imp">EXAM</span></div>
+<h3>Paired t test — coaching and test scores</h3>
+<p>Scores of 8 students before and after a coaching class:</p><table><tr><th>Student</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><td>Before</td><td>64</td><td>58</td><td>71</td><td>66</td><td>60</td><td>69</td><td>62</td><td>67</td></tr><tr><td>After</td><td>68</td><td>61</td><td>70</td><td>72</td><td>65</td><td>71</td><td>66</td><td>70</td></tr></table><p>At α = 0.05 (two-tailed), has coaching changed the mean score? Enter <strong>t</strong> (d = After − Before).</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q19_0">t =</label><input type="text" id="q19_0" data-ans="4.333333333333334" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q19_0">Check</button><span class="fb" id="q19_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q19_sol">Show solution</button>
+<div class="sol" id="q19_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: μ_d = 0 &nbsp; H₁: μ_d ≠ 0</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Differences</strong><br>d = 4, 3, -1, 6, 5, 2, 4, 3</div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Mean and SD of d</strong><br><div class="formula-sm">d̄ = 26/8 = 3.2500<br>Σ(d − d̄)² = 31.5000, &nbsp; s_d = √(31.5000/7) = 2.1213</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Statistic</strong><br><div class="formula-sm">t = d̄/(s_d/√n) = 3.2500/(2.1213/√8) = <strong>4.333</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>d.f. = n − 1 = 7, two-tailed α = 0.05 → t = 2.365</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>|t| = 4.333 &gt; 2.365</div></div><div class="big-result">Reject H₀ — coaching has significantly changed (raised) the scores.</div></div></div>
+</div>
+<div class="card prob" data-topic="t" id="q20">
+<div class="qhead"><span class="qno">Q20</span> <span class="tag">t test (small sample)</span></div>
+<h3>Paired t test (one-tailed) — diet programme</h3>
+<p>Weights (kg) of 10 people before and after a 6-week diet:</p><table><tr><th>Person</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr><tr><td>Before</td><td>82</td><td>95</td><td>78</td><td>88</td><td>101</td><td>90</td><td>76</td><td>85</td><td>93</td><td>80</td></tr><tr><td>After</td><td>79</td><td>91</td><td>79</td><td>84</td><td>96</td><td>88</td><td>75</td><td>80</td><td>92</td><td>77</td></tr></table><p>Test at α = 0.05 whether the diet <strong>reduces</strong> weight. Enter <strong>t</strong> using d = Before − After.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q20_0">t =</label><input type="text" id="q20_0" data-ans="4.386395924698447" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q20_0">Check</button><span class="fb" id="q20_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q20_sol">Show solution</button>
+<div class="sol" id="q20_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: μ_d = 0 &nbsp; H₁: μ_d &gt; 0 (weight loss; right-tailed)</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Differences d = Before − After</strong><br>3, 4, -1, 4, 5, 2, 1, 5, 1, 3</div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Mean and SD</strong><br><div class="formula-sm">d̄ = 27/10 = 2.7000<br>Σ(d − d̄)² = 34.1000, &nbsp; s_d = √(34.1000/9) = 1.9465</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Statistic</strong><br><div class="formula-sm">t = d̄/(s_d/√n) = 2.7000/(1.9465/√10) = <strong>4.386</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>d.f. = 9, one-tailed α = 0.05 → t = 1.833</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>t = 4.386 &gt; 1.833</div></div><div class="big-result">Reject H₀ — the diet significantly reduces weight.</div></div></div>
+</div>
+<h2 class="topic-h" data-topic="chi" id="sec-chi">Chi-square <span class="cnt">(5)</span></h2>
+<div class="card prob" data-topic="chi" id="q21">
+<div class="qhead"><span class="qno">Q21</span> <span class="tag">Chi-square</span><span class="imp">EXAM</span></div>
+<h3>χ² goodness of fit — Mendel's 9 : 3 : 3 : 1 ratio</h3>
+<p>In a dihybrid cross, 320 plants were classified as: Round-Yellow 189, Round-Green 54, Wrinkled-Yellow 61, Wrinkled-Green 16. Test at α = 0.05 whether the data agree with the theoretical ratio 9 : 3 : 3 : 1.</p><p>Enter the <strong>χ² statistic</strong>.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q21_0">χ² =</label><input type="text" id="q21_0" data-ans="1.8666666666666667" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q21_0">Check</button><span class="fb" id="q21_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q21_sol">Show solution</button>
+<div class="sol" id="q21_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: the data follow the stated distribution &nbsp; H₁: they do not.</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Expected frequencies</strong><br>E = N × ratio/16 with N = 320: 180, 60, 60, 20</div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Table</strong><br><table><tr><th>Category</th><th>O</th><th>E</th><th>(O − E)²/E</th></tr><tr><td>Round-Yellow</td><td>189</td><td>180.00</td><td>0.4500</td></tr><tr><td>Round-Green</td><td>54</td><td>60.00</td><td>0.6000</td></tr><tr><td>Wrinkled-Yellow</td><td>61</td><td>60.00</td><td>0.0167</td></tr><tr><td>Wrinkled-Green</td><td>16</td><td>20.00</td><td>0.8000</td></tr><tr><td>Total</td><td>320</td><td>320</td><td>1.8667</td></tr></table></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Statistic</strong><br><div class="formula-sm">χ² = Σ (O − E)²/E = <strong>1.867</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>d.f. = 3, α = 0.05 → χ² = 7.815</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>χ² = 1.867 &lt; 7.815</div></div><div class="big-result">Accept (do not reject) H₀ — the data agree with the 9:3:3:1 ratio.</div></div></div>
+</div>
+<div class="card prob" data-topic="chi" id="q22">
+<div class="qhead"><span class="qno">Q22</span> <span class="tag">Chi-square</span><span class="imp">EXAM</span></div>
+<h3>χ² goodness of fit — road accidents by day of week</h3>
+<p>Accidents on a highway over a year were distributed by day of week as: Mon 38, Tue 22, Wed 24, Thu 21, Fri 29, Sat 34, Sun 42. At α = 0.05, are accidents uniformly distributed over the week?</p><p>Enter the <strong>χ² statistic</strong>.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q22_0">χ² =</label><input type="text" id="q22_0" data-ans="13.533333333333335" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q22_0">Check</button><span class="fb" id="q22_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q22_sol">Show solution</button>
+<div class="sol" id="q22_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: the data follow the stated distribution &nbsp; H₁: they do not.</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Expected frequencies</strong><br>Under uniformity E = 210/7 = 30 for each day.</div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Table</strong><br><table><tr><th>Category</th><th>O</th><th>E</th><th>(O − E)²/E</th></tr><tr><td>Mon</td><td>38</td><td>30.00</td><td>2.1333</td></tr><tr><td>Tue</td><td>22</td><td>30.00</td><td>2.1333</td></tr><tr><td>Wed</td><td>24</td><td>30.00</td><td>1.2000</td></tr><tr><td>Thu</td><td>21</td><td>30.00</td><td>2.7000</td></tr><tr><td>Fri</td><td>29</td><td>30.00</td><td>0.0333</td></tr><tr><td>Sat</td><td>34</td><td>30.00</td><td>0.5333</td></tr><tr><td>Sun</td><td>42</td><td>30.00</td><td>4.8000</td></tr><tr><td>Total</td><td>210</td><td>210</td><td>13.5333</td></tr></table></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Statistic</strong><br><div class="formula-sm">χ² = Σ (O − E)²/E = <strong>13.533</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>d.f. = 6, α = 0.05 → χ² = 12.592</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>χ² = 13.533 &gt; 12.592</div></div><div class="big-result">Reject H₀ — accidents are not uniformly distributed over the week.</div></div></div>
+</div>
+<div class="card prob" data-topic="chi" id="q23">
+<div class="qhead"><span class="qno">Q23</span> <span class="tag">Chi-square</span><span class="imp">EXAM</span></div>
+<h3>χ² test of independence (2×2) — vaccination and infection</h3>
+<p>Out of 160 people:</p><table><tr><th></th><th>Infected</th><th>Not infected</th><th>Total</th></tr><tr><td>Vaccinated</td><td>25</td><td>55</td><td>80</td></tr><tr><td>Not vaccinated</td><td>45</td><td>35</td><td>80</td></tr><tr><td>Total</td><td>70</td><td>90</td><td>160</td></tr></table><p>Test at α = 0.05 whether infection is independent of vaccination. Enter χ² (no Yates correction).</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q23_0">χ² =</label><input type="text" id="q23_0" data-ans="10.158730158730158" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q23_0">Check</button><span class="fb" id="q23_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q23_sol">Show solution</button>
+<div class="sol" id="q23_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: infection and vaccination are independent &nbsp; H₁: they are associated.</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Expected frequencies E = (row total × column total)/N</strong><br>Vaccinated: 80×70/160 = 35, 80×90/160 = 45; Not vaccinated: 35, 45.</div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Statistic</strong><br><div class="formula-sm">χ² = Σ(O−E)²/E = (25−35)²/35 + (55−45)²/45 + (45−35)²/35 + (35−45)²/45<br>= 2.8571 + 2.2222 + 2.8571 + 2.2222 = <strong>10.159</strong><br>Short-cut: N(ad − bc)²/[(a+b)(c+d)(a+c)(b+d)] = 160(25·35 − 55·45)²/(80·80·70·90) = 10.159</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Critical value</strong><br>d.f. = (2−1)(2−1) = 1, α = 0.05 → χ² = 3.841</div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Decision</strong><br>χ² = 10.159 &gt; 3.841</div></div><div class="big-result">Reject H₀ — infection is associated with vaccination status.</div></div></div>
+</div>
+<div class="card prob" data-topic="chi" id="q24">
+<div class="qhead"><span class="qno">Q24</span> <span class="tag">Chi-square</span><span class="imp">EXAM</span></div>
+<h3>χ² test of independence (3×3) — income group and brand preference</h3>
+<p>A survey of 300 consumers:</p><table><tr><th></th><th>Brand A</th><th>Brand B</th><th>Brand C</th><th>Total</th></tr><tr><td>Low income</td><td>40</td><td>30</td><td>30</td><td>100</td></tr><tr><td>Middle income</td><td>25</td><td>45</td><td>30</td><td>100</td></tr><tr><td>High income</td><td>15</td><td>25</td><td>60</td><td>100</td></tr><tr><td>Total</td><td>80</td><td>100</td><td>120</td><td>300</td></tr></table><p>At α = 0.05, is brand preference independent of income group? Enter χ².</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q24_0">χ² =</label><input type="text" id="q24_0" data-ans="33.375" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q24_0">Check</button><span class="fb" id="q24_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q24_sol">Show solution</button>
+<div class="sol" id="q24_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: brand preference is independent of income &nbsp; H₁: they are associated.</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Expected frequencies Eᵢⱼ = RᵢCⱼ/N</strong><br><table><tr><th></th><th>Brand A</th><th>Brand B</th><th>Brand C</th></tr><tr><td>Low income</td><td>26.67</td><td>33.33</td><td>40.00</td></tr><tr><td>Middle income</td><td>26.67</td><td>33.33</td><td>40.00</td></tr><tr><td>High income</td><td>26.67</td><td>33.33</td><td>40.00</td></tr></table></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>(O − E)²/E</strong><br><table><tr><th></th><th>Brand A</th><th>Brand B</th><th>Brand C</th></tr><tr><td>Low income</td><td>6.6667</td><td>0.3333</td><td>2.5000</td></tr><tr><td>Middle income</td><td>0.1042</td><td>4.0833</td><td>2.5000</td></tr><tr><td>High income</td><td>5.1042</td><td>2.0833</td><td>10.0000</td></tr></table></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Statistic</strong><br><div class="formula-sm">χ² = sum of all cells = <strong>33.375</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Critical value</strong><br>d.f. = (3−1)(3−1) = 4, α = 0.05 → χ² = 9.488</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Decision</strong><br>χ² = 33.375 &gt; 9.488</div></div><div class="big-result">Reject H₀ — brand preference depends on income group.</div></div></div>
+</div>
+<div class="card prob" data-topic="chi" id="q25">
+<div class="qhead"><span class="qno">Q25</span> <span class="tag">Chi-square</span></div>
+<h3>χ² test for a population variance — consistency of fill</h3>
+<p>A filling process is acceptable if the standard deviation of fill is at most 4 ml. A sample of 15 containers gives s = 5.1 ml (divisor n − 1). Test at α = 0.05 whether the variability exceeds the limit. Enter χ².</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q25_0">χ² =</label><input type="text" id="q25_0" data-ans="22.75875" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q25_0">Check</button><span class="fb" id="q25_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q25_sol">Show solution</button>
+<div class="sol" id="q25_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Hypotheses</strong><br>H₀: σ² = 16 (σ = 4) &nbsp; H₁: σ² &gt; 16 (right-tailed)</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Statistic</strong><br><div class="formula-sm">χ² = (n − 1)s²/σ₀² = 14 × 5.1² / 4² = 14 × 26.01 / 16 = <strong>22.759</strong><br>(Equivalently nS₁²/σ₀² if S₁² uses divisor n.)</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Critical value</strong><br>d.f. = 14, upper-tail α = 0.05 → χ² = 23.685</div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Decision</strong><br>χ² = 22.759 &lt; 23.685</div></div><div class="big-result">Accept (do not reject) H₀ — the variability is within the limit at 5%.</div></div></div>
+</div>
+<h2 class="topic-h" data-topic="ci" id="sec-ci">Interval estimation <span class="cnt">(5)</span></h2>
+<div class="card prob" data-topic="ci" id="q26">
+<div class="qhead"><span class="qno">Q26</span> <span class="tag">Interval estimation</span><span class="imp">EXAM</span></div>
+<h3>CI for a mean, σ known</h3>
+<p>The time to complete a task is normally distributed with σ = 6 min. A sample of 36 workers has mean 72.4 min. Find the 95% confidence interval for μ.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q26_0">Lower limit =</label><input type="text" id="q26_0" data-ans="70.44000000000001" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q26_0">Check</button><span class="fb" id="q26_0_fb"></span></div><div class="ansrow"><label for="q26_1">Upper limit =</label><input type="text" id="q26_1" data-ans="74.36" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q26_1">Check</button><span class="fb" id="q26_1_fb"></span></div></div>
+<button class="solbtn" data-sol="q26_sol">Show solution</button>
+<div class="sol" id="q26_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Formula</strong><br><div class="formula-sm">x̄ ± z_{α/2} · σ/√n</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Margin of error</strong><br><div class="formula-sm">E = 1.96 × 6/√36 = 1.96 × 1 = 1.96</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Interval</strong><br><div class="formula-sm">72.4 ± 1.96 = (<strong>70.44, 74.36</strong>)</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Interpretation</strong><br>We are 95% confident that the true mean time lies between these limits.</div></div></div></div>
+</div>
+<div class="card prob" data-topic="ci" id="q27">
+<div class="qhead"><span class="qno">Q27</span> <span class="tag">Interval estimation</span><span class="imp">EXAM</span></div>
+<h3>CI for a mean, σ unknown (small sample)</h3>
+<p>A sample of 12 light bulbs from a new process has mean life 24.6 (hundred hours) and s = 3.2 (divisor n − 1). Assuming normality, construct a 95% confidence interval for the mean life.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q27_0">Lower limit =</label><input type="text" id="q27_0" data-ans="22.566803292021817" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q27_0">Check</button><span class="fb" id="q27_0_fb"></span></div><div class="ansrow"><label for="q27_1">Upper limit =</label><input type="text" id="q27_1" data-ans="26.633196707978186" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q27_1">Check</button><span class="fb" id="q27_1_fb"></span></div></div>
+<button class="solbtn" data-sol="q27_sol">Show solution</button>
+<div class="sol" id="q27_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Formula</strong><br><div class="formula-sm">x̄ ± t_{α/2, n−1} · s/√n</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Table value</strong><br>d.f. = 11, 95% (two-tailed) → t = 2.201</div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Margin of error</strong><br><div class="formula-sm">E = 2.201 × 3.2/√12 = 2.201 × 0.9238 = 2.0332</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Interval</strong><br><div class="formula-sm">24.6 ± 2.033 = (<strong>22.567, 26.633</strong>)</div></div></div></div></div>
+</div>
+<div class="card prob" data-topic="ci" id="q28">
+<div class="qhead"><span class="qno">Q28</span> <span class="tag">Interval estimation</span></div>
+<h3>CI for a proportion (99%)</h3>
+<p>In a sample of 500 households, 290 own a two-wheeler. Find a 99% confidence interval for the proportion of all households owning a two-wheeler.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q28_0">Lower limit =</label><input type="text" id="q28_0" data-ans="0.5231409631878977" data-tol="0.002" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q28_0">Check</button><span class="fb" id="q28_0_fb"></span></div><div class="ansrow"><label for="q28_1">Upper limit =</label><input type="text" id="q28_1" data-ans="0.6368590368121022" data-tol="0.002" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q28_1">Check</button><span class="fb" id="q28_1_fb"></span></div></div>
+<button class="solbtn" data-sol="q28_sol">Show solution</button>
+<div class="sol" id="q28_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Formula</strong><br><div class="formula-sm">p ± z_{α/2} √(pq/n)</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Estimate</strong><br><div class="formula-sm">p = 290/500 = 0.58, q = 0.42; SE = √(0.58 × 0.42/500) = 0.02207</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Margin</strong><br><div class="formula-sm">E = 2.576 × 0.02207 = 0.0569</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Interval</strong><br><div class="formula-sm">0.58 ± 0.0569 = (<strong>0.5231, 0.6369</strong>)</div></div></div></div></div>
+</div>
+<div class="card prob" data-topic="ci" id="q29">
+<div class="qhead"><span class="qno">Q29</span> <span class="tag">Interval estimation</span></div>
+<h3>CI for a difference of means (large samples)</h3>
+<p>Monthly electricity usage (units): 60 households in Area A: x̄₁ = 82.5, s₁ = 9.0; 50 households in Area B: x̄₂ = 78.0, s₂ = 10.5. Find a 95% CI for μ₁ − μ₂.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q29_0">Lower limit =</label><input type="text" id="q29_0" data-ans="0.8044773035468986" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q29_0">Check</button><span class="fb" id="q29_0_fb"></span></div><div class="ansrow"><label for="q29_1">Upper limit =</label><input type="text" id="q29_1" data-ans="8.195522696453102" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q29_1">Check</button><span class="fb" id="q29_1_fb"></span></div></div>
+<button class="solbtn" data-sol="q29_sol">Show solution</button>
+<div class="sol" id="q29_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Formula</strong><br><div class="formula-sm">(x̄₁ − x̄₂) ± z_{α/2} √(s₁²/n₁ + s₂²/n₂)</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Standard error</strong><br><div class="formula-sm">SE = √(81/60 + 110.25/50) = √(1.3500 + 2.2050) = 1.8855</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Interval</strong><br><div class="formula-sm">4.5 ± 1.96 × 1.8855 = 4.5 ± 3.6955 = (<strong>0.804, 8.196</strong>)</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Comment</strong><br>The interval excludes 0 → the means differ significantly at 5%.</div></div></div></div>
+</div>
+<div class="card prob" data-topic="ci" id="q30">
+<div class="qhead"><span class="qno">Q30</span> <span class="tag">Interval estimation</span><span class="imp">EXAM</span></div>
+<h3>Sample size determination</h3>
+<p>(a) How large a sample is needed to estimate a mean within ±2 units with 95% confidence if σ = 12?<br>(b) How many voters must be polled to estimate a proportion within ±3 percentage points with 95% confidence, with no prior estimate of p?</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q30_0">(a) n =</label><input type="text" id="q30_0" data-ans="139" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q30_0">Check</button><span class="fb" id="q30_0_fb"></span></div><div class="ansrow"><label for="q30_1">(b) n =</label><input type="text" id="q30_1" data-ans="1068" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q30_1">Check</button><span class="fb" id="q30_1_fb"></span></div></div>
+<button class="solbtn" data-sol="q30_sol">Show solution</button>
+<div class="sol" id="q30_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>(a) Mean</strong><br><div class="formula-sm">n = (z σ / E)² = (1.96 × 12 / 2)² = (11.76)² = 138.30 → round <strong>up</strong> → n = 139</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>(b) Proportion</strong><br><div class="formula-sm">With no prior estimate use p = q = 0.5:<br>n = z² pq / E² = 1.96² × 0.25 / 0.03² = 1067.11 → n = 1068</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Note</strong><br>Always round sample size up to the next integer.</div></div></div></div>
+</div>
+<h2 class="topic-h" data-topic="ls" id="sec-ls">Least squares <span class="cnt">(3)</span></h2>
+<div class="card prob" data-topic="ls" id="q31">
+<div class="qhead"><span class="qno">Q31</span> <span class="tag">Least squares</span></div>
+<h3>Least squares line — study hours vs marks</h3>
+<p>Hours studied (x) and marks obtained (y) by 5 students:</p><table><tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>y</td><td>4</td><td>7</td><td>9</td><td>12</td><td>13</td></tr></table><p>Fit y = a + bx by least squares. Enter b, a and the predicted y at x = 6.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q31_0">b =</label><input type="text" id="q31_0" data-ans="2.3" data-tol="0.005" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q31_0">Check</button><span class="fb" id="q31_0_fb"></span></div><div class="ansrow"><label for="q31_1">a =</label><input type="text" id="q31_1" data-ans="2.1" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q31_1">Check</button><span class="fb" id="q31_1_fb"></span></div><div class="ansrow"><label for="q31_2">ŷ(6) =</label><input type="text" id="q31_2" data-ans="15.899999999999999" data-tol="0.02" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q31_2">Check</button><span class="fb" id="q31_2_fb"></span></div></div>
+<button class="solbtn" data-sol="q31_sol">Show solution</button>
+<div class="sol" id="q31_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Normal equations</strong><br><div class="formula-sm">Σy = na + bΣx<br>Σxy = aΣx + bΣx²</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Totals</strong><br><table><tr><th>x</th><th>y</th><th>x²</th><th>xy</th></tr><tr><td>1</td><td>4</td><td>1</td><td>4</td></tr><tr><td>2</td><td>7</td><td>4</td><td>14</td></tr><tr><td>3</td><td>9</td><td>9</td><td>27</td></tr><tr><td>4</td><td>12</td><td>16</td><td>48</td></tr><tr><td>5</td><td>13</td><td>25</td><td>65</td></tr><tr><td>Σx = 15</td><td>Σy = 45</td><td>Σx² = 55</td><td>Σxy = 158</td></tr></table></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Substitute</strong><br><div class="formula-sm">45 = 5a + 15b<br>158 = 15a + 55b</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Solve</strong><br><div class="formula-sm">b = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²) = (5·158 − 15·45)/(5·55 − 15²) = 115/50 = <strong>2.3000</strong><br>a = ȳ − b x̄ = 9.0000 − 2.3000 × 3.0000 = <strong>2.1000</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Fitted line & prediction</strong><br><div class="formula-sm">ŷ = 2.1000 + 2.3000x &nbsp;⇒&nbsp; ŷ(6) = 2.1000 + 2.3000×6 = <strong>15.900</strong></div></div></div></div></div>
+</div>
+<div class="card prob" data-topic="ls" id="q32">
+<div class="qhead"><span class="qno">Q32</span> <span class="tag">Least squares</span></div>
+<h3>Least squares line — temperature vs ice-cream sales</h3>
+<p>Daily maximum temperature (x, °C) and ice-cream sales (y, hundreds):</p><table><tr><th>x</th><th>22</th><th>24</th><th>26</th><th>28</th><th>30</th><th>32</th></tr><tr><td>y</td><td>15</td><td>19</td><td>26</td><td>30</td><td>37</td><td>41</td></tr></table><p>Fit y = a + bx by least squares. Enter b, a and the predicted y at x = 34.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q32_0">b =</label><input type="text" id="q32_0" data-ans="2.6857142857142855" data-tol="0.005" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q32_0">Check</button><span class="fb" id="q32_0_fb"></span></div><div class="ansrow"><label for="q32_1">a =</label><input type="text" id="q32_1" data-ans="-44.514285714285705" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q32_1">Check</button><span class="fb" id="q32_1_fb"></span></div><div class="ansrow"><label for="q32_2">ŷ(34) =</label><input type="text" id="q32_2" data-ans="46.8" data-tol="0.02" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q32_2">Check</button><span class="fb" id="q32_2_fb"></span></div></div>
+<button class="solbtn" data-sol="q32_sol">Show solution</button>
+<div class="sol" id="q32_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Normal equations</strong><br><div class="formula-sm">Σy = na + bΣx<br>Σxy = aΣx + bΣx²</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Totals</strong><br><table><tr><th>x</th><th>y</th><th>x²</th><th>xy</th></tr><tr><td>22</td><td>15</td><td>484</td><td>330</td></tr><tr><td>24</td><td>19</td><td>576</td><td>456</td></tr><tr><td>26</td><td>26</td><td>676</td><td>676</td></tr><tr><td>28</td><td>30</td><td>784</td><td>840</td></tr><tr><td>30</td><td>37</td><td>900</td><td>1110</td></tr><tr><td>32</td><td>41</td><td>1024</td><td>1312</td></tr><tr><td>Σx = 162</td><td>Σy = 168</td><td>Σx² = 4444</td><td>Σxy = 4724</td></tr></table></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Substitute</strong><br><div class="formula-sm">168 = 6a + 162b<br>4724 = 162a + 4444b</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Solve</strong><br><div class="formula-sm">b = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²) = (6·4724 − 162·168)/(6·4444 − 162²) = 1128/420 = <strong>2.6857</strong><br>a = ȳ − b x̄ = 28.0000 − 2.6857 × 27.0000 = <strong>−44.5143</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Fitted line & prediction</strong><br><div class="formula-sm">ŷ = −44.5143 + 2.6857x &nbsp;⇒&nbsp; ŷ(34) = −44.5143 + 2.6857×34 = <strong>46.800</strong></div></div></div></div></div>
+</div>
+<div class="card prob" data-topic="ls" id="q33">
+<div class="qhead"><span class="qno">Q33</span> <span class="tag">Least squares</span></div>
+<h3>Least squares line — advertising vs sales</h3>
+<p>Advertising spend (x, ₹ lakh) and sales (y, ₹ lakh) for 7 months:</p><table><tr><th>x</th><th>3</th><th>5</th><th>6</th><th>8</th><th>9</th><th>11</th><th>13</th></tr><tr><td>y</td><td>20</td><td>26</td><td>27</td><td>33</td><td>36</td><td>40</td><td>47</td></tr></table><p>Fit y = a + bx by least squares. Enter b, a and the predicted y at x = 10.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q33_0">b =</label><input type="text" id="q33_0" data-ans="2.631372549019608" data-tol="0.005" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q33_0">Check</button><span class="fb" id="q33_0_fb"></span></div><div class="ansrow"><label for="q33_1">a =</label><input type="text" id="q33_1" data-ans="12.039215686274511" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q33_1">Check</button><span class="fb" id="q33_1_fb"></span></div><div class="ansrow"><label for="q33_2">ŷ(10) =</label><input type="text" id="q33_2" data-ans="38.35294117647059" data-tol="0.02" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q33_2">Check</button><span class="fb" id="q33_2_fb"></span></div></div>
+<button class="solbtn" data-sol="q33_sol">Show solution</button>
+<div class="sol" id="q33_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Normal equations</strong><br><div class="formula-sm">Σy = na + bΣx<br>Σxy = aΣx + bΣx²</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Totals</strong><br><table><tr><th>x</th><th>y</th><th>x²</th><th>xy</th></tr><tr><td>3</td><td>20</td><td>9</td><td>60</td></tr><tr><td>5</td><td>26</td><td>25</td><td>130</td></tr><tr><td>6</td><td>27</td><td>36</td><td>162</td></tr><tr><td>8</td><td>33</td><td>64</td><td>264</td></tr><tr><td>9</td><td>36</td><td>81</td><td>324</td></tr><tr><td>11</td><td>40</td><td>121</td><td>440</td></tr><tr><td>13</td><td>47</td><td>169</td><td>611</td></tr><tr><td>Σx = 55</td><td>Σy = 229</td><td>Σx² = 505</td><td>Σxy = 1991</td></tr></table></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Substitute</strong><br><div class="formula-sm">229 = 7a + 55b<br>1991 = 55a + 505b</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Solve</strong><br><div class="formula-sm">b = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²) = (7·1991 − 55·229)/(7·505 − 55²) = 1342/510 = <strong>2.6314</strong><br>a = ȳ − b x̄ = 32.7143 − 2.6314 × 7.8571 = <strong>12.0392</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Fitted line & prediction</strong><br><div class="formula-sm">ŷ = 12.0392 + 2.6314x &nbsp;⇒&nbsp; ŷ(10) = 12.0392 + 2.6314×10 = <strong>38.353</strong></div></div></div></div></div>
+</div>
+<h2 class="topic-h" data-topic="crlb" id="sec-crlb">Cramér–Rao bound <span class="cnt">(4)</span></h2>
+<div class="card prob" data-topic="crlb" id="q34">
+<div class="qhead"><span class="qno">Q34</span> <span class="tag">Cramér–Rao bound</span><span class="imp">EXAM</span></div>
+<h3>CRLB — Poisson mean</h3>
+<p>X₁, …, X₂₅ is a random sample from Poisson(λ). Find the Cramér–Rao lower bound for the variance of any unbiased estimator of λ, and evaluate it when λ = 4. Does X̄ attain it?</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q34_0">CRLB (λ = 4) =</label><input type="text" id="q34_0" data-ans="0.16" data-tol="0.001" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q34_0">Check</button><span class="fb" id="q34_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q34_sol">Show solution</button>
+<div class="sol" id="q34_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Log-density</strong><br><div class="formula-sm">f(x; λ) = e^{−λ} λ^x / x! &nbsp;⇒&nbsp; log f = −λ + x log λ − log x!</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Derivatives</strong><br><div class="formula-sm">∂ log f/∂λ = −1 + x/λ, &nbsp; ∂² log f/∂λ² = −x/λ²</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Fisher information (one obs.)</strong><br><div class="formula-sm">I(λ) = −E[∂² log f/∂λ²] = E(X)/λ² = λ/λ² = 1/λ</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>CRLB</strong><br><div class="formula-sm">CRLB = 1/[n I(λ)] = λ/n = 4/25 = <strong>0.16</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Efficiency of X̄</strong><br>E(X̄) = λ and Var(X̄) = λ/n = CRLB → X̄ is unbiased and attains the bound, so X̄ is the MVUE (efficient) of λ.</div></div></div></div>
+</div>
+<div class="card prob" data-topic="crlb" id="q35">
+<div class="qhead"><span class="qno">Q35</span> <span class="tag">Cramér–Rao bound</span></div>
+<h3>CRLB — Bernoulli proportion</h3>
+<p>X₁, …, X₆₀ are i.i.d. Bernoulli(p). Derive the CRLB for unbiased estimators of p and evaluate it at p = 0.3.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q35_0">CRLB =</label><input type="text" id="q35_0" data-ans="0.0035" data-tol="0.0001" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q35_0">Check</button><span class="fb" id="q35_0_fb"></span></div></div>
+<button class="solbtn" data-sol="q35_sol">Show solution</button>
+<div class="sol" id="q35_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Log-density</strong><br><div class="formula-sm">f(x; p) = p^x (1−p)^{1−x} &nbsp;⇒&nbsp; log f = x log p + (1−x) log(1−p)</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Derivatives</strong><br><div class="formula-sm">∂/∂p = x/p − (1−x)/(1−p); &nbsp; ∂²/∂p² = −x/p² − (1−x)/(1−p)²</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Fisher information</strong><br><div class="formula-sm">I(p) = p/p² + (1−p)/(1−p)² = 1/p + 1/(1−p) = 1/[p(1−p)]</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>CRLB</strong><br><div class="formula-sm">CRLB = p(1−p)/n = 0.3 × 0.7/60 = 0.21/60 = <strong>0.0035</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Attained?</strong><br>Sample proportion p̂ = X̄: E(p̂) = p, Var(p̂) = p(1−p)/n → attains the CRLB, so p̂ is the MVUE.</div></div></div></div>
+</div>
+<div class="card prob" data-topic="crlb" id="q36">
+<div class="qhead"><span class="qno">Q36</span> <span class="tag">Cramér–Rao bound</span><span class="imp">EXAM</span></div>
+<h3>CRLB — Normal mean (σ known)</h3>
+<p>A sample of size n is drawn from N(μ, σ²) with σ = 5 known. (a) Find the CRLB for unbiased estimators of μ when n = 40. (b) What is the smallest n for which the CRLB is at most 0.25?</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q36_0">(a) CRLB =</label><input type="text" id="q36_0" data-ans="0.625" data-tol="0.001" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q36_0">Check</button><span class="fb" id="q36_0_fb"></span></div><div class="ansrow"><label for="q36_1">(b) n =</label><input type="text" id="q36_1" data-ans="100" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q36_1">Check</button><span class="fb" id="q36_1_fb"></span></div></div>
+<button class="solbtn" data-sol="q36_sol">Show solution</button>
+<div class="sol" id="q36_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Log-density</strong><br><div class="formula-sm">log f = −½ log(2πσ²) − (x − μ)²/(2σ²)</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Derivatives</strong><br><div class="formula-sm">∂ log f/∂μ = (x − μ)/σ², &nbsp; ∂²/∂μ² = −1/σ²</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Fisher information</strong><br><div class="formula-sm">I(μ) = 1/σ² &nbsp;⇒&nbsp; CRLB = σ²/n</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>(a)</strong><br><div class="formula-sm">CRLB = 25/40 = <strong>0.625</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>(b)</strong><br><div class="formula-sm">σ²/n ≤ 0.25 ⇒ n ≥ 25/0.25 = <strong>100</strong></div></div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Note</strong><br>Var(X̄) = σ²/n equals the bound, so X̄ is the MVUE of μ.</div></div></div></div>
+</div>
+<div class="card prob" data-topic="crlb" id="q37">
+<div class="qhead"><span class="qno">Q37</span> <span class="tag">Cramér–Rao bound</span></div>
+<h3>CRLB — Exponential mean</h3>
+<p>X₁, …, X₃₂ is a sample from the exponential density f(x; θ) = (1/θ) e^{−x/θ}, x &gt; 0 (mean θ). Find (a) the Fisher information I(θ) in one observation and (b) the CRLB for unbiased estimators of θ, when θ = 8.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q37_0">(a) I(θ) =</label><input type="text" id="q37_0" data-ans="0.015625" data-tol="0.0005" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q37_0">Check</button><span class="fb" id="q37_0_fb"></span></div><div class="ansrow"><label for="q37_1">(b) CRLB =</label><input type="text" id="q37_1" data-ans="2.0" data-tol="0.005" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q37_1">Check</button><span class="fb" id="q37_1_fb"></span></div></div>
+<button class="solbtn" data-sol="q37_sol">Show solution</button>
+<div class="sol" id="q37_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Log-density</strong><br><div class="formula-sm">log f = −log θ − x/θ</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Derivatives</strong><br><div class="formula-sm">∂ log f/∂θ = −1/θ + x/θ², &nbsp; ∂²/∂θ² = 1/θ² − 2x/θ³</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Fisher information</strong><br><div class="formula-sm">I(θ) = −E[1/θ² − 2X/θ³] = −1/θ² + 2θ/θ³ = 1/θ² = 1/64 = <strong>0.015625</strong></div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>CRLB</strong><br><div class="formula-sm">CRLB = θ²/n = 64/32 = <strong>2</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Attained?</strong><br>E(X̄) = θ, Var(X̄) = θ²/n = CRLB → X̄ is efficient (MVUE) for θ. (If parametrised by rate λ = 1/θ, I(λ) = 1/λ² and CRLB = λ²/n.)</div></div></div></div>
+</div>
+<h2 class="topic-h" data-topic="ub" id="sec-ub">Unbiasedness / MVUE <span class="cnt">(4)</span></h2>
+<div class="card prob" data-topic="ub" id="q38">
+<div class="qhead"><span class="qno">Q38</span> <span class="tag">Unbiasedness / MVUE</span><span class="imp">EXAM</span></div>
+<h3>Unbiasedness & efficiency of a weighted mean</h3>
+<p>X₁, X₂, X₃ is a random sample from a population with mean μ and variance σ². Consider T = (X₁ + 2X₂ + 3X₃)/6.<br>(a) Show T is unbiased and find Var(T) as a multiple of σ². (b) Find the efficiency of T relative to X̄ = Var(X̄)/Var(T).</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q38_0">(a) Var(T)/σ² =</label><input type="text" id="q38_0" data-ans="0.3888888888888889" data-tol="0.002" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q38_0">Check</button><span class="fb" id="q38_0_fb"></span></div><div class="ansrow"><label for="q38_1">(b) efficiency =</label><input type="text" id="q38_1" data-ans="0.8571428571428571" data-tol="0.002" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q38_1">Check</button><span class="fb" id="q38_1_fb"></span></div></div>
+<button class="solbtn" data-sol="q38_sol">Show solution</button>
+<div class="sol" id="q38_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Expectation</strong><br><div class="formula-sm">E(T) = (μ + 2μ + 3μ)/6 = 6μ/6 = μ &nbsp;⇒&nbsp; unbiased</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Variance (independence)</strong><br><div class="formula-sm">Var(T) = (1² + 2² + 3²)σ²/36 = 14σ²/36 = <strong>0.3889 σ²</strong></div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Compare with X̄</strong><br><div class="formula-sm">Var(X̄) = σ²/3 = 0.3333 σ²</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Efficiency</strong><br><div class="formula-sm">e = Var(X̄)/Var(T) = (1/3)/(14/36) = 12/14 = <strong>0.857</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Conclusion</strong><br>Both unbiased, but X̄ has smaller variance, so X̄ is more efficient (equal weights minimise variance).</div></div></div></div>
+</div>
+<div class="card prob" data-topic="ub" id="q39">
+<div class="qhead"><span class="qno">Q39</span> <span class="tag">Unbiasedness / MVUE</span><span class="imp">EXAM</span></div>
+<h3>Comparing three estimators of μ</h3>
+<p>X₁, X₂, X₃, X₄ is a random sample from a population with mean μ and variance σ². Estimators:<br>T₁ = (X₁ + X₂ + X₃ + X₄)/4, &nbsp; T₂ = (2X₁ + X₂ + X₃ + X₄)/5, &nbsp; T₃ = (X₁ + X₂ + X₃)/2.<br>(a) Var(T₂)/σ². (b) Efficiency of T₂ relative to T₁. (c) Bias of T₃ when μ = 10.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q39_0">(a) Var(T₂)/σ² =</label><input type="text" id="q39_0" data-ans="0.28" data-tol="0.002" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q39_0">Check</button><span class="fb" id="q39_0_fb"></span></div><div class="ansrow"><label for="q39_1">(b) efficiency =</label><input type="text" id="q39_1" data-ans="0.8928571428571428" data-tol="0.002" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q39_1">Check</button><span class="fb" id="q39_1_fb"></span></div><div class="ansrow"><label for="q39_2">(c) bias =</label><input type="text" id="q39_2" data-ans="5" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q39_2">Check</button><span class="fb" id="q39_2_fb"></span></div></div>
+<button class="solbtn" data-sol="q39_sol">Show solution</button>
+<div class="sol" id="q39_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Expectations</strong><br><div class="formula-sm">E(T₁) = 4μ/4 = μ ✓ &nbsp; E(T₂) = (2+1+1+1)μ/5 = μ ✓ &nbsp; E(T₃) = 3μ/2 ✗ (biased)</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Variances</strong><br><div class="formula-sm">Var(T₁) = 4σ²/16 = 0.25σ²<br>Var(T₂) = (4+1+1+1)σ²/25 = 7σ²/25 = <strong>0.28σ²</strong></div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Relative efficiency</strong><br><div class="formula-sm">e(T₂, T₁) = Var(T₁)/Var(T₂) = 0.25/0.28 = <strong>0.893</strong></div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Bias of T₃</strong><br><div class="formula-sm">Bias = E(T₃) − μ = 1.5μ − μ = 0.5μ = 0.5 × 10 = <strong>5</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Conclusion</strong><br>Among the unbiased estimators T₁ (the sample mean) has the least variance → best (MVUE among linear unbiased estimators).</div></div></div></div>
+</div>
+<div class="card prob" data-topic="ub" id="q40">
+<div class="qhead"><span class="qno">Q40</span> <span class="tag">Unbiasedness / MVUE</span></div>
+<h3>Bias of S₁² (divisor n) vs S² (divisor n − 1)</h3>
+<p>A sample of 5 observations: 12, 15, 9, 14, 10. (a) Compute S₁² = Σ(x − x̄)²/n. (b) Compute S² = Σ(x − x̄)²/(n − 1). (c) If the population variance is σ² = 10, find the bias of S₁² as an estimator of σ² for n = 5.</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q40_0">(a) S₁² =</label><input type="text" id="q40_0" data-ans="5.2" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q40_0">Check</button><span class="fb" id="q40_0_fb"></span></div><div class="ansrow"><label for="q40_1">(b) S² =</label><input type="text" id="q40_1" data-ans="6.5" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q40_1">Check</button><span class="fb" id="q40_1_fb"></span></div><div class="ansrow"><label for="q40_2">(c) bias =</label><input type="text" id="q40_2" data-ans="-2.0" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q40_2">Check</button><span class="fb" id="q40_2_fb"></span></div></div>
+<button class="solbtn" data-sol="q40_sol">Show solution</button>
+<div class="sol" id="q40_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Mean</strong><br><div class="formula-sm">x̄ = 60/5 = 12.0</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Sum of squares</strong><br><div class="formula-sm">Σ(x − x̄)² = 0 + 9 + 9 + 4 + 4 = 26</div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Estimates</strong><br><div class="formula-sm">S₁² = 26/5 = <strong>5.20</strong> &nbsp;&nbsp; S² = 26/4 = <strong>6.50</strong></div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Expectation of S₁²</strong><br><div class="formula-sm">E(S₁²) = (n−1)σ²/n &nbsp;⇒&nbsp; Bias = E(S₁²) − σ² = −σ²/n = −10/5 = <strong>−2</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>Conclusion</strong><br>S₁² underestimates σ² (negative bias); S² = nS₁²/(n−1) is unbiased. The bias → 0 as n → ∞, so S₁² is asymptotically unbiased.</div></div></div></div>
+</div>
+<div class="card prob" data-topic="ub" id="q41">
+<div class="qhead"><span class="qno">Q41</span> <span class="tag">Unbiasedness / MVUE</span></div>
+<h3>Unbiased estimators of θ for Uniform(0, θ)</h3>
+<p>A sample from U(0, θ): 2.1, 5.4, 3.8, 0.9, 6.2, 4.5, 1.7, 3.0.<br>(a) Compute the unbiased estimate 2X̄. (b) Compute the unbiased estimate based on the largest observation, ((n+1)/n)·X₍ₙ₎. (c) For n = 8, find the ratio Var(2X̄)/Var(((n+1)/n)X₍ₙ₎).</p>
+<div class="interactive-box ansbox"><div class="ansrow"><label for="q41_0">(a) 2x̄ =</label><input type="text" id="q41_0" data-ans="6.9" data-tol="0.005" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q41_0">Check</button><span class="fb" id="q41_0_fb"></span></div><div class="ansrow"><label for="q41_1">(b) estimate =</label><input type="text" id="q41_1" data-ans="6.9750000000000005" data-tol="0.005" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q41_1">Check</button><span class="fb" id="q41_1_fb"></span></div><div class="ansrow"><label for="q41_2">(c) ratio =</label><input type="text" id="q41_2" data-ans="3.3333333333333335" data-tol="0.01" autocomplete="off" placeholder="your answer"><button class="chk" data-for="q41_2">Check</button><span class="fb" id="q41_2_fb"></span></div></div>
+<button class="solbtn" data-sol="q41_sol">Show solution</button>
+<div class="sol" id="q41_sol"><div class="worked-step"><div class="step"><div class="step-num">1</div><div><strong>Unbiasedness of 2X̄</strong><br><div class="formula-sm">E(X) = θ/2 &nbsp;⇒&nbsp; E(2X̄) = θ</div></div></div>
+<div class="step"><div class="step-num">2</div><div><strong>(a)</strong><br><div class="formula-sm">x̄ = 27.6/8 = 3.4500 &nbsp;⇒&nbsp; 2x̄ = <strong>6.900</strong></div></div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Largest order statistic</strong><br><div class="formula-sm">E(X₍ₙ₎) = nθ/(n+1) (biased) &nbsp;⇒&nbsp; ((n+1)/n)X₍ₙ₎ is unbiased</div></div></div>
+<div class="step"><div class="step-num">4</div><div><strong>(b)</strong><br><div class="formula-sm">(9/8) × 6.2 = <strong>6.9750</strong></div></div></div>
+<div class="step"><div class="step-num">5</div><div><strong>(c) Variances</strong><br><div class="formula-sm">Var(2X̄) = 4·(θ²/12)/n = θ²/(3n); &nbsp; Var(((n+1)/n)X₍ₙ₎) = θ²/[n(n+2)]<br>Ratio = n(n+2)/(3n) = (n+2)/3 = 10/3 = <strong>3.333</strong></div></div></div>
+<div class="step"><div class="step-num">6</div><div><strong>Conclusion</strong><br>The estimator based on X₍ₙ₎ (a function of the sufficient statistic) is far more efficient — it is the MVUE of θ.</div></div></div></div>
+</div>
+</div>
+
+<script>
+(function(){
+  var solved = {}, attempted = {};
+  var total = 61;
+  function update(){
+    var ok = Object.keys(solved).length, att = Object.keys(attempted).length;
+    document.getElementById('sc-ok').textContent = ok;
+    document.getElementById('sc-att').textContent = att;
+    document.getElementById('sc-bar').style.width = (100*ok/total) + '%';
+  }
+  function parseNum(s){
+    s = (s || '').toString().trim().replace(/\u2212/g, '-').replace(/[,\s]/g, '');
+    var m = s.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/);
+    if (m) return parseFloat(m[1]) / parseFloat(m[2]);
+    return parseFloat(s);
+  }
+  function check(id){
+    var el = document.getElementById(id), fb = document.getElementById(id + '_fb');
+    var v = parseNum(el.value);
+    if (isNaN(v)) { fb.textContent = 'enter a number'; fb.className = 'fb no'; return; }
+    var ans = parseFloat(el.getAttribute('data-ans')), tol = parseFloat(el.getAttribute('data-tol'));
+    attempted[id] = 1;
+    if (Math.abs(v - ans) <= tol + 1e-9) {
+      fb.textContent = '\u2713 Correct'; fb.className = 'fb ok'; el.className = 'ok';
+      solved[id] = 1;
+    } else {
+      var hint = Math.abs(Math.abs(v) - Math.abs(ans)) <= tol + 1e-9 ? ' (check the sign)' : '';
+      fb.textContent = '\u2717 Not quite' + hint + ' \u2014 try again'; fb.className = 'fb no'; el.className = 'no';
+    }
+    update();
+  }
+  document.querySelectorAll('button.chk').forEach(function(b){
+    b.addEventListener('click', function(){ check(b.getAttribute('data-for')); });
+  });
+  document.querySelectorAll('.ansrow input').forEach(function(inp){
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') check(inp.id); });
+  });
+  document.querySelectorAll('button.solbtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      var s = document.getElementById(b.getAttribute('data-sol'));
+      var open = s.classList.toggle('open');
+      b.textContent = open ? 'Hide solution' : 'Show solution';
+    });
+  });
+  var allOpen = false;
+  document.getElementById('btn-expand').addEventListener('click', function(){
+    allOpen = !allOpen;
+    document.querySelectorAll('.sol').forEach(function(s){ s.classList.toggle('open', allOpen); });
+    document.querySelectorAll('button.solbtn').forEach(function(b){ b.textContent = allOpen ? 'Hide solution' : 'Show solution'; });
+    this.textContent = allOpen ? 'Hide all solutions' : 'Show all solutions';
+  });
+  document.getElementById('btn-reset').addEventListener('click', function(){
+    solved = {}; attempted = {};
+    document.querySelectorAll('.ansrow input').forEach(function(i){ i.value = ''; i.className = ''; });
+    document.querySelectorAll('.fb').forEach(function(f){ f.textContent = ''; f.className = 'fb'; });
+    update();
+  });
+  document.querySelectorAll('.flt').forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-f');
+      document.querySelectorAll('.flt').forEach(function(x){ x.classList.toggle('active', x === b); });
+      document.querySelectorAll('.prob, .topic-h').forEach(function(c){
+        c.style.display = (f === 'all' || c.getAttribute('data-topic') === f) ? '' : 'none';
+      });
+    });
+  });
+  update();
+})();
+</script>
+</body>
+</html>

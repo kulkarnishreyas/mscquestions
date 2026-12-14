@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 4 – Point Estimation II: MVUE, CRLB &amp; Least Squares</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .note-fix { border-left:4px solid #ff6b6b; background:rgba(255,107,107,0.08); border-radius:0 8px 8px 0; padding:0.8rem 1rem; margin:0.8rem 0; font-size:0.92rem; }
+  .note-fix b:first-child { color:#ff6b6b; }
+  .frac { display:inline-block; vertical-align:middle; text-align:center; margin:0 0.2rem; }
+  .frac > span { display:block; padding:0 0.2rem; }
+  .frac > span:first-child { border-bottom:1px solid currentColor; }
+  .calc-row textarea { width:100%; background:var(--code); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:0.5rem; font-family:monospace; }
+  .mono { font-family:monospace; }
+  td.num, th.num { text-align:right; font-family:monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 Week 4: Point Estimation – II</h1>
+  <p>Minimum Variance Unbiased Estimator (MVUE) · Cramér–Rao Lower Bound (CRLB) · Fisher Information · Score Function · Rao–Blackwell · Method of Least Squares · Normal Equations · Summary of Point-Estimation Methods</p>
+</header>
+<nav>
+  <a href="#overview" class="active">Overview</a>
+  <a href="#mvue">MVUE</a>
+  <a href="#crlb">CRLB &amp; Fisher Info</a>
+  <a href="#procedure">MVUE Procedure</a>
+  <a href="#normal">Normal-Mean MVUE</a>
+  <a href="#more-crlb">More CRLB Examples</a>
+  <a href="#keypoints">Key Points / Rao–Blackwell</a>
+  <a href="#lsq">Least Squares</a>
+  <a href="#lsq-examples">LSQ Examples</a>
+  <a href="#multi">Multilinear</a>
+  <a href="#summary">Summary of Methods</a>
+  <a href="#revision">Quick Revision</a>
+  <a href="#practice">Practice Questions</a>
+  <a href="#interactive">Interactive Tools</a>
+</nav>
+
+<div class="container">
+
+<div class="exam-banner">
+  <div class="eb-label">⭐ High exam priority (professor's list)</div>
+  <p style="margin:0;">This week covers <b>four</b> of the professor's important topics: <b>Unbiased estimator</b>, <b>Minimum Variance Unbiased Estimator (MVUE)</b>, <b>Cramér–Rao Lower Bound (CRLB)</b> and the <b>Method of Least Squares</b>. Expect: state/derive the CRLB, compute Fisher information, show that an estimator is the MVUE (e.g. x̄ for a normal mean), and fit a regression line <i>y = a + bx</i> with the normal equations.</p>
+  <a href="exam_questions.html">→ See all important questions &amp; exam guidance</a>
+</div>
+
+<!-- ============================ OVERVIEW ============================ -->
+<section id="overview">
+  <h2>🧭 Overview</h2>
+  <div class="card">
+    <p>In Weeks 1–3 we met point estimation, the properties of estimators (unbiasedness, consistency, efficiency, sufficiency) and the methods of <b>Maximum Likelihood</b> and <b>Moments</b>. This week we look at <b>two more methods of point estimation</b>:</p>
+    <div class="two-col">
+      <div class="highlight">
+        <h4 style="margin-top:0;">1. Minimum Variance Unbiased Estimator (MVUE)</h4>
+        <p style="margin:0;">Among all <i>unbiased</i> estimators pick the one with the <i>smallest variance</i>. The tool used to certify "smallest" is the <b>Cramér–Rao Lower Bound</b>, built from the <b>Fisher Information</b>.</p>
+      </div>
+      <div class="highlight2">
+        <h4 style="margin-top:0;">2. Method of Least Squares (LSQ)</h4>
+        <p style="margin:0;">Choose the parameters of a model (e.g. the line ŷ = a + bx) that <b>minimise the sum of squared residuals</b>. Leads to the <b>normal equations</b>.</p>
+      </div>
+    </div>
+    <svg viewBox="0 0 760 150" width="100%" height="150" style="background:#12152a;border-radius:10px;margin-top:1rem;">
+      <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/></marker></defs>
+      <rect x="15" y="45" width="140" height="55" rx="10" fill="#1e1b3a" stroke="#6c63ff"/>
+      <text x="85" y="70" text-anchor="middle" fill="#e2e8f0" font-size="13">All estimators</text>
+      <text x="85" y="88" text-anchor="middle" fill="#94a3b8" font-size="11">of θ</text>
+      <line x1="155" y1="72" x2="205" y2="72" stroke="#94a3b8" marker-end="url(#ar)"/>
+      <rect x="210" y="45" width="150" height="55" rx="10" fill="#1e1b3a" stroke="#00d4aa"/>
+      <text x="285" y="70" text-anchor="middle" fill="#e2e8f0" font-size="13">Unbiased ones</text>
+      <text x="285" y="88" text-anchor="middle" fill="#94a3b8" font-size="11">E(θ̂) = θ</text>
+      <line x1="360" y1="72" x2="410" y2="72" stroke="#94a3b8" marker-end="url(#ar)"/>
+      <rect x="415" y="45" width="160" height="55" rx="10" fill="#1f1a00" stroke="#f7c948"/>
+      <text x="495" y="70" text-anchor="middle" fill="#e2e8f0" font-size="13">Smallest variance</text>
+      <text x="495" y="88" text-anchor="middle" fill="#94a3b8" font-size="11">Var(θ̂) = 1/I(θ) ?</text>
+      <line x1="575" y1="72" x2="625" y2="72" stroke="#94a3b8" marker-end="url(#ar)"/>
+      <rect x="630" y="45" width="115" height="55" rx="10" fill="#0d2b1e" stroke="#00d4aa" stroke-width="2"/>
+      <text x="687" y="77" text-anchor="middle" fill="#00d4aa" font-size="15" font-weight="700">MVUE</text>
+      <text x="380" y="130" text-anchor="middle" fill="#94a3b8" font-size="12">Filter 1: unbiasedness (accuracy)  →  Filter 2: minimum variance (precision)</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================ MVUE ============================ -->
+<section id="mvue">
+  <h2>🏆 Minimum Variance Unbiased Estimator <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>The MVUE possesses <b>two important properties</b>:</p>
+    <ol>
+      <li><b>Unbiasedness</b>.</li>
+      <li>Among all unbiased estimators, it has the <b>smallest variance</b>.</li>
+    </ol>
+    <p>This estimator provides the best possible trade-off between <b>accuracy (unbiasedness)</b> and <b>precision (small variance)</b>.</p>
+    <div class="highlight3"><b>Caution:</b> the MVUE may <b>not always exist</b> or be <b>unique</b>. Its existence and uniqueness depend on the statistical model and on the parameter being estimated.</div>
+
+    <h3>Key terms associated with the MVUE</h3>
+    <div class="two-col">
+      <div class="worked-step">
+        <h4 style="margin-top:0;">Unbiased Estimator</h4>
+        <p>An estimator is unbiased if, <i>on average</i>, it gives the correct result. If θ̂ is an estimator of θ, then</p>
+        <div class="formula">E(θ̂) = θ</div>
+        <p style="margin:0;">Bias(θ̂) = E(θ̂) − θ = 0.</p>
+      </div>
+      <div class="worked-step">
+        <h4 style="margin-top:0;">Minimum Variance</h4>
+        <p>Among all unbiased estimators, the one with the <b>minimum variance</b> is preferred. Variance measures how much the estimates vary around the true value; <b>smaller variance ⇒ greater precision</b>.</p>
+        <div class="formula">Var(θ̂) = E[(θ̂ − E θ̂)²]</div>
+      </div>
+    </div>
+
+    <h3>Formal definition</h3>
+    <div class="formula">T* is the MVUE (UMVUE) of θ ⇔ (i) E(T*) = θ for every θ, and (ii) Var(T*) ≤ Var(T) for every other unbiased T and every θ</div>
+    <p>The word "uniformly" (UMVUE) stresses that the inequality must hold for <b>all</b> values of θ, not just one.</p>
+
+    <h3>Why both properties? — a dartboard picture</h3>
+    <svg viewBox="0 0 760 200" width="100%" height="200" style="background:#12152a;border-radius:10px;">
+      <g transform="translate(95,95)">
+        <circle r="70" fill="none" stroke="#2d3748"/><circle r="45" fill="none" stroke="#2d3748"/><circle r="20" fill="none" stroke="#2d3748"/><circle r="3" fill="#f7c948"/>
+        <circle cx="30" cy="-28" r="4" fill="#ff6b6b"/><circle cx="36" cy="-22" r="4" fill="#ff6b6b"/><circle cx="28" cy="-18" r="4" fill="#ff6b6b"/><circle cx="40" cy="-30" r="4" fill="#ff6b6b"/><circle cx="33" cy="-35" r="4" fill="#ff6b6b"/>
+        <text y="95" text-anchor="middle" fill="#e2e8f0" font-size="12">Biased, low variance</text>
+      </g>
+      <g transform="translate(285,95)">
+        <circle r="70" fill="none" stroke="#2d3748"/><circle r="45" fill="none" stroke="#2d3748"/><circle r="20" fill="none" stroke="#2d3748"/><circle r="3" fill="#f7c948"/>
+        <circle cx="-55" cy="10" r="4" fill="#6c63ff"/><circle cx="50" cy="-30" r="4" fill="#6c63ff"/><circle cx="10" cy="55" r="4" fill="#6c63ff"/><circle cx="-20" cy="-50" r="4" fill="#6c63ff"/><circle cx="25" cy="25" r="4" fill="#6c63ff"/>
+        <text y="95" text-anchor="middle" fill="#e2e8f0" font-size="12">Unbiased, high variance</text>
+      </g>
+      <g transform="translate(475,95)">
+        <circle r="70" fill="none" stroke="#2d3748"/><circle r="45" fill="none" stroke="#2d3748"/><circle r="20" fill="none" stroke="#2d3748"/><circle r="3" fill="#f7c948"/>
+        <circle cx="-50" cy="45" r="4" fill="#94a3b8"/><circle cx="55" cy="40" r="4" fill="#94a3b8"/><circle cx="-45" cy="-50" r="4" fill="#94a3b8"/><circle cx="60" cy="-10" r="4" fill="#94a3b8"/>
+        <text y="95" text-anchor="middle" fill="#e2e8f0" font-size="12">Biased, high variance</text>
+      </g>
+      <g transform="translate(665,95)">
+        <circle r="70" fill="none" stroke="#00d4aa"/><circle r="45" fill="none" stroke="#2d3748"/><circle r="20" fill="none" stroke="#2d3748"/><circle r="3" fill="#f7c948"/>
+        <circle cx="5" cy="-6" r="4" fill="#00d4aa"/><circle cx="-8" cy="4" r="4" fill="#00d4aa"/><circle cx="7" cy="9" r="4" fill="#00d4aa"/><circle cx="-4" cy="-10" r="4" fill="#00d4aa"/><circle cx="10" cy="1" r="4" fill="#00d4aa"/>
+        <text y="95" text-anchor="middle" fill="#00d4aa" font-size="12" font-weight="700">MVUE: unbiased + least spread</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================ CRLB ============================ -->
+<section id="crlb">
+  <h2>📏 Cramér–Rao Lower Bound &amp; Fisher Information <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>The search for an MVUE involves finding the estimator that <b>achieves the Cramér–Rao Lower Bound (CRLB)</b>. The bound is named after the Swedish mathematician <b>Harald Cramér</b> and the Indian statistician <b>Calyampudi Radhakrishna Rao</b>, who derived it independently. It gives the <b>theoretical lower bound for the variance of any unbiased estimator</b>. An estimator that achieves this lower bound is called <b>efficient</b>.</p>
+
+    <h3>Statement of the CRLB</h3>
+    <p>Let θ̂ be an <b>unbiased</b> estimator of θ based on a random sample from a distribution with pdf/pmf <i>f(x; θ)</i>. Then</p>
+    <div class="formula" style="font-size:1.35rem;">Var(θ̂) ≥ <span class="frac"><span>1</span><span>I(θ)</span></span></div>
+    <p>where <b>I(θ)</b> is the <b>Fisher Information</b> — the amount of information that a random sample carries about θ.</p>
+
+    <h3>Fisher Information</h3>
+    <p>For a <b>single observation</b> (log = natural log):</p>
+    <div class="formula">I(θ) = Var( ∂ log f(x; θ) / ∂θ )</div>
+    <p>Three equivalent forms you should know (the last two hold under the regularity conditions):</p>
+    <table>
+      <tr><th>Form</th><th>Expression</th><th>When handy</th></tr>
+      <tr><td>Variance of score</td><td class="mono">I(θ) = Var( ∂ log f / ∂θ )</td><td>Definition used in the notes</td></tr>
+      <tr><td>Expected squared score</td><td class="mono">I(θ) = E[ (∂ log f / ∂θ)² ]</td><td>Because E(score) = 0, Var = E[score²]. Used in the MVUE procedure: I(θ) = E(U²(θ))</td></tr>
+      <tr><td>Negative expected curvature</td><td class="mono">I(θ) = −E[ ∂² log f / ∂θ² ]</td><td>Usually the quickest to compute in exams</td></tr>
+    </table>
+    <div class="highlight2"><b>For a sample of n i.i.d. observations</b> the information adds up: <span class="mono">I<sub>n</sub>(θ) = n · I<sub>1</sub>(θ)</span>, so the CRLB for an unbiased estimator from n observations is <span class="mono">Var(θ̂) ≥ 1 / [n I<sub>1</sub>(θ)]</span>. When we write I(θ) for the whole likelihood L(θ) (as in the normal example below) it already contains the factor n.</div>
+
+    <h3>Efficiency</h3>
+    <ul>
+      <li>The CRLB applies to <b>unbiased</b> estimators. If θ̂ is unbiased for θ, Var(θ̂) can at best <i>achieve</i> the lower bound.</li>
+      <li>An unbiased estimator is <b>efficient if its variance achieves the CRLB</b>.</li>
+      <li>The closer an estimator's variance is to the CRLB, the <b>more efficient</b> it is. Efficiency can be measured as <span class="mono">e(θ̂) = CRLB / Var(θ̂) ≤ 1</span>.</li>
+      <li>In large samples some estimators approach the CRLB — they are <b>asymptotically efficient</b> (e.g. MLEs under regularity conditions).</li>
+      <li>The CRLB is a powerful tool for <b>comparing</b> unbiased estimators: it identifies the best possible performance achievable when estimating a parameter.</li>
+    </ul>
+
+    <h3>Regularity conditions (when the CRLB is valid)</h3>
+    <div class="two-col">
+      <div class="highlight">
+        <ul style="margin:0;">
+          <li>The support {x : f(x;θ) &gt; 0} does <b>not depend on θ</b>.</li>
+          <li>log f(x;θ) is <b>differentiable</b> in θ.</li>
+          <li>Differentiation and integration can be <b>interchanged</b>: ∂/∂θ ∫ f dx = ∫ ∂f/∂θ dx.</li>
+          <li>0 &lt; I(θ) &lt; ∞.</li>
+        </ul>
+      </div>
+      <div class="highlight3">
+        <b>Classic counter-example:</b> Uniform(0, θ). The support depends on θ, so the CRLB does not apply — and indeed estimators based on max(X<sub>i</sub>) have variance of order 1/n², smaller than any "1/(nI)" bound would suggest.
+      </div>
+    </div>
+
+    <h3>Why the bound holds — derivation sketch (for exams)</h3>
+    <div class="step"><div class="step-num">1</div><div>Let the score be <span class="mono">U = ∂ log L(θ)/∂θ</span>. Since ∫L dx = 1, differentiating gives <span class="mono">E(U) = ∫ (∂L/∂θ) dx = 0</span>, hence <span class="mono">Var(U) = E(U²) = I(θ)</span>.</div></div>
+    <div class="step"><div class="step-num">2</div><div>θ̂ unbiased ⇒ <span class="mono">∫ θ̂ L dx = θ</span>. Differentiate w.r.t. θ: <span class="mono">∫ θ̂ (∂L/∂θ) dx = 1</span>, i.e. <span class="mono">E(θ̂ U) = 1</span>. Since E(U)=0, <span class="mono">Cov(θ̂, U) = 1</span>.</div></div>
+    <div class="step"><div class="step-num">3</div><div>Cauchy–Schwarz: <span class="mono">[Cov(θ̂,U)]² ≤ Var(θ̂)·Var(U)</span> ⇒ <span class="mono">1 ≤ Var(θ̂) · I(θ)</span> ⇒ <b class="mono">Var(θ̂) ≥ 1/I(θ)</b>. ∎</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Equality condition:</b> equality in Cauchy–Schwarz holds iff U is a linear function of θ̂, i.e. <span class="mono">∂ log L/∂θ = k(θ)(θ̂ − θ)</span>. If you can write the score in this form, θ̂ attains the CRLB and is the MVUE, with Var(θ̂) = 1/k(θ).</div></div>
+    <div class="highlight2"><b>Exam shortcut:</b> If the score factorises as <span class="mono">U(θ) = k(θ)·(T − θ)</span>, then T is unbiased, efficient, the MVUE, and Var(T) = 1/k(θ). For the normal mean: U(μ) = (n/σ²)(x̄ − μ) ⇒ x̄ is MVUE with Var = σ²/n.</div>
+    <div class="highlight3"><b>General form</b> (for an unbiased estimator T of a function τ(θ)): <span class="mono">Var(T) ≥ [τ′(θ)]² / I(θ)</span>. With τ(θ) = θ this reduces to 1/I(θ).</div>
+  </div>
+</section>
+
+<!-- ============================ PROCEDURE ============================ -->
+<section id="procedure">
+  <h2>🪜 General Procedure to Find the MVUE <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <div class="step"><div class="step-num">1</div><div><b>Define the parameter</b> to be estimated and the statistical model describing the data.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Formulate the <b>likelihood function</b> L(θ) — the probability (density) of observing the data for different values of θ: <span class="mono">L(θ) = ∏ f(x<sub>i</sub>; θ)</span>.</div></div>
+    <div class="step"><div class="step-num">3</div><div>Calculate the <b>score function</b> — derivative of the log-likelihood w.r.t. the parameter:
+      <div class="formula">U(θ) = ∂ log L(θ) / ∂θ</div></div></div>
+    <div class="step"><div class="step-num">4</div><div>Find the <b>Fisher Information</b> — the expectation of the square of the score:
+      <div class="formula">I(θ) = E( U²(θ) )</div></div></div>
+    <div class="step"><div class="step-num">5</div><div>Ensure the estimator is <b>unbiased</b>, E(θ̂) = θ. If not, <b>adjust</b> it (e.g. multiply by a constant) to make it unbiased.</div></div>
+    <div class="step"><div class="step-num">6</div><div>Use the <b>CRLB</b>: the variance of any unbiased estimator is bounded below by the inverse of the Fisher information, <span class="mono">Var(θ̂) ≥ 1/I(θ)</span>.</div></div>
+    <div class="step"><div class="step-num">7</div><div>If the variance of the estimator <b>achieves the CRLB, it is the MVUE</b>. If not, try to find an unbiased estimator with smaller variance (modify the estimator or use transformations).</div></div>
+    <div class="step"><div class="step-num">8</div><div>Ensure the <b>regularity conditions</b> for the CRLB are satisfied (differentiability, integrability, support free of θ).</div></div>
+    <div class="step"><div class="step-num">9</div><div><b>Confirm</b> the estimator is the MVUE by demonstrating that it <b>achieves the CRLB</b> and is <b>unbiased</b>.</div></div>
+    <svg viewBox="0 0 760 90" width="100%" height="90" style="background:#12152a;border-radius:10px;margin-top:0.8rem;">
+      <g font-size="12" text-anchor="middle">
+        <rect x="10" y="20" width="105" height="45" rx="8" fill="#1e1b3a" stroke="#6c63ff"/><text x="62" y="47" fill="#e2e8f0">L(θ)</text>
+        <rect x="135" y="20" width="105" height="45" rx="8" fill="#1e1b3a" stroke="#6c63ff"/><text x="187" y="47" fill="#e2e8f0">log L(θ)</text>
+        <rect x="260" y="20" width="105" height="45" rx="8" fill="#1e1b3a" stroke="#6c63ff"/><text x="312" y="47" fill="#e2e8f0">U = ∂logL/∂θ</text>
+        <rect x="385" y="20" width="105" height="45" rx="8" fill="#1e1b3a" stroke="#00d4aa"/><text x="437" y="47" fill="#e2e8f0">I = E(U²)</text>
+        <rect x="510" y="20" width="105" height="45" rx="8" fill="#1f1a00" stroke="#f7c948"/><text x="562" y="47" fill="#e2e8f0">CRLB = 1/I</text>
+        <rect x="635" y="20" width="115" height="45" rx="8" fill="#0d2b1e" stroke="#00d4aa"/><text x="692" y="40" fill="#00d4aa">Var(θ̂) = 1/I ?</text><text x="692" y="57" fill="#00d4aa">⇒ MVUE</text>
+        <g stroke="#94a3b8"><line x1="115" y1="42" x2="135" y2="42"/><line x1="240" y1="42" x2="260" y2="42"/><line x1="365" y1="42" x2="385" y2="42"/><line x1="490" y1="42" x2="510" y2="42"/><line x1="615" y1="42" x2="635" y2="42"/></g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================ NORMAL EXAMPLE ============================ -->
+<section id="normal">
+  <h2>🔔 Worked Example: MVUE of the Normal Mean <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p><b>Problem.</b> X<sub>1</sub>, X<sub>2</sub>, …, X<sub>n</sub> is a random sample from a normal distribution with <b>mean μ</b> (unknown) and <b>known variance σ²</b>. Estimate μ using the MVUE approach.</p>
+
+    <div class="worked-step"><h4 style="margin-top:0;">Step 1 — Formulate the likelihood function</h4>
+      <div class="formula">L(μ) = ∏<sub>i=1</sub><sup>n</sup> <span class="frac"><span>1</span><span>√(2πσ²)</span></span> exp( − <span class="frac"><span>(X<sub>i</sub> − μ)²</span><span>2σ²</span></span> )</div>
+    </div>
+
+    <div class="worked-step"><h4 style="margin-top:0;">Step 2 — Form the log-likelihood</h4>
+      <p>Taking the natural log turns the product into a sum, simplifying the calculation:</p>
+      <div class="formula">log L(μ) = − <span class="frac"><span>n</span><span>2</span></span> log(2πσ²) − <span class="frac"><span>1</span><span>2σ²</span></span> Σ<sub>i=1</sub><sup>n</sup> (X<sub>i</sub> − μ)²</div>
+    </div>
+
+    <div class="worked-step"><h4 style="margin-top:0;">Step 3 — Form the score function</h4>
+      <p>Differentiate w.r.t. μ (first term is free of μ; d/dμ of (X<sub>i</sub>−μ)² = −2(X<sub>i</sub>−μ)):</p>
+      <div class="formula">U(μ) = <span class="frac"><span>1</span><span>σ²</span></span> Σ<sub>i=1</sub><sup>n</sup> (X<sub>i</sub> − μ) = <span class="frac"><span>n</span><span>σ²</span></span> ( X̄ − μ )</div>
+      <p style="margin:0;color:var(--muted);">The second form is the "k(θ)(T − θ)" factorisation with k = n/σ² and T = X̄ — already telling us X̄ will attain the bound.</p>
+    </div>
+
+    <div class="worked-step"><h4 style="margin-top:0;">Step 4 — Compute the Fisher Information</h4>
+      <p><b>Method A (expected squared score):</b></p>
+      <div class="formula-sm">I(μ) = E[U²] = (1/σ⁴) · E[ (Σ(X<sub>i</sub> − μ))² ] = (1/σ⁴) · Var(ΣX<sub>i</sub>) = (1/σ⁴) · nσ² = n/σ²</div>
+      <p style="margin:0.3rem 0;">(cross terms E[(X<sub>i</sub>−μ)(X<sub>j</sub>−μ)] = 0 for i ≠ j by independence).</p>
+      <p><b>Method B (curvature):</b> ∂²log L/∂μ² = −n/σ² ⇒ I(μ) = −E(−n/σ²) = n/σ².</p>
+      <div class="formula">I(μ) = <span class="frac"><span>n</span><span>σ²</span></span></div>
+      <div class="highlight2"><b>Points to note:</b>
+        <ul style="margin:0.3rem 0 0;">
+          <li>Information is <b>not a function of the mean</b>, but it is a function of the variance.</li>
+          <li>Information is <b>directly proportional to n</b> (number of data points) — more data ⇒ more information about μ.</li>
+          <li>Information is <b>inversely proportional to σ²</b> — higher variance ⇒ each data point gives less information about μ.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="worked-step"><h4 style="margin-top:0;">Step 5 — Verify unbiasedness (and find the variance)</h4>
+      <div class="formula-sm">E(X̄) = (1/n) Σ E(X<sub>i</sub>) = (1/n)(nμ) = μ  ⇒ X̄ is unbiased</div>
+      <div class="formula-sm">Var(X̄) = (1/n²) Σ Var(X<sub>i</sub>) = (1/n²)(nσ²) = σ²/n</div>
+      <div class="note-fix"><b>Note on the notes:</b> under "Step 5: Verify unbiasedness" the notes only state Var(X̄) = σ²/n. The unbiasedness check itself is E(X̄) = μ (shown above); both facts are needed.</div>
+    </div>
+
+    <div class="worked-step"><h4 style="margin-top:0;">Step 6 — Apply the CRLB</h4>
+      <div class="formula">Var(μ̂) ≥ <span class="frac"><span>1</span><span>I(μ)</span></span> = <span class="frac"><span>σ²</span><span>n</span></span></div>
+      <p style="margin:0;">The minimum possible variance of any unbiased estimator of μ is σ²/n, and this is <b>achieved by the sample mean</b>.</p>
+    </div>
+
+    <div class="worked-step"><h4 style="margin-top:0;">Step 7 — Identify the MVUE</h4>
+      <div class="big-result">X̄ is unbiased <b>and</b> Var(X̄) = σ²/n = CRLB ⇒ <b style="color:#00d4aa;">X̄ is the MVUE of μ</b> (efficiency = 1).</div>
+    </div>
+
+    <h3>Numerical illustration</h3>
+    <div class="highlight">If σ² = 16 and n = 25 then I(μ) = 25/16 = 1.5625 and CRLB = 16/25 = <b>0.64</b>. X̄ has variance exactly 0.64, i.e. standard error 0.8. The sample <b>median</b> is also unbiased for a normal mean but has (large-sample) variance ≈ πσ²/(2n) = 1.005, so its efficiency is 0.64/1.005 ≈ 2/π ≈ <b>0.637</b> — X̄ is better.</div>
+  </div>
+</section>
+
+<!-- ============================ MORE CRLB EXAMPLES ============================ -->
+<section id="more-crlb">
+  <h2>🧮 More CRLB / MVUE Derivations <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p class="highlight3" style="margin-top:0;">These extra derivations are <b>not in the week's notes</b>; they follow exactly the same 7-step recipe and are standard exam variants (Bernoulli, Poisson, Exponential, Normal variance).</p>
+
+    <h3>A. Bernoulli(p): MVUE of p</h3>
+    <div class="step"><div class="step-num">1</div><div>f(x;p) = p<sup>x</sup>(1−p)<sup>1−x</sup>, x ∈ {0,1}. log L = Σx<sub>i</sub> log p + (n − Σx<sub>i</sub>) log(1−p).</div></div>
+    <div class="step"><div class="step-num">2</div><div>Score: U(p) = Σx<sub>i</sub>/p − (n − Σx<sub>i</sub>)/(1−p) = <b>n(x̄ − p) / [p(1−p)]</b>.</div></div>
+    <div class="step"><div class="step-num">3</div><div>∂²log L/∂p² = −Σx<sub>i</sub>/p² − (n−Σx<sub>i</sub>)/(1−p)². Taking expectation with E(Σx<sub>i</sub>) = np: I(p) = n/p + n/(1−p) = <b>n / [p(1−p)]</b>.</div></div>
+    <div class="step"><div class="step-num">4</div><div>CRLB = p(1−p)/n. p̂ = x̄ has E(x̄) = p and Var(x̄) = p(1−p)/n = CRLB ⇒ <b>x̄ (sample proportion) is the MVUE of p</b>.</div></div>
+
+    <h3>B. Poisson(λ): MVUE of λ</h3>
+    <div class="step"><div class="step-num">1</div><div>f(x;λ) = e<sup>−λ</sup>λ<sup>x</sup>/x!. log L = −nλ + Σx<sub>i</sub> log λ − Σ log x<sub>i</sub>!.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Score: U(λ) = −n + Σx<sub>i</sub>/λ = <b>(n/λ)(x̄ − λ)</b>  (form k(λ)(T − λ) with k = n/λ).</div></div>
+    <div class="step"><div class="step-num">3</div><div>∂²log L/∂λ² = −Σx<sub>i</sub>/λ² ⇒ I(λ) = nλ/λ² = <b>n/λ</b>. CRLB = λ/n.</div></div>
+    <div class="step"><div class="step-num">4</div><div>Var(x̄) = λ/n = CRLB and E(x̄) = λ ⇒ <b>x̄ is the MVUE of λ</b>.</div></div>
+
+    <h3>C. Normal variance σ² (μ known)</h3>
+    <div class="step"><div class="step-num">1</div><div>log L = −(n/2) log(2πσ²) − Σ(x<sub>i</sub>−μ)²/(2σ²). Write v = σ².</div></div>
+    <div class="step"><div class="step-num">2</div><div>U(v) = −n/(2v) + Σ(x<sub>i</sub>−μ)²/(2v²) = <b>(n/(2v²)) [ (1/n)Σ(x<sub>i</sub>−μ)² − v ]</b>.</div></div>
+    <div class="step"><div class="step-num">3</div><div>I(v) = n/(2v²) = n/(2σ⁴). CRLB = 2σ⁴/n.</div></div>
+    <div class="step"><div class="step-num">4</div><div>T = (1/n)Σ(x<sub>i</sub>−μ)² is unbiased with Var(T) = 2σ⁴/n (since Σ(x<sub>i</sub>−μ)²/σ² ~ χ²<sub>n</sub>, variance 2n) ⇒ <b>T is the MVUE of σ² when μ is known</b>.</div></div>
+
+    <h3>D. Exponential with mean θ, f(x;θ) = (1/θ)e<sup>−x/θ</sup></h3>
+    <div class="step"><div class="step-num">1</div><div>log L = −n log θ − Σx<sub>i</sub>/θ; U(θ) = −n/θ + Σx<sub>i</sub>/θ² = <b>(n/θ²)(x̄ − θ)</b>.</div></div>
+    <div class="step"><div class="step-num">2</div><div>I(θ) = n/θ², CRLB = θ²/n; Var(x̄) = θ²/n ⇒ <b>x̄ is the MVUE of θ</b>.</div></div>
+
+    <table>
+      <tr><th>Model</th><th>Parameter</th><th>I<sub>1</sub>(θ) (one obs.)</th><th>CRLB (n obs.)</th><th>MVUE</th></tr>
+      <tr><td>N(μ, σ²), σ known</td><td>μ</td><td>1/σ²</td><td>σ²/n</td><td>X̄</td></tr>
+      <tr><td>N(μ, σ²), μ known</td><td>σ²</td><td>1/(2σ⁴)</td><td>2σ⁴/n</td><td>(1/n)Σ(X<sub>i</sub>−μ)²</td></tr>
+      <tr><td>Bernoulli(p)</td><td>p</td><td>1/[p(1−p)]</td><td>p(1−p)/n</td><td>X̄ (sample proportion)</td></tr>
+      <tr><td>Binomial(m, p)</td><td>p</td><td>m/[p(1−p)]</td><td>p(1−p)/(nm)</td><td>X̄/m</td></tr>
+      <tr><td>Poisson(λ)</td><td>λ</td><td>1/λ</td><td>λ/n</td><td>X̄</td></tr>
+      <tr><td>Exponential, mean θ</td><td>θ</td><td>1/θ²</td><td>θ²/n</td><td>X̄</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============================ KEY POINTS ============================ -->
+<section id="keypoints">
+  <h2>🔑 Key Points about the MVUE · Rao–Blackwell <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>The <b>MVUE</b> is a statistical estimator that has the <b>smallest variance among all unbiased estimators</b> of a given parameter. It provides the most precise estimate while ensuring that its expected value equals the true parameter value.</p>
+    <div class="grid3">
+      <div class="card" style="border-top:4px solid #6c63ff;background:#1e1b3a;">
+        <h4 style="margin-top:0;">CRLB ⇒ MVUE</h4>
+        <p style="margin:0;">If an unbiased estimator has a variance <b>equal to the CRLB</b>, it <b>must be the MVUE</b> (the CRLB is a lower bound for every unbiased estimator).</p>
+      </div>
+      <div class="card" style="border-top:4px solid #00d4aa;background:#0d2b1e;">
+        <h4 style="margin-top:0;">Rao–Blackwell theorem</h4>
+        <p style="margin:0;">If T(Y) is unbiased and S is a <b>sufficient statistic</b>, then <span class="mono">E[T(Y) | S]</span> is also unbiased with <b>no larger variance</b> than T(Y). This gives a method to construct the MVUE.</p>
+      </div>
+      <div class="card" style="border-top:4px solid #f7c948;background:#1f1a00;">
+        <h4 style="margin-top:0;">Sufficiency</h4>
+        <p style="margin:0;">MVUEs must be <b>functions of sufficient statistics</b>. A sufficient statistic captures all the information in the data about the parameter.</p>
+      </div>
+    </div>
+    <ul>
+      <li><b>Existence is not guaranteed.</b> An MVUE may not exist if there are no unbiased estimators, or if no unbiased estimator has <i>uniformly</i> minimum variance.</li>
+      <li>When it exists, it provides the <b>most precise unbiased</b> estimate — but finding it can be challenging and may need advanced techniques.</li>
+      <li>An MVUE need <b>not</b> attain the CRLB: the CRLB route is sufficient but not necessary. When the bound is not attainable, Rao–Blackwellisation (plus completeness — the <b>Lehmann–Scheffé theorem</b>, beyond the notes) is the alternative route.</li>
+    </ul>
+    <h3>Rao–Blackwell — why variance cannot increase</h3>
+    <div class="formula-sm">Var(T) = E[ Var(T | S) ] + Var( E[T | S] ) ≥ Var( E[T | S] ),   and E( E[T|S] ) = E(T) = θ</div>
+    <p>Sufficiency of S guarantees that E[T | S] does not depend on θ, so it is a genuine statistic (estimator).</p>
+    <div class="highlight2"><b>Example:</b> Bernoulli(p). T = X<sub>1</sub> is unbiased for p (but crude, Var = p(1−p)). S = ΣX<sub>i</sub> is sufficient. E[X<sub>1</sub> | ΣX<sub>i</sub> = s] = s/n, so the Rao–Blackwellised estimator is X̄ with variance p(1−p)/n — the MVUE found above.</div>
+    <div class="highlight"><b>In conclusion</b>, the MVUE is an important concept in estimation theory that gives the best unbiased estimate in terms of minimum variance. It is a powerful tool when the assumptions are met, but its existence and derivation depend on the problem at hand.</div>
+  </div>
+</section>
+
+<!-- ============================ LEAST SQUARES ============================ -->
+<section id="lsq">
+  <h2>📉 Method of Least Squares <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>The method of least squares is a parameter-estimation technique used to find the <b>best-fitting line or curve</b> for a set of data points. It <b>minimises the sum of the squares of the residuals</b> (differences between observed and predicted values) to determine the model parameters that provide the best fit.</p>
+
+    <h3>Key steps</h3>
+    <div class="step"><div class="step-num">1</div><div><b>Specify the model</b> relating the dependent variable y to the independent variable x, e.g. the linear equation <span class="mono">y = a + bx</span>.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Calculate the <b>residuals</b> e<sub>i</sub> = y<sub>i</sub> − ŷ<sub>i</sub> between observed and predicted y values for each data point.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Square</b> each residual and <b>sum</b> them to get the total sum of squared residuals E.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Minimise</b> E by differentiating with respect to the parameters (a and b) and setting the derivatives equal to zero.</div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Solve</b> the resulting system (the normal equations) to obtain the least-squares estimates.</div></div>
+
+    <div class="highlight2">Under the assumptions of <b>linearity, independence, homoscedasticity</b> (constant error variance) <b>and normality</b> of errors, least squares gives the <b>Best Linear Unbiased Estimators (BLUE)</b> of the model parameters. It is widely used in point estimation and regression analysis to quantify relationships between variables and make predictions.</div>
+    <div class="note-fix"><b>Two small corrections to the notes:</b> (1) The <b>Gauss–Markov theorem</b> gives BLUE from linearity, zero-mean, uncorrelated, homoscedastic errors — <i>normality is not needed</i> for BLUE (normality additionally makes LSQ = MLE and gives exact t/F tests). (2) The notes say the line minimises squared <i>perpendicular</i> distances; ordinary least squares minimises squared <b>vertical</b> distances (y<sub>i</sub> − ŷ<sub>i</sub>). Perpendicular distances correspond to "total least squares / orthogonal regression".</div>
+
+    <h3>The regression line</h3>
+    <p>With n pairs (x<sub>i</sub>, y<sub>i</sub>), i = 1, …, n, we look for</p>
+    <div class="formula">ŷ = a + bx</div>
+    <p>Two parameters (unknowns): <b>a = intercept</b>, <b>b = slope</b> of the line.</p>
+
+    <h3>Introductory data set (from the notes)</h3>
+    <div class="two-col">
+      <div>
+        <table>
+          <tr><th>x</th><th>y</th><th>Predicted ŷ</th><th>Residual y − ŷ</th></tr>
+          <tr><td>2</td><td>4</td><td class="num">4.923</td><td class="num">−0.923</td></tr>
+          <tr><td>3</td><td>10</td><td class="num">7.1922</td><td class="num">2.8078</td></tr>
+          <tr><td>5</td><td>9</td><td class="num">11.7306</td><td class="num">−2.7306</td></tr>
+          <tr><td>7</td><td>17</td><td class="num">16.269</td><td class="num">0.731</td></tr>
+          <tr><td>9</td><td>20</td><td class="num">20.8074</td><td class="num">−0.8074</td></tr>
+          <tr><td>10</td><td>24</td><td class="num">23.0766</td><td class="num">0.9234</td></tr>
+        </table>
+        <p>Best-fit line (Excel trend line in the notes): <b class="mono">y = 2.2692x + 0.3846</b>, R² = 0.9363.</p>
+      </div>
+      <div><div id="plot0"></div></div>
+    </div>
+    <div class="highlight3"><b>Verify by hand (normal equations):</b> n = 6, Σx = 36, Σy = 84, Σx² = 268, Σxy = 622.<br>
+      6a + 36b = 84 and 36a + 268b = 622 ⇒ b = (6·622 − 36·84)/(6·268 − 36²) = 708/312 = <b>2.2692</b>, a = (84 − 36·2.2692)/6 = <b>0.3846</b>. ✔ Matches the notes. (The notes' predicted values use the rounded coefficients, so e.g. 7.1922 vs exact 7.1923 — negligible.)</div>
+
+    <h3>Deriving the normal equations</h3>
+    <p>Least squares chooses a and b to minimise</p>
+    <div class="formula">E = Σ<sub>i=1</sub><sup>n</sup> (y<sub>i</sub> − ŷ<sub>i</sub>)² = Σ<sub>i=1</sub><sup>n</sup> ( y<sub>i</sub> − (a + bx<sub>i</sub>) )²</div>
+    <p>where E is the "error" (sum of squared errors). Set both partial derivatives to zero:</p>
+    <div class="formula">∂E/∂a = 0   and   ∂E/∂b = 0</div>
+    <div class="note-fix"><b>Typo in notes:</b> the notes print "∂E/∂a = 0 and ∂E/∂a = b"; it should read <b>∂E/∂a = 0 and ∂E/∂b = 0</b>. Also "predicted values … of the <i>independent</i> variable" should be the <b>dependent</b> variable y.</div>
+    <div class="worked-step">
+      <div class="formula-sm">∂E/∂a = 2 Σ (y<sub>i</sub> − (a + bx<sub>i</sub>))(−1) = 0  ⇒  Σ (y<sub>i</sub> − a − bx<sub>i</sub>) = 0</div>
+      <div class="formula-sm">∂E/∂b = 2 Σ (y<sub>i</sub> − (a + bx<sub>i</sub>))(−x<sub>i</sub>) = 0  ⇒  Σ (x<sub>i</sub>y<sub>i</sub> − ax<sub>i</sub> − bx<sub>i</sub>²) = 0</div>
+    </div>
+    <p>Rearranging gives the two <b>normal equations</b>:</p>
+    <div class="formula">a Σx<sub>i</sub> + b Σx<sub>i</sub>² = Σx<sub>i</sub>y<sub>i</sub>    … (1)<br>n a + b Σx<sub>i</sub> = Σy<sub>i</sub>    … (2)</div>
+    <p>Dropping the suffix i:</p>
+    <div class="formula" style="font-size:1.3rem;">na + bΣx = Σy      and      aΣx + bΣx² = Σxy</div>
+    <p>Given the data we know n, Σx, Σy, Σx², Σxy ⇒ 2 equations in 2 unknowns a, b. Solving gives the model ŷ = a + bx.</p>
+    <h3>Closed-form solution (useful shortcut)</h3>
+    <div class="formula">b = <span class="frac"><span>nΣxy − ΣxΣy</span><span>nΣx² − (Σx)²</span></span>       a = ȳ − b x̄</div>
+    <p>Note that the first normal equation divided by n gives ȳ = a + b x̄: <b>the LSQ line always passes through (x̄, ȳ)</b>, and the residuals sum to zero.</p>
+    <p>Second-order check: ∂²E/∂a² = 2n &gt; 0 and the Hessian determinant 4[nΣx² − (Σx)²] &gt; 0 (unless all x equal) — so the stationary point is a <b>minimum</b>.</p>
+  </div>
+</section>
+
+<!-- ============================ LSQ EXAMPLES ============================ -->
+<section id="lsq-examples">
+  <h2>✍️ Least Squares — Worked Examples <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <h3>Example 1</h3>
+    <p>Find the linear regression equation y = a + bx by least squares for:</p>
+    <table style="width:auto;"><tr><th>x</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td></tr><tr><th>y</th><td>16</td><td>19</td><td>23</td><td>26</td><td>30</td></tr></table>
+    <div class="two-col">
+      <div>
+        <div class="step"><div class="step-num">1</div><div>Normal equations: na + bΣx = Σy and aΣx + bΣx² = Σxy.</div></div>
+        <div class="step"><div class="step-num">2</div><div>Build the table:
+          <table>
+            <tr><th>x</th><th>y</th><th>x²</th><th>xy</th></tr>
+            <tr><td>5</td><td>16</td><td>25</td><td>80</td></tr>
+            <tr><td>10</td><td>19</td><td>100</td><td>190</td></tr>
+            <tr><td>15</td><td>23</td><td>225</td><td>345</td></tr>
+            <tr><td>20</td><td>26</td><td>400</td><td>520</td></tr>
+            <tr><td>25</td><td>30</td><td>625</td><td>750</td></tr>
+            <tr><th>Σx = 75</th><th>Σy = 114</th><th>Σx² = 1375</th><th>Σxy = 1885</th></tr>
+          </table></div></div>
+      </div>
+      <div><div id="plot1"></div></div>
+    </div>
+    <div class="step"><div class="step-num">3</div><div>Substitute (n = 5):<div class="formula-sm">5a + 75b = 114   … (1)<br>75a + 1375b = 1885   … (2)</div></div></div>
+    <div class="step"><div class="step-num">4</div><div>Multiply (1) by 15: <span class="mono">75a + 1125b = 1710 … (3)</span>.</div></div>
+    <div class="step"><div class="step-num">5</div><div>(2) − (3): <span class="mono">250b = 175 ⇒ b = 0.7</span>.</div></div>
+    <div class="step"><div class="step-num">6</div><div>Substitute in (1): 5a = 114 − 75(0.7) = 114 − 52.5 = 61.5 ⇒ <span class="mono">a = 12.3</span>.</div></div>
+    <div class="big-result">Regression line: <b>y = 12.3 + 0.7x</b>   (Excel: y = 0.7x + 12.3, R² = 0.9976)</div>
+    <p>Check with the shortcut: b = (5·1885 − 75·114)/(5·1375 − 75²) = (9425 − 8550)/(6875 − 5625) = 875/1250 = 0.7; a = 22.8 − 0.7·15 = 12.3 ✔.</p>
+
+    <h3>Example 2</h3>
+    <p>Find y = a + bx by least squares for:</p>
+    <table style="width:auto;"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>y</th><td>1</td><td>1.8</td><td>3.3</td><td>4.5</td><td>6.3</td></tr></table>
+    <div class="two-col">
+      <div>
+        <table>
+          <tr><th>x</th><th>y</th><th>x²</th><th>xy</th></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1.8</td><td>1</td><td>1.8</td></tr>
+          <tr><td>2</td><td>3.3</td><td>4</td><td>6.6</td></tr>
+          <tr><td>3</td><td>4.5</td><td>9</td><td>13.5</td></tr>
+          <tr><td>4</td><td>6.3</td><td>16</td><td>25.2</td></tr>
+          <tr><th>Σx = 10</th><th>Σy = 16.9</th><th>Σx² = 30</th><th>Σxy = 47.1</th></tr>
+        </table>
+      </div>
+      <div><div id="plot2"></div></div>
+    </div>
+    <div class="step"><div class="step-num">1</div><div>Substitute (n = 5):<div class="formula-sm">5a + 10b = 16.9   … (1)<br>10a + 30b = 47.1   … (2)</div></div></div>
+    <div class="step"><div class="step-num">2</div><div>Multiply (1) by 2: <span class="mono">10a + 20b = 33.8 … (3)</span>.</div></div>
+    <div class="step"><div class="step-num">3</div><div>(2) − (3): <span class="mono">10b = 13.3 ⇒ b = 1.33</span>.</div></div>
+    <div class="step"><div class="step-num">4</div><div>Substitute in (1): 5a = 16.9 − 13.3 = 3.6 ⇒ <span class="mono">a = 0.72</span>.</div></div>
+    <div class="big-result">Regression line: <b>y = 0.72 + 1.33x</b>   (Excel: y = 1.33x + 0.72, R² = 0.9856)</div>
+    <h4>Prediction</h4>
+    <p>To predict y at x = 3.5, substitute into the regression equation:</p>
+    <div class="formula">y(3.5) = 0.72 + 1.33 × 3.5 = 0.72 + 4.655 = <b>5.375</b></div>
+    <p class="highlight3">Prediction inside the observed x-range (interpolation) is reliable; far outside it (extrapolation) is risky. Evaluate the data and the assumptions of the method carefully to get accurate and reliable results.</p>
+  </div>
+</section>
+
+<!-- ============================ MULTILINEAR ============================ -->
+<section id="multi">
+  <h2>🧱 Extension: Multilinear Regression</h2>
+  <div class="card">
+    <p>The approach extends to regression equations with more variables — <b>multilinear regression</b>. A model involving <b>3 parameters</b> requires solving <b>3 normal equations in 3 unknowns</b>. In general, a model with <b>m parameters</b> requires solving <b>m normal equations in m unknowns</b>.</p>
+    <p>For example, for ŷ = a + bx + cz (three parameters), setting ∂E/∂a = ∂E/∂b = ∂E/∂c = 0 gives:</p>
+    <div class="formula-sm">Σy = na + bΣx + cΣz<br>Σxy = aΣx + bΣx² + cΣxz<br>Σzy = aΣz + bΣxz + cΣz²</div>
+    <p>In matrix form, with design matrix X (a column of 1s plus one column per variable): <span class="mono">(XᵀX) β = Xᵀy ⇒ β̂ = (XᵀX)⁻¹Xᵀy</span>. The same idea fits a parabola y = a + bx + cx² (take z = x²).</p>
+  </div>
+</section>
+
+<!-- ============================ SUMMARY ============================ -->
+<section id="summary">
+  <h2>📚 Summary of Point-Estimation Methods</h2>
+  <div class="card">
+    <table>
+      <tr><th>Method</th><th>Idea</th><th>Typical properties</th></tr>
+      <tr><td><b>Maximum Likelihood (MLE)</b></td><td>Maximise the likelihood — parameter values that make the observed data most probable.</td><td>Widely used; consistent and (asymptotically) efficient.</td></tr>
+      <tr><td><b>Method of Moments</b></td><td>Equate sample moments to theoretical (population) moments.</td><td>Consistent; usually asymptotically normal.</td></tr>
+      <tr><td><b>Method of Least Squares</b></td><td>Minimise the sum of squared differences between observed and predicted values.</td><td>Regression (slope, intercept); BLUE under Gauss–Markov.</td></tr>
+      <tr><td><b>Best-Unbiased Estimator (MVUE)</b></td><td>Among unbiased estimators pick the smallest variance.</td><td>Focus on unbiasedness, consistency and efficiency.</td></tr>
+      <tr><td><b>Other methods</b></td><td>Least absolute deviations, method of quantiles, etc.</td><td>Used for specific scenarios (e.g. robustness to outliers).</td></tr>
+    </table>
+    <p>Each method has its strengths and is chosen according to the characteristics of the data and the underlying statistical model.</p>
+  </div>
+</section>
+
+<!-- ============================ REVISION ============================ -->
+<section id="revision">
+  <h2>⚡ Quick Revision / Key Formulas</h2>
+  <div class="card">
+    <div class="two-col">
+      <div>
+        <div class="formula-sm">Unbiased: E(θ̂) = θ</div>
+        <div class="formula-sm">Score: U(θ) = ∂ log L(θ)/∂θ,  E(U) = 0</div>
+        <div class="formula-sm">Fisher info: I(θ) = E(U²) = Var(U) = −E(∂²log L/∂θ²)</div>
+        <div class="formula-sm">I<sub>n</sub>(θ) = n · I<sub>1</sub>(θ)</div>
+        <div class="formula-sm">CRLB: Var(θ̂) ≥ 1 / I(θ)</div>
+        <div class="formula-sm">Efficiency: e = CRLB / Var(θ̂)</div>
+        <div class="formula-sm">Attained ⇔ U(θ) = k(θ)(θ̂ − θ); then Var(θ̂) = 1/k(θ)</div>
+      </div>
+      <div>
+        <div class="formula-sm">Normal mean: I(μ) = n/σ², CRLB = σ²/n = Var(X̄)</div>
+        <div class="formula-sm">Rao–Blackwell: E[T | S] unbiased, Var ≤ Var(T)</div>
+        <div class="formula-sm">LSQ: minimise E = Σ(y − a − bx)²</div>
+        <div class="formula-sm">Normal eqns: na + bΣx = Σy ;  aΣx + bΣx² = Σxy</div>
+        <div class="formula-sm">b = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²),  a = ȳ − b x̄</div>
+        <div class="formula-sm">Ex 1: y = 12.3 + 0.7x ;  Ex 2: y = 0.72 + 1.33x</div>
+        <div class="formula-sm">m parameters ⇒ m normal equations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PRACTICE ============================ -->
+<section id="practice">
+  <h2>📝 Practice Questions</h2>
+  <div class="card">
+    <p><b>Q1.</b> Define an MVUE. State the Cramér–Rao inequality and explain the meaning of "efficient estimator".</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>An MVUE T* of θ satisfies E(T*) = θ and Var(T*) ≤ Var(T) for every other unbiased T, for all θ. CRLB: if θ̂ is unbiased for θ (and regularity conditions hold) then Var(θ̂) ≥ 1/I(θ), I(θ) = E[(∂log L/∂θ)²] = −E[∂²log L/∂θ²]. An unbiased estimator whose variance equals the CRLB is <b>efficient</b>; it is then necessarily the MVUE. Efficiency e = CRLB/Var(θ̂) ≤ 1; estimators whose efficiency → 1 as n → ∞ are asymptotically efficient.</p>
+    </details>
+
+    <p><b>Q2.</b> X<sub>1</sub>, …, X<sub>n</sub> ~ N(μ, σ²) with σ² known. Show that X̄ is the MVUE of μ.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>log L = −(n/2)log(2πσ²) − Σ(X<sub>i</sub>−μ)²/(2σ²). U(μ) = Σ(X<sub>i</sub>−μ)/σ² = (n/σ²)(X̄ − μ). ∂²log L/∂μ² = −n/σ² ⇒ I(μ) = n/σ², CRLB = σ²/n. E(X̄) = μ (unbiased) and Var(X̄) = σ²/n = CRLB ⇒ X̄ is efficient and hence the MVUE.</p>
+    </details>
+
+    <p><b>Q3.</b> For a random sample from a Poisson(λ) population find the Fisher information and the CRLB, and show that X̄ is the MVUE. If n = 40 and λ = 2, what is the minimum attainable variance?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>log L = −nλ + Σx<sub>i</sub> log λ − Σlog x<sub>i</sub>!; U = −n + Σx<sub>i</sub>/λ = (n/λ)(x̄ − λ); ∂²/∂λ² = −Σx<sub>i</sub>/λ² ⇒ I(λ) = n/λ; CRLB = λ/n. Var(X̄) = λ/n and E(X̄) = λ ⇒ MVUE. With n = 40, λ = 2: CRLB = 2/40 = <b>0.05</b>.</p>
+    </details>
+
+    <p><b>Q4.</b> State the Rao–Blackwell theorem. Why must an MVUE be a function of a sufficient statistic?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>If T is unbiased for θ and S is sufficient, then T* = E[T | S] is (i) a statistic (free of θ, by sufficiency), (ii) unbiased (E[E(T|S)] = E(T) = θ) and (iii) Var(T*) ≤ Var(T), by Var(T) = E[Var(T|S)] + Var(E[T|S]). So any unbiased estimator that is not a function of S can be improved by conditioning on S — therefore the MVUE must be a function of a sufficient statistic.</p>
+    </details>
+
+    <p><b>Q5.</b> Using the method of least squares, fit y = a + bx to: x = 2, 3, 5, 7, 9, 10; y = 4, 10, 9, 17, 20, 24. (Data from the notes — the notes only give the Excel answer.)</p>
+    <details class="ans"><summary>Show answer</summary>
+      <table>
+        <tr><th>x</th><th>y</th><th>x²</th><th>xy</th></tr>
+        <tr><td>2</td><td>4</td><td>4</td><td>8</td></tr><tr><td>3</td><td>10</td><td>9</td><td>30</td></tr><tr><td>5</td><td>9</td><td>25</td><td>45</td></tr>
+        <tr><td>7</td><td>17</td><td>49</td><td>119</td></tr><tr><td>9</td><td>20</td><td>81</td><td>180</td></tr><tr><td>10</td><td>24</td><td>100</td><td>240</td></tr>
+        <tr><th>36</th><th>84</th><th>268</th><th>622</th></tr>
+      </table>
+      <p>6a + 36b = 84 … (1); 36a + 268b = 622 … (2). (1)×6: 36a + 216b = 504 … (3). (2) − (3): 52b = 118 ⇒ b = 2.2692. Then 6a = 84 − 81.6923 = 2.3077 ⇒ a = 0.3846. <b>ŷ = 0.3846 + 2.2692x</b> — matches the notes' trend line.</p>
+    </details>
+
+    <p><b>Q6.</b> Derive the normal equations for fitting y = a + bx by least squares and show that the fitted line passes through (x̄, ȳ).</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>E = Σ(y<sub>i</sub> − a − bx<sub>i</sub>)². ∂E/∂a = −2Σ(y<sub>i</sub> − a − bx<sub>i</sub>) = 0 ⇒ Σy = na + bΣx. ∂E/∂b = −2Σx<sub>i</sub>(y<sub>i</sub> − a − bx<sub>i</sub>) = 0 ⇒ Σxy = aΣx + bΣx². Dividing the first by n: ȳ = a + b x̄, so (x̄, ȳ) lies on the line.</p>
+    </details>
+
+    <p><b>Q7.</b> Using Example 1's line (y = 12.3 + 0.7x), predict y at x = 12 and find the residual at x = 15.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>ŷ(12) = 12.3 + 8.4 = <b>20.7</b>. At x = 15: ŷ = 12.3 + 10.5 = 22.8, observed y = 23 ⇒ residual = 23 − 22.8 = <b>0.2</b>.</p>
+    </details>
+
+    <p><b>Q8.</b> X<sub>1</sub>, …, X<sub>n</sub> ~ Bernoulli(p). Find the CRLB for p. Is the sample proportion efficient?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>log f = x log p + (1−x) log(1−p); ∂²/∂p² = −x/p² − (1−x)/(1−p)²; I<sub>1</sub>(p) = 1/p + 1/(1−p) = 1/[p(1−p)]. CRLB = p(1−p)/n. Var(p̂) = Var(X̄) = p(1−p)/n = CRLB and E(p̂) = p ⇒ yes, efficient (and the MVUE).</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============================ INTERACTIVE ============================ -->
+<section id="interactive">
+  <h2>🧪 Interactive Tools</h2>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0;color:#f7c948;">Least-Squares Line Fitter (normal equations, step by step)</h3>
+    <p>Enter x and y values separated by commas or spaces. Defaults are Example 2 from the notes.</p>
+    <div class="calc-row" style="grid-template-columns:1fr 1fr 1fr;">
+      <div><label style="color:#6c63ff;font-weight:600;">x values</label><textarea id="ls_x" rows="2">0, 1, 2, 3, 4</textarea></div>
+      <div><label style="color:#00d4aa;font-weight:600;">y values</label><textarea id="ls_y" rows="2">1, 1.8, 3.3, 4.5, 6.3</textarea></div>
+      <div><label style="color:#f7c948;font-weight:600;">Predict y at x =</label><input type="number" id="ls_x0" value="3.5" step="any"></div>
+    </div>
+    <button onclick="runLSQ()">Fit line</button>
+    <button onclick="loadLS('5,10,15,20,25','16,19,23,26,30',30)">Load Example 1</button>
+    <button onclick="loadLS('2,3,5,7,9,10','4,10,9,17,20,24',6)">Load intro data</button>
+    <div class="result-box" id="ls_out" style="font-weight:400;">Results will appear here...</div>
+    <div id="ls_plot"></div>
+  </div>
+
+  <div class="interactive-box" style="border-color:#00d4aa;">
+    <h3 style="margin-top:0;color:#00d4aa;">Fisher Information &amp; CRLB Calculator</h3>
+    <p>Pick a model, enter the parameter value and sample size. Optionally enter the variance of your estimator to get its efficiency.</p>
+    <div class="calc-row">
+      <div><label style="font-weight:600;">Model / parameter</label>
+        <select id="cr_model" onchange="crLabel()">
+          <option value="nmu">Normal: mean μ (σ² known)</option>
+          <option value="nvar">Normal: variance σ² (μ known)</option>
+          <option value="bern">Bernoulli: p</option>
+          <option value="pois">Poisson: λ</option>
+          <option value="expo">Exponential: mean θ</option>
+        </select></div>
+      <div><label style="font-weight:600;" id="cr_plab">σ² (known)</label><input type="number" id="cr_par" value="16" step="any"></div>
+      <div><label style="font-weight:600;">Sample size n</label><input type="number" id="cr_n" value="25" min="1" step="1"></div>
+    </div>
+    <div class="calc-row" style="grid-template-columns:1fr;">
+      <div><label style="font-weight:600;">Variance of your unbiased estimator (optional) — e.g. median of normal ≈ πσ²/(2n) = 1.0053</label><input type="number" id="cr_var" value="1.0053" step="any"></div>
+    </div>
+    <button onclick="runCRLB()">Compute</button>
+    <div class="result-box" id="cr_out" style="font-weight:400;">Results will appear here...</div>
+  </div>
+
+  <div class="interactive-box" style="border-color:#f7c948;">
+    <h3 style="margin-top:0;color:#f7c948;">Simulation: X̄ vs Median vs CRLB (Normal mean)</h3>
+    <p>Draws many samples from N(μ, σ²), computes X̄ and the sample median for each, and compares their empirical variances with the CRLB σ²/n.</p>
+    <div class="calc-row">
+      <div><label>σ</label><input type="number" id="sm_s" value="4" step="any"></div>
+      <div><label>n (sample size)</label><input type="number" id="sm_n" value="25" step="1"></div>
+      <div><label>replications</label><input type="number" id="sm_r" value="4000" step="100"></div>
+    </div>
+    <button onclick="runSim()">Run simulation</button>
+    <div class="result-box" id="sm_out" style="font-weight:400;">Results will appear here...</div>
+  </div>
+</section>
+
+</div><!-- end container -->
+
+<nav class="week-pagination" aria-label="Week navigation"><!--PAGINATION-->
+<a class="pg pg-prev" href="week3.html"><span class="pg-dir">← Previous</span><span class="pg-title">Week 3 – Point Estimation – I</span></a>
+<a class="pg pg-index" href="index.html">⌂ All Weeks</a>
+<a class="pg pg-next" href="week5.html"><span class="pg-dir">Next →</span><span class="pg-title">Week 5 – Interval Estimation</span></a>
+</nav>
+
+<script>
+function fmt(v,d){ if(!isFinite(v)) return String(v); return (+v.toFixed(d===undefined?4:d)).toString(); }
+function parseList(s){ return s.split(/[\s,;]+/).filter(function(t){return t!=='';}).map(Number); }
+
+// Scatter + line plot as inline SVG
+function scatterSVG(xs, ys, a, b, opts){
+  opts = opts || {};
+  var W=520,H=300,L=50,R=20,T=30,B=40;
+  var xmax = opts.xmax || Math.max.apply(null,xs)*1.1, xmin = opts.xmin!==undefined?opts.xmin:Math.min(0,Math.min.apply(null,xs));
+  var ymax = opts.ymax || Math.max.apply(null,ys)*1.15, ymin = opts.ymin!==undefined?opts.ymin:Math.min(0,Math.min.apply(null,ys));
+  function X(v){return L+(v-xmin)/(xmax-xmin)*(W-L-R);} function Y(v){return H-B-(v-ymin)/(ymax-ymin)*(H-T-B);}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="background:#12152a;border-radius:10px;">';
+  s+='<text x="'+(W/2)+'" y="20" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">'+(opts.title||'Regression Line')+'</text>';
+  for(var k=0;k<=5;k++){var yv=ymin+k*(ymax-ymin)/5, xv=xmin+k*(xmax-xmin)/5;
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(yv)+'" y2="'+Y(yv)+'" stroke="#2d3748" stroke-width="0.6"/>';
+    s+='<text x="'+(L-6)+'" y="'+(Y(yv)+4)+'" text-anchor="end" fill="#94a3b8" font-size="10">'+fmt(yv,1)+'</text>';
+    s+='<text x="'+X(xv)+'" y="'+(H-B+15)+'" text-anchor="middle" fill="#94a3b8" font-size="10">'+fmt(xv,1)+'</text>';}
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(ymin)+'" y2="'+Y(ymin)+'" stroke="#94a3b8"/><line x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#94a3b8"/>';
+  s+='<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle" fill="#94a3b8" font-size="11">x</text><text x="14" y="'+(H/2)+'" fill="#94a3b8" font-size="11">y</text>';
+  var x1=Math.min.apply(null,xs), x2=Math.max.apply(null,xs);
+  if(isFinite(a)&&isFinite(b)) s+='<line x1="'+X(x1)+'" y1="'+Y(a+b*x1)+'" x2="'+X(x2)+'" y2="'+Y(a+b*x2)+'" stroke="#f7c948" stroke-width="2"/>';
+  for(var i=0;i<xs.length;i++){ if(isFinite(a)) s+='<line x1="'+X(xs[i])+'" x2="'+X(xs[i])+'" y1="'+Y(ys[i])+'" y2="'+Y(a+b*xs[i])+'" stroke="#ff6b6b" stroke-dasharray="3,2"/>';
+    s+='<circle cx="'+X(xs[i])+'" cy="'+Y(ys[i])+'" r="5" fill="#6c63ff" stroke="#fff" stroke-width="1"/>'; }
+  if(opts.label) s+='<text x="'+(W-R-5)+'" y="'+(T+18)+'" text-anchor="end" fill="#f7c948" font-size="12">'+opts.label+'</text>';
+  s+='</svg>'; return s;
+}
+function lsqFit(xs,ys){var n=xs.length,sx=0,sy=0,sxx=0,sxy=0,syy=0;for(var i=0;i<n;i++){sx+=xs[i];sy+=ys[i];sxx+=xs[i]*xs[i];sxy+=xs[i]*ys[i];syy+=ys[i]*ys[i];}
+  var den=n*sxx-sx*sx, b=(n*sxy-sx*sy)/den, a=(sy-b*sx)/n; var ybar=sy/n, sst=0,sse=0;
+  for(i=0;i<n;i++){sst+=(ys[i]-ybar)*(ys[i]-ybar);var e=ys[i]-a-b*xs[i];sse+=e*e;}
+  return {n:n,sx:sx,sy:sy,sxx:sxx,sxy:sxy,a:a,b:b,den:den,r2:1-sse/sst,sse:sse};}
+
+document.getElementById('plot0').innerHTML = scatterSVG([2,3,5,7,9,10],[4,10,9,17,20,24],0.3846,2.2692,{xmax:12,ymax:30,label:'y = 2.2692x + 0.3846, R² = 0.9363'});
+document.getElementById('plot1').innerHTML = scatterSVG([5,10,15,20,25],[16,19,23,26,30],12.3,0.7,{xmax:30,ymax:35,label:'y = 0.7x + 12.3, R² = 0.9976'});
+document.getElementById('plot2').innerHTML = scatterSVG([0,1,2,3,4],[1,1.8,3.3,4.5,6.3],0.72,1.33,{xmax:4.5,ymax:7,label:'y = 1.33x + 0.72, R² = 0.9856'});
+
+function loadLS(x,y,x0){document.getElementById('ls_x').value=x;document.getElementById('ls_y').value=y;document.getElementById('ls_x0').value=x0;runLSQ();}
+function runLSQ(){
+  var xs=parseList(document.getElementById('ls_x').value), ys=parseList(document.getElementById('ls_y').value), out=document.getElementById('ls_out');
+  if(xs.length<2||xs.length!==ys.length||xs.some(isNaN)||ys.some(isNaN)){out.innerHTML='<span style="color:#ff6b6b;">Enter the same number (≥ 2) of numeric x and y values.</span>';document.getElementById('ls_plot').innerHTML='';return;}
+  var f=lsqFit(xs,ys); if(Math.abs(f.den)<1e-12){out.innerHTML='<span style="color:#ff6b6b;">All x values are equal — slope undefined.</span>';return;}
+  var x0=parseFloat(document.getElementById('ls_x0').value);
+  var h='<table><tr><th>x</th><th>y</th><th>x²</th><th>xy</th><th>ŷ</th><th>residual</th></tr>';
+  for(var i=0;i<xs.length;i++){var yh=f.a+f.b*xs[i];h+='<tr><td>'+xs[i]+'</td><td>'+ys[i]+'</td><td>'+fmt(xs[i]*xs[i])+'</td><td>'+fmt(xs[i]*ys[i])+'</td><td>'+fmt(yh)+'</td><td>'+fmt(ys[i]-yh)+'</td></tr>';}
+  h+='<tr><th>Σx = '+fmt(f.sx)+'</th><th>Σy = '+fmt(f.sy)+'</th><th>Σx² = '+fmt(f.sxx)+'</th><th>Σxy = '+fmt(f.sxy)+'</th><th colspan="2">SSE = '+fmt(f.sse)+'</th></tr></table>';
+  h+='<b>Normal equations</b> (n = '+f.n+'):<br><span class="mono">'+f.n+'a + '+fmt(f.sx)+'b = '+fmt(f.sy)+'</span><br><span class="mono">'+fmt(f.sx)+'a + '+fmt(f.sxx)+'b = '+fmt(f.sxy)+'</span><br>';
+  h+='b = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²) = ('+fmt(f.n*f.sxy)+' − '+fmt(f.sx*f.sy)+')/('+fmt(f.n*f.sxx)+' − '+fmt(f.sx*f.sx)+') = <b>'+fmt(f.b)+'</b><br>';
+  h+='a = (Σy − bΣx)/n = <b>'+fmt(f.a)+'</b><br>';
+  h+='<span style="color:#00d4aa;font-size:1.1rem;font-weight:700;">ŷ = '+fmt(f.a)+' '+(f.b<0?'− ':'+ ')+fmt(Math.abs(f.b))+'x</span>   R² = '+fmt(f.r2);
+  if(!isNaN(x0)) h+='<br>Prediction at x = '+x0+': ŷ = '+fmt(f.a)+' + '+fmt(f.b)+' × '+x0+' = <b>'+fmt(f.a+f.b*x0)+'</b>';
+  out.innerHTML=h;
+  document.getElementById('ls_plot').innerHTML=scatterSVG(xs,ys,f.a,f.b,{label:'ŷ = '+fmt(f.a,3)+' + '+fmt(f.b,3)+'x'});
+}
+function crLabel(){var m=document.getElementById('cr_model').value, lab={nmu:'σ² (known)',nvar:'σ² (true value)',bern:'p (0<p<1)',pois:'λ (>0)',expo:'θ (mean, >0)'}, def={nmu:16,nvar:4,bern:0.3,pois:2,expo:5};
+  document.getElementById('cr_plab').textContent=lab[m]; document.getElementById('cr_par').value=def[m];}
+function runCRLB(){
+  var m=document.getElementById('cr_model').value, t=parseFloat(document.getElementById('cr_par').value), n=parseInt(document.getElementById('cr_n').value,10), v=parseFloat(document.getElementById('cr_var').value), out=document.getElementById('cr_out');
+  if(!(n>=1)||!(t>0)||(m==='bern'&&t>=1)){out.innerHTML='<span style="color:#ff6b6b;">Check inputs: n ≥ 1 and a valid parameter value.</span>';return;}
+  var I1,txt,mv;
+  if(m==='nmu'){I1=1/t;txt='I₁(μ) = 1/σ² = 1/'+t;mv='X̄ (Var = σ²/n)';}
+  if(m==='nvar'){I1=1/(2*t*t);txt='I₁(σ²) = 1/(2σ⁴) = 1/(2·'+t+'²)';mv='(1/n)Σ(Xᵢ−μ)² (Var = 2σ⁴/n)';}
+  if(m==='bern'){I1=1/(t*(1-t));txt='I₁(p) = 1/[p(1−p)] = 1/('+t+'·'+fmt(1-t)+')';mv='X̄ = sample proportion (Var = p(1−p)/n)';}
+  if(m==='pois'){I1=1/t;txt='I₁(λ) = 1/λ = 1/'+t;mv='X̄ (Var = λ/n)';}
+  if(m==='expo'){I1=1/(t*t);txt='I₁(θ) = 1/θ² = 1/'+t+'²';mv='X̄ (Var = θ²/n)';}
+  var In=n*I1, cr=1/In;
+  var h=txt+' = '+fmt(I1,6)+'<br>I<sub>n</sub> = n·I₁ = '+n+' × '+fmt(I1,6)+' = <b>'+fmt(In,6)+'</b><br>';
+  h+='<span style="color:#00d4aa;font-size:1.1rem;font-weight:700;">CRLB = 1/Iₙ = '+fmt(cr,6)+'</span> (min. standard error = '+fmt(Math.sqrt(cr),6)+')<br>MVUE attaining the bound: '+mv;
+  if(isFinite(v)&&v>0){var e=cr/v; h+='<br>Your estimator: Var = '+v+' ⇒ efficiency e = CRLB/Var = <b>'+fmt(e,4)+'</b> '+(e>1.0001?'<span style="color:#ff6b6b;">(&gt; 1: impossible for an unbiased estimator — check the variance)</span>':(e>0.9999?'(efficient ✔)':'(not efficient)'));}
+  out.innerHTML=h;
+}
+function randn(){var u=0,v=0;while(u===0)u=Math.random();while(v===0)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function runSim(){
+  var s=parseFloat(document.getElementById('sm_s').value), n=parseInt(document.getElementById('sm_n').value,10), R=parseInt(document.getElementById('sm_r').value,10), out=document.getElementById('sm_out');
+  if(!(s>0)||!(n>=2)||!(R>=100)||R>50000||n>2000){out.innerHTML='<span style="color:#ff6b6b;">Use σ &gt; 0, 2 ≤ n ≤ 2000, 100 ≤ replications ≤ 50000.</span>';return;}
+  var means=[],meds=[];
+  for(var r=0;r<R;r++){var a=[],sum=0;for(var i=0;i<n;i++){var x=s*randn();a.push(x);sum+=x;}a.sort(function(p,q){return p-q;});
+    means.push(sum/n); meds.push(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2);}
+  function vr(z){var m=0;z.forEach(function(t){m+=t;});m/=z.length;var q=0;z.forEach(function(t){q+=(t-m)*(t-m);});return [m,q/(z.length-1)];}
+  var A=vr(means),B=vr(meds),cr=s*s/n;
+  out.innerHTML='CRLB = σ²/n = <b>'+fmt(cr,5)+'</b><br>X̄: mean of estimates = '+fmt(A[0],4)+' (≈ 0 = μ, unbiased), empirical Var = <b>'+fmt(A[1],5)+'</b> ⇒ efficiency ≈ '+fmt(cr/A[1],3)+
+    '<br>Median: mean = '+fmt(B[0],4)+', empirical Var = <b>'+fmt(B[1],5)+'</b> ⇒ efficiency ≈ '+fmt(cr/B[1],3)+' (theory for large n: 2/π ≈ 0.637)';
+}
+runLSQ();
+</script>
+</body>
+</html>

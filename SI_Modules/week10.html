@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 10: Small Sample Tests – II (Chi-Square) | Statistical Inference</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .calc-row.two { grid-template-columns:1fr 1fr; }
+  textarea { width:100%; min-height:90px; background:var(--code); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:0.5rem 0.8rem; font-family:monospace; font-size:0.92rem; margin-bottom:0.5rem; }
+  .result-box table td, .result-box table th { padding:0.35rem 0.6rem; font-weight:400; }
+  .errnote { border-left:4px solid #ff6b6b; background:rgba(255,107,107,0.08); border-radius:0 8px 8px 0; padding:0.8rem 1rem; margin:0.8rem 0; }
+  .errnote b:first-child { color:#ff6b6b; }
+  .mini td, .mini th { padding:0.35rem 0.6rem; text-align:center; }
+  .ok { color:#00d4aa; font-weight:700; } .bad { color:#ff6b6b; font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧮 Week 10: Small Sample Tests – II (Chi-Square)</h1>
+  <p>χ² distribution · Goodness of fit · Independence of attributes (contingency tables) · Test for a variance · t-test for correlation coefficient · t-test for regression coefficients</p>
+</header>
+<nav>
+  <a href="#intro" class="active">χ² Distribution</a>
+  <a href="#procedure">General Procedure</a>
+  <a href="#gof">Goodness of Fit</a>
+  <a href="#independence">Independence</a>
+  <a href="#variance">Test for Variance</a>
+  <a href="#correlation">Correlation Test</a>
+  <a href="#regression">Regression Test</a>
+  <a href="#tables">Critical Tables</a>
+  <a href="#revision">Quick Revision</a>
+  <a href="#practice">Practice</a>
+  <a href="#interactive">Interactive Tools</a>
+</nav>
+
+<div class="container">
+
+<div class="exam-banner">
+  <div class="eb-label">⭐ High exam priority</div>
+  <p style="margin:0;">This week covers <b>Chi-Square test</b> (goodness of fit, independence of attributes, test for variance), <b>Small sample tests</b> and the <b>t test</b> (for correlation and regression coefficients). Expect a full numerical: hypotheses → expected frequencies → χ² table → df → critical value → conclusion. Every solved problem from the notes is reproduced step by step below.</p>
+  <a href="exam_questions.html">→ See all important questions &amp; exam guidance</a>
+</div>
+
+<!-- ============ 1. INTRO ============ -->
+<section id="intro">
+  <h2>📐 The Chi-Square (χ²) Distribution <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>Week 9 covered small-sample tests for means (t-tests). The <b>other small sample tests</b> covered this week are:</p>
+    <ol>
+      <li>Chi-square test for <b>goodness of fit</b></li>
+      <li>Chi-square test for <b>independence of attributes</b></li>
+      <li>Test for <b>variance</b> (χ² test)</li>
+      <li>Test for <b>correlation coefficient</b> (t test)</li>
+      <li>Test for <b>regression analysis</b> (t test for regression coefficients)</li>
+    </ol>
+
+    <h3>Karl Pearson's result</h3>
+    <p>If X<sub>1</sub>, X<sub>2</sub>, …, X<sub>n</sub> are n independent normal random variables with means μ<sub>1</sub>, μ<sub>2</sub>, …, μ<sub>n</sub> and standard deviations σ<sub>1</sub>, σ<sub>2</sub>, …, σ<sub>n</sub>, then the random variable</p>
+    <div class="formula">χ² = Σ<sub>i=1</sub><sup>n</sup> ( (X<sub>i</sub> − μ<sub>i</sub>) / σ<sub>i</sub> )² = Z<sub>1</sub>² + Z<sub>2</sub>² + … + Z<sub>n</sub>²</div>
+    <p>has the <b>χ² distribution with n degrees of freedom</b> (n = number of independent normal variables).</p>
+    <div class="errnote"><b>Note on the notes:</b> the notes write χ² = X<sub>1</sub> + X<sub>2</sub> + … + X<sub>n</sub>. The correct statement is the sum of the <i>squares of the standardised</i> variables, Z<sub>i</sub> = (X<sub>i</sub> − μ<sub>i</sub>)/σ<sub>i</sub>, as written above.</div>
+
+    <h3>Properties</h3>
+    <div class="two-col">
+      <ul>
+        <li>Takes only non-negative values (0 to ∞); <b>positively skewed</b>.</li>
+        <li>Mean = v (df), Variance = 2v.</li>
+        <li>As v increases, the curve becomes more symmetric and approaches normal.</li>
+      </ul>
+      <ul>
+        <li><b>Additive property:</b> if χ²<sub>1</sub> ~ χ²(v<sub>1</sub>) and χ²<sub>2</sub> ~ χ²(v<sub>2</sub>) are independent, then χ²<sub>1</sub> + χ²<sub>2</sub> ~ χ²(v<sub>1</sub>+v<sub>2</sub>).</li>
+        <li>Tests on frequencies use the <b>right tail</b> (large χ² ⇒ big discrepancy).</li>
+      </ul>
+    </div>
+
+    <svg viewBox="0 0 680 250" width="100%" style="background:#12152a;border-radius:10px;margin:0.5rem 0;">
+      <line x1="40" y1="210" x2="650" y2="210" stroke="#94a3b8"/>
+      <line x1="40" y1="20" x2="40" y2="210" stroke="#94a3b8"/>
+      <path d="M324.6,210 L324.6,189.4 L332.1,191.3 L339.6,193.1 L347.1,194.7 L354.6,196.2 L362.1,197.5 L369.6,198.7 L377.1,199.8 L384.6,200.8 L392.1,201.7 L399.6,202.5 L407.1,203.3 L414.6,203.9 L422.1,204.5 L429.6,205.1 L437.1,205.6 L444.6,206.0 L452.1,206.4 L459.6,206.8 L467.1,207.1 L474.6,207.4 L482.1,207.7 L489.6,207.9 L497.1,208.1 L504.6,208.3 L512.1,208.5 L519.6,208.7 L527.1,208.8 L534.6,208.9 L542.1,209.0 L549.6,209.1 L557.1,209.2 L564.6,209.3 L572.1,209.4 L579.6,209.4 L587.1,209.5 L594.6,209.6 L602.1,209.6 L609.6,209.6 L617.1,209.7 L624.6,209.7 L632.1,209.7 L639.6,209.8 L640,210 Z" fill="rgba(255,107,107,0.45)"/>
+      <path d="M40.0,210.0 L47.5,154.8 L55.0,112.6 L62.5,81.1 L70.0,58.4 L77.5,42.7 L85.0,32.9 L92.5,27.6 L100.0,26.1 L107.5,27.4 L115.0,30.9 L122.5,36.2 L130.0,42.7 L137.5,50.0 L145.0,57.9 L152.5,66.2 L160.0,74.7 L167.5,83.1 L175.0,91.4 L182.5,99.5 L190.0,107.4 L197.5,114.9 L205.0,122.1 L212.5,128.9 L220.0,135.3 L227.5,141.3 L235.0,147.0 L242.5,152.3 L250.0,157.2 L257.5,161.7 L265.0,165.9 L272.5,169.8 L280.0,173.4 L287.5,176.7 L295.0,179.7 L302.5,182.5 L310.0,185.0 L317.5,187.3 L325.0,189.5 L332.5,191.4 L340.0,193.2 L347.5,194.8 L355.0,196.2 L362.5,197.6 L370.0,198.8 L377.5,199.9 L385.0,200.8 L392.5,201.7 L400.0,202.6 L407.5,203.3 L415.0,204.0 L422.5,204.6 L430.0,205.1 L437.5,205.6 L445.0,206.0 L452.5,206.4 L460.0,206.8 L467.5,207.1 L475.0,207.4 L482.5,207.7 L490.0,207.9 L497.5,208.1 L505.0,208.3 L512.5,208.5 L520.0,208.7 L527.5,208.8 L535.0,208.9 L542.5,209.0 L550.0,209.1 L557.5,209.2 L565.0,209.3 L572.5,209.4 L580.0,209.4 L587.5,209.5 L595.0,209.6 L602.5,209.6 L610.0,209.6 L617.5,209.7 L625.0,209.7 L632.5,209.7 L640.0,209.8" fill="none" stroke="#6c63ff" stroke-width="2.5"/>
+      <line x1="324.6" y1="120" x2="324.6" y2="210" stroke="#f7c948" stroke-dasharray="4,3"/>
+      <text x="330" y="115" fill="#f7c948" font-size="12">χ²<tspan font-size="9" dy="3">0.05, 4</tspan><tspan dy="-3"> = 9.488</tspan></text>
+      <text x="420" y="185" fill="#ff6b6b" font-size="12">Reject H₀ (area α = 0.05)</text>
+      <text x="120" y="190" fill="#00d4aa" font-size="12">Accept H₀ (area 0.95)</text>
+      <text x="40" y="228" fill="#94a3b8" font-size="11" text-anchor="middle">0</text>
+      <text x="190" y="228" fill="#94a3b8" font-size="11" text-anchor="middle">5</text>
+      <text x="340" y="228" fill="#94a3b8" font-size="11" text-anchor="middle">10</text>
+      <text x="490" y="228" fill="#94a3b8" font-size="11" text-anchor="middle">15</text>
+      <text x="640" y="228" fill="#94a3b8" font-size="11" text-anchor="middle">20</text>
+      <text x="560" y="40" fill="#e2e8f0" font-size="13">χ² pdf, v = 4</text>
+      <text x="340" y="246" fill="#94a3b8" font-size="11" text-anchor="middle">χ²</text>
+    </svg>
+
+    <h3>Two commonly used chi-square tests</h3>
+    <p>(1) Chi-square <b>goodness of fit</b> test, (2) Chi-square test of <b>independence</b>. Both involve variables that <b>divide data into categories</b>.</p>
+
+    <h3>Uses of the chi-square test</h3>
+    <ol>
+      <li>To test the <b>goodness of fit</b> of a distribution.</li>
+      <li>To test the significance of the difference between <b>observed frequencies</b> in a sample and <b>expected frequencies</b> obtained from a theoretical distribution.</li>
+      <li>To test the <b>independence of attributes</b>.</li>
+      <li>For small samples where the population SD is not known, to test whether a specified value can be the <b>population variance</b>.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 2. PROCEDURE ============ -->
+<section id="procedure">
+  <h2>🧭 General Procedure for a Chi-Square Test <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <div class="step"><div class="step-num">1</div><div><b>Hypotheses.</b><br>H₀: There is no significant difference between the observed and the expected frequencies.<br>H₁: There is a significant difference between the observed and the expected frequencies.</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Test statistic</b> (O<sub>i</sub> = observed, E<sub>i</sub> = expected frequency):
+      <div class="formula">χ² = Σ (O<sub>i</sub> − E<sub>i</sub>)² / E<sub>i</sub></div></div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Degrees of freedom</b> v = n − 1 where n = number of classes. If k constraints/parameters are used from the sample (e.g. ΣE = ΣO <i>and</i> p estimated from the mean) then <b>v = n − k</b>.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Table value:</b> from the χ² table read χ²<sub>α</sub>(v) for the given significance level.</div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Conclusion:</b> if calculated χ² &lt; table value, H₀ is <b>accepted</b> at level α; if calculated χ² &gt; table value, H₀ is <b>rejected</b>.</div></div>
+    <div class="errnote"><b>Typo in notes:</b> the conclusion line reads "if the table value of χ² &lt; the table value of χ²". It should read "if the <i>calculated</i> value of χ² &lt; the table value".</div>
+    <div class="highlight3"><b>Conditions for validity:</b> the observations must be independent, the total frequency should be reasonably large (N ≥ 50), and each expected frequency should not be too small (the usual rule is E ≥ 5; the notes pool classes until E ≥ 10 in the binomial example). Small classes are merged with neighbours, and <b>one df is lost for each merged-away class</b>. Always use frequencies (counts), never percentages.</div>
+  </div>
+</section>
+
+<!-- ============ 3. GOODNESS OF FIT ============ -->
+<section id="gof">
+  <h2>🎯 I. Chi-Square Test for Goodness of Fit <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>Goodness of fit checks whether an observed frequency distribution agrees with a <b>theoretical</b> one (uniform, binomial, Poisson, normal, a given ratio, …). Compute expected frequencies under H₀, then apply χ² = Σ(O − E)²/E.</p>
+    <table>
+      <tr><th>Situation</th><th>Expected frequencies</th><th>Degrees of freedom</th></tr>
+      <tr><td>Uniform / given ratio (only ΣE = ΣO imposed)</td><td>E<sub>i</sub> = N × p<sub>i</sub></td><td>n − 1</td></tr>
+      <tr><td>Binomial, p estimated from the mean</td><td>E<sub>r</sub> = N · <sup>n</sup>C<sub>r</sub> p<sup>r</sup> q<sup>n−r</sup></td><td>n − 2 (classes after pooling)</td></tr>
+      <tr><td>Poisson, λ estimated from the mean</td><td>E<sub>r</sub> = N e<sup>−λ</sup>λ<sup>r</sup>/r!</td><td>n − 2</td></tr>
+      <tr><td>Normal, μ and σ estimated</td><td>N × area of each class</td><td>n − 3</td></tr>
+    </table>
+  </div>
+
+  <!-- Problem 1 -->
+  <div class="card">
+    <h3>Problem 1 — Digits in a telephone directory</h3>
+    <p>The following table shows the distribution of digits in numbers chosen at random from a telephone directory. Test whether the digits may be taken to occur equally frequently.</p>
+    <table class="mini">
+      <tr><th>Digit</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>Total</th></tr>
+      <tr><td>Frequency</td><td>1026</td><td>1107</td><td>997</td><td>966</td><td>1075</td><td>933</td><td>1107</td><td>972</td><td>964</td><td>853</td><td>10000</td></tr>
+    </table>
+    <div class="worked-step"><b>Step 1 — Hypothesis.</b> H₀: the digits occur equally frequently, i.e. they follow a uniform distribution. H₁: they do not.</div>
+    <div class="worked-step"><b>Step 2 — Expected frequencies.</b> Total digits = 10000. Under H₀ each digit occurs 10000/10 = <b>1000</b> times.</div>
+    <div class="worked-step"><b>Step 3 — Table of O − E.</b>
+      <table class="mini">
+        <tr><th>O<sub>i</sub></th><td>1026</td><td>1107</td><td>997</td><td>966</td><td>1075</td><td>933</td><td>1107</td><td>972</td><td>964</td><td>853</td></tr>
+        <tr><th>E<sub>i</sub></th><td>1000</td><td>1000</td><td>1000</td><td>1000</td><td>1000</td><td>1000</td><td>1000</td><td>1000</td><td>1000</td><td>1000</td></tr>
+        <tr><th>O<sub>i</sub>−E<sub>i</sub></th><td>26</td><td>107</td><td>−3</td><td>−34</td><td>75</td><td>−67</td><td>107</td><td>−28</td><td>−36</td><td>−147</td></tr>
+        <tr><th>(O−E)²</th><td>676</td><td>11449</td><td>9</td><td>1156</td><td>5625</td><td>4489</td><td>11449</td><td>784</td><td>1296</td><td>21609</td></tr>
+      </table>
+    </div>
+    <div class="worked-step"><b>Step 4 — Test statistic.</b>
+      <div class="formula-sm">χ² = (1/1000){26² + 107² + (−3)² + (−34)² + 75² + (−67)² + 107² + (−28)² + (−36)² + (−147)²}<br>= 58542 / 1000 = <b>58.542</b></div></div>
+    <div class="worked-step"><b>Step 5 — df.</b> Only ΣE<sub>i</sub> = ΣO<sub>i</sub> was taken from the sample, so v = n − 1 = 10 − 1 = <b>9</b>.</div>
+    <div class="worked-step"><b>Step 6 — Table value.</b> χ²<sub>5%</sub>(v = 9) = <b>16.919</b>.</div>
+    <div class="big-result">χ² = 58.542 &gt; 16.919 ⇒ <span class="bad">H₀ rejected</span>: the digits do <b>not</b> occur uniformly in the directory.</div>
+  </div>
+
+  <!-- Problem 2 -->
+  <div class="card">
+    <h3>Problem 2 — Performance of four machines</h3>
+    <p>Assume 7 hours per day is the production time. The table shows defective articles produced by four machines. Do the figures indicate a significant difference in the performance of the machines?</p>
+    <table class="mini">
+      <tr><th>Machine</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+      <tr><td>Production time</td><td>1 hour</td><td>1 hour</td><td>2 hours</td><td>3 hours</td></tr>
+      <tr><td>No. of defectives</td><td>12</td><td>30</td><td>63</td><td>98</td></tr>
+    </table>
+    <div class="worked-step"><b>Step 1.</b> H₀: production rates (defectives per hour) of the machines are the same. Total defectives = 12 + 30 + 63 + 98 = <b>203</b>.</div>
+    <div class="worked-step"><b>Step 2 — Expected frequencies</b> are proportional to running time (1 : 1 : 2 : 3 out of 7 hours):
+      <div class="formula-sm">E = (1/7)×203, (1/7)×203, (2/7)×203, (3/7)×203 = 29, 29, 58, 87</div></div>
+    <div class="worked-step"><b>Step 3.</b>
+      <table class="mini">
+        <tr><th>Machine</th><th>O<sub>i</sub></th><th>E<sub>i</sub></th><th>O−E</th><th>(O−E)²/E</th></tr>
+        <tr><td>A</td><td>12</td><td>29</td><td>−17</td><td>289/29 = 9.966</td></tr>
+        <tr><td>B</td><td>30</td><td>29</td><td>1</td><td>1/29 = 0.034</td></tr>
+        <tr><td>C</td><td>63</td><td>58</td><td>5</td><td>25/58 = 0.431</td></tr>
+        <tr><td>D</td><td>98</td><td>87</td><td>11</td><td>121/87 = 1.391</td></tr>
+        <tr><th colspan="4">χ²</th><th>11.82</th></tr>
+      </table>
+      <div class="formula-sm">χ² = 17²/29 + 1²/29 + 5²/58 + 11²/87 = <b>11.82</b></div></div>
+    <div class="errnote"><b>Note:</b> in the notes the rows are labelled the other way round (the "O<sub>i</sub>" row shows 29, 29, 58, 87 and the "E<sub>i</sub>" row shows 12, 30, 63, 98). The observed values are the defectives 12, 30, 63, 98; the expected values are 29, 29, 58, 87. Because (O−E)² is the same either way, χ² = 11.82 is unaffected (the divisor is the correct E).</div>
+    <div class="worked-step"><b>Step 4.</b> ΣE<sub>i</sub> = ΣO<sub>i</sub> ⇒ v = n − 1 = 4 − 1 = <b>3</b>. Table value χ²<sub>5%</sub>(3) = <b>7.815</b>.</div>
+    <div class="big-result">χ² = 11.82 &gt; 7.815 ⇒ <span class="bad">H₀ rejected</span>: there is a significant difference in the performance of the machines.</div>
+  </div>
+
+  <!-- Problem 3 -->
+  <div class="card">
+    <h3>Problem 3 — Fit a binomial distribution and test goodness of fit</h3>
+    <table class="mini">
+      <tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><th>Total</th></tr>
+      <tr><th>f</th><td>5</td><td>18</td><td>28</td><td>12</td><td>7</td><td>6</td><td>4</td><th>80</th></tr>
+    </table>
+    <div class="worked-step"><b>Step 1 — Find p from the mean.</b> We fit N(q + p)<sup>n</sup> with N = 80, n = 6 (the maximum value of x).
+      <table class="mini">
+        <tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><th>Total</th></tr>
+        <tr><th>f</th><td>5</td><td>18</td><td>28</td><td>12</td><td>7</td><td>6</td><td>4</td><th>80</th></tr>
+        <tr><th>fx</th><td>0</td><td>18</td><td>56</td><td>36</td><td>28</td><td>30</td><td>24</td><th>192</th></tr>
+      </table>
+      <div class="formula-sm">x̄ = Σfx / Σf = 192/80 = 2.4 ⇒ np = 2.4 ⇒ 6p = 2.4 ⇒ <b>p = 0.4, q = 0.6</b></div></div>
+    <div class="worked-step"><b>Step 2 — Expected frequencies</b> = successive terms of 80(0.6 + 0.4)<sup>6</sup>, i.e. 80 · <sup>6</sup>C<sub>r</sub>(0.4)<sup>r</sup>(0.6)<sup>6−r</sup>:
+      <table class="mini">
+        <tr><th>r</th><th>P(r)</th><th>E = 80·P(r)</th><th>Rounded</th></tr>
+        <tr><td>0</td><td>0.6⁶ = 0.046656</td><td>3.73</td><td>4</td></tr>
+        <tr><td>1</td><td>6(0.4)(0.6)⁵ = 0.186624</td><td>14.93</td><td>15</td></tr>
+        <tr><td>2</td><td>15(0.4)²(0.6)⁴ = 0.311040</td><td>24.88</td><td>25</td></tr>
+        <tr><td>3</td><td>20(0.4)³(0.6)³ = 0.276480</td><td>22.12</td><td>22</td></tr>
+        <tr><td>4</td><td>15(0.4)⁴(0.6)² = 0.138240</td><td>11.06</td><td>11</td></tr>
+        <tr><td>5</td><td>6(0.4)⁵(0.6) = 0.036864</td><td>2.95</td><td>3</td></tr>
+        <tr><td>6</td><td>(0.4)⁶ = 0.004096</td><td>0.33</td><td>0</td></tr>
+        <tr><th>Total</th><th>1</th><th>80</th><th>80</th></tr>
+      </table></div>
+    <div class="worked-step"><b>Step 3 — Pool small classes</b> (the notes make every expected frequency ≥ 10). Merge x = 0,1 and x = 4,5,6, for both E and O:
+      <table class="mini">
+        <tr><th>Class</th><th>0–1</th><th>2</th><th>3</th><th>4–6</th></tr>
+        <tr><th>O<sub>i</sub></th><td>5+18 = 23</td><td>28</td><td>12</td><td>7+6+4 = 17</td></tr>
+        <tr><th>E<sub>i</sub></th><td>4+15 = 19</td><td>25</td><td>22</td><td>11+3+0 = 14</td></tr>
+        <tr><th>(O−E)²/E</th><td>16/19 = 0.842</td><td>9/25 = 0.360</td><td>100/22 = 4.545</td><td>9/14 = 0.643</td></tr>
+      </table>
+      <div class="formula-sm">χ² = 4²/19 + 3²/25 + 10²/22 + 3²/14 = <b>6.39</b></div></div>
+    <div class="worked-step"><b>Step 4 — df.</b> Two quantities came from the sample (ΣE = ΣO and p via the mean), and there are 4 classes after pooling: v = n − k = 4 − 2 = <b>2</b>. Table value χ²<sub>5%</sub>(2) = <b>5.99</b>.</div>
+    <div class="big-result">χ² = 6.39 &gt; 5.99 ⇒ <span class="bad">H₀ rejected</span>: the binomial distribution is <b>not</b> a satisfactory fit for the data.</div>
+  </div>
+</section>
+
+<!-- ============ 4. INDEPENDENCE ============ -->
+<section id="independence">
+  <h2>🔗 II. Chi-Square Test for Independence of Attributes <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <ul>
+      <li>Suppose a population has two attributes A and B. A is divided into m categories A<sub>1</sub>, …, A<sub>m</sub> and B into n categories B<sub>1</sub>, …, B<sub>n</sub>.</li>
+      <li>The sample then falls into <b>mn classes</b>, shown as an m × n <b>contingency table</b> of observed frequencies O<sub>ij</sub>. O<sub>ij</sub> is the number of items having both attribute A<sub>i</sub> and B<sub>j</sub>.</li>
+      <li>Under independence, each expected frequency is
+        <div class="formula">E<sub>ij</sub> = (Row total × Column total) / Grand total</div></li>
+    </ul>
+    <h3>General Procedure</h3>
+    <div class="step"><div class="step-num">1</div><div>H₀: no relation or association exists between the two variables, i.e. they are <b>independent</b>. H₁: a relationship exists, i.e. they are related.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Take a random sample and record the observed frequencies (O) in the contingency table. Calculate the row, column and grand totals.</div></div>
+    <div class="step"><div class="step-num">3</div><div>Calculate the expected frequency of each cell: E = Row total × Column total / Grand total.</div></div>
+    <div class="step"><div class="step-num">4</div><div>Compute χ² = Σ (O − E)² / E over all cells.</div></div>
+    <div class="step"><div class="step-num">5</div><div>Degrees of freedom: <b>df = (r − 1)(c − 1)</b>.</div></div>
+    <div class="step"><div class="step-num">6</div><div>For level α and df, find the critical value χ²<sub>α</sub>. It corresponds to an area α in the <b>right tail</b>.</div></div>
+    <div class="step"><div class="step-num">7</div><div>Accept H₀ if χ²<sub>cal</sub> &lt; χ²<sub>α,(r−1)(c−1)</sub>; otherwise reject H₀.</div></div>
+    <div class="highlight2"><b>Why (r−1)(c−1)?</b> Once (r−1)(c−1) expected frequencies are known, all the others follow by subtracting from the fixed row and column totals. That is why the solutions below compute only df expected values directly.<br>
+    <b>2 × 2 shortcut:</b> for the table [a b; c d] with N = a+b+c+d, χ² = N(ad − bc)² / [(a+b)(c+d)(a+c)(b+d)], df = 1.</div>
+  </div>
+
+  <!-- Problem 1 TV -->
+  <div class="card">
+    <h3>Problem 1 — Gender vs opinion on TV shows (α = 0.05)</h3>
+    <p>Two hundred randomly selected adults were asked whether TV shows as a whole are primarily entertaining, educational, or a waste of time (only one answer allowed). The respondents were categorised by gender. Is there convincing evidence of a relationship between gender and opinion in the population?</p>
+    <table class="mini">
+      <tr><th>Gender \ Opinion</th><th>Entertaining</th><th>Educational</th><th>Waste of time</th><th>Total</th></tr>
+      <tr><td>Male</td><td>52</td><td>28</td><td>30</td><td>110</td></tr>
+      <tr><td>Female</td><td>28</td><td>12</td><td>50</td><td>90</td></tr>
+      <tr><th>Total</th><th>80</th><th>40</th><th>80</th><th>200</th></tr>
+    </table>
+    <div class="errnote"><b>Error in notes:</b> the question table in the notes shows 44, 22, 44 / 36, 18, 36. Those are the <i>expected</i> frequencies. The observed values used in the solution are 52, 28, 30 / 28, 12, 50 (they have the same row and column totals), so they are shown above. Also, O − E for the "30 vs 44" cell is −14, not +14; the sign does not affect (O−E)².</div>
+    <div class="worked-step"><b>Step 1.</b> H₀: the opinion of adults is independent of gender. H₁: opinion depends on gender.</div>
+    <div class="worked-step"><b>Step 2 — df.</b> Table is 2 × 3 ⇒ df = (2−1)(3−1) = <b>2</b>, so only two expected frequencies need direct calculation:
+      <div class="formula-sm">E₁₁ = (110 × 80)/200 = 44 &nbsp;&nbsp; E₁₂ = (110 × 40)/200 = 22<br>
+      E₁₃ = 110 − (44 + 22) = 44 &nbsp;&nbsp; E₂₁ = 80 − 44 = 36 &nbsp;&nbsp; E₂₂ = 40 − 22 = 18 &nbsp;&nbsp; E₂₃ = 80 − 44 = 36</div>
+      <table class="mini">
+        <tr><th>Expected</th><th>Entertaining</th><th>Educational</th><th>Waste of time</th><th>Total</th></tr>
+        <tr><td>Male</td><td>44</td><td>22</td><td>44</td><td>110</td></tr>
+        <tr><td>Female</td><td>36</td><td>18</td><td>36</td><td>90</td></tr>
+        <tr><th>Total</th><th>80</th><th>40</th><th>80</th><th>200</th></tr>
+      </table></div>
+    <div class="worked-step"><b>Step 3 — χ² table.</b>
+      <table class="mini">
+        <tr><th>O</th><th>E</th><th>O − E</th><th>(O − E)²</th><th>(O − E)²/E</th></tr>
+        <tr><td>52</td><td>44</td><td>8</td><td>64</td><td>1.454</td></tr>
+        <tr><td>28</td><td>22</td><td>6</td><td>36</td><td>1.636</td></tr>
+        <tr><td>30</td><td>44</td><td>−14</td><td>196</td><td>4.455</td></tr>
+        <tr><td>28</td><td>36</td><td>−8</td><td>64</td><td>1.777</td></tr>
+        <tr><td>12</td><td>18</td><td>−6</td><td>36</td><td>2.000</td></tr>
+        <tr><td>50</td><td>36</td><td>14</td><td>196</td><td>5.444</td></tr>
+        <tr><th colspan="4">χ² = Σ</th><th>16.766</th></tr>
+      </table></div>
+    <div class="worked-step"><b>Step 4.</b> Critical value χ²<sub>0.05</sub>(2) = <b>5.99</b>.</div>
+    <div class="big-result">χ² = 16.766 &gt; 5.99 ⇒ <span class="bad">H₀ rejected</span>: the opinion of adults is <b>not independent</b> of gender.</div>
+  </div>
+
+  <!-- Problem 2 stress -->
+  <div class="card">
+    <h3>Problem 2 — Commuting time vs job stress (α = 0.01)</h3>
+    <p>A company wants to know whether there is an association between the commuting time of its employees and the level of stress-related problems observed on the job. A study of 116 assembly-line workers gives:</p>
+    <table class="mini">
+      <tr><th>Commuting time \ Stress</th><th>High</th><th>Moderate</th><th>Low</th><th>Total</th></tr>
+      <tr><td>Under 20 min</td><td>9</td><td>5</td><td>18</td><td>32</td></tr>
+      <tr><td>20–50 min</td><td>17</td><td>8</td><td>28</td><td>53</td></tr>
+      <tr><td>Over 50 min</td><td>18</td><td>6</td><td>7</td><td>31</td></tr>
+      <tr><th>Total</th><th>44</th><th>19</th><th>53</th><th>116</th></tr>
+    </table>
+    <div class="worked-step"><b>Step 1.</b> H₀: stress on the job is independent of commuting time. H₁: they are associated.</div>
+    <div class="worked-step"><b>Step 2 — df.</b> 3 × 3 table ⇒ df = (3−1)(3−1) = <b>4</b>.
+      <div class="formula-sm">E₁₁ = 32×44/116 = 12.14 &nbsp; E₂₁ = 53×44/116 = 20.10 &nbsp; E₃₁ = 31×44/116 = 11.75<br>
+      E₁₂ = 32×19/116 = 5.24 &nbsp; E₂₂ = 53×19/116 = 8.68 &nbsp; E₃₂ = 31×19/116 = 5.08<br>
+      E₁₃ = 32 − 12.14 − 5.24 = 14.62 &nbsp; E₂₃ = 24.22 &nbsp; E₃₃ = 14.17</div></div>
+    <div class="worked-step"><b>Step 3 — χ² table.</b>
+      <table class="mini">
+        <tr><th>O</th><th>E</th><th>O − E</th><th>(O − E)²</th><th>(O − E)²/E</th></tr>
+        <tr><td>9</td><td>12.14</td><td>−3.14</td><td>9.85</td><td>0.811</td></tr>
+        <tr><td>5</td><td>5.24</td><td>−0.24</td><td>0.06</td><td>0.011*</td></tr>
+        <tr><td>18</td><td>14.62</td><td>3.38</td><td>11.42</td><td>0.781</td></tr>
+        <tr><td>17</td><td>20.10</td><td>−3.10</td><td>9.61</td><td>0.478</td></tr>
+        <tr><td>8</td><td>8.68</td><td>−0.68</td><td>0.46</td><td>0.053</td></tr>
+        <tr><td>28</td><td>24.22</td><td>3.78</td><td>14.29</td><td>0.590</td></tr>
+        <tr><td>18</td><td>11.75</td><td>6.25</td><td>39.06</td><td>3.324</td></tr>
+        <tr><td>6</td><td>5.08</td><td>0.92</td><td>0.85</td><td>0.167</td></tr>
+        <tr><td>7</td><td>14.17</td><td>−7.17</td><td>51.41</td><td>3.628</td></tr>
+        <tr><th colspan="4">χ² = Σ</th><th>≈ 9.84</th></tr>
+      </table>
+      <p style="font-size:0.85rem;color:#94a3b8;">*The notes print 0.05 and 0.009 for this row; 0.24² = 0.0576 and 0.0576/5.24 = 0.011. The notes' total is 9.836; the exact total is 9.831. These rounding differences do not change the decision.</p></div>
+    <div class="worked-step"><b>Step 4.</b> Critical value χ²<sub>0.01</sub>(4) = <b>13.28</b> (the notes write 13.30).</div>
+    <div class="big-result">χ² ≈ 9.84 &lt; 13.28 ⇒ <span class="ok">H₀ accepted</span>: stress on the job is independent of commuting time (at the 1% level).</div>
+  </div>
+</section>
+
+<!-- ============ 5. VARIANCE ============ -->
+<section id="variance">
+  <h2>📏 III. Testing a Hypothesis about a Variance <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <ul>
+      <li>Hypotheses about the variance of a population can be tested with a single sample.</li>
+      <li>H₀: σ² = σ₀² vs H₁: σ² &gt; σ₀² (right-tailed), σ² &lt; σ₀² (left-tailed), or σ² ≠ σ₀² (two-tailed).</li>
+      <li>The sample variance S² is the <b>minimum variance unbiased estimator</b> of σ². A specific value S² = s² is a point estimate of σ².</li>
+      <li>For a single sample from a <b>normal</b> population, the test statistic (σ₀² substituted for σ²) is
+        <div class="formula">X² = (n − 1)S² / σ₀² &nbsp;&nbsp; → specific value &nbsp; χ²* = (n − 1)s² / σ₀², &nbsp;&nbsp; v = n − 1</div></li>
+    </ul>
+    <p>This statistic meets both criteria for a test statistic: (1) it compares the point estimate s² with the hypothesised value σ₀²; (2) under H₀ its distribution is known (χ² with v = n − 1 df).</p>
+
+    <h3>P-values</h3>
+    <table>
+      <tr><th>Test</th><th>H₁</th><th>P-value</th></tr>
+      <tr><td>Right-tailed</td><td>σ² &gt; σ₀²</td><td>P = P(X² ≥ χ²* | H₀ true)</td></tr>
+      <tr><td>Left-tailed</td><td>σ² &lt; σ₀²</td><td>P = P(X² ≤ χ²* | H₀ true)</td></tr>
+      <tr><td>Two-tailed</td><td>σ² ≠ σ₀²</td><td>The χ² distribution is asymmetric, so: (1) compare χ²* with the mean μ = v = n − 1; (2) if χ²* &gt; μ, P = 2P(X² ≥ χ²*); (3) if χ²* &lt; μ, P = 2P(X² ≤ χ²*).</td></tr>
+    </table>
+    <p>With printed tables P-values can usually only be bracketed, so <b>critical-value decision rules</b> are used (χ²<sub>α,v</sub> denotes the value with area α to its <b>right</b>):</p>
+    <table>
+      <tr><th>Test</th><th>Reject H₀ if</th></tr>
+      <tr><td>Right-tailed</td><td>χ²* &gt; χ²<sub>α, v</sub></td></tr>
+      <tr><td>Left-tailed</td><td>χ²* &lt; χ²<sub>1−α, v</sub></td></tr>
+      <tr><td>Two-tailed</td><td>χ²* &gt; χ²<sub>α/2, v</sub> or χ²* &lt; χ²<sub>1−α/2, v</sub></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Problem 1 — Right-tailed test, n = 16, s² = 2.86, σ₀² = 2.50, α = 0.01</h3>
+    <p>A sample (n = 16) is taken from a normally distributed population with unknown σ². The sample variance is s² = 2.86. Do a right-tailed test of H₀: σ² = 2.50 at α = 0.01 using a critical-value decision rule.</p>
+    <div class="worked-step"><b>Step 1.</b> H₀: σ² = 2.50; H₁: σ² &gt; 2.50 (the notes write "H₀" twice, a typo). α = 0.01.</div>
+    <div class="worked-step"><b>Step 2.</b> The population is normal, so we use the χ² statistic with v = n − 1 = 16 − 1 = <b>15</b>.</div>
+    <div class="worked-step"><b>Step 3 — Table value.</b> χ²<sub>0.01, 15</sub> = <b>30.58</b>.</div>
+    <div class="worked-step"><b>Step 4.</b> <div class="formula-sm">χ²* = (n − 1)s²/σ₀² = (16 − 1)(2.86)/2.50 = 42.9/2.50 = <b>17.16</b></div></div>
+    <div class="big-result">χ²* = 17.16 &lt; 30.58 ⇒ <span class="ok">accept H₀</span>: no evidence that σ² exceeds 2.50.</div>
+  </div>
+
+  <div class="card">
+    <h3>Problem 2 — Post-office waiting times (left-tailed, α = 0.05)</h3>
+    <p>With individual lines at its windows, a post office finds that the SD of normally distributed waiting times on Friday afternoon is 7.2 minutes. It tries a single main waiting line, and a random sample of 25 customers has SD 3.5 minutes. At 5%, test the claim that a single line causes lower variation among waiting times.</p>
+    <div class="worked-step"><b>Step 1.</b> This is a test of a single variance. The parameter is σ²; the random variable is the sample SD s.<br>H₀: σ² = 7.2², H₁: σ² &lt; 7.2² (left-tailed). The notes print "7.22", which is 7.2² with the superscript lost.</div>
+    <div class="worked-step"><b>Step 2.</b> Distribution: χ²<sub>24</sub>, since n = 25 and df = n − 1 = 24.</div>
+    <div class="worked-step"><b>Step 3.</b> <div class="formula-sm">χ² = (n − 1)s²/σ₀² = (25 − 1)(3.5)²/(7.2)² = 24 × 12.25 / 51.84 = 294/51.84 = <b>5.67</b></div></div>
+    <div class="worked-step"><b>Step 4 — Critical value (left tail).</b> Reject if χ² &lt; χ²<sub>1−α, v</sub> = χ²<sub>0.95, 24</sub> = <b>13.848</b>.</div>
+    <div class="errnote"><b>Error in notes:</b> the notes compare 5.67 with "45.559" and say "5.67 &lt; 45.559, reject H₀". 45.559 is an upper-tail value (χ²<sub>0.005,24</sub>); "less than an upper critical value" would normally mean accept. For a left-tailed test the correct critical value is χ²<sub>0.95,24</sub> = 13.848. The conclusion (reject H₀) is still correct because 5.67 &lt; 13.848. The P-value is P(χ²<sub>24</sub> ≤ 5.67) ≈ 0.00003.</div>
+    <div class="big-result">χ² = 5.67 &lt; 13.848 ⇒ <span class="bad">reject H₀</span>: there is sufficient evidence that a single line causes lower variation; with a single line, waiting times vary less than 7.2 minutes.</div>
+  </div>
+</section>
+
+<!-- ============ 6. CORRELATION ============ -->
+<section id="correlation">
+  <h2>📈 IV. Hypothesis Testing for the Correlation Coefficient (t test) <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <ul>
+      <li>The correlation coefficient r tells us the strength and direction of the <b>linear</b> relationship between X₁ and X₂.</li>
+      <li>ρ = population correlation coefficient (unknown); r = sample correlation coefficient (known, computed from the data). r is our estimate of ρ.</li>
+      <li>The test decides whether ρ is "close to zero" or "significantly different from zero", based on r and the sample size n.</li>
+      <li>If the test concludes that ρ is significantly different from zero, we say the correlation coefficient is <b>"significant"</b>. That is, there is sufficient evidence of a significant linear relationship between X₁ and X₂.</li>
+    </ul>
+    <h3>Hypotheses</h3>
+    <div class="two-col">
+      <div class="highlight"><b>Two-tailed</b><br>H₀: ρ = 0 (no correlation)<br>H₁: ρ ≠ 0 (correlation exists)</div>
+      <div class="highlight2"><b>One-tailed</b><br>H₀: ρ = 0<br>H₁: ρ &gt; 0 (or ρ &lt; 0)</div>
+    </div>
+    <h3>Test statistic (small sample)</h3>
+    <div class="formula">t = (r − ρ)/S<sub>r</sub> = r / √[(1 − r²)/(n − 2)] = r√(n − 2) / √(1 − r²) &nbsp;&nbsp; ~ t<sub>n−2</sub></div>
+    <p>Here r = sample correlation coefficient, S<sub>r</sub> = standard error of r, n = sample size. For <b>large samples</b> the standard error is <b>SE<sub>r</sub> = (1 − r²)/√n</b>.</p>
+    <table>
+      <tr><th>One-tailed test</th><th>Two-tailed test</th></tr>
+      <tr><td>Reject H₀ if t<sub>cal</sub> &gt; t<sub>α, n−2</sub> (or t<sub>cal</sub> &lt; −t<sub>α</sub>); otherwise accept H₀</td><td>Reject H₀ if |t<sub>cal</sub>| &gt; t<sub>α/2, n−2</sub>; otherwise accept H₀</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Problem 1 — n = 27, r = 0.42: are the variables uncorrelated?</h3>
+    <div class="worked-step"><b>Step 1.</b> H₀: ρ = 0 (the variables are uncorrelated in the population); H₁: ρ ≠ 0.</div>
+    <div class="worked-step"><b>Step 2.</b> n = 27, df = n − 2 = <b>25</b>, r = 0.42.</div>
+    <div class="worked-step"><b>Step 3.</b>
+      <div class="formula-sm">t = r / √[(1 − r²)/(n − 2)] = 0.42 / √[(1 − 0.1764)/25] = 0.42 / (0.908/5) = 0.42 / 0.1816 = <b>2.312</b></div></div>
+    <div class="worked-step"><b>Step 4.</b> The notes compare with t = 1.708 (the <i>one-tailed</i> 5% value for 25 df). For H₁: ρ ≠ 0 the two-tailed value is t<sub>0.025, 25</sub> = <b>2.060</b>. Either way 2.312 exceeds it.</div>
+    <div class="big-result">|t| = 2.312 &gt; 2.060 ⇒ <span class="bad">H₀ rejected</span>: it is <b>not</b> likely that the variables are uncorrelated; they are correlated in the population.</div>
+    <div class="errnote"><b>Error in notes:</b> the conclusion says "it is likely that the variables in the population are not correlated". Rejecting H₀: ρ = 0 means the opposite: the variables <b>are</b> correlated.</div>
+  </div>
+
+  <div class="card">
+    <h3>Problem 2 — Large sample: father–son stature, n = 1600, r = 0.80</h3>
+    <p>Within what limits does the correlation hold for the universe?</p>
+    <div class="worked-step"><b>Step 1.</b> The sample is large, so SE<sub>r</sub> = (1 − r²)/√n.</div>
+    <div class="worked-step"><b>Step 2.</b> <div class="formula-sm">SE<sub>r</sub> = (1 − 0.8²)/√1600 = (1 − 0.64)/40 = 0.36/40 = <b>0.009</b></div></div>
+    <div class="worked-step"><b>Step 3 — Limits.</b> <div class="formula-sm">r ± 3 SE<sub>r</sub> = 0.80 ± 3(0.009) = 0.80 ± 0.027</div></div>
+    <div class="big-result">0.773 ≤ ρ ≤ 0.827 (practically certain limits for the population correlation)</div>
+  </div>
+</section>
+
+<!-- ============ 7. REGRESSION ============ -->
+<section id="regression">
+  <h2>📉 V. Hypothesis Testing for Regression Coefficients (t test) <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>Hypothesis testing confirms whether the estimated regression coefficients are statistically significant.</p>
+    <div class="formula">Multiple regression: Y = β₀ + β₁x₁ + β₂x₂ + … + β<sub>k</sub>x<sub>k</sub> + ε &nbsp;&nbsp;|&nbsp;&nbsp; Simple: Y = β₀ + β₁X + ε</div>
+    <p>x₁, …, x<sub>k</sub> are the independent variables, β₀, …, β<sub>k</sub> are the population regression coefficients, and ε is the error variable. Each β<sub>i</sub> is estimated by the sample coefficient b<sub>i</sub>.</p>
+    <div class="two-col">
+      <div class="highlight"><b>1. No relationship</b> between y and x<sub>i</sub> ⇒ β<sub>i</sub> = 0. This is the null hypothesis: <b>H₀: β<sub>i</sub> = 0</b>.</div>
+      <div class="highlight2"><b>2. Relationship</b> between y and x<sub>i</sub> ⇒ β<sub>i</sub> ≠ 0. This is the alternative: <b>H₁: β<sub>i</sub> ≠ 0</b>.</div>
+    </div>
+    <p><b>Note:</b> we only care whether β<sub>i</sub> is non-zero, not its sign, so the test is <b>two-tailed</b>.</p>
+    <p><b>Sampling distribution of b<sub>i</sub>:</b> its mean is β<sub>i</sub>; its SD is σ<sub>b<sub>i</sub></sub>. Since the population SD is unknown, σ<sub>b<sub>i</sub></sub> is estimated by s<sub>b<sub>i</sub></sub>. b<sub>i</sub> is normally distributed, so the standardised statistic follows a t distribution.</p>
+    <h3>General Procedure</h3>
+    <div class="step"><div class="step-num">1</div><div>H₀: β<sub>i</sub> = 0 (the coefficient of the i-th variable is zero); H₁: β<sub>i</sub> ≠ 0.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Choose α (0.05, 0.01 or 0.10). α is the probability of rejecting H₀ when it is true.</div></div>
+    <div class="step"><div class="step-num">3</div><div>Test statistic: <div class="formula-sm">t = (b<sub>i</sub> − β<sub>i</sub>) / s<sub>b<sub>i</sub></sub>, &nbsp;&nbsp; df = n − k − 1 &nbsp; (simple regression: k = 1 ⇒ df = n − 2)</div></div></div>
+    <div class="step"><div class="step-num">4</div><div>Find the critical value(s) ±t<sub>α/2, df</sub>.</div></div>
+    <div class="step"><div class="step-num">5</div><div>If |t| is in the critical region, reject H₀; otherwise accept H₀.</div></div>
+    <div class="step"><div class="step-num">6</div><div>If H₀ is rejected, x<sub>i</sub> has a significant effect on y.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Problem 1 — Hours studied (X) vs exam score (Y), n = 20</h3>
+    <table class="mini" style="font-size:0.8rem;">
+      <tr><th>X</th><td>10</td><td>8</td><td>12</td><td>15</td><td>9</td><td>11</td><td>14</td><td>13</td><td>10</td><td>12</td><td>16</td><td>11</td><td>8</td><td>14</td><td>13</td><td>15</td><td>9</td><td>10</td><td>12</td><td>11</td></tr>
+      <tr><th>Y</th><td>75</td><td>68</td><td>80</td><td>85</td><td>72</td><td>78</td><td>82</td><td>80</td><td>73</td><td>79</td><td>88</td><td>77</td><td>70</td><td>84</td><td>81</td><td>87</td><td>75</td><td>76</td><td>80</td><td>74</td></tr>
+    </table>
+    <p>Model: Y = β₀ + β₁X + ε. Assume the model has been estimated with <b>b₁ = 1.5</b> and standard error <b>0.6</b>. Test H₀: β₁ = 0.</p>
+    <div class="worked-step"><b>Step 1.</b> H₀: β₁ = 0; H₁: β₁ ≠ 0; α = 5%.</div>
+    <div class="worked-step"><b>Step 2.</b> <div class="formula-sm">t = (b₁ − β₁)/s<sub>b₁</sub> = (1.5 − 0)/0.6 = <b>2.5</b></div></div>
+    <div class="worked-step"><b>Step 3.</b> df = n − 2 = 18. Two-tailed 5% critical value t<sub>0.025,18</sub> = <b>2.101</b>. Rule: reject H₀ if |t| &gt; 2.101; fail to reject if |t| ≤ 2.101.</div>
+    <div class="big-result">|2.5| &gt; 2.101 ⇒ <span class="bad">reject H₀</span>: there is a statistically significant relationship between hours studied and exam score.</div>
+    <div class="highlight3"><b>Side note:</b> b₁ = 1.5 and SE = 0.6 are <i>assumed</i> in the notes. If you actually fit the 20 data points by least squares you get x̄ = 11.65, ȳ = 78.2, S<sub>xx</sub> = 106.55, S<sub>xy</sub> = 238.4, so b₁ = 2.237, b₀ = 52.13, SE(b₁) ≈ 0.133 and t ≈ 16.9. The conclusion (reject H₀) is the same, only much stronger. In the exam, use the values given in the question.</div>
+  </div>
+
+  <div class="card">
+    <h3>Problem 2 — n = 30, b = 2.8, SE = 1.4, two-tailed 5%</h3>
+    <div class="worked-step"><b>Step 1.</b> H₀: β₁ = 0; H₁: β₁ ≠ 0; α = 5%.</div>
+    <div class="worked-step"><b>Step 2.</b> <div class="formula-sm">t = (2.8 − 0)/1.4 = <b>2.0</b></div></div>
+    <div class="worked-step"><b>Step 3.</b> df = 30 − 2 = 28; t<sub>0.025,28</sub> = <b>2.048</b>. Reject H₀ if |t| &gt; 2.048.</div>
+    <div class="big-result">|2.0| ≤ 2.048 ⇒ <span class="ok">fail to reject H₀</span> (H₀ accepted): the coefficient is not significant at 5%.</div>
+  </div>
+</section>
+
+<!-- ============ 8. TABLES ============ -->
+<section id="tables">
+  <h2>📋 Critical Value Tables</h2>
+  <div class="card">
+    <h3>χ² critical values (area to the right)</h3>
+    <table class="mini">
+      <tr><th>v</th><th>0.99</th><th>0.975</th><th>0.95</th><th>0.05</th><th>0.025</th><th>0.01</th></tr>
+      <tr><td>1</td><td>0.000</td><td>0.001</td><td>0.004</td><td>3.841</td><td>5.024</td><td>6.635</td></tr>
+      <tr><td>2</td><td>0.020</td><td>0.051</td><td>0.103</td><td>5.991</td><td>7.378</td><td>9.210</td></tr>
+      <tr><td>3</td><td>0.115</td><td>0.216</td><td>0.352</td><td>7.815</td><td>9.348</td><td>11.345</td></tr>
+      <tr><td>4</td><td>0.297</td><td>0.484</td><td>0.711</td><td>9.488</td><td>11.143</td><td>13.277</td></tr>
+      <tr><td>5</td><td>0.554</td><td>0.831</td><td>1.145</td><td>11.070</td><td>12.833</td><td>15.086</td></tr>
+      <tr><td>6</td><td>0.872</td><td>1.237</td><td>1.635</td><td>12.592</td><td>14.449</td><td>16.812</td></tr>
+      <tr><td>7</td><td>1.239</td><td>1.690</td><td>2.167</td><td>14.067</td><td>16.013</td><td>18.475</td></tr>
+      <tr><td>8</td><td>1.646</td><td>2.180</td><td>2.733</td><td>15.507</td><td>17.535</td><td>20.090</td></tr>
+      <tr><td>9</td><td>2.088</td><td>2.700</td><td>3.325</td><td>16.919</td><td>19.023</td><td>21.666</td></tr>
+      <tr><td>10</td><td>2.558</td><td>3.247</td><td>3.940</td><td>18.307</td><td>20.483</td><td>23.209</td></tr>
+      <tr><td>12</td><td>3.571</td><td>4.404</td><td>5.226</td><td>21.026</td><td>23.337</td><td>26.217</td></tr>
+      <tr><td>15</td><td>5.229</td><td>6.262</td><td>7.261</td><td>24.996</td><td>27.488</td><td>30.578</td></tr>
+      <tr><td>20</td><td>8.260</td><td>9.591</td><td>10.851</td><td>31.410</td><td>34.170</td><td>37.566</td></tr>
+      <tr><td>24</td><td>10.856</td><td>12.401</td><td>13.848</td><td>36.415</td><td>39.364</td><td>42.980</td></tr>
+      <tr><td>25</td><td>11.524</td><td>13.120</td><td>14.611</td><td>37.652</td><td>40.646</td><td>44.314</td></tr>
+      <tr><td>30</td><td>14.953</td><td>16.791</td><td>18.493</td><td>43.773</td><td>46.979</td><td>50.892</td></tr>
+    </table>
+    <h3>t critical values used this week</h3>
+    <table class="mini">
+      <tr><th>df</th><th>one-tailed 5% (t<sub>0.05</sub>)</th><th>two-tailed 5% (t<sub>0.025</sub>)</th></tr>
+      <tr><td>18</td><td>1.734</td><td>2.101</td></tr>
+      <tr><td>25</td><td>1.708</td><td>2.060</td></tr>
+      <tr><td>28</td><td>1.701</td><td>2.048</td></tr>
+    </table>
+    <p>Use the <a href="#interactive" style="color:var(--accent2)">critical-value tool</a> below for any other df/α.</p>
+  </div>
+</section>
+
+<!-- ============ 9. REVISION ============ -->
+<section id="revision">
+  <h2>⚡ Quick Revision / Key Formulas</h2>
+  <div class="card">
+    <table>
+      <tr><th>Test</th><th>Statistic</th><th>df</th><th>Reject H₀ when</th></tr>
+      <tr><td>Goodness of fit</td><td>χ² = Σ(O − E)²/E</td><td>n − 1 − (no. of estimated parameters)</td><td>χ² &gt; χ²<sub>α</sub></td></tr>
+      <tr><td>Independence (r × c)</td><td>χ² = Σ(O − E)²/E, E = RT×CT/GT</td><td>(r − 1)(c − 1)</td><td>χ² &gt; χ²<sub>α</sub></td></tr>
+      <tr><td>2 × 2 table</td><td>N(ad − bc)²/[(a+b)(c+d)(a+c)(b+d)]</td><td>1</td><td>χ² &gt; 3.841 (5%)</td></tr>
+      <tr><td>Variance</td><td>χ² = (n − 1)s²/σ₀²</td><td>n − 1</td><td>right: &gt; χ²<sub>α</sub>; left: &lt; χ²<sub>1−α</sub>; two: either tail at α/2</td></tr>
+      <tr><td>Correlation (small n)</td><td>t = r√(n − 2)/√(1 − r²)</td><td>n − 2</td><td>|t| &gt; t<sub>α/2</sub></td></tr>
+      <tr><td>Correlation (large n)</td><td>SE<sub>r</sub> = (1 − r²)/√n; limits r ± 3SE</td><td>—</td><td>—</td></tr>
+      <tr><td>Regression coefficient</td><td>t = (b<sub>i</sub> − 0)/s<sub>b<sub>i</sub></sub></td><td>n − k − 1</td><td>|t| &gt; t<sub>α/2</sub></td></tr>
+    </table>
+    <div class="highlight3"><b>Exam checklist:</b> (1) H₀/H₁ in words, (2) expected-frequency table, (3) an O, E, (O−E), (O−E)², (O−E)²/E table, (4) df with a reason, (5) table value with α and df, (6) compare and state the conclusion in the context of the problem.</div>
+  </div>
+</section>
+
+<!-- ============ 10. PRACTICE ============ -->
+<section id="practice">
+  <h2>📝 Practice Questions</h2>
+  <div class="card">
+    <p><b>Q1.</b> A die is thrown 120 times: faces 1–6 occur 25, 17, 15, 23, 24, 16 times. Test at 5% whether the die is unbiased.</p>
+    <details class="ans"><summary>Show answer</summary>
+      E = 20 for each face. χ² = (25 + 9 + 25 + 9 + 16 + 16)/20 = 100/20 = <b>5.0</b>. df = 5, χ²<sub>0.05</sub>(5) = 11.07. Since 5.0 &lt; 11.07, accept H₀: the die is unbiased.</details>
+
+    <p><b>Q2.</b> In a 2 × 2 table, vaccinated: 10 attacked, 90 not attacked; not vaccinated: 30 attacked, 70 not attacked. Is vaccination independent of attack (5%)?</p>
+    <details class="ans"><summary>Show answer</summary>
+      N = 200, a=10, b=90, c=30, d=70. ad − bc = 700 − 2700 = −2000. χ² = 200 × 2000² / (100 × 100 × 40 × 160) = 8×10⁸/6.4×10⁷ = <b>12.5</b>. df = 1, table value 3.841, so reject H₀: vaccination and attack are associated (vaccination is effective).</details>
+
+    <p><b>Q3.</b> A sample of 10 from a normal population has s² = 16. Test H₀: σ² = 9 against σ² ≠ 9 at 5%.</p>
+    <details class="ans"><summary>Show answer</summary>
+      χ² = 9 × 16 / 9 = <b>16.0</b>, v = 9. Two-tailed critical values: χ²<sub>0.975,9</sub> = 2.700 and χ²<sub>0.025,9</sub> = 19.023. 2.700 &lt; 16.0 &lt; 19.023, so accept H₀.</details>
+
+    <p><b>Q4.</b> r = 0.6 from n = 18 pairs. Is the correlation significant at 5% (two-tailed)?</p>
+    <details class="ans"><summary>Show answer</summary>
+      t = 0.6√16/√(1 − 0.36) = 2.4/0.8 = <b>3.0</b>, df = 16, t<sub>0.025,16</sub> = 2.120. 3.0 &gt; 2.120, so reject H₀: ρ = 0. The correlation is significant.</details>
+
+    <p><b>Q5.</b> Explain why the df in the binomial-fit problem was 2 and not 6.</p>
+    <details class="ans"><summary>Show answer</summary>
+      The 7 classes were pooled into n = 4 classes so that every E is large enough. Two constraints came from the sample: ΣE = ΣO and p estimated from the mean. So v = 4 − 2 = 2.</details>
+
+    <p><b>Q6.</b> A regression on n = 25 gives b₁ = −0.84 with s<sub>b₁</sub> = 0.30. Test H₀: β₁ = 0 at 1%.</p>
+    <details class="ans"><summary>Show answer</summary>
+      t = −0.84/0.30 = −2.8, df = 23, t<sub>0.005,23</sub> = 2.807. |t| = 2.80 ≤ 2.807, so (just) fail to reject H₀ at 1%. It would be significant at 5% (2.069).</details>
+
+    <p><b>Q7.</b> State four uses of the χ² test and the conditions for its validity.</p>
+    <details class="ans"><summary>Show answer</summary>
+      Uses: goodness of fit; significance of the difference between observed and expected frequencies; independence of attributes; testing a specified population variance (small samples). Conditions: independent observations, reasonably large N (≥ 50), expected cell frequencies not small (≥ 5, pool otherwise), use counts rather than percentages, linear constraints on cell frequencies.</details>
+  </div>
+</section>
+
+<!-- ============ 11. INTERACTIVE ============ -->
+<section id="interactive">
+  <h2>🧪 Interactive Tools</h2>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0;color:#f7c948;">1. χ² Goodness-of-Fit Calculator</h3>
+    <p>Enter the observed frequencies. Leave "Expected" blank for a uniform distribution, or enter expected frequencies or ratios (they are rescaled so that ΣE = ΣO).</p>
+    <div class="calc-row">
+      <div><label>Observed O (comma/space separated)</label><input type="text" id="g_obs" value="12, 30, 63, 98"></div>
+      <div><label>Expected E or ratios (optional)</label><input type="text" id="g_exp" value="1, 1, 2, 3"></div>
+      <div><label>Parameters estimated from data (k′)</label><input type="number" id="g_k" value="0" min="0"><label>α</label><input type="number" id="g_a" value="0.05" step="0.01"></div>
+    </div>
+    <button onclick="runGOF()">Compute χ²</button>
+    <div class="result-box" id="g_out">Result will appear here.</div>
+  </div>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0;color:#f7c948;">2. Contingency Table (Independence) Calculator</h3>
+    <p>One row per line, values separated by spaces or commas.</p>
+    <div class="calc-row two">
+      <div><textarea id="c_tab">9 5 18
+17 8 28
+18 6 7</textarea></div>
+      <div><label>α</label><input type="number" id="c_a" value="0.01" step="0.01"><button onclick="runCont()">Test independence</button></div>
+    </div>
+    <div class="result-box" id="c_out">Result will appear here.</div>
+  </div>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0;color:#f7c948;">3. Variance (χ²), Correlation (t) and Regression (t) Tests</h3>
+    <div class="calc-row">
+      <div><b>Variance test</b><br><label>n</label><input type="number" id="v_n" value="25"><label>sample s² (or s if box ticked)</label><input type="number" id="v_s" value="3.5" step="any"><label><input type="checkbox" id="v_sd" checked> values are SDs</label><label>σ₀² (or σ₀)</label><input type="number" id="v_s0" value="7.2" step="any"><select id="v_tail"><option value="L">Left-tailed (σ² &lt; σ₀²)</option><option value="R">Right-tailed</option><option value="T">Two-tailed</option></select><label>α</label><input type="number" id="v_a" value="0.05" step="0.01"><button onclick="runVar()">Test σ²</button></div>
+      <div><b>Correlation test</b><br><label>r</label><input type="number" id="r_r" value="0.42" step="any"><label>n</label><input type="number" id="r_n" value="27"><label>α (two-tailed)</label><input type="number" id="r_a" value="0.05" step="0.01"><button onclick="runCorr()">Test ρ = 0</button></div>
+      <div><b>Regression coefficient</b><br><label>b<sub>i</sub></label><input type="number" id="b_b" value="2.8" step="any"><label>SE(b<sub>i</sub>)</label><input type="number" id="b_se" value="1.4" step="any"><label>n, k (predictors)</label><input type="text" id="b_nk" value="30, 1"><label>α (two-tailed)</label><input type="number" id="b_a" value="0.05" step="0.01"><button onclick="runReg()">Test β = 0</button></div>
+    </div>
+    <div class="result-box" id="v_out">Result will appear here.</div>
+  </div>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0;color:#f7c948;">4. Critical Value / P-value Lookup</h3>
+    <div class="calc-row">
+      <div><label>Distribution</label><select id="q_d"><option value="chi">χ²</option><option value="t">t</option><option value="z">Normal z</option></select></div>
+      <div><label>df</label><input type="number" id="q_df" value="9"><label>α (right-tail area)</label><input type="number" id="q_a" value="0.05" step="0.005"></div>
+      <div><label>Statistic (for P-value, optional)</label><input type="number" id="q_x" value="58.542" step="any"><button onclick="runQ()">Lookup</button></div>
+    </div>
+    <div class="result-box" id="q_out">Result will appear here.</div>
+  </div>
+</section>
+
+</div>
+
+<nav class="week-pagination" aria-label="Week navigation"><!--PAGINATION-->
+<a class="pg pg-prev" href="week9.html"><span class="pg-dir">← Previous</span><span class="pg-title">Week 9 – Small Sample Tests – I</span></a>
+<a class="pg pg-index" href="index.html">⌂ All Weeks</a>
+<a class="pg pg-next" href="week11.html"><span class="pg-dir">Next →</span><span class="pg-title">Week 11 – Non-Parametric Tests – I</span></a>
+</nav>
+
+<script>
+function lgam(x){var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];var y=x,t=x+5.5;t-=(x+0.5)*Math.log(t);var s=1.000000000190015;for(var j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/x);}
+function gammp(a,x){if(x<=0)return 0;var gln=lgam(a);if(x<a+1){var ap=a,sum=1/a,del=sum;for(var n=0;n<1000;n++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*1e-15)break;}return sum*Math.exp(-x+a*Math.log(x)-gln);}var b=x+1-a,c=1e300,d=1/b,h=d;for(var i=1;i<1000;i++){var an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;var dl=d*c;h*=dl;if(Math.abs(dl-1)<1e-15)break;}return 1-Math.exp(-x+a*Math.log(x)-gln)*h;}
+function chiCDF(x,k){return gammp(k/2,x/2);}
+function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.5*x);var y=1-t*Math.exp(-x*x-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return s*y;}
+function normCDF(z){return 0.5*(1+erf(z/Math.SQRT2));}
+function betacf(a,b,x){var qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;var h=d;for(var m=1;m<300;m++){var m2=2*m,aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;var dl=d*c;h*=dl;if(Math.abs(dl-1)<1e-15)break;}return h;}
+function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;var bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+function tCDF(t,df){var ib=ibeta(df/(df+t*t),df/2,0.5);return t>0?1-0.5*ib:0.5*ib;}
+function invCDF(cdf,p,lo,hi){for(var i=0;i<200;i++){var m=(lo+hi)/2;if(cdf(m)<p)lo=m;else hi=m;}return (lo+hi)/2;}
+function chiInv(p,k){return invCDF(function(x){return chiCDF(x,k);},p,0,2000);}
+function tInv(p,df){return invCDF(function(x){return tCDF(x,df);},p,-1000,1000);}
+function zInv(p){return invCDF(normCDF,p,-40,40);}
+function fx(v,d){d=d===undefined?4:d;return isFinite(v)?(+v.toFixed(d)).toString():'—';}
+function nums(s){return s.split(/[\s,;]+/).filter(function(x){return x!=='';}).map(Number);}
+function verdict(rej){return rej?'<span class="bad">Reject H₀</span>':'<span class="ok">Accept (fail to reject) H₀</span>';}
+function el(id){return document.getElementById(id);}
+
+function runGOF(){
+  var O=nums(el('g_obs').value),Es=el('g_exp').value.trim(),a=+el('g_a').value,k=+el('g_k').value||0;
+  if(O.length<2||O.some(isNaN)){el('g_out').innerHTML='Enter at least two observed frequencies.';return;}
+  var N=O.reduce(function(s,x){return s+x;},0),E;
+  if(Es===''){E=O.map(function(){return N/O.length;});}else{E=nums(Es);if(E.length!==O.length){el('g_out').innerHTML='Observed and expected lists must have the same length.';return;}var se=E.reduce(function(s,x){return s+x;},0);E=E.map(function(x){return x*N/se;});}
+  var chi=0,rows='',small=false;
+  for(var i=0;i<O.length;i++){var c=(O[i]-E[i])*(O[i]-E[i])/E[i];chi+=c;if(E[i]<5)small=true;rows+='<tr><td>'+(i+1)+'</td><td>'+O[i]+'</td><td>'+fx(E[i],3)+'</td><td>'+fx(O[i]-E[i],3)+'</td><td>'+fx(c,4)+'</td></tr>';}
+  var df=O.length-1-k;if(df<1){el('g_out').innerHTML='Degrees of freedom must be at least 1.';return;}
+  var crit=chiInv(1-a,df),p=1-chiCDF(chi,df);
+  el('g_out').innerHTML='<table><tr><th>Class</th><th>O</th><th>E</th><th>O−E</th><th>(O−E)²/E</th></tr>'+rows+'</table>χ² = <b>'+fx(chi,4)+'</b>, df = '+O.length+' − 1 − '+k+' = '+df+', χ²<sub>'+a+'</sub>('+df+') = '+fx(crit,3)+', P-value = '+fx(p,5)+'<br>'+verdict(chi>crit)+(small?'<br><span style="color:#f7c948">Warning: some E &lt; 5, so consider pooling classes.</span>':'');
+}
+function runCont(){
+  var lines=el('c_tab').value.trim().split(/\n+/),T=lines.map(nums),a=+el('c_a').value;
+  var r=T.length,c=T[0].length;if(r<2||c<2||T.some(function(x){return x.length!==c||x.some(isNaN);})){el('c_out').innerHTML='Enter a rectangular table with at least 2 rows and 2 columns.';return;}
+  var R=T.map(function(x){return x.reduce(function(s,v){return s+v;},0);}),C=[],N=0,i,j;
+  for(j=0;j<c;j++){C[j]=0;for(i=0;i<r;i++)C[j]+=T[i][j];}N=R.reduce(function(s,v){return s+v;},0);
+  var chi=0,h='<table><tr><th>O (E)</th>';for(j=0;j<c;j++)h+='<th>Col '+(j+1)+'</th>';h+='<th>Row total</th></tr>';
+  for(i=0;i<r;i++){h+='<tr><td>Row '+(i+1)+'</td>';for(j=0;j<c;j++){var E=R[i]*C[j]/N;chi+=(T[i][j]-E)*(T[i][j]-E)/E;h+='<td>'+T[i][j]+' ('+fx(E,2)+')</td>';}h+='<td>'+R[i]+'</td></tr>';}
+  h+='<tr><td>Col total</td>';for(j=0;j<c;j++)h+='<td>'+C[j]+'</td>';h+='<td>'+N+'</td></tr></table>';
+  var df=(r-1)*(c-1),crit=chiInv(1-a,df),p=1-chiCDF(chi,df);
+  el('c_out').innerHTML=h+'χ² = <b>'+fx(chi,4)+'</b>, df = ('+r+'−1)('+c+'−1) = '+df+', critical χ²<sub>'+a+'</sub> = '+fx(crit,3)+', P = '+fx(p,5)+'<br>'+verdict(chi>crit)+(chi>crit?' (the attributes are associated)':' (the attributes are independent)');
+}
+function runVar(){
+  var n=+el('v_n').value,s=+el('v_s').value,s0=+el('v_s0').value,a=+el('v_a').value,tail=el('v_tail').value;
+  if(el('v_sd').checked){s=s*s;s0=s0*s0;}var v=n-1,chi=v*s/s0,res,lo,hi,p,cdf=chiCDF(chi,v);
+  if(tail==='R'){hi=chiInv(1-a,v);res=chi>hi;p=1-cdf;lo=null;}else if(tail==='L'){lo=chiInv(a,v);res=chi<lo;p=cdf;}else{lo=chiInv(a/2,v);hi=chiInv(1-a/2,v);res=chi<lo||chi>hi;p=2*Math.min(cdf,1-cdf);}
+  el('v_out').innerHTML='<b>Variance test:</b> χ² = (n−1)s²/σ₀² = '+v+' × '+fx(s,4)+' / '+fx(s0,4)+' = <b>'+fx(chi,4)+'</b>, df = '+v+'. Critical: '+(lo!==null&&lo!==undefined?'lower χ²<sub>1−α</sub> = '+fx(lo,3)+' ':'')+(hi?'upper = '+fx(hi,3):'')+', P = '+fx(p,6)+'<br>'+verdict(res);
+}
+function runCorr(){
+  var r=+el('r_r').value,n=+el('r_n').value,a=+el('r_a').value,df=n-2;
+  var t=r*Math.sqrt(df)/Math.sqrt(1-r*r),crit=tInv(1-a/2,df),p=2*(1-tCDF(Math.abs(t),df));
+  var se=(1-r*r)/Math.sqrt(n);
+  el('v_out').innerHTML='<b>Correlation test:</b> t = r√(n−2)/√(1−r²) = '+r+'×√'+df+'/√(1−'+fx(r*r,4)+') = <b>'+fx(t,4)+'</b>, df = '+df+', t<sub>α/2</sub> = '+fx(crit,3)+', P = '+fx(p,5)+'<br>'+verdict(Math.abs(t)>crit)+'<br>Large-sample SE<sub>r</sub> = (1−r²)/√n = '+fx(se,5)+' ⇒ limits r ± 3SE = '+fx(r-3*se,4)+' to '+fx(r+3*se,4);
+}
+function runReg(){
+  var b=+el('b_b').value,se=+el('b_se').value,nk=nums(el('b_nk').value),a=+el('b_a').value,df=nk[0]-(nk[1]||1)-1;
+  var t=b/se,crit=tInv(1-a/2,df),p=2*(1-tCDF(Math.abs(t),df));
+  el('v_out').innerHTML='<b>Regression coefficient:</b> t = (b − 0)/SE = '+b+'/'+se+' = <b>'+fx(t,4)+'</b>, df = n − k − 1 = '+df+', t<sub>α/2</sub> = '+fx(crit,3)+', P = '+fx(p,5)+'<br>'+verdict(Math.abs(t)>crit);
+}
+function runQ(){
+  var d=el('q_d').value,df=+el('q_df').value,a=+el('q_a').value,xs=el('q_x').value,x=+xs,h;
+  if(d==='chi'){h='χ²<sub>'+a+','+df+'</sub> (right) = <b>'+fx(chiInv(1-a,df),4)+'</b>; lower χ²<sub>'+(1-a)+'</sub> = '+fx(chiInv(a,df),4);if(xs!=='')h+='<br>P(χ² ≥ '+x+') = '+fx(1-chiCDF(x,df),6);}
+  else if(d==='t'){h='t<sub>'+a+','+df+'</sub> = <b>'+fx(tInv(1-a,df),4)+'</b> (one-tailed); two-tailed t<sub>α/2</sub> = '+fx(tInv(1-a/2,df),4);if(xs!=='')h+='<br>P(T ≥ '+x+') = '+fx(1-tCDF(x,df),6)+', two-sided P = '+fx(2*(1-tCDF(Math.abs(x),df)),6);}
+  else{h='z<sub>'+a+'</sub> = <b>'+fx(zInv(1-a),4)+'</b>; two-tailed z<sub>α/2</sub> = '+fx(zInv(1-a/2),4);if(xs!=='')h+='<br>P(Z ≥ '+x+') = '+fx(1-normCDF(x),6);}
+  el('q_out').innerHTML=h;
+}
+document.querySelectorAll('nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('nav a').forEach(function(b){b.classList.remove('active');});a.classList.add('active');});});
+</script>
+</body>
+</html>

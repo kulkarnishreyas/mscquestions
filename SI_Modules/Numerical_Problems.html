@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worked Numericals — Statistical Inference</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  header .breadcrumb { font-size:0.95rem; margin-bottom:0.6rem; }
+  header .breadcrumb a { color:#ffe08a; text-decoration:none; font-weight:600; }
+  header .breadcrumb a:hover { text-decoration:underline; }
+  nav.toc a { font-size:0.85rem; padding:0.35rem 0.75rem; }
+  .problem { background:rgba(247,201,72,0.07); border-left:4px solid #f7c948; border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin:1rem 0 0.6rem; }
+  .problem h3 { margin-top:0; color:#f7c948; }
+  .problem .src { font-size:0.8rem; color:var(--muted); margin-bottom:0.5rem; }
+  .solution { background:rgba(0,212,170,0.05); border-left:4px solid var(--accent2); border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin:0.4rem 0 1.6rem; }
+  .solution h4 { color:var(--accent2); margin-bottom:0.6rem; }
+  .solution .step > div:last-child { flex:1; min-width:0; }
+  .recon { font-style:italic; color:var(--muted); font-size:0.9rem; }
+  .done-label { display:inline-block; background:rgba(108,99,255,0.25); color:#c9c5ff; border:1px solid var(--accent); padding:0.05rem 0.55rem; border-radius:20px; font-size:0.72rem; font-weight:700; margin-right:0.4rem; }
+  .theory { font-size:0.93rem; }
+  .big-result b { color:var(--accent2); }
+  table { margin:0.6rem 0; }
+  td, th { text-align:center; }
+  .links-row a { color:var(--accent2); font-weight:600; text-decoration:none; margin-right:1.2rem; }
+  .links-row a:hover { text-decoration:underline; }
+  footer { text-align:center; padding:1.5rem; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="breadcrumb"><a href="index.html">← Statistical Inference — Modules</a></div>
+  <h1>Worked Numericals — Statistical Inference</h1>
+  <p>The professor's important numerical questions, solved step by step and grouped by syllabus topic</p>
+</header>
+
+<nav class="toc">
+  <a href="#consistency">Consistency</a>
+  <a href="#unbiased">Unbiased Estimator</a>
+  <a href="#mvue">MVUE</a>
+  <a href="#sufficiency">Sufficiency</a>
+  <a href="#mle">MLE</a>
+  <a href="#interval">Interval Estimation</a>
+  <a href="#lrt">Likelihood Ratio</a>
+  <a href="#ztest">Z Test (Large Sample)</a>
+  <a href="#ttest">t Test (Small Sample)</a>
+  <a href="#ftest">F Test</a>
+  <a href="#nonpar">Non-parametric</a>
+  <a href="#other">Other (Grouped Data)</a>
+</nav>
+
+<div class="container">
+
+<div class="card">
+  <h2>Solved numericals from the class PDF: the professor's important questions</h2>
+  <p>These are the handwritten solved numericals from the "important numerical questions" PDF (scanned pages p01–p32). They are typed out here and checked. Where the PDF worked the same problem twice, it appears once below, and the second working is in a collapsible <b>Alternative working</b> box. The problems are numbered 1–20 in syllabus order.</p>
+  <div class="highlight3"><b>⚠ Yellow boxes</b> are corrections to the handwritten working, such as arithmetic slips or wrong formulas. Text marked <span class="done-label">COMPLETED</span> was added because the handwritten solution stopped early. <span class="recon">(statement reconstructed from the working)</span> means the question was not printed on the page, so the question was worked out from the solution.</div>
+  <p>Problems marked <span class="imp">IMPORTANT</span> are on exam-priority topics: Z test / large sample, t test / small sample, interval estimation, unbiased estimators and MVUE.</p>
+  <p class="links-row"><a href="Numerical_Practice.html">→ Numerical Practice (try it yourself)</a><a href="exam_questions.html">→ Important Exam Questions</a></p>
+</div>
+
+<!-- ===================== CONSISTENCY ===================== -->
+<section id="consistency">
+  <h2>1. Consistency</h2>
+  <div class="formula-sm">Sufficient condition: if E(Tₙ) → θ and Var(Tₙ) → 0 as n → ∞, then Tₙ is a consistent estimator of θ.</div>
+
+  <div class="problem">
+    <h3>Problem 1: Sample mean of N(θ, 1) is consistent for θ</h3>
+    <div class="src">Source: p01–p02</div>
+    <p>Let X₁, X₂, …, Xₙ be iid (independent and identically distributed) N(θ, 1) and let X̄ₙ = (1/n) Σᵢ₌₁ⁿ Xᵢ. Show that X̄ₙ is a consistent estimator of θ.</p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <div class="step"><div class="step-num">1</div><div>We need to show lim₍ₙ→∞₎ Var(X̄ₙ) = 0. We also need E(X̄ₙ) = θ.</div></div>
+    <div class="step"><div class="step-num">2</div><div>
+      <div class="formula-sm">Var(X̄ₙ) = Var[ (Σᵢ₌₁ⁿ Xᵢ)/n ]<br>
+      = (1/n)² Var[ Σᵢ₌₁ⁿ Xᵢ ]  (Var(aX) = a²Var(X))<br>
+      = (1/n²) [ Var(X₁) + Var(X₂) + … + Var(Xₙ) ]  (the Xᵢ are independent)<br>
+      = (1/n²) [ σ² + σ² + … + σ² ] = (1/n²)(nσ²)<br>
+      ∴ Var(X̄ₙ) = σ²/n  … (1)</div></div></div>
+    <div class="step"><div class="step-num">3</div><div>Let n → ∞ in (1): lim Var(X̄ₙ) = σ² · lim (1/n) = 0. Also E(X̄ₙ) = θ, so X̄ₙ is unbiased.</div></div>
+    <div class="highlight3">⚠ Note: For N(θ, 1), σ² = 1, so Var(X̄ₙ) = 1/n → 0. The working with a general σ² is still valid. This route to consistency needs E(X̄ₙ) = θ (or bias → 0) <i>and</i> Var → 0. Both hold here.</div>
+    <div class="big-result">Var(X̄ₙ) = 1/n → 0 and E(X̄ₙ) = θ ⇒ <b>X̄ₙ is a consistent estimator of θ</b></div>
+  </div>
+
+  <div class="problem">
+    <h3>Problem 2: 3X̄ is consistent for θ when f(x, θ) = ½(1 + θx)</h3>
+    <div class="src">Source: p02–p03</div>
+    <p>Let X₁, X₂, …, Xₙ be an iid sample from f(x, θ) = ½(1 + θx), −1 &lt; x &lt; 1, −1 &lt; θ &lt; 1. Show that 3X̄ₙ is a consistent estimator of θ.</p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <p>We need to show lim₍ₙ→∞₎ Var(3X̄ₙ) = 0, using Var(X) = E(X²) − [E(X)]² and ∫ xⁿ dx = xⁿ⁺¹/(n+1).</p>
+    <div class="step"><div class="step-num">1</div><div><b>E(X)</b>
+      <div class="formula-sm">E(X) = ∫₋₁¹ x · ½(1 + θx) dx = ½ ∫₋₁¹ (x + θx²) dx = ½ [ x²/2 + θx³/3 ]₋₁¹<br>
+      = ½ [ (½ + θ/3) − (½ − θ/3) ] = ½ · 2 · θ/3<br>
+      E(X) = θ/3</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><b>E(X²)</b>
+      <div class="formula-sm">E(X²) = ∫₋₁¹ x² · ½(1 + θx) dx = ½ ∫₋₁¹ (x² + θx³) dx = ½ [ x³/3 + θx⁴/4 ]₋₁¹<br>
+      = ½ [ (⅓ + θ/4) − (−⅓ + θ/4) ] = ½ · 2 · ⅓<br>
+      E(X²) = ⅓</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Variance</b>
+      <div class="formula-sm">Var(X) = ⅓ − (θ/3)² = ⅓ − θ²/9 = (3 − θ²)/9 = Var(Xᵢ) for every i (iid)</div></div></div>
+    <div class="step"><div class="step-num">4</div><div><span class="done-label">COMPLETED</span> The handwriting stops at Step 3. The remaining steps are:
+      <div class="formula-sm">E(3X̄ₙ) = 3 · E(X̄ₙ) = 3 · θ/3 = θ  (unbiased)<br>
+      Var(X̄ₙ) = Var(Xᵢ)/n = (3 − θ²)/(9n)<br>
+      Var(3X̄ₙ) = 9 · (3 − θ²)/(9n) = (3 − θ²)/n<br>
+      lim₍ₙ→∞₎ Var(3X̄ₙ) = (3 − θ²) · lim (1/n) = 0</div></div></div>
+    <div class="big-result">E(3X̄ₙ) = θ and Var(3X̄ₙ) = (3 − θ²)/n → 0 ⇒ <b>3X̄ₙ is a consistent estimator of θ</b></div>
+  </div>
+
+  <div class="problem">
+    <h3>Problem 3: X̄ is consistent for 1/θ in the geometric distribution; consistent estimator of e^(1/θ)</h3>
+    <div class="src">Source: p04</div>
+    <p>If X₁, X₂, …, Xₙ are n observations from a geometric distribution with parameter θ, show that X̄ is a consistent estimator of 1/θ. Also find a consistent estimator of e^(1/θ).</p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <div class="formula-sm">P(x) = (1 − θ)^(x−1) · θ,  x = 1, 2, 3, …    Mean = 1/θ,  Var(X) = (1 − θ)/θ²<br>(This pmf is often written (1 − p)^(x−1) · p.)</div>
+    <div class="step"><div class="step-num">1</div><div>E(Xᵢ) = 1/θ and Var(Xᵢ) = (1 − θ)/θ² for every i = 1, …, n. So E(X̄) = 1/θ.</div></div>
+    <div class="step"><div class="step-num">2</div><div>
+      <div class="formula-sm">Var(X̄) = Var(ΣXᵢ/n) = (1/n²)[ Var(X₁) + … + Var(Xₙ) ] = (1/n²) · n · (1 − θ)/θ² = (1 − θ)/(nθ²)</div></div></div>
+    <div class="step"><div class="step-num">3</div><div>lim₍ₙ→∞₎ Var(X̄) = (lim 1/n) · (1 − θ)/θ² = 0. Together with E(X̄) = 1/θ, this means X̄ is consistent for 1/θ.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Invariance property:</b> if Tₙ is consistent for γ(θ) and ψ is continuous, then ψ(Tₙ) is consistent for ψ(γ(θ)). eˣ is continuous, so e^(X̄) is consistent for e^(1/θ).</div></div>
+    <div class="big-result"><b>X̄</b> is consistent for 1/θ;  <b>e^(X̄)</b> is a consistent estimator of e^(1/θ)</div>
+  </div>
+</section>
+
+<!-- ===================== UNBIASED ===================== -->
+<section id="unbiased">
+  <h2>2. Unbiased Estimator</h2>
+  <div class="highlight theory"><b>Theory note (p05).</b> θ̂ is an unbiased estimator of θ if <b>E(θ̂) = θ</b>. If E(θ̂) ≠ θ, the estimator is biased. E(θ̂) &lt; θ means negative bias, and E(θ̂) &gt; θ means positive bias.</div>
+
+  <div class="problem">
+    <h3>Problem 4: Mobile-phone lives: sampling distribution of the mean; S₁² is biased, S² is unbiased <span class="imp">IMPORTANT</span></h3>
+    <div class="src">Source: p06–p07</div>
+    <p>A company makes 3 types of mobile phone. Their lives are 2, 3 and 4 years. Construct the sampling distribution of the average life using samples of size 2, and show that the sample mean is an unbiased estimator of the population mean life. Also show that S₁² is not an unbiased estimator of the population variance, but S² is, where</p>
+    <div class="formula-sm">S₁² = (1/n) Σᵢ₌₁ⁿ (Xᵢ − X̄)²    and    S² = (1/(n−1)) Σᵢ₌₁ⁿ (Xᵢ − X̄)²</div>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <div class="step"><div class="step-num">1</div><div>Population {2, 3, 4}:  μ = (2 + 3 + 4)/3 = <b>3</b>;  σ² = [(2−3)² + (3−3)² + (4−3)²]/3 = <b>2/3</b>.</div></div>
+    <div class="step"><div class="step-num">2</div><div>N = 3, n = 2. The number of possible samples (with replacement) is Nⁿ = 3² = <b>9</b>.</div></div>
+    <div class="step"><div class="step-num">3</div><div>
+      <table>
+        <tr><th>Sample</th><th>Observations</th><th>Mean x̄</th><th>Σ(xᵢ − x̄)²</th><th>S₁² (÷2)</th><th>S² (÷1)</th></tr>
+        <tr><td>1</td><td>2, 2</td><td>2</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>2</td><td>2, 3</td><td>2.5</td><td>0.5</td><td>0.25</td><td>0.5</td></tr>
+        <tr><td>3</td><td>2, 4</td><td>3</td><td>2</td><td>1</td><td>2</td></tr>
+        <tr><td>4</td><td>3, 2</td><td>2.5</td><td>0.5</td><td>0.25</td><td>0.5</td></tr>
+        <tr><td>5</td><td>3, 3</td><td>3</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>6</td><td>3, 4</td><td>3.5</td><td>0.5</td><td>0.25</td><td>0.5</td></tr>
+        <tr><td>7</td><td>4, 2</td><td>3</td><td>2</td><td>1</td><td>2</td></tr>
+        <tr><td>8</td><td>4, 3</td><td>3.5</td><td>0.5</td><td>0.25</td><td>0.5</td></tr>
+        <tr><td>9</td><td>4, 4</td><td>4</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td><b>Total</b></td><td></td><td><b>27</b></td><td></td><td><b>3</b></td><td><b>6</b></td></tr>
+      </table>
+    </div></div>
+    <div class="step"><div class="step-num">4</div><div>
+      <div class="formula-sm">E(x̄) = 27/9 = 3 = μ  ⇒ x̄ is unbiased for μ<br>
+      E(S₁²) = 3/9 = 1/3 ≠ 2/3 = σ²  ⇒ S₁² is biased<br>
+      E(S²) = 6/9 = 2/3 = σ²  ⇒ S² is unbiased</div></div></div>
+    <div class="big-result"><b>x̄</b> is unbiased for μ, <b>S²</b> is unbiased for σ², and S₁² is <b>not</b> unbiased (E(S₁²) = 1/3 &lt; σ², a negative bias)</div>
+  </div>
+</section>
+
+<!-- ===================== MVUE ===================== -->
+<section id="mvue">
+  <h2>3. MVUE (Minimum Variance Unbiased Estimator)</h2>
+  <div class="highlight theory"><b>Theory notes (p07, p12).</b> MVUE: among all unbiased estimators, the one with the smallest variance. <b>Cramér–Rao inequality:</b> Var(θ̂) ≥ 1/I(θ), where I(θ) is the Fisher information. <b>Uniqueness:</b> the MVUE is unique. If T₁ and T₂ are both MVUEs for θ, then T₁ = T₂.</div>
+
+  <div class="problem">
+    <h3>Problem 5: Comparing estimators t₁, t₂, t₃ of a normal mean <span class="imp">IMPORTANT</span></h3>
+    <div class="src">Source: p08–p09</div>
+    <p>A random sample X₁, X₂, X₃, X₄, X₅ of size 5 is drawn from a normal population with unknown mean μ. Consider the estimators</p>
+    <div class="formula-sm">t₁ = (X₁ + X₂ + X₃ + X₄ + X₅)/5;   t₂ = (X₁ + X₂)/2 + X₃;   t₃ = (2X₁ + X₂ + λX₃)/3</div>
+    <p>where λ is chosen so that t₃ is unbiased for μ. (i) Are t₁ and t₂ unbiased? (ii) Find λ. (iii) Which of t₁, t₂, t₃ is the best estimator?</p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <p>Each Xᵢ has mean μ and variance σ².</p>
+    <div class="step"><div class="step-num">i</div><div>
+      <div class="formula-sm">E(t₁) = Σᵢ₌₁⁵ E(Xᵢ)/5 = 5μ/5 = μ  ⇒ t₁ is unbiased<br>
+      E(t₂) = ½[E(X₁) + E(X₂)] + E(X₃) = ½(μ + μ) + μ = 2μ ≠ μ  ⇒ t₂ is biased</div></div></div>
+    <div class="step"><div class="step-num">ii</div><div>E(t₃) = μ ⇒ E[(2X₁ + X₂ + λX₃)/3] = μ.<br>
+      <span class="done-label">COMPLETED</span> (2μ + μ + λμ)/3 = μ ⇒ 3 + λ = 3 ⇒ <b>λ = 0</b>, so t₃ = (2X₁ + X₂)/3. This matches the variance of t₃ below, which uses only X₁ and X₂.</div></div>
+    <div class="step"><div class="step-num">iii</div><div>
+      <div class="formula-sm">Var(t₁) = (1/25)[Var(X₁) + … + Var(X₅)] = 5σ²/25 = σ²/5<br>
+      Var(t₂) = ¼[Var(X₁) + Var(X₂)] + Var(X₃) = ½σ² + σ² = (3/2)σ²<br>
+      Var(t₃) = (1/9)[4Var(X₁) + Var(X₂)] = (1/9)(4σ² + σ²) = (5/9)σ²</div>
+      <div class="highlight3">⚠ Correction: the handwriting writes "Var(t₁) + … + Var(t₅)" inside the bracket for Var(t₁). It should be Var(X₁) + … + Var(X₅). The result σ²/5 is correct.</div>
+      Comparison: σ²/5 = 0.2σ² &lt; 5σ²/9 ≈ 0.556σ² &lt; 1.5σ². Also, t₂ is biased, so it cannot be the MVUE anyway.</div></div>
+    <div class="big-result">t₁ and t₃ are unbiased, t₂ is biased, and λ = 0. Var(t₁) = σ²/5 is the smallest ⇒ <b>t₁ is the best (MVUE) estimator</b></div>
+  </div>
+</section>
+
+<!-- ===================== SUFFICIENCY ===================== -->
+<section id="sufficiency">
+  <h2>4. Sufficiency</h2>
+  <div class="highlight theory"><b>Theory note (p10–p11): Neyman–Fisher Factorization Theorem.</b> Let X₁, …, Xₙ have joint density or mass function f(x₁, …, xₙ; θ). A statistic T(X) is sufficient for θ <b>if and only if</b>
+    <div class="formula-sm">f(x₁, x₂, …, xₙ; θ) = g(T(x); θ) · h(x)</div>
+    where g depends on the data only through T(x) (and on θ), and h(x) does not depend on θ.</div>
+
+  <div class="problem">
+    <h3>Problem 6: Sufficient statistic for θ in the exponential distribution</h3>
+    <div class="src">Source: p11–p12</div>
+    <p>If X₁, X₂, …, Xₙ are a random sample from the exponential distribution, find the sufficient statistic for θ.</p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <div class="step"><div class="step-num">1</div><div>pdf: f(x, θ) = θ e^(−θx),  x &gt; 0, θ &gt; 0.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Joint pdf:
+      <div class="formula-sm">f(x₁, …, xₙ; θ) = f(x₁, θ) · f(x₂, θ) ⋯ f(xₙ, θ) = θe^(−θx₁) · θe^(−θx₂) ⋯ θe^(−θxₙ)<br>
+      = θⁿ · e^(−θ Σxᵢ) · 1   (eˣ · eʸ = eˣ⁺ʸ)<br>
+      = g(T(x), θ) · h(x)</div></div></div>
+    <div class="step"><div class="step-num">3</div><div>Here g(T(x), θ) = θⁿ e^(−θ T(x)) with T(x) = Σᵢ₌₁ⁿ xᵢ, and h(x) = 1, which is free of θ.</div></div>
+    <div class="big-result">By the factorization theorem, <b>T = Σᵢ₌₁ⁿ Xᵢ</b> is a sufficient statistic for θ</div>
+  </div>
+</section>
+
+<!-- ===================== MLE ===================== -->
+<section id="mle">
+  <h2>5. Maximum Likelihood Estimation (MLE)</h2>
+
+  <div class="problem">
+    <h3>Problem 7: MLE of p from 52 successes in 100 trials</h3>
+    <div class="src">Source: p12</div>
+    <p>A binomial experiment with n = 100 trials gives 52 successes. Find the maximum likelihood estimate of p. <span class="recon">(statement reconstructed from the working)</span></p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <div class="step"><div class="step-num">1</div><div>Likelihood: L(p) = ¹⁰⁰C₅₂ p⁵² (1 − p)⁴⁸, so
+      <div class="formula-sm">log L = log(¹⁰⁰C₅₂) + 52 log p + 48 log(1 − p)</div></div></div>
+    <div class="step"><div class="step-num">2</div><div>Differentiate with respect to p and set the result to zero:
+      <div class="formula-sm">d/dp(log L) = 0 + 52 · (1/p) + 48 · (1/(1 − p)) · (0 − 1) = 52/p − 48/(1 − p) = 0</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><span class="done-label">COMPLETED</span> 52(1 − p) = 48p ⇒ 52 = 100p ⇒ p̂ = 0.52.<br>
+      Check: d²/dp² log L = −52/p² − 48/(1 − p)² &lt; 0, so this is a maximum.</div></div>
+    <div class="big-result"><b>p̂ = 52/100 = 0.52</b> (the sample proportion of successes)</div>
+  </div>
+</section>
+
+<!-- ===================== INTERVAL ===================== -->
+<section id="interval">
+  <h2>6. Interval Estimation</h2>
+  <div class="formula">x̄ − z_{α/2} · σ/√n  ≤  μ  ≤  x̄ + z_{α/2} · σ/√n</div>
+
+  <div class="problem">
+    <h3>Problem 8: 95% confidence interval for μ (x̄ = 2.2, σ = 0.35, n = 11) <span class="imp">IMPORTANT</span></h3>
+    <div class="src">Source: p13</div>
+    <p>A sample of n = 11 from a population with σ = 0.35 has mean x̄ = 2.2. Construct a 95% confidence interval for the population mean μ. <span class="recon">(statement reconstructed from the working)</span></p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <div class="step"><div class="step-num">1</div><div>For 95% confidence, α = 0.05 and z_{α/2} = z_{0.025} = <b>1.96</b>.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Substitute:
+      <div class="formula-sm">2.2 − 1.96 · 0.35/√11  ≤  μ  ≤  2.2 + 1.96 · 0.35/√11</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><span class="done-label">COMPLETED</span> The handwriting stops at the substituted form.
+      <div class="formula-sm">√11 = 3.3166;  σ/√n = 0.35/3.3166 = 0.10553<br>
+      Margin of error = 1.96 × 0.10553 = 0.2068<br>
+      2.2 − 0.2068 = 1.9932;   2.2 + 0.2068 = 2.4068</div></div></div>
+    <div class="big-result">95% CI: <b>1.9932 ≤ μ ≤ 2.4068</b>, i.e. approximately (1.99, 2.41)</div>
+  </div>
+
+  <div class="problem">
+    <h3>Problem 9: Confidence level that corresponds to z_{α/2} = 1.28 <span class="imp">IMPORTANT</span></h3>
+    <div class="src">Source: p13–p14</div>
+    <p>If z_{α/2} = 1.28, find the confidence level. <span class="recon">(statement reconstructed from the working)</span></p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <p>Table conventions: the total area under the standard normal curve is 1, and each half is 0.5. For a positive z₀, the table gives P(0 ≤ Z ≤ z₀). For a negative z₀, use P(z₀ ≤ Z ≤ 0). The tail beyond z_{α/2} has area α/2.</p>
+    <div class="step"><div class="step-num">1</div><div>P(Z ≥ z_{α/2}) = α/2  ⇒  P(Z ≥ 1.28) = α/2</div></div>
+    <div class="step"><div class="step-num">2</div><div>
+      <div class="formula-sm">P(Z ≥ 1.28) = 0.5 − P(0 ≤ Z ≤ 1.28) = 0.5 − 0.4 = 0.1</div>
+      (From the table, P(0 ≤ Z ≤ 1.28) = 0.3997 ≈ 0.4.)</div></div>
+    <div class="step"><div class="step-num">3</div><div>α/2 = 0.1 ⇒ α = 0.2 = 20% ⇒ 1 − α = 0.8</div></div>
+    <div class="big-result">Confidence level = (1 − α) × 100 = <b>80%</b></div>
+  </div>
+</section>
+
+<!-- ===================== LIKELIHOOD RATIO ===================== -->
+<section id="lrt">
+  <h2>7. Likelihood Ratio</h2>
+
+  <div class="problem">
+    <h3>Problem 10: Likelihood ratio L(μ₁)/L(μ₀) for a normal mean</h3>
+    <div class="src">Source: p15–p16</div>
+    <p>Let X₁, …, Xₙ be a sample from N(μ, σ²) with σ known. Simplify the likelihood ratio L(μ₁)/L(μ₀) used to test H₀: μ = μ₀ against H₁: μ = μ₁ (Neyman–Pearson / likelihood ratio test). <span class="recon">(statement reconstructed from the working)</span></p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <div class="step"><div class="step-num">1</div><div>
+      <div class="formula-sm">L(μ₁)/L(μ₀) = [ (1/(σ√(2π))) exp(−Σ(xᵢ − μ₁)²/(2σ²)) ] / [ (1/(σ√(2π))) exp(−Σ(xᵢ − μ₀)²/(2σ²)) ]</div>
+      The constants cancel:
+      <div class="formula-sm">= exp[ −Σ(xᵢ − μ₁)²/(2σ²) + Σ(xᵢ − μ₀)²/(2σ²) ] = exp[ −Σ{(xᵢ − μ₁)² − (xᵢ − μ₀)²} / (2σ²) ]</div>
+      <div class="highlight3">⚠ Correction: for a sample of size n, the likelihood has the constant (1/(σ√(2π)))ⁿ, not 1/(σ√(2π)). It cancels in the ratio either way, so the result is unaffected.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div>Simplify the numerator of the exponent (the xᵢ² terms cancel):
+      <div class="formula-sm">Σ[ xᵢ² + μ₁² − 2xᵢμ₁ − (xᵢ² + μ₀² − 2xᵢμ₀) ] = Σ[ μ₁² − 2xᵢμ₁ − μ₀² + 2xᵢμ₀ ]<br>
+      = nμ₁² − 2μ₁ · nx̄ − nμ₀² + 2μ₀ · nx̄   (Σ1 = n, Σxᵢ = nx̄)<br>
+      = n[μ₁² − 2μ₁x̄] − n[μ₀² − 2μ₀x̄]</div></div></div>
+    <div class="step"><div class="step-num">3</div><div>Complete the square by adding and subtracting x̄² inside each bracket:
+      <div class="formula-sm">= n[μ₁² − 2μ₁x̄ + x̄² − x̄²] − n[μ₀² − 2μ₀x̄ + x̄² − x̄²]<br>
+      = n(μ₁ − x̄)² − nx̄² − n(μ₀ − x̄)² + nx̄²   (the nx̄² terms cancel)<br>
+      = n(x̄ − μ₁)² − n(x̄ − μ₀)²</div></div></div>
+    <div class="big-result"><b>L(μ₁)/L(μ₀) = exp[ −( n(x̄ − μ₁)² − n(x̄ − μ₀)² ) / (2σ²) ]</b></div>
+    <p class="recon"><span class="done-label">ADDED</span> Interpretation: the exponent simplifies to n(μ₁ − μ₀)(2x̄ − μ₀ − μ₁)/(2σ²). So for μ₁ &gt; μ₀ the ratio increases with x̄, and the best critical region has the form x̄ &gt; k.</p>
+  </div>
+</section>
+
+<!-- ===================== Z TEST ===================== -->
+<section id="ztest">
+  <h2>8. Z Test / Large Sample Test</h2>
+  <div class="highlight2 theory"><b>General procedure for a test (written on p17):</b>
+    <ol>
+      <li><b>Step I:</b> State H₀ and H₁. H₁ uses &lt;, &gt; or ≠.</li>
+      <li><b>Step II:</b> Decide whether the test is one-tailed or two-tailed (two-tailed if H₁ uses ≠), and choose α.</li>
+      <li><b>Step III:</b> Look up the critical value Z_α (or Z_{α/2}) in the table.</li>
+      <li><b>Step IV:</b> Compute the test statistic with the right formula.</li>
+      <li><b>Step V:</b> Compare and conclude. If |Z| ≤ |Z_α|, do not reject H₀. If |Z| &gt; |Z_α|, reject H₀ (accept H₁).</li>
+    </ol></div>
+
+  <div class="problem">
+    <h3>Problem 11: Large-sample Z test for a mean (n = 200, x̄ = 1600, S = 150, μ = 1570, α = 1%) <span class="imp">IMPORTANT</span></h3>
+    <div class="src">Source: p16–p17 (worked twice; merged)</div>
+    <p>A sample of 200 items has mean x̄ = 1600 and standard deviation S = 150. At the 1% level of significance, test whether the sample comes from a population with mean μ = 1570. <span class="recon">(statement reconstructed from the working)</span></p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <p>Given: n = 200, x̄ = 1600, S = 150, μ₀ = 1570, α = 1%.</p>
+    <div class="step"><div class="step-num">1</div><div><b>Hypotheses:</b> H₀: μ = 1570  vs  H₁: μ ≠ 1570.
+      <div class="highlight3">⚠ Correction (notation): the handwriting writes H₀: x̄ = μ, H₁: x̄ ≠ μ. Hypotheses are always about the <i>population</i> parameter, so they should read μ = 1570 and μ ≠ 1570.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Level of significance:</b> α = 1%. H₁ uses ≠, so the test is two-tailed.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Test statistic:</b> n = 200 is a large sample, so S can replace σ:
+      <div class="formula-sm">Z = (x̄ − μ₀) / (S/√n) ~ N(0, 1) under H₀</div></div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Computation:</b>
+      <div class="formula-sm">Z = (1600 − 1570) / (150/√200) = 30 / (150/14.142) = 30 / 10.607 = 2.83</div>
+      <div class="highlight3">⚠ Correction: Z = 2.83, not 10.60. Both handwritten workings write Z = 10.60, but 10.607 is the <i>denominator</i> 150/√200, not the ratio. The correct value is 30/10.607 = 2.828.</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Critical value &amp; decision:</b> two-tailed, α = 1% ⇒ Z_{α/2} = 2.58. |Z| = 2.83 &gt; 2.58, so Z falls in the rejection region. (The handwritten comparison 10.6 &gt; 2.58 reaches the same conclusion.)</div></div>
+    <div class="big-result">|Z| = 2.83 &gt; 2.58 ⇒ <b>Reject H₀</b> at the 1% level. The sample does not come from a population with mean 1570; the difference is significant.</div>
+    <details class="ans"><summary>Alternative working (from p16)</summary>
+      <p>The p16 working shows only Steps III–V:</p>
+      <div class="formula-sm">III: two-tailed and α = 1% ⇒ z_α = 2.58<br>
+      IV: Z = (x̄ − μ)/(S/√n) = (1600 − 1570)/(150/√200) = 10.60 (as written; it should be 2.83)<br>
+      V: |Z| = 10.6 &gt; 2.58 ⇒ we reject H₀ (the difference is significant)</div>
+      <p>It has the same arithmetic slip as p17 and reaches the same, correct conclusion.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ===================== t TEST ===================== -->
+<section id="ttest">
+  <h2>9. t Test / Small Sample Test</h2>
+  <div class="formula-sm">One-sample: t = (x̄ − μ) / (s/√n),  d.f. = n − 1,  s² = Σ(x − x̄)²/(n − 1)   [equivalently S/√(n − 1) if S uses divisor n]</div>
+  <div class="formula-sm">Two-sample (written on p20): t = (x̄ − ȳ) / ( S √(1/n₁ + 1/n₂) ),  d.f. = n₁ + n₂ − 2<br>
+  S = √[ (n₁s₁² + n₂s₂²)/(n₁ + n₂ − 2) ] = √[ (Σ(x − x̄)² + Σ(y − ȳ)²)/(n₁ + n₂ − 2) ]   (s₁², s₂² with divisor n)</div>
+
+  <h3>9a. One-sample t test</h3>
+  <div class="problem">
+    <h3>Problem 12: Thickness of insulating washers <span class="imp">IMPORTANT</span></h3>
+    <div class="src">Source: p18 (worked again on p21; merged)</div>
+    <p>A machine is designed to produce insulating washers for electrical devices with an average thickness of 0.025 cm. A random sample of 10 washers has an average thickness of 0.024 cm with a standard deviation of 0.002 cm. Test the significance of the deviation. The value of t for 9 degrees of freedom at the 5% level is 2.262.</p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <p>Given: μ = 0.025, n = 10, x̄ = 0.024, s = 0.002, α = 5%, d.f. = 9.</p>
+    <div class="step"><div class="step-num">1</div><div><b>Hypotheses:</b> H₀: μ = 0.025  vs  H₁: μ ≠ 0.025</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Level of significance:</b> α = 5%, two-tailed, d.f. = n − 1 = 9.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Test statistic:</b> n = 10 is a small sample and σ is unknown, so use t = (x̄ − μ)/(s/√n) with n − 1 d.f.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Computation:</b>
+      <div class="formula-sm">t = (0.024 − 0.025)/(0.002/√10) = −0.001/0.00063246 = −1.5811</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Critical value &amp; decision:</b> t_{α/2} = t_{0.025}(9) = 2.262. |t| = 1.581 &lt; 2.262.</div></div>
+    <div class="big-result">|t| = 1.581 &lt; 2.262 ⇒ <b>Do not reject H₀</b>. The deviation is not significant at 5%.</div>
+    <details class="ans"><summary>Alternative working (from p21)</summary>
+      <div class="formula-sm">I: μ = 0.025, n = 10, x̄ = 0.024, S = 0.002, α = 5%<br>
+      II: H₀: μ = 0.025, H₁: μ ≠ 0.025<br>
+      III: two-tailed, d.f. = 9, t_{α/2} = t_{5%/2} = t_{2.5%} = t_{0.025}(9) = 2.262<br>
+      IV: t = (0.024 − 0.025)/(0.002/√10) = −1.5<br>
+      V: |t| = 1.5 &lt; 2.262 ⇒ accept H₀</div>
+      <div class="highlight3">⚠ Correction: t = −1.581, not −1.5 (−0.001/0.00063246 = −1.581). The conclusion is unchanged.</div>
+    </details>
+  </div>
+
+  <div class="problem">
+    <h3>Problem 13: Mean IQ of 10 boys <span class="imp">IMPORTANT</span></h3>
+    <div class="src">Source: p18–p20 (worked again on p22; merged)</div>
+    <p>A random sample of 10 boys has the following IQs: 70, 120, 110, 101, 88, 83, 95, 98, 107, 100. Do these data support the assumption of a population mean IQ of 100?</p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <div class="step"><div class="step-num">1</div><div><b>Hypotheses:</b> H₀: μ = 100  vs  H₁: μ ≠ 100</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Level of significance:</b> take α = 5%, two-tailed, d.f. = n − 1 = 9.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Test statistic:</b> t = (x̄ − μ)/(s/√n) with 9 d.f.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Computation:</b> x̄ = Σx/n = 972/10 = <b>97.2</b>
+      <table>
+        <tr><th>X</th><td>70</td><td>120</td><td>110</td><td>101</td><td>88</td><td>83</td><td>95</td><td>98</td><td>107</td><td>100</td><td><b>Σ</b></td></tr>
+        <tr><th>X − x̄</th><td>−27.2</td><td>22.8</td><td>12.8</td><td>3.8</td><td>−9.2</td><td>−14.2</td><td>−2.2</td><td>0.8</td><td>9.8</td><td>2.8</td><td>0</td></tr>
+        <tr><th>(X − x̄)²</th><td>739.84</td><td>519.84</td><td>163.84</td><td>14.44</td><td>84.64</td><td>201.64</td><td>4.84</td><td>0.64</td><td>96.04</td><td>7.84</td><td><b>1833.6</b></td></tr>
+      </table>
+      Handwritten (p19–p20):
+      <div class="formula-sm">S² = Σ(x − x̄)²/n = 183.36,  S = 13.54<br>
+      t = (97.2 − 100)/(13.54/√10) = −2.8/4.2817 = −0.6539</div>
+      <div class="highlight3">⚠ Correction: S was computed with divisor n. The formula t = (x̄ − μ)/(s/√n) needs the unbiased s with divisor n − 1 (or S/√(n − 1) if S uses divisor n). Correct values:
+        <div class="formula-sm">s = √(1833.6/9) = √203.73 = 14.27;   s/√n = 14.27/3.1623 = 4.514<br>
+        t = −2.8/4.514 = −0.620</div></div></div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Critical value &amp; decision:</b> t_{0.025}(9) = 2.262. |t| = 0.620 &lt; 2.262. (The handwritten value 0.654 is also below 2.262.)</div></div>
+    <div class="big-result">|t| = 0.620 &lt; 2.262 ⇒ <b>Do not reject H₀</b>. The data support a population mean IQ of 100.</div>
+    <details class="ans"><summary>Alternative working (from p22)</summary>
+      <p>Same hypotheses, α = 5%, two-tailed, d.f. = 9, t_{0.025}(9) = 2.262, and the same table with Σ(Xᵢ − x̄)² = 1833.6. This working uses the <b>correct</b> divisor n − 1:</p>
+      <div class="formula-sm">S = √[Σ(Xᵢ − x̄)²/(n − 1)] = √(1833.6/9) = 14.27</div>
+      <p><span class="done-label">COMPLETED</span> It stops here. Continuing: t = (97.2 − 100)/(14.27/√10) = −2.8/4.514 = −0.620. |t| &lt; 2.262, so H₀ is not rejected. This matches the corrected main working.</p>
+    </details>
+  </div>
+
+  <h3>9b. Two-sample t test</h3>
+  <div class="problem">
+    <h3>Problem 14: Diet A vs Diet B (increase in weight of rats) <span class="imp">IMPORTANT</span></h3>
+    <div class="src">Source: p23–p24 [A.U. N/D 2011]</div>
+    <p>A group of 10 rats fed on diet A and another group of 8 rats fed on diet B recorded the following increases in weight (gms). Does this show that diet A is superior to diet B?</p>
+    <table>
+      <tr><th>Diet A (x₁)</th><td>5</td><td>6</td><td>8</td><td>1</td><td>12</td><td>4</td><td>3</td><td>9</td><td>6</td><td>10</td></tr>
+      <tr><th>Diet B (x₂)</th><td>2</td><td>3</td><td>6</td><td>8</td><td>10</td><td>1</td><td>2</td><td>8</td><td>—</td><td>—</td></tr>
+    </table>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <div class="step"><div class="step-num">1</div><div><b>Hypotheses:</b> H₀: μ₁ = μ₂  vs  H₁: μ₁ &gt; μ₂ (diet A is superior).
+      <div class="highlight3">⚠ Note: the handwriting also writes these as x̄₁ = x̄₂ / x̄₁ &gt; x̄₂. Hypotheses should be about the population means μ₁, μ₂.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Level of significance:</b> α = 5%, one-tailed (right). d.f. = n₁ + n₂ − 2 = 10 + 8 − 2 = 16.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Test statistic:</b> t = (x̄₁ − x̄₂) / √[S²(1/n₁ + 1/n₂)] with 16 d.f., where S² = (n₁s₁² + n₂s₂²)/(n₁ + n₂ − 2).</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Computation:</b>
+      <table>
+        <tr><th>x₁²</th><td>25</td><td>36</td><td>64</td><td>1</td><td>144</td><td>16</td><td>9</td><td>81</td><td>36</td><td>100</td><td><b>Σx₁ = 64, Σx₁² = 512</b></td></tr>
+        <tr><th>x₂²</th><td>4</td><td>9</td><td>36</td><td>64</td><td>100</td><td>1</td><td>4</td><td>64</td><td>—</td><td>—</td><td><b>Σx₂ = 40, Σx₂² = 282</b></td></tr>
+      </table>
+      <div class="formula-sm">x̄₁ = 64/10 = 6.4;   x̄₂ = 40/8 = 5<br>
+      s₁² = Σx₁²/n₁ − x̄₁² = 512/10 − 6.4² = 51.2 − 40.96 = 10.24<br>
+      s₂² = Σx₂²/n₂ − x̄₂² = 282/8 − 5² = 35.25 − 25 = 10.25<br>
+      S² = (10 × 10.24 + 8 × 10.25)/16 = (102.4 + 82)/16 = 184.4/16 = 11.525<br>
+      t = (6.4 − 5)/√[11.525 × (1/10 + 1/8)] = 1.4/√(11.525 × 0.225) = 1.4/√2.593 = 1.4/1.610 = 0.869</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Critical value &amp; decision:</b> t_{0.05}(16) = 1.746 (one-tailed). t = 0.869 &lt; 1.746.</div></div>
+    <div class="big-result">t = 0.869 &lt; 1.746 ⇒ <b>Do not reject H₀</b>. The data do not show that diet A is superior to diet B.</div>
+  </div>
+</section>
+
+<!-- ===================== F TEST ===================== -->
+<section id="ftest">
+  <h2>10. F Test</h2>
+  <div class="card">
+    <h3 style="margin-top:0;">F test: definition (notes from p24, no numerical)</h3>
+    <p>The F test is used <b>to compare variances</b>. If X ~ χ² with m d.f. and Y ~ χ² with n d.f. are independent, then</p>
+    <div class="formula">F = (X/m) / (Y/n)  ~  F(m, n)</div>
+    <p>H₀: there is no significant difference between the variances (σ₁² = σ₂²).<br>H₁: there is a significant difference.</p>
+    <p class="recon">In practice: F = s₁²/s₂² (larger variance in the numerator) with (n₁ − 1, n₂ − 1) d.f. Reject H₀ if F &gt; F_α. Practice problems are on the <a href="Numerical_Practice.html" style="color:var(--accent2);">Numerical Practice</a> page.</p>
+  </div>
+</section>
+
+<!-- ===================== NON-PARAMETRIC ===================== -->
+<section id="nonpar">
+  <h2>11. Non-parametric Tests</h2>
+
+  <h3>11a. Sign test</h3>
+  <div class="problem">
+    <h3>Problem 15: Sign test: is vitamin C effective in reducing colds?</h3>
+    <div class="src">Source: p26 (typed statement only, no handwritten solution)</div>
+    <p>Nutritionists and doctors have long believed that vitamin C is highly effective in reducing colds. To test this, 13 randomly chosen people take large daily doses of vitamin C under medical supervision for 1 year. Each person's number of colds that year is compared with their number of colds the previous year:</p>
+    <table>
+      <tr><th>Person</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+      <tr><th>Without vit. C</th><td>7</td><td>5</td><td>2</td><td>3</td><td>8</td><td>2</td><td>4</td><td>4</td><td>3</td><td>7</td><td>6</td><td>2</td><td>10</td></tr>
+      <tr><th>With vit. C</th><td>2</td><td>1</td><td>0</td><td>1</td><td>3</td><td>2</td><td>3</td><td>5</td><td>1</td><td>4</td><td>4</td><td>3</td><td>4</td></tr>
+      <tr><th>Sign</th><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>0</td><td>−</td><td>+</td><td>−</td><td>−</td><td>−</td><td>+</td><td>−</td></tr>
+    </table>
+    <p>Use the sign test at α = 0.05 to test whether vitamin C is effective in reducing colds.</p>
+  </div>
+  <div class="solution">
+    <h4>Solution <span class="done-label">COMPLETED</span> (the PDF has no handwritten solution; this is worked out here)</h4>
+    <div class="step"><div class="step-num">1</div><div><b>Hypotheses:</b> H₀: vitamin C has no effect, P(+) = P(−) = ½. H₁: vitamin C reduces colds, P(−) &gt; ½.</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Level of significance:</b> α = 0.05, one-tailed.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Test statistic:</b> X = number of + signs (the less frequent sign). Under H₀, X ~ Binomial(n, ½), with ties dropped.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Computation:</b> 10 minus signs, 2 plus signs, 1 tie (person 6, dropped) ⇒ n = 12, X = 2.
+      <div class="formula-sm">P(X ≤ 2) = [¹²C₀ + ¹²C₁ + ¹²C₂] / 2¹² = (1 + 12 + 66)/4096 = 79/4096 = 0.0193</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Decision:</b> p-value = 0.0193 &lt; α = 0.05. (Equivalently, the one-tailed 5% critical value for n = 12 is 2, and X = 2 ≤ 2.)</div></div>
+    <div class="big-result">p = 0.0193 &lt; 0.05 ⇒ <b>Reject H₀</b>. Vitamin C is effective in reducing colds.</div>
+  </div>
+
+  <h3>11b. Wilcoxon signed-rank test</h3>
+  <div class="problem">
+    <h3>Problem 16: Weights of army recruits before and after training</h3>
+    <div class="src">Source: p27 (worked again on p30; merged)</div>
+    <p>Ten young recruits went through a strenuous physical training programme in the Army. Their weights were recorded before and after the training. Use the Wilcoxon signed-rank statistic to test the hypothesis that the programme affects the average weight of recruits, with α = 0.05.</p>
+    <table>
+      <tr><th>Recruit</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+      <tr><th>Before</th><td>125</td><td>195</td><td>100</td><td>171</td><td>140</td><td>201</td><td>170</td><td>176</td><td>195</td><td>139</td></tr>
+      <tr><th>After</th><td>136</td><td>201</td><td>158</td><td>184</td><td>145</td><td>195</td><td>175</td><td>190</td><td>190</td><td>145</td></tr>
+    </table>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <div class="step"><div class="step-num">1</div><div><b>Hypotheses:</b> H₀: the programme does not affect weight (the median difference is 0). H₁: the programme affects weight (the median difference is ≠ 0). <span class="recon">(H₀/H₁ are not written in the PDF and are added here.)</span></div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Level of significance:</b> α = 0.05, two-tailed.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Test statistic:</b> T = min{T⁺, T⁻}, where T⁺ and T⁻ are the sums of the ranks of the positive and negative differences. Reject H₀ if T ≤ T_α.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Computation:</b> Dᵢ = After − Before = 11, 6, 58, 13, 5, <b>−6</b>, 5, 14, <b>−5</b>, 6;  n = 10 (no zero differences).
+      <p>Rank the |Dᵢ| in increasing order. Tied values get the average rank: the three 5s share ranks 1–3 (average 2) and the three 6s share ranks 4–6 (average 5).</p>
+      <table>
+        <tr><th>|Dᵢ|</th><td>5</td><td>5</td><td><b>5 (−)</b></td><td><b>6 (−)</b></td><td>6</td><td>6</td><td>11</td><td>13</td><td>14</td><td>58</td></tr>
+        <tr><th>Rank</th><td>2</td><td>2</td><td><b>2</b></td><td><b>5</b></td><td>5</td><td>5</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+      </table>
+      <div class="formula-sm">T⁺ = 2 + 2 + 5 + 5 + 7 + 8 + 9 + 10 = 48<br>
+      T⁻ = 2 + 5 = 7      (check: T⁺ + T⁻ = 55 = n(n+1)/2)<br>
+      T = min{48, 7} = 7</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Critical value &amp; decision:</b> n = 10, two-tailed, α = 0.05 ⇒ T_α = 8 (Wilcoxon table). T = 7 &lt; 8.</div></div>
+    <div class="big-result">T = 7 &lt; T_α = 8 ⇒ <b>Reject H₀</b> at 5%. The training programme affects the average weight of the recruits.</div>
+    <details class="ans"><summary>Alternative working (from p30)</summary>
+      <p>The same differences dᵢ = 11, 6, 58, 13, 5, −6, 5, 14, −5, 6 and the same ranking, with the negative ranks boxed: [2] and [5]. T⁻ = 2 + 5 = 7, T⁺ = 48, T = 7. With n = 10 and α = 0.05, T_α = 8, and T = 7 &lt; 8 ⇒ H₀ is rejected. This is identical to the main working.</p>
+    </details>
+  </div>
+
+  <h3>11c. Runs test (large-sample normal approximation)</h3>
+  <div class="formula-sm">E(R) = 2n₁n₂/(n₁ + n₂) + 1;    σ_R² = 2n₁n₂(2n₁n₂ − n₁ − n₂) / [ (n₁ + n₂)² (n₁ + n₂ − 1) ];    Z = (R − E(R))/σ_R</div>
+
+  <div class="problem">
+    <h3>Problem 17: Is a coin-toss sequence random?</h3>
+    <div class="src">Source: p27–p28 (worked again on p30–p31; merged)</div>
+    <p>You are analysing the sequence of heads (H) and tails (T) in a series of coin flips: <b>H H T H T T H H T T H H H T T</b>. Test whether the sequence is random.</p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <div class="step"><div class="step-num">1</div><div><b>Hypotheses:</b> H₀: the sequence is random. H₁: the sequence is not random.</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Level of significance:</b> α = 5%, two-tailed.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Test statistic:</b> R = number of runs. Use Z = (R − E(R))/σ_R ≈ N(0, 1).</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Computation:</b> code H = 1, T = 0: 1 1 0 1 0 0 1 1 0 0 1 1 1 0 0
+      <div class="formula-sm">Runs: HH | T | H | TT | HH | TT | HHH | TT  ⇒  R = 8<br>
+      N = 15, n₁ (H) = 8, n₂ (T) = 7<br>
+      E(R) = 1 + 2(8)(7)/15 = 1 + 112/15 = 8.4667<br>
+      σ_R² = 112(112 − 15)/(15² × 14) = 10864/3150 = 3.449,   σ_R = 1.857<br>
+      Z = (8 − 8.4667)/1.857 = −0.251</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Critical value &amp; decision:</b> Z_{α/2} = 1.96. |Z| = 0.251 &lt; 1.96.</div></div>
+    <div class="big-result">|Z| = 0.251 &lt; 1.96 ⇒ <b>Do not reject H₀</b>. The sequence is random.</div>
+    <details class="ans"><summary>Alternative working (from p30–p31)</summary>
+      <p>This working writes H₀ and H₁ (random / not random) and α = 5% explicitly, which the first working (p27–p28) omits. Otherwise the numbers are identical: n₁ = 8, n₂ = 7, N = 15, R = 8, E(R) = 8.4667, σ_R² = 3.449, σ_R = 1.857, Z = −0.251, Z_α = 1.96. |Z| &lt; 1.96 ⇒ H₀ is accepted and the sequence is random.</p>
+    </details>
+  </div>
+
+  <div class="problem">
+    <h3>Problem 18: Defective (D) vs good (G) items from a machine</h3>
+    <div class="src">Source: p28–p29 (worked again on p32; merged)</div>
+    <p>Some items produced by a machine are defective. If defective items do not occur randomly through the process, the machine needs adjusting. A quality-control engineer wants to know whether the sequence of defective (D) and good (G) items is random. The data are:</p>
+    <div class="formula-sm">GGGGG, DDD, GGGGGG, DDD, GGGGGGGGGG, DDDD, GGGGGGGGGGG, DDD, GGGGGGGGGGGG, DDDD</div>
+    <p>Test at α = 0.05 whether the sequence of defective and good items is random.</p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <div class="step"><div class="step-num">1</div><div><b>Hypotheses:</b> H₀: the sequence of D and G is random. H₁: it is not random.</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Level of significance:</b> α = 0.05, two-tailed.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Test statistic:</b> Z = (R − E(R))/σ_R ≈ N(0, 1). The sample is large.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Computation:</b>
+      <div class="formula-sm">G runs: 5 + 6 + 10 + 11 + 12 = 44 = n₁;   D runs: 3 + 3 + 4 + 3 + 4 = 17 = n₂;   N = 61<br>
+      R = 10 runs<br>
+      E(R) = 1 + 2(44)(17)/61 = 1 + 1496/61 = 25.5246<br>
+      σ_R² = 1496(1496 − 61)/(61² × 60) = 2146760/223260 = 9.6155,   σ_R = 3.1009 ≈ 3.10<br>
+      Z = (10 − 25.5246)/3.10 = −5.008   (with unrounded σ_R: −5.0065)</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Critical value &amp; decision:</b> Z_{α/2} = 1.96. |Z| = 5.01 &gt; 1.96.</div></div>
+    <div class="big-result">|Z| = 5.01 &gt; 1.96 ⇒ <b>Reject H₀</b>. The pattern of D and G items is not random, so the machine needs adjustment.</div>
+    <details class="ans"><summary>Alternative working (from p32)</summary>
+      <p>The numbers are identical: R = 10, n₁ = 44, n₂ = 17, N = 61, E(R) = 25.5246, σ_R² = 9.62, σ_R = 3.10, Z = (10 − 25.5246)/3.10 = −5.0079. |Z| = 5.0079 &gt; 1.96 ⇒ H₀ is rejected and the pattern is not random. (Unrounded σ_R gives Z = −5.0065. The conclusion is the same.)</p>
+    </details>
+  </div>
+
+  <h3>11d. Kolmogorov–Smirnov (Lilliefors) test</h3>
+  <div class="problem">
+    <h3>Problem 19: K-S test for normality</h3>
+    <div class="src">Source: p29 (incomplete in the PDF)</div>
+    <p>Test whether the data 1.8, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6 come from a normal distribution, using α = 0.05. <span class="recon">(statement reconstructed from the working; α = 0.05 assumed)</span></p>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <div class="step"><div class="step-num">1</div><div><b>Hypotheses:</b> H₀: the data come from a normal distribution. H₁: they do not.</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Level of significance:</b> α = 0.05.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Test statistic:</b> D = max |S(xᵢ) − F(zᵢ)|, where S(xᵢ) = i/n is the empirical CDF and F is the standard normal CDF at zᵢ = (xᵢ − x̄)/s. Because μ and σ are estimated from the data, this is the Lilliefors version. Also check |F(zᵢ) − (i − 1)/n|.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Computation (handwritten part):</b>
+      <div class="formula-sm">x̄ = 17.9/8 = 2.2375;   s = √[Σ(x − x̄)²/(n − 1)] = √(0.49875/7) = 0.267<br>
+      S(xᵢ) = i/n = 1/8, 2/8, …, 8/8;   zᵢ = (xᵢ − x̄)/s, e.g. (2 − 2.2375)/0.267</div>
+      <span class="done-label">COMPLETED</span> The handwriting stops here. The rest is worked out below:
+      <table>
+        <tr><th>i</th><th>xᵢ</th><th>zᵢ</th><th>F(zᵢ)</th><th>S(xᵢ) = i/8</th><th>|S(xᵢ) − F(zᵢ)|</th><th>|F(zᵢ) − (i−1)/8|</th></tr>
+        <tr><td>1</td><td>1.8</td><td>−1.639</td><td>0.0506</td><td>0.125</td><td>0.0744</td><td>0.0506</td></tr>
+        <tr><td>2</td><td>2.0</td><td>−0.890</td><td>0.1868</td><td>0.250</td><td>0.0632</td><td>0.0618</td></tr>
+        <tr><td>3</td><td>2.1</td><td>−0.515</td><td>0.3032</td><td>0.375</td><td>0.0718</td><td>0.0532</td></tr>
+        <tr><td>4</td><td>2.2</td><td>−0.140</td><td>0.4441</td><td>0.500</td><td>0.0559</td><td>0.0691</td></tr>
+        <tr><td>5</td><td>2.3</td><td>0.234</td><td>0.5926</td><td>0.625</td><td>0.0324</td><td>0.0926</td></tr>
+        <tr><td>6</td><td>2.4</td><td>0.609</td><td>0.7287</td><td>0.750</td><td>0.0213</td><td><b>0.1037</b></td></tr>
+        <tr><td>7</td><td>2.5</td><td>0.983</td><td>0.8373</td><td>0.875</td><td>0.0377</td><td>0.0873</td></tr>
+        <tr><td>8</td><td>2.6</td><td>1.358</td><td>0.9128</td><td>1.000</td><td>0.0872</td><td>0.0378</td></tr>
+      </table>
+      <div class="formula-sm">D = max = 0.1037  (at x = 2.4)</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Critical value &amp; decision:</b> for n = 8 and α = 0.05, the Lilliefors critical value is ≈ 0.285. (The ordinary K-S table value is 0.457, which also gives no rejection.) D = 0.104 &lt; 0.285.</div></div>
+    <div class="big-result">D = 0.104 &lt; 0.285 ⇒ <b>Do not reject H₀</b>. The data are consistent with a normal distribution.</div>
+  </div>
+</section>
+
+<!-- ===================== OTHER ===================== -->
+<section id="other">
+  <h2>12. Other: Grouped Data</h2>
+
+  <div class="problem">
+    <h3>Problem 20: Mean, median and mode of a grouped distribution of marks</h3>
+    <div class="src">Source: p25</div>
+    <p>Find the mean, median and mode of the following distribution of marks. <span class="recon">(statement reconstructed from the working)</span></p>
+    <table>
+      <tr><th>Marks</th><td>20–30</td><td>30–40</td><td>40–50</td><td>50–60</td><td>60–70</td><td>70–80</td></tr>
+      <tr><th>f</th><td>7</td><td>13</td><td>20</td><td>30</td><td>18</td><td>12</td></tr>
+    </table>
+  </div>
+  <div class="solution">
+    <h4>Solution</h4>
+    <div class="step"><div class="step-num">1</div><div>
+      <table>
+        <tr><th>Marks</th><th>f</th><th>Mid-value x</th><th>fx</th><th>Cumulative f</th></tr>
+        <tr><td>20–30</td><td>7</td><td>25</td><td>175</td><td>7</td></tr>
+        <tr><td>30–40</td><td>13</td><td>35</td><td>455</td><td>20</td></tr>
+        <tr><td>40–50</td><td>20 (= f₁)</td><td>45</td><td>900</td><td>40 (= m)</td></tr>
+        <tr><td><b>50–60</b></td><td><b>30 (= f)</b></td><td>55</td><td>1650</td><td><b>70</b></td></tr>
+        <tr><td>60–70</td><td>18 (= f₂)</td><td>65</td><td>1170</td><td>88</td></tr>
+        <tr><td>70–80</td><td>12</td><td>75</td><td>900</td><td>100</td></tr>
+        <tr><td><b>Total</b></td><td><b>N = 100</b></td><td></td><td><b>5250</b></td><td></td></tr>
+      </table>
+      <p class="recon">The handwriting gives only the total Σfx = 5250. The individual fx values are filled in here.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Mean:</b> x̄ = Σfx/Σf = 5250/100 = <b>52.5</b></div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Median:</b> N/2 = 50, so the median class is 50–60, with L = 50, f = 30, C = 10, and m = 40 (cumulative frequency before the median class).
+      <div class="formula-sm">Median = L + ((N/2 − m)/f) · C = 50 + ((50 − 40)/30) · 10 = 50 + 3.33 = 53.33</div></div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Mode:</b> the modal class is 50–60 (highest f), with L = 50, f = 30, f₁ = 20, f₂ = 18, C = 10.
+      <div class="formula-sm">Mode = L + ((f − f₁)/(2f − f₁ − f₂)) · C = 50 + (10/22) · 10 = 50 + 4.545 = 54.55</div></div></div>
+    <div class="big-result">Mean = <b>52.5</b>,  Median = <b>53.33</b>,  Mode = <b>54.55</b></div>
+    <div class="highlight3">⚠ Correction (rounding): the handwriting gives the mode as 54.54. 50 + 100/22 = 54.545…, which rounds to 54.55.</div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Statistical Inference · Worked Numericals (from the class PDF of important numerical questions) ·
+  <a href="index.html" style="color:var(--accent2);">Modules</a> ·
+  <a href="Numerical_Practice.html" style="color:var(--accent2);">Numerical Practice</a> ·
+  <a href="exam_questions.html" style="color:var(--accent2);">Exam Questions</a>
+</footer>
+
+</body>
+</html>

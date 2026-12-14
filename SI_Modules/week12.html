@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 12: Non-Parametric Tests – II | Statistical Inference</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .calc-row.two { grid-template-columns:1fr 1fr; }
+  textarea { width:100%; min-height:90px; background:var(--code); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:0.5rem 0.8rem; font-family:monospace; font-size:0.92rem; margin-bottom:0.5rem; }
+  .result-box table td, .result-box table th { padding:0.35rem 0.6rem; font-weight:400; }
+  .errnote { border-left:4px solid #ff6b6b; background:rgba(255,107,107,0.08); border-radius:0 8px 8px 0; padding:0.8rem 1rem; margin:0.8rem 0; }
+  .errnote b:first-child { color:#ff6b6b; }
+  .mini td, .mini th { padding:0.35rem 0.6rem; text-align:center; }
+  .ok { color:#00d4aa; font-weight:700; } .bad { color:#ff6b6b; font-weight:700; }
+  .sp { border:2px solid #f7c948; border-radius:12px; padding:1.4rem; margin-bottom:1.6rem; background:rgba(247,201,72,0.04); }
+  .sp > h3 { margin-top:0; color:#f7c948; }
+  .notesv { border-left:4px solid #94a3b8; background:rgba(148,163,184,0.07); border-radius:0 8px 8px 0; padding:0.8rem 1rem; margin:0.8rem 0; }
+  .notesv > b:first-child { color:#cbd5e1; }
+  .run { display:inline-block; padding:0.15rem 0.45rem; margin:0.15rem; border-radius:6px; font-family:monospace; font-weight:700; }
+  .rh { background:rgba(108,99,255,0.25); color:#c7c3ff; } .rt { background:rgba(0,212,170,0.2); color:#7ff0d6; }
+  .testgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1rem; }
+  .testgrid .card { margin:0; padding:1rem; }
+  .testgrid h4 { margin-top:0; color:var(--accent2); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎲 Week 12: Non-Parametric Tests – II</h1>
+  <p>Runs test for randomness · One-sample Kolmogorov–Smirnov test · Kruskal–Wallis H test · Description, properties &amp; applications of non-parametric tests · <b>Solved Problems</b></p>
+</header>
+<nav>
+  <a href="#runs" class="active">Runs Test</a>
+  <a href="#ks">K–S Test</a>
+  <a href="#kw">Kruskal–Wallis</a>
+  <a href="#solved">⭐ Solved Problems</a>
+  <a href="#why">Why Non-Parametric</a>
+  <a href="#properties">Properties &amp; Applications</a>
+  <a href="#revision">Quick Revision</a>
+  <a href="#practice">Practice</a>
+  <a href="#interactive">Interactive Tools</a>
+</nav>
+
+<div class="container">
+
+<div class="exam-banner">
+  <div class="eb-label">⭐⭐ #1 exam priority — Week 12 Solved Problems (weekday batch)</div>
+  <p style="margin:0;">The professor listed the <b>Week 12 Solved Problems</b> as the top exam priority. All four solved problems from the notes (Runs test ×2, Kolmogorov–Smirnov, Kruskal–Wallis) are reproduced step by step in the <a href="#solved" style="color:#f7c948;display:inline;margin:0;">Solved Problems</a> section. Each shows the notes' working and then a <b>verified, corrected</b> solution: several of the printed numbers in the notes are wrong, and in two problems the conclusion changes. The large-sample runs test is a <b>Z test</b>, and the Kruskal–Wallis H is compared with a <b>chi-square</b> table.</p>
+  <a href="exam_questions.html">→ See all important questions &amp; exam guidance</a>
+</div>
+
+<!-- ============ RUNS TEST ============ -->
+<section id="runs">
+  <h2>🔁 I. Runs Test (Test for Randomness) <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <ul>
+      <li>A <b>runs test</b> is a non-parametric test of whether a sequence of data is <b>random</b> or shows some pattern.</li>
+      <li>A <b>run</b> is a sequence of consecutive data points that share the same characteristic (e.g. above or below the median, H or T, defective or good).</li>
+      <li>The test checks whether the number of runs is consistent with what a random sequence would produce. <b>Too few runs</b> suggests clustering or a trend. <b>Too many runs</b> suggests systematic alternation.</li>
+    </ul>
+    <svg viewBox="0 0 700 120" width="100%" style="background:#12152a;border-radius:10px;">
+      <text x="15" y="25" fill="#94a3b8" font-size="12">Sequence H H T H T T H H T T H H H T T → 8 runs</text>
+      <g font-size="15" font-family="monospace" font-weight="bold" text-anchor="middle">
+        <rect x="20" y="40" width="70" height="34" rx="6" fill="rgba(108,99,255,0.3)" stroke="#6c63ff"/><text x="55" y="63" fill="#c7c3ff">H H</text>
+        <rect x="96" y="40" width="38" height="34" rx="6" fill="rgba(0,212,170,0.2)" stroke="#00d4aa"/><text x="115" y="63" fill="#7ff0d6">T</text>
+        <rect x="140" y="40" width="38" height="34" rx="6" fill="rgba(108,99,255,0.3)" stroke="#6c63ff"/><text x="159" y="63" fill="#c7c3ff">H</text>
+        <rect x="184" y="40" width="70" height="34" rx="6" fill="rgba(0,212,170,0.2)" stroke="#00d4aa"/><text x="219" y="63" fill="#7ff0d6">T T</text>
+        <rect x="260" y="40" width="70" height="34" rx="6" fill="rgba(108,99,255,0.3)" stroke="#6c63ff"/><text x="295" y="63" fill="#c7c3ff">H H</text>
+        <rect x="336" y="40" width="70" height="34" rx="6" fill="rgba(0,212,170,0.2)" stroke="#00d4aa"/><text x="371" y="63" fill="#7ff0d6">T T</text>
+        <rect x="412" y="40" width="100" height="34" rx="6" fill="rgba(108,99,255,0.3)" stroke="#6c63ff"/><text x="462" y="63" fill="#c7c3ff">H H H</text>
+        <rect x="518" y="40" width="70" height="34" rx="6" fill="rgba(0,212,170,0.2)" stroke="#00d4aa"/><text x="553" y="63" fill="#7ff0d6">T T</text>
+      </g>
+      <g font-size="11" fill="#f7c948" text-anchor="middle"><text x="55" y="95">1</text><text x="115" y="95">2</text><text x="159" y="95">3</text><text x="219" y="95">4</text><text x="295" y="95">5</text><text x="371" y="95">6</text><text x="462" y="95">7</text><text x="553" y="95">8</text></g>
+      <text x="610" y="63" fill="#94a3b8" font-size="12">n₁(H) = 8</text><text x="610" y="80" fill="#94a3b8" font-size="12">n₂(T) = 7</text>
+    </svg>
+    <h3>General Procedure</h3>
+    <div class="step"><div class="step-num">1</div><div><b>Hypotheses:</b> H₀: the sequence is random. H₁: the sequence is not random (it shows a pattern).</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Data preparation:</b> convert the data into a binary sequence, usually using the median: 1 for values <b>above</b> the median, 0 for values <b>at or below</b> it. Categorical data (H/T, D/G) are already binary.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Count the runs R.</b> A new run starts whenever the binary value changes. So R = 1 + (number of changes).</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Expected number of runs</b> (n₁, n₂ = counts of the two symbols):
+      <div class="formula">E(R) = μ<sub>R</sub> = 2n₁n₂/(n₁ + n₂) + 1</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Test statistic.</b> The standard large-sample form (used in Problem 2 of the notes) is
+      <div class="formula">σ<sub>R</sub> = √[ 2n₁n₂(2n₁n₂ − n₁ − n₂) / ((n₁ + n₂)²(n₁ + n₂ − 1)) ], &nbsp;&nbsp; Z = (R − μ<sub>R</sub>)/σ<sub>R</sub></div>
+      The notes' general procedure also prints the shortcut <span style="font-family:monospace;color:#f7c948;">Z = (R − E(R)) / √[(2R − 1)/(n₁ + n₂ − 1)]</span>.</div></div>
+    <div class="step"><div class="step-num">6</div><div><b>Significance:</b> compare |Z| with the standard normal critical value (1.96 at 5%, 2.58 at 1%, two-tailed) or use the p-value. If |Z| is greater, reject H₀.</div></div>
+    <div class="step"><div class="step-num">7</div><div><b>Interpret:</b> if H₀ is rejected, there is evidence the sequence is not random. Otherwise there is insufficient evidence to claim non-randomness.</div></div>
+    <div class="errnote"><b>Caution on the shortcut formula:</b> √[(2R − 1)/(n₁ + n₂ − 1)] is not the standard error of R. It uses the <i>observed</i> R, not n₁ and n₂, and it does not give the right variance. For the exam, use the σ<sub>R</sub> formula above (as in the notes' Problem 2). When n₁, n₂ ≤ 20, the exact approach is to compare R with lower/upper critical values from the runs (Swed–Eisenhart) table.</div>
+  </div>
+</section>
+
+<!-- ============ KS TEST ============ -->
+<section id="ks">
+  <h2>📶 II. One-Sample Kolmogorov–Smirnov Test <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <ul>
+      <li>A non-parametric test of whether a sample follows a <b>specified distribution</b>.</li>
+      <li>It compares the <b>empirical distribution function (EDF)</b> of the sample, S(x), with the <b>CDF</b> of the expected distribution, F(x).</li>
+      <li>It is sensitive to differences in both the <b>location and the shape</b> of the distributions.</li>
+      <li>Critical values come from tables specific to the Kolmogorov–Smirnov distribution.</li>
+    </ul>
+    <h3>General Procedure</h3>
+    <div class="step"><div class="step-num">1</div><div>H₀: the sample follows the specified distribution. H₁: it does not.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Collect a sample to test against the distribution.</div></div>
+    <div class="step"><div class="step-num">3</div><div>Clearly define the expected CDF F(x) (e.g. Normal(μ, σ), uniform, …).</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>EDF:</b> sort the data in ascending order. For each data point, S(x) = proportion of sample values ≤ x = i/n.</div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Test statistic:</b> the maximum absolute difference between the CDF and the EDF:
+      <div class="formula">D = max | F(x) − S(x) |</div>
+      Since S(x) jumps at each data point, check both sides of each jump: D = max over i of { i/n − F(x<sub>(i)</sub>), F(x<sub>(i)</sub>) − (i−1)/n }. Every term is a difference of two probabilities, so <b>0 ≤ D ≤ 1</b>.</div></div>
+    <div class="step"><div class="step-num">6</div><div>Critical value D<sub>α</sub> from the K–S table for sample size n and level α.</div></div>
+    <div class="step"><div class="step-num">7</div><div>If D &gt; D<sub>α</sub>, reject H₀.</div></div>
+    <div class="step"><div class="step-num">8</div><div>Rejecting H₀ means the sample does not follow the specified distribution. Otherwise there is insufficient evidence that it does not.</div></div>
+
+    <h3>Kolmogorov–Smirnov table — one-sample critical values D<sub>α</sub></h3>
+    <div style="overflow-x:auto;">
+    <table class="mini">
+      <tr><th>n \ α</th><th>0.01</th><th>0.05</th><th>0.10</th><th>0.15</th><th>0.20</th><th>n \ α</th><th>0.01</th><th>0.05</th><th>0.10</th><th>0.15</th><th>0.20</th></tr>
+      <tr><td>1</td><td>0.995</td><td>0.975</td><td>0.950</td><td>0.925</td><td>0.900</td><td>14</td><td>0.418</td><td>0.349</td><td>0.314</td><td>0.292</td><td>0.274</td></tr>
+      <tr><td>2</td><td>0.929</td><td>0.842</td><td>0.776</td><td>0.726</td><td>0.684</td><td>15</td><td>0.404</td><td>0.338</td><td>0.304</td><td>0.283</td><td>0.266</td></tr>
+      <tr><td>3</td><td>0.828</td><td>0.708</td><td>0.642</td><td>0.597</td><td>0.565</td><td>16</td><td>0.392</td><td>0.328</td><td>0.295</td><td>0.274</td><td>0.258</td></tr>
+      <tr><td>4</td><td>0.733</td><td>0.624</td><td>0.564</td><td>0.525</td><td>0.494</td><td>17</td><td>0.381</td><td>0.318</td><td>0.286</td><td>0.266</td><td>0.250</td></tr>
+      <tr><td>5</td><td>0.669</td><td>0.565</td><td>0.510</td><td>0.474</td><td>0.446</td><td>18</td><td>0.371</td><td>0.309</td><td>0.278</td><td>0.259</td><td>0.244</td></tr>
+      <tr><td>6</td><td>0.618</td><td>0.521</td><td>0.470</td><td>0.436</td><td>0.410</td><td>19</td><td>0.363</td><td>0.301</td><td>0.272</td><td>0.252</td><td>0.237</td></tr>
+      <tr><td>7</td><td>0.577</td><td>0.486</td><td>0.438</td><td>0.405</td><td>0.381</td><td>20</td><td>0.356</td><td>0.294</td><td>0.264</td><td>0.246</td><td>0.231</td></tr>
+      <tr><td>8</td><td>0.543</td><td>0.457</td><td>0.411</td><td>0.381</td><td>0.358</td><td>25</td><td>0.320</td><td>0.270</td><td>0.240</td><td>0.220</td><td>0.210</td></tr>
+      <tr><td>9</td><td>0.514</td><td>0.432</td><td>0.388</td><td>0.360</td><td>0.339</td><td>30</td><td>0.290</td><td>0.240</td><td>0.220</td><td>0.200</td><td>0.190</td></tr>
+      <tr><td>10</td><td>0.490</td><td>0.410</td><td>0.368</td><td>0.342</td><td>0.322</td><td>35</td><td>0.270</td><td>0.230</td><td>0.210</td><td>0.190</td><td>0.180</td></tr>
+      <tr><td>11</td><td>0.468</td><td>0.391</td><td>0.352</td><td>0.326</td><td>0.307</td><td>40</td><td>0.250</td><td>0.210</td><td>0.190</td><td>0.180</td><td>0.170</td></tr>
+      <tr><td>12</td><td>0.450</td><td>0.375</td><td>0.338</td><td>0.313</td><td>0.295</td><td>45</td><td>0.240</td><td>0.200</td><td>0.180</td><td>0.170</td><td>0.160</td></tr>
+      <tr><td>13</td><td>0.433</td><td>0.361</td><td>0.325</td><td>0.302</td><td>0.284</td><td>50</td><td>0.230</td><td>0.190</td><td>0.170</td><td>0.160</td><td>0.150</td></tr>
+      <tr><th colspan="6">Over 50</th><td>1.63/√n</td><td>1.36/√n</td><td>1.22/√n</td><td>1.14/√n</td><td>1.07/√n</td></tr>
+    </table>
+    </div>
+    <div class="highlight3"><b>Note:</b> these critical values assume F(x) is <b>fully specified</b>. If μ and σ are estimated from the same sample (as in the solved problem below), the proper test is the Lilliefors variant, which has smaller critical values (about 0.285 for n = 8 at 5%). The notes use the standard table.</div>
+  </div>
+</section>
+
+<!-- ============ KRUSKAL WALLIS ============ -->
+<section id="kw">
+  <h2>📦 III. Kruskal–Wallis H Test <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <ul>
+      <li>A non-parametric test of whether there are statistically significant differences between <b>two or more independent groups</b>.</li>
+      <li>An <b>extension of the Mann–Whitney U test</b> to more than two groups.</li>
+      <li>Used when the assumptions of parametric <b>one-way ANOVA</b> are not met.</li>
+      <li>Based on the <b>ranks</b> of the data; it compares the average ranks between groups.</li>
+      <li>H₀: there is no difference between the groups.</li>
+    </ul>
+    <h3>General Procedure</h3>
+    <div class="step"><div class="step-num">1</div><div>H₀: no difference between the groups. H₁: at least two groups differ.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Collect data from independent groups (ordinal or at least interval, not necessarily normal).</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Rank</b> all data points from all groups together (ties get average ranks).</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Test statistic:</b>
+      <div class="formula">H = [12 / (N(N + 1))] · Σ<sub>i=1</sub><sup>k</sup> (T<sub>i</sub>² / n<sub>i</sub>) − 3(N + 1)</div>
+      N = total number of observations, T<sub>i</sub> = <b>sum of ranks</b> of group i, n<sub>i</sub> = size of group i, k = number of groups.</div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Degrees of freedom:</b> df = k − 1.</div></div>
+    <div class="step"><div class="step-num">6</div><div><b>Critical value:</b> χ²<sub>α</sub>(k − 1) from the chi-squared table.</div></div>
+    <div class="step"><div class="step-num">7</div><div><b>Decision:</b> if H &gt; critical value, reject H₀; otherwise accept H₀.</div></div>
+    <div class="highlight2"><b>Checks:</b> ΣT<sub>i</sub> = N(N+1)/2. With many ties, divide H by C = 1 − Σ(t³ − t)/(N³ − N), where t is the size of each tie group. This makes H slightly larger.</div>
+  </div>
+</section>
+
+<!-- ============ SOLVED PROBLEMS ============ -->
+<section id="solved">
+  <h2>⭐ Week 12 Solved Problems (Weekday Batch) <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>All four solved problems from the Week 12 notes are below. For each one: the <b>question</b>, the <b>working as given in the notes</b> (so you recognise the expected format), the <b>errors found</b>, and a <b>complete corrected step-by-step solution</b> with verified arithmetic. In the exam, write the method in the corrected form.</p>
+    <table>
+      <tr><th>#</th><th>Problem</th><th>Notes' answer</th><th>Verified answer</th></tr>
+      <tr><td>SP1</td><td>Runs test — coin flips</td><td>R = 10, E(R) = 8, Z = 1.43</td><td>R = 8, E(R) = 8.47, σ<sub>R</sub> = 1.857, Z = −0.25 ⇒ random</td></tr>
+      <tr><td>SP2</td><td>Runs test — defective/good items</td><td>μ = 24.8, σ = 3.106, Z = −7.871 ⇒ reject</td><td>n₁ = 44, μ = 25.52, σ = 3.101, Z = −5.01 ⇒ reject (not random)</td></tr>
+      <tr><td>SP3</td><td>K–S one-sample normality test</td><td>D = 1.75 &gt; 0.457 ⇒ reject</td><td>D = 0.104 &lt; 0.457 ⇒ accept (normal)</td></tr>
+      <tr><td>SP4</td><td>Kruskal–Wallis — 3 teaching methods</td><td>H ≈ 10.8 &gt; 5.99 ⇒ reject</td><td>H = 2.88 &lt; 5.99 ⇒ accept (no difference)</td></tr>
+    </table>
+  </div>
+
+  <!-- SP1 -->
+  <div class="sp">
+    <h3>SP1 — Runs Test: Coin Flips</h3>
+    <p><b>Question.</b> Suppose you are analysing the sequence of heads (H) and tails (T) in a series of coin flips. The sequence is <b>H H T H T T H H T T H H H T T</b>. Test whether the sequence is random.</p>
+
+    <div class="notesv"><b>As given in the notes:</b><br>
+      H₀: the sequence is random; H₁: the sequence is not random.<br>
+      Assign 1 for H and 0 for T: 1 1 0 1 1 0 1 0 1 1 0 1 0 1 1 0 0.<br>
+      Count the runs: 10 runs. For this binary sequence n₁ = 10 and n₂ = 7.<br>
+      E(R) = 2n₁n₂/(n₁+n₂) + 1 = (2 × 10 × 7)/(10 + 7) + 1 = 8.<br>
+      Z = (R − E(R))/√[(2R − 1)/(n₁ + n₂ − 1)] = (10 − 8)/√[(2·10 − 1)/(10 + 7 − 1)] = 1.43.<br>
+      Compare |Z| with the critical value; if |Z| &gt; critical value, reject H₀. If H₀ is rejected, the coin flips are not entirely random; if not, there is not enough evidence to claim non-randomness.</div>
+
+    <div class="errnote"><b>Errors in the notes:</b>
+      <ul style="margin-bottom:0;">
+        <li>The binary string (17 digits) does not match the 15 given flips. The given sequence codes to 1 1 0 1 0 0 1 1 0 0 1 1 1 0 0, so n₁ = 8 (H) and n₂ = 7 (T).</li>
+        <li>Even the notes' own string has 12 runs, not 10.</li>
+        <li>2×10×7/17 + 1 = 9.24, not 8. And (10 − 8)/√(19/16) = 1.84, not 1.43.</li>
+        <li>No critical value or conclusion is given. The shortcut SE formula is non-standard (see the caution in the Runs section).</li>
+      </ul></div>
+
+    <h4>Corrected step-by-step solution</h4>
+    <div class="worked-step"><b>Step 1 — Hypotheses.</b> H₀: the sequence of H and T is random. H₁: it is not random. α = 0.05 (two-tailed).</div>
+    <div class="worked-step"><b>Step 2 — Code and count.</b> H → 1, T → 0:
+      <div class="formula-sm">1 1 0 1 0 0 1 1 0 0 1 1 1 0 0</div>
+      n₁ = number of H = <b>8</b>, n₂ = number of T = <b>7</b>, n = 15.</div>
+    <div class="worked-step"><b>Step 3 — Count runs.</b>
+      <span class="run rh">HH</span><span class="run rt">T</span><span class="run rh">H</span><span class="run rt">TT</span><span class="run rh">HH</span><span class="run rt">TT</span><span class="run rh">HHH</span><span class="run rt">TT</span> ⇒ <b>R = 8</b> runs.</div>
+    <div class="worked-step"><b>Step 4 — Expected runs.</b>
+      <div class="formula-sm">μ<sub>R</sub> = 2n₁n₂/(n₁ + n₂) + 1 = 2(8)(7)/15 + 1 = 112/15 + 1 = 7.467 + 1 = <b>8.467</b></div></div>
+    <div class="worked-step"><b>Step 5 — Standard deviation of R.</b>
+      <div class="formula-sm">σ<sub>R</sub>² = 2n₁n₂(2n₁n₂ − n₁ − n₂) / [(n₁ + n₂)²(n₁ + n₂ − 1)] = 112(112 − 15) / (15² × 14) = 112 × 97 / 3150 = 10864/3150 = 3.449<br>σ<sub>R</sub> = √3.449 = <b>1.857</b></div></div>
+    <div class="worked-step"><b>Step 6 — Z.</b>
+      <div class="formula-sm">Z = (R − μ<sub>R</sub>)/σ<sub>R</sub> = (8 − 8.467)/1.857 = <b>−0.25</b></div></div>
+    <div class="worked-step"><b>Step 7 — Decision.</b> Critical value z<sub>0.025</sub> = 1.96. |Z| = 0.25 &lt; 1.96.<br>
+      <i>Small-sample (exact) check:</i> for n₁ = 8, n₂ = 7 the runs table gives critical values 4 and 13 at 5%. R = 8 lies strictly between them, which agrees.</div>
+    <div class="big-result">|Z| = 0.25 &lt; 1.96 ⇒ <span class="ok">accept H₀</span>: there is no evidence against randomness; the coin-flip sequence can be regarded as random.</div>
+    <p style="font-size:0.85rem;color:#94a3b8;">If you are asked to use the notes' numbers (R = 10, n₁ = 10, n₂ = 7): μ<sub>R</sub> = 9.235, σ<sub>R</sub> = 1.930, Z = 0.40. That also gives accept H₀, so the conclusion is the same.</p>
+  </div>
+
+  <!-- SP2 -->
+  <div class="sp">
+    <h3>SP2 — Runs Test: Defective (D) vs Good (G) Items (α = 0.05)</h3>
+    <p><b>Question.</b> Some items produced by a machine are defective. If defective items are not produced randomly throughout the process, the machine needs adjustment. A quality-control engineer wants to know whether the sequence of defective (D) and good (G) items is random. The data are:</p>
+    <div class="formula-sm">GGGGG, DDD, GGGGGG, DDD, GGGGGGGGGG, DDDD, GGGGGGGGGGG, DDD, GGGGGGGGGGGG, DDDD</div>
+    <p>Test whether the distribution of defective and good items is random at α = 0.05.</p>
+
+    <div class="notesv"><b>As given in the notes:</b><br>
+      H₀: sequence is random; H₁: sequence is not random.<br>
+      There are r = 10 runs with n₁ = 43 (number of G) and n₂ = 17 (number of D), so n = 60. The sample is large, so:<br>
+      μ<sub>r</sub> = 1 + 2n₁n₂/(n₁ + n₂) = 1 + 2(43)(17)/(43 + 17) = 24.8<br>
+      σ<sub>r</sub> = √[2n₁n₂(2n₁n₂ − n₁ − n₂)/((n₁ + n₂)²(n₁ + n₂ − 1))] = √[(1462)(1402)/((3600)(59))] = 3.106<br>
+      z = (R − μ<sub>R</sub>)/σ<sub>R</sub> = (10 − 24.8)/3.106 = −7.871<br>
+      Critical value z<sub>α</sub> = 2.58 (two-tailed, α = 0.05). Since z<sub>α</sub> &lt; z<sub>cal</sub>, H₀ is rejected: the sequence of defective vs good items is not random.</div>
+
+    <div class="errnote"><b>Errors in the notes:</b>
+      <ul style="margin-bottom:0;">
+        <li>Counting the G's: 5 + 6 + 10 + 11 + 12 = <b>44</b>, not 43 (D's: 3 + 3 + 4 + 3 + 4 = 17 ✓).</li>
+        <li>Even with 43: 1 + 1462/60 = <b>25.37</b>, not 24.8.</li>
+        <li>(10 − 24.8)/3.106 = −4.76, not −7.871.</li>
+        <li>The two-tailed 5% critical value is <b>1.96</b> (2.58 is the 1% value).</li>
+        <li>The comparison should be |z<sub>cal</sub>| &gt; z<sub>α</sub>.</li>
+      </ul>
+      The final conclusion (reject H₀) is correct.</div>
+
+    <h4>Corrected step-by-step solution (n₁ = 44 G's)</h4>
+    <div class="worked-step"><b>Step 1.</b> H₀: the sequence is random; H₁: not random. α = 0.05, two-tailed.</div>
+    <div class="worked-step"><b>Step 2 — Runs and counts.</b> Each group of identical letters is one run: G, D, G, D, G, D, G, D, G, D ⇒ <b>R = 10</b>. n₁ = 44 (G: 5+6+10+11+12), n₂ = 17 (D: 3+3+4+3+4), n = 61. Since n₁, n₂ &gt; 20, use the normal approximation.</div>
+    <div class="worked-step"><b>Step 3 — Mean.</b>
+      <div class="formula-sm">μ<sub>R</sub> = 1 + 2n₁n₂/(n₁ + n₂) = 1 + 2(44)(17)/61 = 1 + 1496/61 = 1 + 24.525 = <b>25.525</b></div></div>
+    <div class="worked-step"><b>Step 4 — SD.</b>
+      <div class="formula-sm">2n₁n₂ = 1496; &nbsp; 2n₁n₂ − n₁ − n₂ = 1496 − 61 = 1435; &nbsp; (n₁+n₂)²(n₁+n₂−1) = 3721 × 60 = 223260<br>σ<sub>R</sub> = √(1496 × 1435 / 223260) = √(2146760/223260) = √9.6155 = <b>3.101</b></div></div>
+    <div class="worked-step"><b>Step 5 — Z.</b>
+      <div class="formula-sm">Z = (R − μ<sub>R</sub>)/σ<sub>R</sub> = (10 − 25.525)/3.101 = <b>−5.01</b></div></div>
+    <div class="worked-step"><b>Step 6 — Decision.</b> Critical value z<sub>0.025</sub> = 1.96. |Z| = 5.01 &gt; 1.96 (it also exceeds 2.58, so the result holds at 1%).</div>
+    <div class="big-result">|Z| = 5.01 &gt; 1.96 ⇒ <span class="bad">reject H₀</span>: the sequence of defective vs good items is <b>not random</b> (far fewer runs than expected, so defectives come in clusters). The machine needs adjustment.</div>
+    <p style="font-size:0.85rem;color:#94a3b8;">If you keep the notes' count n₁ = 43 (n = 60): μ<sub>R</sub> = 25.37, σ<sub>R</sub> = 3.106, Z = −4.95. The conclusion is the same.</p>
+  </div>
+
+  <!-- SP3 -->
+  <div class="sp">
+    <h3>SP3 — One-Sample Kolmogorov–Smirnov Test for Normality (α = 0.05)</h3>
+    <p><b>Question.</b> For a sample of 8 observations, test whether it follows a normal distribution. H₀: the sample comes from a normal distribution.<br>Sample data: <b>2.1, 2.5, 1.8, 2.0, 2.4, 2.2, 2.3, 2.6</b></p>
+
+    <div class="notesv"><b>As given in the notes:</b><br>
+      H₀: the sample follows a normal distribution; H₁: it does not. α = 0.05. The test statistic is the K–S one-sample statistic.<br>
+      Sorted: 1.8, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, each with frequency 1 (cumulative 1, 2, …, 8; total 8).<br>
+      S₀(X) = cumulative relative frequency of the 8 observations; F₀(X) = cumulative distribution under H₀ "where each integer would occur with probability 1/8". The table:
+      <table class="mini">
+        <tr><th>Score</th><th>"S₀(X)"</th><th>"F₀(X)"</th><th>"S₀(X) − F₀(X)"</th></tr>
+        <tr><td>1</td><td>1.8</td><td>1/8 = 0.125</td><td>1.675</td></tr>
+        <tr><td>2</td><td>2.0</td><td>2/8 = 0.25</td><td>1.75</td></tr>
+        <tr><td>3</td><td>2.1</td><td>3/8 = 0.375</td><td>1.725</td></tr>
+        <tr><td>4</td><td>2.2</td><td>4/8 = 0.5</td><td>1.7</td></tr>
+        <tr><td>5</td><td>2.3</td><td>5/8 = 0.625</td><td>1.675</td></tr>
+        <tr><td>6</td><td>2.4</td><td>6/8 = 0.75</td><td>1.65</td></tr>
+        <tr><td>7</td><td>2.5</td><td>7/8 = 0.875</td><td>1.625</td></tr>
+        <tr><td>8</td><td>2.6</td><td>8/8 = 1</td><td>1.6</td></tr>
+      </table>
+      D = max{S₀(X) − F₀(X)} = 1.75. The critical value of D for n = 8, α = 0.05 is 0.457. Since 1.75 exceeds it, the notes reject H₀ ("the observed scores are not normally distributed").</div>
+
+    <div class="errnote"><b>Errors in the notes (the method is invalid):</b>
+      <ul style="margin-bottom:0;">
+        <li>The "S₀(X)" column holds the <i>data values</i>, not cumulative proportions. The "F₀" column (i/8) is actually the sample EDF S(x). No normal CDF is ever computed.</li>
+        <li>"x − i/8" (e.g. 2.0 − 0.25 = 1.75) subtracts a probability from a measurement, which is meaningless.</li>
+        <li>D is a difference of two probabilities, so it can never exceed 1. D = 1.75 is impossible.</li>
+        <li>The conclusion is therefore wrong. The correct test below <b>does not reject</b> normality.</li>
+      </ul></div>
+
+    <h4>Corrected step-by-step solution</h4>
+    <div class="worked-step"><b>Step 1 — Hypotheses.</b> H₀: the data come from a normal distribution; H₁: they do not. α = 0.05, n = 8.</div>
+    <div class="worked-step"><b>Step 2 — Specify F(x).</b> μ and σ are not given, so estimate them from the sample:
+      <div class="formula-sm">x̄ = Σx/n = 17.9/8 = <b>2.2375</b><br>Σ(x − x̄)² = 0.49875 ⇒ s² = 0.49875/7 = 0.07125 ⇒ s = <b>0.2669</b></div>
+      F(x) = Φ((x − 2.2375)/0.2669).</div>
+    <div class="worked-step"><b>Step 3 — EDF and CDF table.</b> Sorted data; S(x<sub>(i)</sub>) = i/8, z = (x − x̄)/s, F = Φ(z):
+      <table class="mini">
+        <tr><th>i</th><th>x<sub>(i)</sub></th><th>z</th><th>F(x) = Φ(z)</th><th>S(x) = i/8</th><th>|S(x) − F(x)|</th><th>|F(x) − (i−1)/8|</th></tr>
+        <tr><td>1</td><td>1.8</td><td>−1.639</td><td>0.0506</td><td>0.125</td><td>0.0744</td><td>0.0506</td></tr>
+        <tr><td>2</td><td>2.0</td><td>−0.890</td><td>0.1868</td><td>0.250</td><td>0.0632</td><td>0.0618</td></tr>
+        <tr><td>3</td><td>2.1</td><td>−0.515</td><td>0.3032</td><td>0.375</td><td>0.0718</td><td>0.0532</td></tr>
+        <tr><td>4</td><td>2.2</td><td>−0.140</td><td>0.4441</td><td>0.500</td><td>0.0559</td><td>0.0691</td></tr>
+        <tr><td>5</td><td>2.3</td><td>0.234</td><td>0.5926</td><td>0.625</td><td>0.0324</td><td>0.0926</td></tr>
+        <tr><td>6</td><td>2.4</td><td>0.609</td><td>0.7287</td><td>0.750</td><td>0.0213</td><td><b>0.1037</b></td></tr>
+        <tr><td>7</td><td>2.5</td><td>0.983</td><td>0.8373</td><td>0.875</td><td>0.0377</td><td>0.0873</td></tr>
+        <tr><td>8</td><td>2.6</td><td>1.358</td><td>0.9128</td><td>1.000</td><td>0.0872</td><td>0.0378</td></tr>
+      </table></div>
+    <div class="worked-step"><b>Step 4 — D.</b> D = max of both difference columns = <b>0.104</b>, at x = 2.4 (just before the jump, S = 5/8 = 0.625 vs F = 0.7287). Using only |S − F| at the data points, as the notes' formula suggests, gives D = 0.087. Either way D is small.</div>
+    <svg viewBox="0 0 680 260" width="100%" style="background:#12152a;border-radius:10px;margin:0.6rem 0;">
+      <line x1="40" y1="230" x2="650" y2="230" stroke="#94a3b8"/><line x1="40" y1="20" x2="40" y2="230" stroke="#94a3b8"/>
+      <line x1="40" y1="30" x2="650" y2="30" stroke="#2d3748" stroke-dasharray="3,3"/><line x1="40" y1="130" x2="650" y2="130" stroke="#2d3748" stroke-dasharray="3,3"/>
+      <path d="M40.0,228.3 L50.0,227.9 L60.0,227.5 L70.0,226.9 L80.0,226.3 L90.0,225.6 L100.0,224.7 L110.0,223.8 L120.0,222.6 L130.0,221.3 L140.0,219.9 L150.0,218.2 L160.0,216.4 L170.0,214.3 L180.0,212.0 L190.0,209.4 L200.0,206.6 L210.0,203.5 L220.0,200.1 L230.0,196.5 L240.0,192.6 L250.0,188.5 L260.0,184.1 L270.0,179.4 L280.0,174.5 L290.0,169.4 L300.0,164.0 L310.0,158.5 L320.0,152.8 L330.0,147.1 L340.0,141.2 L350.0,135.2 L360.0,129.3 L370.0,123.3 L380.0,117.3 L390.0,111.5 L400.0,105.7 L410.0,100.1 L420.0,94.6 L430.0,89.3 L440.0,84.3 L450.0,79.4 L460.0,74.8 L470.0,70.5 L480.0,66.4 L490.0,62.5 L500.0,59.0 L510.0,55.7 L520.0,52.7 L530.0,49.9 L540.0,47.4 L550.0,45.2 L560.0,43.2 L570.0,41.3 L580.0,39.7 L590.0,38.3 L600.0,37.1 L610.0,36.0 L620.0,35.0 L630.0,34.2 L640.0,33.5" fill="none" stroke="#6c63ff" stroke-width="2.5"/>
+      <path d="M40,230 L140.0,230.0 L140.0,205.0 L240.0,205.0 L240.0,180.0 L290.0,180.0 L290.0,155.0 L340.0,155.0 L340.0,130.0 L390.0,130.0 L390.0,105.0 L440.0,105.0 L440.0,80.0 L490.0,80.0 L490.0,55.0 L540.0,55.0 L540.0,30.0 L640,30" fill="none" stroke="#00d4aa" stroke-width="2.5"/>
+      <line x1="440" y1="105" x2="440" y2="84.3" stroke="#ff6b6b" stroke-width="4"/>
+      <text x="448" y="100" fill="#ff6b6b" font-size="12">D = 0.104</text>
+      <text x="30" y="34" fill="#94a3b8" font-size="11" text-anchor="end">1</text><text x="30" y="134" fill="#94a3b8" font-size="11" text-anchor="end">0.5</text><text x="30" y="234" fill="#94a3b8" font-size="11" text-anchor="end">0</text>
+      <g fill="#94a3b8" font-size="11" text-anchor="middle"><text x="140" y="246">1.8</text><text x="240" y="246">2.0</text><text x="340" y="246">2.2</text><text x="440" y="246">2.4</text><text x="540" y="246">2.6</text></g>
+      <rect x="60" y="40" width="14" height="4" fill="#6c63ff"/><text x="80" y="45" fill="#e2e8f0" font-size="12">Normal CDF F(x), μ = 2.2375, σ = 0.2669</text>
+      <rect x="60" y="58" width="14" height="4" fill="#00d4aa"/><text x="80" y="63" fill="#e2e8f0" font-size="12">Sample EDF S(x)</text>
+    </svg>
+    <div class="worked-step"><b>Step 5 — Critical value.</b> From the K–S table: n = 8, α = 0.05 ⇒ D<sub>0.05</sub> = <b>0.457</b>.</div>
+    <div class="big-result">D = 0.104 &lt; 0.457 ⇒ <span class="ok">accept H₀</span>: the sample is consistent with a normal distribution.<br><span style="font-size:0.88rem;color:#94a3b8;">This also holds against the stricter Lilliefors critical value ≈ 0.285.</span></div>
+  </div>
+
+  <!-- SP4 -->
+  <div class="sp">
+    <h3>SP4 — Kruskal–Wallis Test: Three Teaching Methods (α = 0.05)</h3>
+    <p><b>Question.</b> Use the Kruskal–Wallis test to check whether there is a significant difference in effectiveness among three teaching methods A, B, C. Effectiveness scores:</p>
+    <table class="mini">
+      <tr><th>Method A</th><td>25</td><td>28</td><td>30</td><td>31</td><td>35</td></tr>
+      <tr><th>Method B</th><td>22</td><td>26</td><td>27</td><td>30</td><td>32</td></tr>
+      <tr><th>Method C</th><td>20</td><td>24</td><td>25</td><td>28</td><td>30</td></tr>
+    </table>
+
+    <div class="notesv"><b>As given in the notes:</b><br>
+      H₀: no difference between the teaching methods; H₁: there is a difference.<br>
+      Combined and ranked: 20, 22, 24, 25, 25, 26, 27, 28, 28, 30, 30, 30, 31, 32, 35 → ranks 1, 2, 3, 4.5, 4.5, 6, 7, 8.5, 8.5, 11, 11, 11, 13, 14, 15.<br>
+      H = [12/(N(N+1))] Σ T<sub>i</sub>²/n<sub>i</sub> − 3(N+1), "N = total number of observations = 14".<br>
+      H = (12/(15·15))((1²/5) + (2²/5) + … + (15²/5)) − 3(15 + 1) ⇒ H ≈ 10.8.<br>
+      df = k − 1 = 3 − 1 = 2; critical value χ²<sub>0.05</sub>(2) = 5.99. Since H = 10.8 &gt; 5.99, reject H₀: there is a significant difference in effectiveness among the three methods.</div>
+
+    <div class="errnote"><b>Errors in the notes:</b>
+      <ul style="margin-bottom:0;">
+        <li>N = 15, not 14.</li>
+        <li>The factor should be 12/(15 × 16), not 12/(15 × 15).</li>
+        <li>The formula needs the squared <b>rank sums of each group</b> (T<sub>A</sub>², T<sub>B</sub>², T<sub>C</sub>²), not the square of every individual rank.</li>
+        <li>The rank sums are never computed, and H ≈ 10.8 is wrong. The correct H = <b>2.88</b>, which <b>reverses the conclusion</b>.</li>
+      </ul>
+      The ranking of the combined data in the notes is correct.</div>
+
+    <h4>Corrected step-by-step solution</h4>
+    <div class="worked-step"><b>Step 1 — Hypotheses.</b> H₀: the three teaching methods are equally effective (same distribution / median). H₁: at least two methods differ. α = 0.05.</div>
+    <div class="worked-step"><b>Step 2 — Rank all N = 15 scores together</b> (ties averaged):
+      <table class="mini">
+        <tr><th>Score</th><td>20</td><td>22</td><td>24</td><td>25</td><td>25</td><td>26</td><td>27</td><td>28</td><td>28</td><td>30</td><td>30</td><td>30</td><td>31</td><td>32</td><td>35</td></tr>
+        <tr><th>Rank</th><td>1</td><td>2</td><td>3</td><td>4.5</td><td>4.5</td><td>6</td><td>7</td><td>8.5</td><td>8.5</td><td>11</td><td>11</td><td>11</td><td>13</td><td>14</td><td>15</td></tr>
+      </table>
+      Ties: 25 occupies positions 4, 5 → 4.5; 28 occupies 8, 9 → 8.5; 30 occupies 10, 11, 12 → 11.</div>
+    <div class="worked-step"><b>Step 3 — Rank sums per group.</b>
+      <table class="mini">
+        <tr><th>Method</th><th>Scores → ranks</th><th>T<sub>i</sub></th><th>n<sub>i</sub></th><th>T<sub>i</sub>²/n<sub>i</sub></th></tr>
+        <tr><td>A</td><td>25→4.5, 28→8.5, 30→11, 31→13, 35→15</td><td><b>52</b></td><td>5</td><td>2704/5 = 540.8</td></tr>
+        <tr><td>B</td><td>22→2, 26→6, 27→7, 30→11, 32→14</td><td><b>40</b></td><td>5</td><td>1600/5 = 320.0</td></tr>
+        <tr><td>C</td><td>20→1, 24→3, 25→4.5, 28→8.5, 30→11</td><td><b>28</b></td><td>5</td><td>784/5 = 156.8</td></tr>
+        <tr><th>Total</th><th></th><th>120</th><th>15</th><th>1017.6</th></tr>
+      </table>
+      Check: ΣT<sub>i</sub> = 120 = N(N+1)/2 = 15 × 16/2 ✓</div>
+    <div class="worked-step"><b>Step 4 — H statistic.</b>
+      <div class="formula-sm">H = [12/(N(N+1))] Σ T<sub>i</sub>²/n<sub>i</sub> − 3(N+1) = [12/(15 × 16)] × 1017.6 − 3(16)<br>= 0.05 × 1017.6 − 48 = 50.88 − 48 = <b>2.88</b></div>
+      <span style="font-size:0.85rem;color:#94a3b8;">Tie correction (optional): C = 1 − [(2³−2) + (2³−2) + (3³−3)]/(15³ − 15) = 1 − 36/3360 = 0.9893 ⇒ H<sub>adj</sub> = 2.88/0.9893 = 2.91.</span></div>
+    <div class="worked-step"><b>Step 5 — df and critical value.</b> df = k − 1 = 3 − 1 = <b>2</b>; χ²<sub>0.05</sub>(2) = <b>5.99</b>.</div>
+    <div class="big-result">H = 2.88 &lt; 5.99 ⇒ <span class="ok">accept H₀</span>: there is <b>no</b> statistically significant difference in effectiveness among the three teaching methods (the mean ranks 10.4, 8.0, 5.6 differ only by chance).</div>
+  </div>
+</section>
+
+<!-- ============ WHY NON-PARAMETRIC ============ -->
+<section id="why">
+  <h2>🤔 IV. Description, Properties &amp; Applications — When to Use Non-Parametric Tests</h2>
+  <div class="card">
+    <ul>
+      <li>Non-parametric tests are methods of analysis that <b>do not require the distribution to meet the usual assumptions</b> (especially normality). That is why they are also called <b>distribution-free tests</b>.</li>
+      <li>They are an alternative to parametric tests such as the <b>t-test or ANOVA</b>, which can be used only when the data satisfy certain criteria and assumptions.</li>
+    </ul>
+    <div class="grid3">
+      <div class="card" style="border-top:4px solid #6c63ff;"><h4 style="margin-top:0;">1. Data do not meet the population assumptions</h4><p>Parametric tests assume normality and homogeneous variance. Skewed data make the mean a poor measure of central tendency, because extreme values pull it. Parametric tests then lose power. Non-parametric tests work well with skewed distributions that are better described by the <b>median</b>.</p></div>
+      <div class="card" style="border-top:4px solid #00d4aa;"><h4 style="margin-top:0;">2. Sample size too small</h4><p>With a reasonably large sample a parametric test can be used. With a very small sample you may not be able to check the data's distribution, so a non-parametric test is the only suitable option.</p></div>
+      <div class="card" style="border-top:4px solid #f7c948;"><h4 style="margin-top:0;">3. Data are ordinal or nominal</h4><p>Parametric tests need continuous data. Non-parametric tests also handle <b>ordinal and nominal</b> data, and for such variables they are the only appropriate choice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="properties">
+  <h2>📚 Properties &amp; Applications of Each Test</h2>
+  <div class="testgrid">
+    <div class="card"><h4>Sign Test</h4><p><b>Description:</b> tests whether the median of a set of paired observations equals a hypothesised value, using only the <b>signs</b> (+/−) of the differences.<br><b>Properties:</b> robust to outliers; assumes no specific distribution.<br><b>Applications:</b> small samples or data that violate parametric assumptions; clinical trials and psychology.</p></div>
+    <div class="card"><h4>Wilcoxon Signed-Rank Test</h4><p><b>Description:</b> extension of the sign test that also uses the <b>magnitude</b> of the differences. It ranks the absolute differences and checks whether positive and negative ranks are balanced.<br><b>Properties:</b> robust to outliers and distributional variation; needs at least ordinal data.<br><b>Applications:</b> paired data when t-test assumptions fail or data are non-normal.</p></div>
+    <div class="card"><h4>Median Test</h4><p><b>Description:</b> compares the <b>medians</b> of two or more groups, by ranking/classifying all observations and testing whether the medians differ (χ²).<br><b>Properties:</b> non-parametric, robust to outliers, suitable for ordinal data.<br><b>Applications:</b> comparing central tendency of groups with small samples or when parametric assumptions fail.<br><span style="color:#ff6b6b;font-size:0.85rem;">Notes' slip: they call it "also known as the Wilcoxon Signed-Rank Test for two independent samples". The median test is <b>Mood's median test</b>. The Wilcoxon test for two independent samples is the rank-sum (Mann–Whitney) test.</span></p></div>
+    <div class="card"><h4>Mann–Whitney U Test</h4><p><b>Description:</b> tests whether the distributions of <b>two independent samples</b> differ, by ranking all observations and comparing rank sums.<br><b>Properties:</b> robust, works with ordinal data; assumes independence and equal-shaped distributions.<br><b>Applications:</b> two independent groups when t-test assumptions are not met.</p></div>
+    <div class="card"><h4>Runs Test</h4><p><b>Description:</b> evaluates the <b>randomness of a sequence</b> by counting runs (e.g. runs of consecutive increasing/decreasing values, or of the same symbol).<br><b>Properties:</b> sensitive to changes in data patterns; needs at least ordinal data.<br><b>Applications:</b> quality control, time-series analysis, genetics — finding patterns or trends.</p></div>
+    <div class="card"><h4>One-Sample Kolmogorov–Smirnov Test</h4><p><b>Description:</b> tests whether a sample follows a specified distribution by comparing the sample CDF with the hypothesised CDF.<br><b>Properties:</b> sensitive to differences <b>anywhere</b> in the distribution; for continuous data.<br><b>Applications:</b> testing normality; comparing a sample with a theoretical distribution.</p></div>
+    <div class="card"><h4>Kruskal–Wallis H Test</h4><p><b>Description:</b> extends Mann–Whitney to <b>three or more independent samples</b>; tests for differences in medians among groups.<br><b>Properties:</b> robust, works with ordinal data; assumes independence and equal-shaped distributions.<br><b>Applications:</b> three or more independent groups when one-way ANOVA assumptions are not met.</p></div>
+    <div class="card" style="border:1px solid #f7c948;"><h4 style="color:#f7c948;">Conclusion</h4><p>These tests are valuable alternatives to parametric tests for non-normal or ordinal data. The choice of test depends on the <b>nature of the data</b> and the <b>research question</b>: one sample or two, paired or independent, two groups or k groups, location or randomness or distribution fit.</p></div>
+  </div>
+  <div class="card" style="margin-top:1rem;">
+    <h3>Which test? — decision table</h3>
+    <table>
+      <tr><th>Question</th><th>Design</th><th>Non-parametric test</th><th>Parametric analogue</th></tr>
+      <tr><td>Median = M₀?</td><td>One sample</td><td>Sign test / Wilcoxon signed-rank</td><td>One-sample t</td></tr>
+      <tr><td>Before vs after?</td><td>Paired</td><td>Sign test / Wilcoxon signed-rank</td><td>Paired t</td></tr>
+      <tr><td>Two groups differ?</td><td>Independent</td><td>Mann–Whitney U / Median test</td><td>Two-sample t</td></tr>
+      <tr><td>k groups differ?</td><td>Independent</td><td>Kruskal–Wallis H / Median test</td><td>One-way ANOVA</td></tr>
+      <tr><td>Is the sequence random?</td><td>One ordered sequence</td><td>Runs test</td><td>—</td></tr>
+      <tr><td>Does the sample fit a distribution?</td><td>One sample</td><td>K–S one-sample (or χ² goodness of fit)</td><td>—</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ REVISION ============ -->
+<section id="revision">
+  <h2>⚡ Quick Revision / Key Formulas</h2>
+  <div class="card">
+    <table>
+      <tr><th>Test</th><th>Statistic</th><th>Reference distribution</th><th>Reject H₀ if</th></tr>
+      <tr><td>Runs test</td><td>μ<sub>R</sub> = 2n₁n₂/(n₁+n₂) + 1; σ<sub>R</sub>² = 2n₁n₂(2n₁n₂ − n₁ − n₂)/[(n₁+n₂)²(n₁+n₂−1)]; Z = (R − μ<sub>R</sub>)/σ<sub>R</sub></td><td>N(0,1) (large n); runs table (n₁, n₂ ≤ 20)</td><td>|Z| &gt; 1.96 (5%)</td></tr>
+      <tr><td>K–S one-sample</td><td>D = max|F(x) − S(x)|, S(x<sub>(i)</sub>) = i/n</td><td>K–S table; n &gt; 50: 1.36/√n (5%)</td><td>D &gt; D<sub>α</sub></td></tr>
+      <tr><td>Kruskal–Wallis</td><td>H = 12/(N(N+1)) ΣT<sub>i</sub>²/n<sub>i</sub> − 3(N+1)</td><td>χ²(k − 1)</td><td>H &gt; χ²<sub>α</sub>(k−1) (5.99 for df 2)</td></tr>
+    </table>
+    <div class="highlight3"><b>Exam traps from the solved problems:</b> (1) count runs and symbols carefully, letter by letter; (2) remember the "+1" in μ<sub>R</sub>; (3) two-tailed 5% z is 1.96, not 2.58; (4) D always lies between 0 and 1, so compare <i>probabilities</i>, not raw x values; (5) in H, square the <i>rank sums</i>, and use N(N+1) with the correct N; check ΣT<sub>i</sub> = N(N+1)/2.</div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice">
+  <h2>📝 Practice Questions</h2>
+  <div class="card">
+    <p><b>Q1.</b> A sequence of 30 M/F births has n₁ = 15, n₂ = 15 and R = 9 runs. Test randomness at 5%.</p>
+    <details class="ans"><summary>Show answer</summary>μ<sub>R</sub> = 2·225/30 + 1 = 16. σ<sub>R</sub>² = 450(450 − 30)/(900 × 29) = 189000/26100 = 7.241, so σ<sub>R</sub> = 2.691. Z = (9 − 16)/2.691 = −2.60. |Z| &gt; 1.96, so reject H₀: the sequence is not random (too few runs).</details>
+
+    <p><b>Q2.</b> Daily values: 12, 15, 9, 20, 18, 7, 14, 22, 11, 16. Code them above/below the median and count the runs.</p>
+    <details class="ans"><summary>Show answer</summary>Sorted: 7, 9, 11, 12, 14, 15, 16, 18, 20, 22, so the median = (14 + 15)/2 = 14.5. Codes (1 = above): 0 1 0 1 1 0 0 1 0 1. Runs: 0|1|0|11|00|1|0|1 = 8, with n₁ = n₂ = 5. μ<sub>R</sub> = 6, σ<sub>R</sub>² = 50·40/(100·9) = 2.222, so σ = 1.49 and Z = 1.34. Accept H₀ (random).</details>
+
+    <p><b>Q3.</b> In a K–S test with n = 20, the largest gap between the EDF and the hypothesised CDF is 0.31. Decide at 5% and at 1%.</p>
+    <details class="ans"><summary>Show answer</summary>D<sub>0.05</sub>(20) = 0.294 and D<sub>0.01</sub>(20) = 0.356. 0.31 &gt; 0.294, so reject H₀ at 5%. 0.31 &lt; 0.356, so accept at 1%.</details>
+
+    <p><b>Q4.</b> Kruskal–Wallis: three groups of sizes 4, 5, 6 (N = 15) have rank sums 20, 45, 55. Compute H and decide at 5%.</p>
+    <details class="ans"><summary>Show answer</summary>Check: 20 + 45 + 55 = 120 ✓. Σ T²/n = 400/4 + 2025/5 + 3025/6 = 100 + 405 + 504.17 = 1009.17. H = (12/240)(1009.17) − 48 = 50.46 − 48 = 2.46 &lt; 5.99, so accept H₀.</details>
+
+    <p><b>Q5.</b> Find the error: "D = max(x<sub>i</sub> − i/n) = 1.75 &gt; 0.457, so reject normality."</p>
+    <details class="ans"><summary>Show answer</summary>D must compare two cumulative probabilities: the hypothesised CDF F(x<sub>i</sub>) (e.g. Φ((x − x̄)/s)) and the EDF i/n. Subtracting i/n from the raw value x<sub>i</sub> is meaningless, and D can never exceed 1. Done properly, the 8-point sample gives D ≈ 0.104, and normality is not rejected.</details>
+
+    <p><b>Q6.</b> Give one description, one property and one application each for the runs test and the Kruskal–Wallis test.</p>
+    <details class="ans"><summary>Show answer</summary><b>Runs:</b> tests the randomness of a sequence by counting runs; sensitive to changes in data patterns and needs at least ordinal data; used in quality control and time-series analysis. <b>Kruskal–Wallis:</b> extends Mann–Whitney to 3+ independent groups by comparing rank sums; robust and works with ordinal data, assuming independence and equal-shaped distributions; used instead of one-way ANOVA when its assumptions fail.</details>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE ============ -->
+<section id="interactive">
+  <h2>🧪 Interactive Tools</h2>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0;color:#f7c948;">1. Runs Test Calculator</h3>
+    <p>Enter a symbol sequence (e.g. <code>HHTHTTHHTTHHHTT</code> or <code>GGGGGDDD…</code>) or numbers separated by commas. Numbers are coded 1 if above the median and 0 if at or below it.</p>
+    <div class="calc-row two">
+      <div><textarea id="r_in">H H T H T T H H T T H H H T T</textarea></div>
+      <div><label>α (two-tailed)</label><input type="number" id="r_a" value="0.05" step="0.01"><button onclick="runRuns()">Run test</button></div>
+    </div>
+    <div class="result-box" id="r_out">Result will appear here.</div>
+  </div>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0;color:#f7c948;">2. One-Sample K–S Test (Normal)</h3>
+    <p>Leave μ and σ blank to estimate them from the sample (x̄, s).</p>
+    <div class="calc-row">
+      <div><label>Data</label><input type="text" id="k_x" value="2.1, 2.5, 1.8, 2.0, 2.4, 2.2, 2.3, 2.6"></div>
+      <div><label>μ (optional)</label><input type="text" id="k_mu" value=""><label>σ (optional)</label><input type="text" id="k_sd" value=""></div>
+      <div><label>α</label><select id="k_a"><option value="0">0.01</option><option value="1" selected>0.05</option><option value="2">0.10</option><option value="3">0.15</option><option value="4">0.20</option></select><button onclick="runKS()">Run K–S test</button></div>
+    </div>
+    <div class="result-box" id="k_out">Result will appear here.</div>
+  </div>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0;color:#f7c948;">3. Kruskal–Wallis H Calculator</h3>
+    <p>One group per line.</p>
+    <div class="calc-row two">
+      <div><textarea id="h_in">25 28 30 31 35
+22 26 27 30 32
+20 24 25 28 30</textarea></div>
+      <div><label>α</label><input type="number" id="h_a" value="0.05" step="0.01"><button onclick="runKW()">Compute H</button></div>
+    </div>
+    <div class="result-box" id="h_out">Result will appear here.</div>
+  </div>
+</section>
+
+</div>
+
+<nav class="week-pagination" aria-label="Week navigation"><!--PAGINATION-->
+<a class="pg pg-prev" href="week11.html"><span class="pg-dir">← Previous</span><span class="pg-title">Week 11 – Non-Parametric Tests – I</span></a>
+<a class="pg pg-index" href="index.html">⌂ All Weeks</a>
+<a class="pg pg-next pg-disabled" aria-disabled="true"><span class="pg-dir">Next →</span><span class="pg-title">End of course</span></a>
+</nav>
+
+<script>
+function lgam(x){var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];var y=x,t=x+5.5;t-=(x+0.5)*Math.log(t);var s=1.000000000190015;for(var j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/x);}
+function gammp(a,x){if(x<=0)return 0;var gln=lgam(a);if(x<a+1){var ap=a,sum=1/a,del=sum;for(var n=0;n<1000;n++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*1e-15)break;}return sum*Math.exp(-x+a*Math.log(x)-gln);}var b=x+1-a,c=1e300,d=1/b,h=d;for(var i=1;i<1000;i++){var an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;var dl=d*c;h*=dl;if(Math.abs(dl-1)<1e-15)break;}return 1-Math.exp(-x+a*Math.log(x)-gln)*h;}
+function chiCDF(x,k){return gammp(k/2,x/2);}
+function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.5*x);var y=1-t*Math.exp(-x*x-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return s*y;}
+function normCDF(z){return 0.5*(1+erf(z/Math.SQRT2));}
+function invCDF(cdf,p,lo,hi){for(var i=0;i<200;i++){var m=(lo+hi)/2;if(cdf(m)<p)lo=m;else hi=m;}return (lo+hi)/2;}
+function chiInv(p,k){return invCDF(function(x){return chiCDF(x,k);},p,0,2000);}
+function zInv(p){return invCDF(normCDF,p,-40,40);}
+function fx(v,d){d=d===undefined?4:d;return isFinite(v)?(+v.toFixed(d)).toString():'—';}
+function nums(s){return s.split(/[\s,;]+/).filter(function(x){return x!=='';}).map(Number);}
+function el(id){return document.getElementById(id);}
+function verdict(rej){return rej?'<span class="bad">Reject H₀</span>':'<span class="ok">Accept (fail to reject) H₀</span>';}
+function rankAll(v){var idx=v.map(function(x,i){return [x,i];}).sort(function(a,b){return a[0]-b[0];}),r=new Array(v.length),i=0;while(i<idx.length){var j=i;while(j+1<idx.length&&idx[j+1][0]===idx[i][0])j++;var avg=(i+j+2)/2;for(var k=i;k<=j;k++)r[idx[k][1]]=avg;i=j+1;}return r;}
+var KSN=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,25,30,35,40,45,50];
+var KST=[[0.995,0.975,0.950,0.925,0.900],[0.929,0.842,0.776,0.726,0.684],[0.828,0.708,0.642,0.597,0.565],[0.733,0.624,0.564,0.525,0.494],[0.669,0.565,0.510,0.474,0.446],[0.618,0.521,0.470,0.436,0.410],[0.577,0.486,0.438,0.405,0.381],[0.543,0.457,0.411,0.381,0.358],[0.514,0.432,0.388,0.360,0.339],[0.490,0.410,0.368,0.342,0.322],[0.468,0.391,0.352,0.326,0.307],[0.450,0.375,0.338,0.313,0.295],[0.433,0.361,0.325,0.302,0.284],[0.418,0.349,0.314,0.292,0.274],[0.404,0.338,0.304,0.283,0.266],[0.392,0.328,0.295,0.274,0.258],[0.381,0.318,0.286,0.266,0.250],[0.371,0.309,0.278,0.259,0.244],[0.363,0.301,0.272,0.252,0.237],[0.356,0.294,0.264,0.246,0.231],[0.320,0.270,0.240,0.220,0.210],[0.290,0.240,0.220,0.200,0.190],[0.270,0.230,0.210,0.190,0.180],[0.250,0.210,0.190,0.180,0.170],[0.240,0.200,0.180,0.170,0.160],[0.230,0.190,0.170,0.160,0.150]];
+var KSB=[1.63,1.36,1.22,1.14,1.07],KSA=['0.01','0.05','0.10','0.15','0.20'];
+function ksCrit(n,j){if(n>50)return {v:KSB[j]/Math.sqrt(n),note:KSB[j]+'/√n'};var k=KSN.indexOf(n);if(k>=0)return {v:KST[k][j],note:'table'};for(k=0;k<KSN.length;k++)if(KSN[k]>n)break;var n0=KSN[k-1],n1=KSN[k],v=KST[k-1][j]+(KST[k][j]-KST[k-1][j])*(n-n0)/(n1-n0);return {v:v,note:'interpolated between n = '+n0+' and '+n1};}
+
+function runRuns(){
+  var raw=el('r_in').value.trim(),a=+el('r_a').value,seq,info='';
+  var tokens=raw.split(/[\s,;]+/).filter(function(x){return x!=='';});
+  var numeric=tokens.length>1&&tokens.every(function(t){return !isNaN(+t);});
+  if(numeric&&!tokens.every(function(t){return t==='0'||t==='1';})){var v=tokens.map(Number),s=v.slice().sort(function(p,q){return p-q;}),n=s.length,med=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;seq=v.map(function(x){return x>med?'1':'0';});info='Median = '+fx(med,4)+' ⇒ coded: '+seq.join(' ')+'<br>';}
+  else{seq=raw.replace(/[\s,;]+/g,'').split('');}
+  if(seq.length<2){el('r_out').innerHTML='Enter a longer sequence.';return;}
+  var sym=[];seq.forEach(function(c){if(sym.indexOf(c)<0)sym.push(c);});
+  if(sym.length!==2){el('r_out').innerHTML='The sequence must contain exactly two kinds of symbol (found: '+sym.join(', ')+').';return;}
+  var R=1;for(var i=1;i<seq.length;i++)if(seq[i]!==seq[i-1])R++;
+  var n1=seq.filter(function(c){return c===sym[0];}).length,n2=seq.length-n1,N=n1+n2;
+  var mu=2*n1*n2/N+1,v2=2*n1*n2*(2*n1*n2-n1-n2)/(N*N*(N-1)),sd=Math.sqrt(v2),z=(R-mu)/sd,zc=zInv(1-a/2);
+  el('r_out').innerHTML=info+'n₁ ('+sym[0]+') = '+n1+', n₂ ('+sym[1]+') = '+n2+', <b>R = '+R+'</b> runs<br>μ<sub>R</sub> = 2·'+n1+'·'+n2+'/'+N+' + 1 = '+fx(mu,4)+'<br>σ<sub>R</sub> = √['+2*n1*n2+'('+(2*n1*n2-N)+')/('+N+'²·'+(N-1)+')] = √'+fx(v2,4)+' = '+fx(sd,4)+'<br><b>Z = ('+R+' − '+fx(mu,3)+')/'+fx(sd,3)+' = '+fx(z,4)+'</b>, critical ±'+fx(zc,3)+', P = '+fx(2*(1-normCDF(Math.abs(z))),5)+'<br>'+verdict(Math.abs(z)>zc)+(Math.abs(z)>zc?' (sequence not random)':' (sequence random)')+((n1<=20&&n2<=20)?'<br><i>n₁, n₂ ≤ 20: an exact runs table is preferable; Z is an approximation.</i>':'');
+}
+function runKS(){
+  var x=nums(el('k_x').value).sort(function(p,q){return p-q;}),n=x.length,j=+el('k_a').value;
+  if(n<2){el('k_out').innerHTML='Enter at least 2 values.';return;}
+  var m=x.reduce(function(s,v){return s+v;},0)/n,s=Math.sqrt(x.reduce(function(t,v){return t+(v-m)*(v-m);},0)/(n-1));
+  var mus=el('k_mu').value.trim(),sds=el('k_sd').value.trim(),est=(mus===''||sds==='');
+  if(mus!=='')m=+mus;if(sds!=='')s=+sds;
+  var D=0,at='',rows='';
+  x.forEach(function(v,i){var F=normCDF((v-m)/s),Sp=(i+1)/n,Sm=i/n,d1=Math.abs(Sp-F),d2=Math.abs(F-Sm);if(d1>D){D=d1;at=v;}if(d2>D){D=d2;at=v+' (before jump)';}rows+='<tr><td>'+v+'</td><td>'+fx((v-m)/s,3)+'</td><td>'+fx(F,4)+'</td><td>'+fx(Sp,4)+'</td><td>'+fx(d1,4)+'</td><td>'+fx(d2,4)+'</td></tr>';});
+  var c=ksCrit(n,j);
+  el('k_out').innerHTML='μ = '+fx(m,4)+', σ = '+fx(s,4)+(est?' (estimated from the sample)':'')+'<table><tr><th>x</th><th>z</th><th>F(x)</th><th>S(x)</th><th>|S−F|</th><th>|F−S₋|</th></tr>'+rows+'</table><b>D = '+fx(D,4)+'</b> at x = '+at+'; D<sub>'+KSA[j]+'</sub>(n = '+n+') = '+fx(c.v,3)+' ('+c.note+')<br>'+verdict(D>c.v)+(D>c.v?' (the data do not follow the distribution)':' (the data are consistent with normality)');
+}
+function runKW(){
+  var G=el('h_in').value.trim().split(/\n+/).map(nums).filter(function(g){return g.length>0;}),a=+el('h_a').value,k=G.length;
+  if(k<2){el('h_out').innerHTML='Enter at least 2 groups.';return;}
+  var all=[],gi=[];G.forEach(function(g,i){g.forEach(function(v){all.push(v);gi.push(i);});});
+  var N=all.length,r=rankAll(all),T=G.map(function(){return 0;});r.forEach(function(rr,i){T[gi[i]]+=rr;});
+  var S=0,rows='';G.forEach(function(g,i){S+=T[i]*T[i]/g.length;rows+='<tr><td>Group '+(i+1)+'</td><td>'+g.length+'</td><td>'+fx(T[i],2)+'</td><td>'+fx(T[i]/g.length,3)+'</td><td>'+fx(T[i]*T[i]/g.length,3)+'</td></tr>';});
+  var H=12/(N*(N+1))*S-3*(N+1);
+  var cnt={};all.forEach(function(v){cnt[v]=(cnt[v]||0)+1;});var tc=0;Object.keys(cnt).forEach(function(key){var t=cnt[key];tc+=t*t*t-t;});var C=1-tc/(N*N*N-N),Hc=H/C;
+  var df=k-1,crit=chiInv(1-a,df),p=1-chiCDF(H,df);
+  el('h_out').innerHTML='N = '+N+', ΣT = '+fx(T.reduce(function(s,v){return s+v;},0),2)+' (should be N(N+1)/2 = '+N*(N+1)/2+')<table><tr><th>Group</th><th>n<sub>i</sub></th><th>T<sub>i</sub></th><th>mean rank</th><th>T<sub>i</sub>²/n<sub>i</sub></th></tr>'+rows+'</table><b>H = 12/('+N+'·'+(N+1)+') × '+fx(S,3)+' − 3('+(N+1)+') = '+fx(H,4)+'</b>'+(tc>0?' (tie-corrected H = '+fx(Hc,4)+')':'')+'<br>df = '+df+', χ²<sub>'+a+'</sub>('+df+') = '+fx(crit,3)+', P = '+fx(p,5)+'<br>'+verdict(H>crit);
+}
+document.querySelectorAll('nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('nav a').forEach(function(b){b.classList.remove('active');});a.classList.add('active');});});
+</script>
+</body>
+</html>

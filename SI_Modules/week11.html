@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 11: Non-Parametric Tests – I | Statistical Inference</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .calc-row.two { grid-template-columns:1fr 1fr; }
+  .result-box table td, .result-box table th { padding:0.35rem 0.6rem; font-weight:400; }
+  .errnote { border-left:4px solid #ff6b6b; background:rgba(255,107,107,0.08); border-radius:0 8px 8px 0; padding:0.8rem 1rem; margin:0.8rem 0; }
+  .errnote b:first-child { color:#ff6b6b; }
+  .mini td, .mini th { padding:0.35rem 0.6rem; text-align:center; }
+  .ok { color:#00d4aa; font-weight:700; } .bad { color:#ff6b6b; font-weight:700; }
+  .g1 { color:#f7c948; font-weight:700; text-decoration:underline; }
+  .testgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
+  .testgrid .card { margin:0; padding:1rem; }
+  .testgrid h4 { margin-top:0; color:var(--accent2); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔢 Week 11: Non-Parametric Tests – I</h1>
+  <p>Distribution-free methods · Sign test (one &amp; two sample) · Wilcoxon signed-rank test · Median test · Mann–Whitney U test · overview of Kruskal–Wallis, Friedman, McNemar, Runs</p>
+</header>
+<nav>
+  <a href="#intro" class="active">Non-Parametric Tests</a>
+  <a href="#catalogue">Common Tests</a>
+  <a href="#sign">Sign Test</a>
+  <a href="#wilcoxon">Signed-Rank Test</a>
+  <a href="#median">Median Test</a>
+  <a href="#mwu">Mann–Whitney U</a>
+  <a href="#ranking">Ranking &amp; Ties</a>
+  <a href="#revision">Quick Revision</a>
+  <a href="#practice">Practice</a>
+  <a href="#interactive">Interactive Tools</a>
+</nav>
+
+<div class="container">
+
+<div class="exam-banner">
+  <div class="eb-label">⭐ Exam relevance</div>
+  <p style="margin:0;">These tests are the basis of the <b>Week 12 Solved Problems</b> (the #1 exam priority), which also compares all of them (description / properties / applications). The <b>Z test</b> appears here as the large-sample normal approximation in the sign test and the Mann–Whitney U test, and the median test uses the <b>chi-square</b> statistic. Know each procedure step by step.</p>
+  <a href="exam_questions.html">→ See all important questions &amp; exam guidance</a>
+</div>
+
+<!-- ============ INTRO ============ -->
+<section id="intro">
+  <h2>🌐 I. Non-Parametric (Distribution-Free) Tests</h2>
+  <div class="card">
+    <p>This session covers the <b>sign test, signed-rank test, median test, Mann–Whitney test, run test, one-sample Kolmogorov–Smirnov test and Kruskal–Wallis H test</b>. The last three are worked in Week 12.</p>
+    <div class="highlight"><b>Definition.</b> A non-parametric method is a statistical method in which the data is <b>not required to fit a normal distribution</b>.</div>
+    <ul>
+      <li>Also known as <b>distribution-free tests</b>.</li>
+      <li>Used for analysing data when the <b>assumptions of parametric tests are not met</b>.</li>
+      <li>Parametric tests usually assume a specific distribution (usually normal) and require estimating population parameters such as means and variances.</li>
+      <li>Non-parametric tests make fewer assumptions about the underlying distribution. They are often used when the data are <b>ordinal, categorical, or not normally distributed</b>.</li>
+    </ul>
+    <div class="grid3">
+      <div class="card" style="border-top:4px solid #6c63ff;"><h4 style="margin-top:0;">Assumption-free</h4><p>They do not rely on assumptions about the shape or parameters of the population distribution, so they are robust and apply in many situations.</p></div>
+      <div class="card" style="border-top:4px solid #00d4aa;"><h4 style="margin-top:0;">Data types</h4><p>Especially useful for <b>ordinal, nominal or categorical</b> data. Parametric tests usually need interval or ratio data.</p></div>
+      <div class="card" style="border-top:4px solid #f7c948;"><h4 style="margin-top:0;">Ranking data</h4><p>Many are based on the <b>ranks</b> rather than actual values. This suits cases where the relative order matters more than the precise scale.</p></div>
+    </div>
+    <div class="two-col">
+      <div class="highlight3"><b>Less power:</b> when parametric assumptions <i>are</i> met, non-parametric tests are generally <b>less powerful</b> than their parametric counterparts. They are more robust when the assumptions are violated.</div>
+      <div class="highlight2"><b>Common use cases:</b> psychology, sociology, medicine and biology, where data often deviate from normality or involve categorical variables.</div>
+    </div>
+    <table>
+      <tr><th>Parametric test</th><th>Non-parametric counterpart</th><th>Situation</th></tr>
+      <tr><td>One-sample t / z test for mean</td><td>Sign test, Wilcoxon signed-rank (vs M₀)</td><td>One sample, location</td></tr>
+      <tr><td>Paired t test</td><td>Sign test (two-sample), Wilcoxon signed-rank</td><td>Two related samples</td></tr>
+      <tr><td>Two-sample (independent) t test</td><td>Mann–Whitney U, Median test</td><td>Two independent samples</td></tr>
+      <tr><td>One-way ANOVA</td><td>Kruskal–Wallis H, Median test (k groups)</td><td>k independent samples</td></tr>
+      <tr><td>Repeated-measures ANOVA</td><td>Friedman test</td><td>k related samples</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ CATALOGUE ============ -->
+<section id="catalogue">
+  <h2>🗂️ Common Non-Parametric Tests — Objective &amp; Example</h2>
+  <div class="testgrid">
+    <div class="card"><h4>Mann–Whitney U (Wilcoxon rank-sum)</h4><p><b>Objective:</b> compare the medians of <b>two independent</b> groups.<br><b>Example:</b> test scores of students taught by two different teaching methods.</p></div>
+    <div class="card"><h4>Wilcoxon Signed-Rank</h4><p><b>Objective:</b> compare the medians of <b>two related</b> groups.<br><b>Example:</b> blood pressure before and after a treatment.</p></div>
+    <div class="card"><h4>Kruskal–Wallis</h4><p><b>Objective:</b> compare the medians of <b>three or more independent</b> groups.<br><b>Example:</b> customer satisfaction across different store locations.</p></div>
+    <div class="card"><h4>Friedman</h4><p><b>Objective:</b> compare the medians of <b>three or more related</b> groups.<br><b>Example:</b> performance of individuals in a training programme across several time points.</p></div>
+    <div class="card"><h4>Chi-Square</h4><p><b>Objective:</b> assess the <b>association between two categorical</b> variables.<br><b>Example:</b> smoking habits vs incidence of lung cancer.</p></div>
+    <div class="card"><h4>McNemar's</h4><p><b>Objective:</b> analyse <b>paired nominal</b> data.<br><b>Example:</b> presence/absence of symptoms before vs after a new treatment.</p></div>
+    <div class="card"><h4>Sign Test</h4><p><b>Objective:</b> test whether the <b>median of a single group</b> differs from a hypothesised value.<br><b>Example:</b> is the median reaction time different from a standard value?</p></div>
+    <div class="card"><h4>Runs Test</h4><p><b>Objective:</b> assess the <b>randomness of a sequence</b>.<br><b>Example:</b> heads/tails in a series of coin flips, to judge whether the coin is fair.</p></div>
+  </div>
+</section>
+
+<!-- ============ SIGN TEST ============ -->
+<section id="sign">
+  <h2>➕➖ II. Sign Test <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p><b>Objective:</b> to test whether the median of a single group differs from a hypothesised value M₀. For example, is the median reaction time of a group different from a standard value?</p>
+    <h3>General Procedure (one-sample)</h3>
+    <div class="step"><div class="step-num">1</div><div><b>Hypotheses:</b> H₀: population median M = M₀; H₁: M ≠ M₀ (or M &gt; M₀, or M &lt; M₀).</div></div>
+    <div class="step"><div class="step-num">2</div><div>Decide on the significance level α.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Test statistic:</b> X = the number of times the <b>less frequent sign</b> (+ or −) occurs. Under H₀, X ~ Binomial(n, ½). If n (number of + and − signs) <b>exceeds 10</b>, use the normal approximation:
+      <div class="formula">Z = (X − n/2) / √(n/4) &nbsp;&nbsp; ~ N(0, 1) approximately under H₀</div></div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Computations:</b>
+      <ul>
+        <li>Subtract M₀ from each observation: X<sub>i</sub> − M₀.</li>
+        <li>Write + if the difference is positive and − if it is negative.</li>
+        <li><b>Ignore zero differences.</b></li>
+        <li>n = number of + and − signs (non-zero differences); X = number of times the less frequent sign occurs.</li>
+        <li>Compute either the extreme (tail) binomial probability of X or the value of Z.</li>
+      </ul></div></div>
+    <div class="step"><div class="step-num">5</div><div>The critical region depends on the statistic, H₁ and α. For example, two-tailed binomial: reject if P(X ≤ x) &lt; α/2.</div></div>
+    <div class="step"><div class="step-num">6</div><div>Apply the usual decision rule to reject or accept H₀.</div></div>
+    <div class="highlight2"><b>Two-sample (paired) sign test:</b> same procedure except (i) H₀: the two populations are identical / have equal medians, M₁ = M₂ (against a suitable H₁); (ii) compute the differences X<sub>i</sub> − Y<sub>i</sub> for each pair, write + or −, discard zeros, and continue as above.</div>
+    <div class="highlight3"><b>Continuity correction:</b> when the discrete binomial X is approximated by the normal, replace X by X ± 0.5 (move it 0.5 towards n/2). Problem 2 below uses 10 → 9.5.</div>
+  </div>
+
+  <div class="card">
+    <h3>Problem 1 — Median = 30? (small sample, exact binomial)</h3>
+    <p>Use the sign test to test the hypothesis that the median of the population, from which the following data are a random sample, equals 30 against the alternative that it does not: <b>27, 39, 30, 22, 32, 24, 25, 29, 26</b>.</p>
+    <div class="worked-step"><b>(i)</b> H₀: M = 30; H₁: M ≠ 30. <b>(ii)</b> α = 0.05. <b>(iii)</b> Test statistic X = number of times the less frequent sign occurs.</div>
+    <div class="worked-step"><b>(iv) Computations.</b> Subtract 30 and record the signs:
+      <table class="mini">
+        <tr><th>Value</th><td>27</td><td>39</td><td>30</td><td>22</td><td>32</td><td>24</td><td>25</td><td>29</td><td>26</td></tr>
+        <tr><th>X − 30</th><td>−3</td><td>+9</td><td>0</td><td>−8</td><td>+2</td><td>−6</td><td>−5</td><td>−1</td><td>−4</td></tr>
+        <tr><th>Sign</th><td>−</td><td>+</td><td>0</td><td>−</td><td>+</td><td>−</td><td>−</td><td>−</td><td>−</td></tr>
+      </table>
+      The zero is ignored, so <b>n = 8</b>. There are 2 plus and 6 minus signs, so <b>X = 2</b> (number of plus signs, the less frequent). Under H₀, X ~ Binomial(n = 8, p = ½).
+      <div class="formula-sm">P(X ≤ 2) = ⁸C₀(½)⁸ + ⁸C₁(½)⁸ + ⁸C₂(½)⁸ = (1 + 8 + 28)/256 = 37/256 = <b>0.145</b></div></div>
+    <div class="worked-step"><b>(v) Critical region.</b> Two-tailed: reject H₀ if the computed probability is less than α/2 = 0.025.</div>
+    <div class="big-result">0.145 &gt; 0.025 ⇒ <span class="ok">accept H₀</span>: the median of the population equals 30.<br><span style="font-size:0.9rem;color:#94a3b8;">Equivalent: two-sided P = 2 × 0.145 = 0.289 &gt; 0.05.</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Problem 2 — Vitamin C and colds (paired, normal approximation)</h3>
+    <p>A random sample of 13 persons is given large daily doses of vitamin C under medical supervision for one year. The number of colds each person caught is compared with the previous year. Using the sign test at α = 0.05, test whether vitamin C is effective in reducing colds.</p>
+    <table class="mini">
+      <tr><th>Person</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+      <tr><th>Without vitamin C</th><td>7</td><td>5</td><td>2</td><td>3</td><td>8</td><td>2</td><td>4</td><td>4</td><td>3</td><td>7</td><td>6</td><td>2</td><td>10</td></tr>
+      <tr><th>With vitamin C</th><td>2</td><td>1</td><td>0</td><td>1</td><td>3</td><td>2</td><td>3</td><td>5</td><td>1</td><td>4</td><td>4</td><td>3</td><td>4</td></tr>
+      <tr><th>Sign (with − without)</th><td>−</td><td>−</td><td>−</td><td>−</td><td>−</td><td>0</td><td>−</td><td>+</td><td>−</td><td>−</td><td>−</td><td>+</td><td>−</td></tr>
+    </table>
+    <div class="worked-step"><b>Step 1.</b> H₀: there is no difference in the number of colds with or without vitamin C, i.e. P(+) = p = 0.50. H₁: p ≠ 0.50.</div>
+    <div class="worked-step"><b>Step 2.</b> Observation 6 has a zero difference, so <b>n = 12</b>. Minus signs = <b>10</b>, plus signs = <b>2</b>. n &gt; 10, so use the normal approximation:
+      <div class="formula-sm">μ = np = 12(0.5) = 6, &nbsp; σ = √(npq) = √(12 × 0.5 × 0.5) = √3 = 1.73</div></div>
+    <div class="worked-step"><b>Step 3 — z with continuity correction</b> (x = 10 → 9.5 because a discrete distribution is approximated by a continuous one):
+      <div class="formula-sm">z = (x − μ)/σ = (9.5 − 6)/1.73 = <b>2.02</b></div>
+      <span style="font-size:0.85rem;color:#94a3b8;">Equivalently, with X = 2 (the less frequent sign): Z = (2.5 − 6)/√3 = −2.02. The same formula as Z = (X − n/2)/√(n/4).</span></div>
+    <div class="big-result">|z| = 2.02 &gt; z<sub>0.025</sub> = 1.96 ⇒ <span class="bad">H₀ rejected</span>: there is a significant difference in the number of colds with and without vitamin C (vitamin C reduces colds).</div>
+    <div class="highlight3"><b>Exact check:</b> P(X ≤ 2 | n = 12, p = ½) = (1 + 12 + 66)/4096 = 79/4096 = 0.0193 &lt; 0.025, which agrees with the normal approximation.</div>
+  </div>
+</section>
+
+<!-- ============ WILCOXON ============ -->
+<section id="wilcoxon">
+  <h2>🔀 III. Wilcoxon Signed-Rank Test</h2>
+  <div class="card">
+    <p><b>Objective:</b> compare the medians of two <b>related</b> groups (e.g. blood pressure before and after treatment). Unlike the sign test, it uses the <b>magnitude</b> of the differences as well as their signs.</p>
+    <h3>General Procedure</h3>
+    <div class="step"><div class="step-num">1</div><div>H₀: the two populations are identical. This is equivalent to equal medians, or equal means when the populations are symmetric.<br>H₁: the populations are not identical (medians unequal, or one median larger than the other, etc.).</div></div>
+    <div class="step"><div class="step-num">2</div><div>Decide on α.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Test statistic T</b> = the <b>smaller sum of ranks</b>, ignoring the sign.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Computations:</b>
+      <ul>
+        <li>Find the differences between the paired values.</li>
+        <li>Arrange the <b>non-zero</b> differences in increasing order of absolute value (ignore the sign).</li>
+        <li>Assign ranks 1, 2, 3, … to these ordered absolute differences.</li>
+        <li><b>Ties:</b> give each tied difference the average of the ranks they would have received if they differed slightly.</li>
+        <li>Attach to each rank the sign of the original difference.</li>
+        <li>Find the sum of the positive ranks (T⁺) and of the negative ranks (T⁻) separately.</li>
+        <li>T = the smaller of the two sums, sign ignored. For large n, compute a Z statistic.</li>
+      </ul></div></div>
+    <div class="step"><div class="step-num">5</div><div>The critical value of T comes from the Wilcoxon signed-rank table for n (matched pairs excluding zero differences) at the chosen α. The critical region is <b>at or below</b> this value.</div></div>
+    <div class="step"><div class="step-num">6</div><div><b>Decision:</b> reject H₀ if observed T ≤ critical value; otherwise accept. For Z, use the usual rule.</div></div>
+    <div class="formula">Check: T⁺ + T⁻ = n(n+1)/2 &nbsp;&nbsp;|&nbsp;&nbsp; Large n: μ<sub>T</sub> = n(n+1)/4, &nbsp; σ<sub>T</sub> = √[n(n+1)(2n+1)/24], &nbsp; Z = (T − μ<sub>T</sub>)/σ<sub>T</sub></div>
+    <div class="highlight2"><b>Note — one-sample version:</b> the Wilcoxon signed-rank test also applies to a single random sample when testing H₀: median = M₀. Pair every observation with M₀ and find X − M₀. If H₀ is true, the sum of the signed ranks should be close to zero. The rest of the procedure is the same.</div>
+  </div>
+
+  <div class="card">
+    <h3>Problem 1 — Army training programme and weights (α = 0.05)</h3>
+    <p>Ten young recruits were put through a strenuous physical training programme. Their weights were recorded before and after training. Use the Wilcoxon signed-rank statistic to test whether the programme affects average weight.</p>
+    <table class="mini">
+      <tr><th>Recruit</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+      <tr><th>Weight before</th><td>125</td><td>195</td><td>160*</td><td>171</td><td>140</td><td>201</td><td>170</td><td>176</td><td>195</td><td>139</td></tr>
+      <tr><th>Weight after</th><td>136</td><td>201</td><td>158</td><td>184</td><td>145</td><td>195</td><td>175</td><td>190</td><td>190</td><td>145</td></tr>
+    </table>
+    <div class="errnote"><b>*Inconsistency in notes:</b> the question table gives recruit 3's "before" weight as <b>100</b>, but the solution uses <b>160</b> (difference −2). The solution's value 160 is used here, since it gives the published answer T = 10. With 100 the difference would be +58, the ranks would shift, and T would be 7 ≤ 8, which reverses the decision (you can check this with the calculator below). Use 160, as the notes' solution does.</div>
+    <div class="worked-step"><b>(i)</b> H₀: the programme does not affect average weight, μ₁ − μ₂ = 0. H₁: μ₁ − μ₂ ≠ 0. <b>(ii)</b> α = 0.05. <b>(iii)</b> Test statistic T = the smaller sum of ranks, sign ignored.</div>
+    <div class="worked-step"><b>(iv) Computations.</b> Ordered absolute differences: 2 | 5, 5, 5 | 6, 6, 6 | 11 | 13 | 14. Ranks: 2 → 1; the three 5's share ranks 2, 3, 4 → <b>3</b>; the three 6's share 5, 6, 7 → <b>6</b>; 11 → 8; 13 → 9; 14 → 10.
+      <table class="mini">
+        <tr><th>Recruit</th><th>Before X</th><th>After Y</th><th>Y − X</th><th>Rank of |Y − X|</th><th>+ rank</th><th>− rank</th></tr>
+        <tr><td>1</td><td>125</td><td>136</td><td>+11</td><td>8</td><td>+8</td><td></td></tr>
+        <tr><td>2</td><td>195</td><td>201</td><td>+6</td><td>6</td><td>+6</td><td></td></tr>
+        <tr><td>3</td><td>160</td><td>158</td><td>−2</td><td>1</td><td></td><td>−1</td></tr>
+        <tr><td>4</td><td>171</td><td>184</td><td>+13</td><td>9</td><td>+9</td><td></td></tr>
+        <tr><td>5</td><td>140</td><td>145</td><td>+5</td><td>3</td><td>+3</td><td></td></tr>
+        <tr><td>6</td><td>201</td><td>195</td><td>−6</td><td>6</td><td></td><td>−6</td></tr>
+        <tr><td>7</td><td>170</td><td>175</td><td>+5</td><td>3</td><td>+3</td><td></td></tr>
+        <tr><td>8</td><td>176</td><td>190</td><td>+14</td><td>10</td><td>+10</td><td></td></tr>
+        <tr><td>9</td><td>195</td><td>190</td><td>−5</td><td>3</td><td></td><td>−3</td></tr>
+        <tr><td>10</td><td>139</td><td>145</td><td>+6</td><td>6</td><td>+6</td><td></td></tr>
+        <tr><th colspan="5">Sum</th><th>T⁺ = 45</th><th>T⁻ = 10</th></tr>
+      </table>
+      Check: 45 + 10 = 55 = 10 × 11/2 ✓. So <b>T = min(45, 10) = 10</b>.</div>
+    <div class="worked-step"><b>(v)</b> From the Wilcoxon signed-rank table, n = 10, α = 0.05 two-tailed: critical T = <b>8</b> (critical region T ≤ 8).</div>
+    <div class="big-result">T = 10 &gt; 8 ⇒ not in the critical region ⇒ <span class="ok">H₀ not rejected</span>: the data do not provide sufficient evidence that the programme affects average weight.</div>
+    <h3>Wilcoxon signed-rank critical values (reject if T ≤ value)</h3>
+    <table class="mini">
+      <tr><th>n</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th></tr>
+      <tr><td>Two-tailed α = 0.05</td><td>0</td><td>2</td><td>3</td><td>5</td><td>8</td><td>10</td><td>13</td><td>17</td><td>21</td><td>25</td><td>29</td><td>34</td><td>40</td><td>46</td><td>52</td></tr>
+      <tr><td>Two-tailed α = 0.01</td><td>—</td><td>—</td><td>0</td><td>1</td><td>3</td><td>5</td><td>7</td><td>9</td><td>12</td><td>15</td><td>19</td><td>23</td><td>27</td><td>32</td><td>37</td></tr>
+    </table>
+    <p style="font-size:0.85rem;color:#94a3b8;">Standard table values (the notes refer to "the table above", which is not reproduced in the notes).</p>
+  </div>
+</section>
+
+<!-- ============ MEDIAN TEST ============ -->
+<section id="median">
+  <h2>📊 IV. Median Test (Median Chi-Squared Test)</h2>
+  <div class="card">
+    <ul>
+      <li>Also known as the <b>Median Chi-Squared Test</b>.</li>
+      <li>A non-parametric test of whether there is a significant difference between the <b>medians of two or more independent groups</b>.</li>
+      <li>A non-parametric alternative to one-way ANOVA for comparing medians.</li>
+      <li>The data are converted into a <b>contingency table</b>, and the chi-square test is applied.</li>
+    </ul>
+    <h3>General Procedure (as in the notes)</h3>
+    <div class="step"><div class="step-num">1</div><div>H₀: the medians of the groups are equal. H₁: the medians are not equal.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Collect data from the independent groups (at least ordinal, ideally interval or ratio).</div></div>
+    <div class="step"><div class="step-num">3</div><div>Combine all groups and rank in ascending order; tied values get average ranks.</div></div>
+    <div class="step"><div class="step-num">4</div><div>Build a <b>contingency table</b>: rows = groups, columns = rank categories; count the observations in each cell. Example from the notes:
+      <table class="mini">
+        <tr><th></th><th>Rank 1</th><th>Rank 2</th><th>Rank 3</th><th>Rank 4</th><th>Total</th></tr>
+        <tr><td>Group 1</td><td>3</td><td>5</td><td>1</td><td>2</td><td>11</td></tr>
+        <tr><td>Group 2</td><td>1</td><td>2</td><td>3</td><td>4</td><td>10</td></tr>
+        <tr><td>Group 3</td><td>2</td><td>4</td><td>5</td><td>3</td><td>14</td></tr>
+        <tr><th>Total</th><th>6</th><th>11</th><th>9</th><th>9</th><th>35</th></tr>
+      </table></div></div>
+    <div class="step"><div class="step-num">5</div><div>Compute the chi-squared statistic. For a 2 × 2 table with cells A, B (row 1) and C, D (row 2):
+      <div class="formula">χ² = N(AD − BC)² / [(A + B)(C + D)(A + C)(B + D)]</div>
+      N = total observations, A, B, C, D = cell counts, AD − BC = cross-product difference. Larger tables use χ² = Σ(O − E)²/E.</div></div>
+    <div class="step"><div class="step-num">6</div><div>df = 1 for a 2 × 2 table; (r − 1)(c − 1) in general. Find the critical value.</div></div>
+    <div class="step"><div class="step-num">7</div><div>If χ²<sub>cal</sub> &gt; critical value, reject H₀; otherwise fail to reject.</div></div>
+    <div class="step"><div class="step-num">8</div><div>Report χ² and df, and state whether the medians differ significantly.</div></div>
+    <div class="highlight3"><b>Standard (textbook) median test:</b> find the <b>grand median</b> of the combined sample. For each group, count the observations <b>above</b> and <b>at or below</b> it, giving a 2 × k table, and apply χ² (2 × 2 formula above for two groups).</div>
+  </div>
+
+  <div class="card">
+    <h3>Problem 1 — Training programmes A and B</h3>
+    <p>A researcher compares two training programmes using performance scores from two independent groups of employees. Is there a significant difference in median performance?</p>
+    <p>Group 1 (Programme A): <b>10, 12, 15, 8, 11</b> &nbsp;&nbsp; Group 2 (Programme B): <b>14, 13, 10, 12, 9</b></p>
+    <div class="worked-step"><b>Hypotheses.</b> H₀: no significant difference in median performance between the programmes. H₁: there is a significant difference.</div>
+    <h4>Solution as given in the notes</h4>
+    <div class="worked-step">1. Combined data: 8, 9, 10, 10, 11, 12, 13, 14, 15; ranks 1, 2, 3, 3, 5, 6, 7, 8, 9.<br>
+      2. Sum of ranks: A = 1 + 2 + 5 + 6 + 9 = 23; B = 3 + 7 + 8 = 18.<br>
+      3. χ² = (12/N)[Σ(sum of ranks)² − N(N+1)²/4] = (12/9)[23² + 18² − 9(10)²/4] ≈ 4.63.<br>
+      Critical region χ² ≥ χ²<sub>0.05</sub>(1) = 3.84 (df = 2 − 1 = 1). Since 4.63 &gt; 3.84, the notes reject H₀.</div>
+    <div class="errnote"><b>Errors in the notes' solution:</b>
+      <ul style="margin-bottom:0;">
+        <li>There are <b>10</b> observations, not 9. One of the two 12's is dropped, and 9 (group B) is ranked as if it were in A.</li>
+        <li>The ranks are wrong: the tied 10's should get 3.5 each, not 3.</li>
+        <li>The rank sums 23 and 18 do not match the groups (they should total 55).</li>
+        <li>The formula as printed gives (12/9)(529 + 324 − 225) = 837.3, not 4.63, so the 4.63 cannot be reproduced.</li>
+      </ul>
+      The corrected solution follows.</div>
+    <h4>Corrected solution — median test (2 × 2 χ²)</h4>
+    <div class="worked-step"><b>Step 1.</b> Combined sorted data (N = 10): 8, 9, 10, 10, 11, 12, 12, 13, 14, 15. Grand median = (11 + 12)/2 = <b>11.5</b>.</div>
+    <div class="worked-step"><b>Step 2 — 2 × 2 table.</b>
+      <table class="mini">
+        <tr><th></th><th>Above 11.5</th><th>Below 11.5</th><th>Total</th></tr>
+        <tr><td>Programme A (10,12,15,8,11)</td><td>A = 2 (12, 15)</td><td>B = 3 (10, 8, 11)</td><td>5</td></tr>
+        <tr><td>Programme B (14,13,10,12,9)</td><td>C = 3 (14, 13, 12)</td><td>D = 2 (10, 9)</td><td>5</td></tr>
+        <tr><th>Total</th><th>5</th><th>5</th><th>10</th></tr>
+      </table></div>
+    <div class="worked-step"><b>Step 3.</b> <div class="formula-sm">χ² = N(AD − BC)² / [(A+B)(C+D)(A+C)(B+D)] = 10(2·2 − 3·3)² / (5·5·5·5) = 10 × 25 / 625 = <b>0.40</b></div></div>
+    <div class="worked-step"><b>Step 4.</b> df = 1, χ²<sub>0.05</sub>(1) = 3.84.</div>
+    <div class="big-result">χ² = 0.40 &lt; 3.84 ⇒ <span class="ok">fail to reject H₀</span>: there is no significant difference between the median scores of the two programmes.</div>
+    <div class="highlight2"><b>Cross-check with correct ranks:</b> ranks are 8→1, 9→2, 10,10→3.5, 11→5, 12,12→6.5, 13→8, 14→9, 15→10. Rank sums: R<sub>A</sub> = 3.5 + 6.5 + 10 + 1 + 5 = <b>26</b>, R<sub>B</sub> = 9 + 8 + 3.5 + 6.5 + 2 = <b>29</b> (total 55 ✓). The rank-based (Kruskal–Wallis) statistic H = [12/(10·11)](26²/5 + 29²/5) − 3(11) = 0.098, far below 3.84. Mann–Whitney: U = 25 + 15 − 26 = 14 vs 11; nowhere near significance. Every correct method gives the same conclusion: <b>no significant difference</b>.</div>
+  </div>
+</section>
+
+<!-- ============ MANN WHITNEY ============ -->
+<section id="mwu">
+  <h2>⚖️ V. The Mann–Whitney U Test <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <ul>
+      <li>A non-parametric test of whether there is a difference between <b>two independent groups</b>.</li>
+      <li>It assesses whether the distributions of the two samples are the same, or whether one tends to have larger values.</li>
+      <li>Suitable for ordinal or continuous data when the assumptions of a parametric test (such as the t test) cannot be met.</li>
+    </ul>
+    <p><b>Assumptions:</b> independent and identically distributed samples; the variable is at least ordinal.</p>
+    <h3>General Procedure</h3>
+    <div class="step"><div class="step-num">0</div><div>H₀: no difference between the distributions of the two groups. H₁: there is a difference.</div></div>
+    <div class="step"><div class="step-num">1</div><div><b>Rank the data:</b> combine both groups and rank all values from smallest to largest; tied values get the average rank.</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>U statistic:</b> for each observation in one group, count how many observations in the other group have lower ranks. Sum these counts to get U₁ and U₂. <b>U = min(U₁, U₂)</b>. Equivalently, with rank sums R₁, R₂:
+      <div class="formula">U₁ = n₁n₂ + n₁(n₁+1)/2 − R₁, &nbsp;&nbsp; U₂ = n₁n₂ + n₂(n₂+1)/2 − R₂, &nbsp;&nbsp; U₁ + U₂ = n₁n₂</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Expected U</b> (large samples): E(U) = μ<sub>U</sub> = n₁n₂/2.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Z statistic:</b>
+      <div class="formula">Z = (U − n₁n₂/2) / √[n₁n₂(n₁ + n₂ + 1)/12]</div></div></div>
+    <div class="step"><div class="step-num">5</div><div>Compare |Z| with the critical value from the standard normal distribution. If |Z| is greater, reject H₀.</div></div>
+    <div class="step"><div class="step-num">6</div><div>If H₀ is rejected, there is a significant difference between the distributions. Otherwise there is insufficient evidence of a difference.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Problem 1 — Grade point averages of two groups (α = 0.05)</h3>
+    <p>Group 1: 3.1, 5.3, 6.4, 6.2, 3.8, 7.6, 5.8, 4.3, 5.9, 4.9 (n₁ = 10)<br>Group 2: 9.0, 5.6, 6.3, 8.5, 4.6, 7.1, 5.5, 7.9, 6.8, 5.5, 8.9 (n₂ = 11)<br>Test the hypothesis that the two groups come from identical populations.</p>
+    <div class="worked-step"><b>(i)</b> H₀: the two groups come from identical populations (the GPAs are equal). H₁: the populations are not identical. <b>(ii)</b> α = 0.05.</div>
+    <div class="worked-step"><b>(iii)</b> Both n₁ and n₂ exceed 8, so Z = (U − μ<sub>U</sub>)/σ<sub>U</sub> is approximately standard normal.</div>
+    <div class="worked-step"><b>(iv) Ranking.</b> Combined data in increasing order (<span class="g1">Group 1 underlined</span>):<br>
+      <span class="g1">3.1</span>, <span class="g1">3.8</span>, <span class="g1">4.3</span>, 4.6, <span class="g1">4.9</span>, <span class="g1">5.3</span>, 5.5, 5.5, 5.6, <span class="g1">5.8</span>, <span class="g1">5.9</span>, <span class="g1">6.2</span>, 6.3, <span class="g1">6.4</span>, 6.8, 7.1, <span class="g1">7.6</span>, 7.9, 8.5, 8.9, 9.0<br>
+      Ranks: 1, 2, 3, 4, 5, 6, 7.5, 7.5, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21
+      <div class="formula-sm">R₁ = 1 + 2 + 3 + 5 + 6 + 10 + 11 + 12 + 14 + 17 = <b>81</b><br>R₂ = 4 + 7.5 + 7.5 + 9 + 13 + 15 + 16 + 18 + 19 + 20 + 21 = <b>150</b> &nbsp; (check: 81 + 150 = 231 = 21·22/2 ✓)</div>
+      <div class="formula-sm">U₁ = 10×11 + 10×11/2 − 81 = 110 + 55 − 81 = <b>84</b><br>U₂ = 10×11 + 11×12/2 − 150 = 110 + 66 − 150 = <b>26</b> &nbsp; (84 + 26 = 110 = n₁n₂ ✓)<br>U = min{84, 26} = <b>26</b></div>
+      <span style="font-size:0.85rem;color:#94a3b8;">The notes print "7.5" for Group 1's 7.6 in the ordered list; the rank (17) is unaffected.</span></div>
+    <div class="worked-step"><b>(v)</b> <div class="formula-sm">μ<sub>U</sub> = n₁n₂/2 = 110/2 = 55; &nbsp; σ<sub>U</sub> = √[10×11×(10+11+1)/12] = √(2420/12) = √201.67 = 14.2<br>Z = (26 − 55)/14.2 = <b>−2.04</b></div></div>
+    <div class="worked-step"><b>(vi)</b> Critical region: |z| ≥ z<sub>0.025</sub> = 1.96.</div>
+    <div class="big-result">|Z| = 2.04 ≥ 1.96 ⇒ <span class="bad">reject H₀</span>: the grade point averages of the two groups differ significantly.</div>
+  </div>
+</section>
+
+<!-- ============ RANKING ============ -->
+<section id="ranking">
+  <h2>🏷️ Ranking with Ties — the Common Skill</h2>
+  <div class="card">
+    <p>The signed-rank, Mann–Whitney, median and Kruskal–Wallis tests all depend on <b>ranking with ties</b>. Rule: tied values get the <b>average</b> of the positions they occupy.</p>
+    <svg viewBox="0 0 700 150" width="100%" style="background:#12152a;border-radius:10px;">
+      <text x="20" y="35" fill="#94a3b8" font-size="13">Sorted values</text>
+      <text x="20" y="95" fill="#94a3b8" font-size="13">Ranks</text>
+      <g font-size="15" text-anchor="middle" fill="#e2e8f0">
+        <text x="160" y="35">20</text><text x="220" y="35">22</text><text x="280" y="35" fill="#f7c948">25</text><text x="340" y="35" fill="#f7c948">25</text><text x="400" y="35">27</text><text x="460" y="35" fill="#00d4aa">30</text><text x="520" y="35" fill="#00d4aa">30</text><text x="580" y="35" fill="#00d4aa">30</text><text x="640" y="35">31</text>
+        <text x="160" y="65" fill="#94a3b8" font-size="11">pos 1</text><text x="220" y="65" fill="#94a3b8" font-size="11">2</text><text x="280" y="65" fill="#94a3b8" font-size="11">3</text><text x="340" y="65" fill="#94a3b8" font-size="11">4</text><text x="400" y="65" fill="#94a3b8" font-size="11">5</text><text x="460" y="65" fill="#94a3b8" font-size="11">6</text><text x="520" y="65" fill="#94a3b8" font-size="11">7</text><text x="580" y="65" fill="#94a3b8" font-size="11">8</text><text x="640" y="65" fill="#94a3b8" font-size="11">9</text>
+        <text x="160" y="95">1</text><text x="220" y="95">2</text><text x="280" y="95" fill="#f7c948">3.5</text><text x="340" y="95" fill="#f7c948">3.5</text><text x="400" y="95">5</text><text x="460" y="95" fill="#00d4aa">7</text><text x="520" y="95" fill="#00d4aa">7</text><text x="580" y="95" fill="#00d4aa">7</text><text x="640" y="95">9</text>
+      </g>
+      <text x="310" y="130" fill="#f7c948" font-size="12" text-anchor="middle">(3+4)/2 = 3.5</text>
+      <text x="520" y="130" fill="#00d4aa" font-size="12" text-anchor="middle">(6+7+8)/3 = 7</text>
+    </svg>
+    <div class="highlight3"><b>Self-check:</b> the ranks of N observations must always add to N(N+1)/2. In the signed-rank test, T⁺ + T⁻ = n(n+1)/2 with n = non-zero differences.</div>
+  </div>
+</section>
+
+<!-- ============ REVISION ============ -->
+<section id="revision">
+  <h2>⚡ Quick Revision / Key Formulas</h2>
+  <div class="card">
+    <table>
+      <tr><th>Test</th><th>Use</th><th>Statistic</th><th>Decision</th></tr>
+      <tr><td>Sign test</td><td>Median = M₀; paired data</td><td>X = count of less frequent sign ~ Bin(n, ½); n &gt; 10: Z = (X − n/2)/√(n/4)</td><td>P(X ≤ x) &lt; α/2 (two-tailed) or |Z| &gt; z<sub>α/2</sub></td></tr>
+      <tr><td>Wilcoxon signed-rank</td><td>Two related samples / median = M₀</td><td>T = min(T⁺, T⁻); large n: μ = n(n+1)/4, σ² = n(n+1)(2n+1)/24</td><td>Reject if T ≤ T<sub>crit</sub></td></tr>
+      <tr><td>Median test</td><td>2+ independent groups (medians)</td><td>2 × 2: χ² = N(AD − BC)²/[(A+B)(C+D)(A+C)(B+D)]</td><td>χ² &gt; χ²<sub>α</sub>((r−1)(c−1))</td></tr>
+      <tr><td>Mann–Whitney U</td><td>Two independent groups</td><td>U₁ = n₁n₂ + n₁(n₁+1)/2 − R₁; U = min(U₁, U₂); Z = (U − n₁n₂/2)/√[n₁n₂(n₁+n₂+1)/12]</td><td>|Z| &gt; z<sub>α/2</sub></td></tr>
+    </table>
+    <div class="highlight3"><b>Remember:</b> discard zero differences (sign and signed-rank tests); average ranks for ties; use a continuity correction (±0.5) when approximating the binomial by the normal; non-parametric tests are less powerful when the parametric assumptions hold.</div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice">
+  <h2>📝 Practice Questions</h2>
+  <div class="card">
+    <p><b>Q1.</b> List four characteristics of non-parametric tests and two situations in which they are preferred.</p>
+    <details class="ans"><summary>Show answer</summary>Assumption-free (no distributional shape needed); applicable to ordinal, nominal or categorical data; often rank-based; less powerful than parametric tests when those assumptions hold, but more robust otherwise. Preferred when the data are skewed or non-normal, the sample is small, or the data are ordinal or nominal.</details>
+
+    <p><b>Q2.</b> Sign test: data 12, 15, 9, 18, 20, 14, 16, 22, 17, 19 (n = 10). Test H₀: M = 13 vs H₁: M &gt; 13 at 5%.</p>
+    <details class="ans"><summary>Show answer</summary>Signs: − + − + + + + + + + gives 8 plus, 2 minus, n = 10. One-tailed: P(X ≤ 2) = (1 + 10 + 45)/1024 = 56/1024 = 0.0547 &gt; 0.05, so (just) fail to reject H₀.</details>
+
+    <p><b>Q3.</b> In a sign test with n = 25 non-zero differences, 18 are positive. Test H₀: p = ½ at 5% (two-tailed) using the normal approximation.</p>
+    <details class="ans"><summary>Show answer</summary>μ = 12.5, σ = √(25/4) = 2.5. Z = (17.5 − 12.5)/2.5 = 2.0 (continuity-corrected), and 2.0 &gt; 1.96, so reject H₀. Without the correction Z = 2.2, which gives the same decision.</details>
+
+    <p><b>Q4.</b> Paired differences: +4, −2, +7, +3, −1, +6, +5, 0, +8. Find T and test at 5% two-tailed.</p>
+    <details class="ans"><summary>Show answer</summary>Drop the 0, so n = 8. Ordered |d|: 1(−), 2(−), 3, 4, 5, 6, 7, 8 with ranks 1–8. T⁻ = 1 + 2 = 3, T⁺ = 33 (check 36 ✓). T = 3 and the critical value for n = 8 is 3. T ≤ 3, so reject H₀.</details>
+
+    <p><b>Q5.</b> Mann–Whitney: Group A: 7, 3, 6, 10; Group B: 12, 9, 11, 14, 8. Compute U.</p>
+    <details class="ans"><summary>Show answer</summary>Combined ranks: 3(1), 6(2), 7(3), 8(4), 9(5), 10(6), 11(7), 12(8), 14(9). R<sub>A</sub> = 1 + 2 + 3 + 6 = 12, so U<sub>A</sub> = 4·5 + 4·5/2 − 12 = 18. U<sub>B</sub> = 20 − 18 = 2, so U = 2. The critical U for n₁ = 4, n₂ = 5 at 5% two-tailed is 1. Since 2 &gt; 1, do not reject H₀.</details>
+
+    <p><b>Q6.</b> Why does the sign test discard zero differences, and why is the Wilcoxon test usually more powerful?</p>
+    <details class="ans"><summary>Show answer</summary>A zero difference is neither + nor −, so it carries no information about the direction under H₀: P(+) = ½. Wilcoxon uses the magnitudes (ranks) of the differences as well as their signs, so it uses more of the information in the data.</details>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE ============ -->
+<section id="interactive">
+  <h2>🧪 Interactive Tools</h2>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0;color:#f7c948;">1. Sign Test Calculator</h3>
+    <p>One-sample: enter data and M₀. Paired: also fill the second list (differences = first − second).</p>
+    <div class="calc-row">
+      <div><label>Data / first sample</label><input type="text" id="s_x" value="27, 39, 30, 22, 32, 24, 25, 29, 26"></div>
+      <div><label>Second sample (optional, paired)</label><input type="text" id="s_y" value=""><label>M₀ (one-sample)</label><input type="number" id="s_m" value="30" step="any"></div>
+      <div><label>α (two-tailed)</label><input type="number" id="s_a" value="0.05" step="0.01"><button onclick="runSign()">Run sign test</button></div>
+    </div>
+    <div class="result-box" id="s_out">Result will appear here.</div>
+  </div>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0;color:#f7c948;">2. Wilcoxon Signed-Rank Calculator</h3>
+    <div class="calc-row">
+      <div><label>Before (X) or single sample</label><input type="text" id="w_x" value="125 195 160 171 140 201 170 176 195 139"></div>
+      <div><label>After (Y) (blank ⇒ use M₀)</label><input type="text" id="w_y" value="136 201 158 184 145 195 175 190 190 145"><label>M₀</label><input type="number" id="w_m" value="0" step="any"></div>
+      <div><label>α (two-tailed: 0.05 or 0.01)</label><input type="number" id="w_a" value="0.05" step="0.04"><button onclick="runWil()">Run test</button></div>
+    </div>
+    <div class="result-box" id="w_out">Result will appear here.</div>
+  </div>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0;color:#f7c948;">3. Mann–Whitney U Calculator</h3>
+    <div class="calc-row">
+      <div><label>Group 1</label><input type="text" id="m_x" value="3.1, 5.3, 6.4, 6.2, 3.8, 7.6, 5.8, 4.3, 5.9, 4.9"></div>
+      <div><label>Group 2</label><input type="text" id="m_y" value="9.0, 5.6, 6.3, 8.5, 4.6, 7.1, 5.5, 7.9, 6.8, 5.5, 8.9"></div>
+      <div><label>α (two-tailed)</label><input type="number" id="m_a" value="0.05" step="0.01"><button onclick="runMW()">Run U test</button></div>
+    </div>
+    <div class="result-box" id="m_out">Result will appear here.</div>
+  </div>
+</section>
+
+</div>
+
+<nav class="week-pagination" aria-label="Week navigation"><!--PAGINATION-->
+<a class="pg pg-prev" href="week10.html"><span class="pg-dir">← Previous</span><span class="pg-title">Week 10 – Small Sample Tests – II (Chi-Square)</span></a>
+<a class="pg pg-index" href="index.html">⌂ All Weeks</a>
+<a class="pg pg-next" href="week12.html"><span class="pg-dir">Next →</span><span class="pg-title">Week 12 – Non-Parametric Tests – II</span></a>
+</nav>
+
+<script>
+function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.5*x);var y=1-t*Math.exp(-x*x-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return s*y;}
+function normCDF(z){return 0.5*(1+erf(z/Math.SQRT2));}
+function zInv(p){var lo=-40,hi=40;for(var i=0;i<200;i++){var m=(lo+hi)/2;if(normCDF(m)<p)lo=m;else hi=m;}return (lo+hi)/2;}
+function fx(v,d){d=d===undefined?4:d;return isFinite(v)?(+v.toFixed(d)).toString():'—';}
+function nums(s){return s.split(/[\s,;]+/).filter(function(x){return x!=='';}).map(Number);}
+function el(id){return document.getElementById(id);}
+function verdict(rej){return rej?'<span class="bad">Reject H₀</span>':'<span class="ok">Accept (fail to reject) H₀</span>';}
+function choose(n,k){var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return r;}
+function rankAll(v){var idx=v.map(function(x,i){return [x,i];}).sort(function(a,b){return a[0]-b[0];}),r=new Array(v.length),i=0;while(i<idx.length){var j=i;while(j+1<idx.length&&idx[j+1][0]===idx[i][0])j++;var avg=(i+j+2)/2;for(var k=i;k<=j;k++)r[idx[k][1]]=avg;i=j+1;}return r;}
+var WCRIT={0.05:{6:0,7:2,8:3,9:5,10:8,11:10,12:13,13:17,14:21,15:25,16:29,17:34,18:40,19:46,20:52,21:58,22:65,23:73,24:81,25:89},0.01:{8:0,9:1,10:3,11:5,12:7,13:9,14:12,15:15,16:19,17:23,18:27,19:32,20:37,21:42,22:48,23:54,24:61,25:68}};
+
+function runSign(){
+  var x=nums(el('s_x').value),ys=el('s_y').value.trim(),a=+el('s_a').value,d;
+  if(ys){var y=nums(ys);if(y.length!==x.length){el('s_out').innerHTML='Paired lists must have equal length.';return;}d=x.map(function(v,i){return v-y[i];});}
+  else{var m=+el('s_m').value;d=x.map(function(v){return v-m;});}
+  var plus=d.filter(function(v){return v>0;}).length,minus=d.filter(function(v){return v<0;}).length,zero=d.length-plus-minus,n=plus+minus,X=Math.min(plus,minus);
+  if(n===0){el('s_out').innerHTML='All differences are zero.';return;}
+  var p=0;for(var k=0;k<=X;k++)p+=choose(n,k)/Math.pow(2,n);
+  var z=(X+0.5-n/2)/Math.sqrt(n/4),zc=zInv(1-a/2);
+  el('s_out').innerHTML='Signs: '+d.map(function(v){return v>0?'+':v<0?'−':'0';}).join(' ')+'<br>+ = '+plus+', − = '+minus+', zeros ignored = '+zero+' ⇒ n = '+n+', X (less frequent) = '+X+
+  '<br><b>Exact:</b> P(X ≤ '+X+') = '+fx(p,5)+' vs α/2 = '+(a/2)+' ⇒ '+verdict(p<a/2)+
+  '<br><b>Normal approx</b> (continuity-corrected): Z = ('+X+' + 0.5 − '+n/2+')/√('+n+'/4) = '+fx(z,4)+', |Z| vs '+fx(zc,3)+' ⇒ '+verdict(Math.abs(z)>zc)+(n<=10?' <i>(n ≤ 10: prefer the exact result)</i>':'');
+}
+function runWil(){
+  var x=nums(el('w_x').value),ys=el('w_y').value.trim(),a=+el('w_a').value,d;
+  if(ys){var y=nums(ys);if(y.length!==x.length){el('w_out').innerHTML='Lists must have equal length.';return;}d=y.map(function(v,i){return v-x[i];});}
+  else{var m=+el('w_m').value;d=x.map(function(v){return v-m;});}
+  var nz=d.filter(function(v){return v!==0;}),n=nz.length;if(n<2){el('w_out').innerHTML='Need at least 2 non-zero differences.';return;}
+  var r=rankAll(nz.map(Math.abs)),tp=0,tm=0,rows='';
+  nz.forEach(function(v,i){if(v>0)tp+=r[i];else tm+=r[i];rows+='<tr><td>'+fx(v,4)+'</td><td>'+fx(r[i],2)+'</td><td>'+(v>0?'+'+fx(r[i],2):'')+'</td><td>'+(v<0?'−'+fx(r[i],2):'')+'</td></tr>';});
+  var T=Math.min(tp,tm),mu=n*(n+1)/4,sd=Math.sqrt(n*(n+1)*(2*n+1)/24),z=(T-mu)/sd,key=a<=0.01?0.01:0.05,crit=WCRIT[key][n];
+  el('w_out').innerHTML='<table><tr><th>d (Y−X)</th><th>rank |d|</th><th>+</th><th>−</th></tr>'+rows+'</table>n = '+n+' (zeros dropped), T⁺ = '+fx(tp,2)+', T⁻ = '+fx(tm,2)+' (sum '+fx(tp+tm,2)+' = n(n+1)/2 = '+n*(n+1)/2+'), <b>T = '+fx(T,2)+'</b><br>'+
+  (crit!==undefined?'Table critical T (two-tailed α = '+key+') = '+crit+' ⇒ '+verdict(T<=crit):'No table value for this n/α.')+'<br>Normal approx: μ<sub>T</sub> = '+fx(mu,2)+', σ<sub>T</sub> = '+fx(sd,3)+', Z = '+fx(z,3)+' (|Z| vs '+fx(zInv(1-key/2),2)+')';
+}
+function runMW(){
+  var x=nums(el('m_x').value),y=nums(el('m_y').value),a=+el('m_a').value,n1=x.length,n2=y.length;
+  if(n1<1||n2<1){el('m_out').innerHTML='Enter both groups.';return;}
+  var r=rankAll(x.concat(y)),R1=0,R2=0;for(var i=0;i<n1;i++)R1+=r[i];for(i=n1;i<n1+n2;i++)R2+=r[i];
+  var U1=n1*n2+n1*(n1+1)/2-R1,U2=n1*n2+n2*(n2+1)/2-R2,U=Math.min(U1,U2),mu=n1*n2/2,sd=Math.sqrt(n1*n2*(n1+n2+1)/12),z=(U-mu)/sd,zc=zInv(1-a/2);
+  var sorted=x.map(function(v,i){return [v,1,r[i]];}).concat(y.map(function(v,i){return [v,2,r[n1+i]];})).sort(function(p,q){return p[0]-q[0];});
+  el('m_out').innerHTML='Ordered: '+sorted.map(function(s){return (s[1]===1?'<span class="g1">'+s[0]+'</span>':s[0])+'<sub>('+s[2]+')</sub>';}).join(', ')+
+  '<br>R₁ = '+fx(R1,2)+', R₂ = '+fx(R2,2)+'<br>U₁ = '+n1+'×'+n2+' + '+n1+'('+(n1+1)+')/2 − '+fx(R1,2)+' = '+fx(U1,2)+'; U₂ = '+fx(U2,2)+'; <b>U = '+fx(U,2)+'</b>'+
+  '<br>μ<sub>U</sub> = '+fx(mu,2)+', σ<sub>U</sub> = '+fx(sd,3)+', <b>Z = '+fx(z,3)+'</b>, critical ±'+fx(zc,3)+' ⇒ '+verdict(Math.abs(z)>=zc)+((n1<=8||n2<=8)?' <i>(small samples: compare U with the exact U table)</i>':'');
+}
+document.querySelectorAll('nav a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('nav a').forEach(function(b){b.classList.remove('active');});a.classList.add('active');});});
+</script>
+</body>
+</html>

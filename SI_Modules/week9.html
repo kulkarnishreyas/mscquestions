@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 9 – Small Sample Tests – I</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .fix { border-left:4px solid #ff6b6b; background:rgba(255,107,107,0.08); border-radius:0 8px 8px 0; padding:0.9rem 1rem 0.9rem 1.2rem; margin:1rem 0; }
+  .fix b.t { color:#ff6b6b; }
+  .prob { background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:10px; padding:1.2rem 1.3rem; margin:1.2rem 0; }
+  .prob h4 { font-size:1.05rem; margin-top:0; }
+  .q { color:#e2e8f0; font-style:italic; border-left:3px solid #94a3b8; padding-left:0.8rem; margin-bottom:0.8rem; }
+  .verdict { display:inline-block; padding:0.15rem 0.7rem; border-radius:20px; font-weight:700; font-size:0.85rem; }
+  .rej { background:rgba(255,107,107,0.2); color:#ff6b6b; }
+  .acc { background:rgba(0,212,170,0.2); color:#00d4aa; }
+  td.num, th.num { text-align:right; }
+  textarea { background:var(--code); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:0.4rem 0.8rem; font-size:0.95rem; width:100%; margin-bottom:0.5rem; font-family:monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔬 Week 9: Small Sample Tests – I</h1>
+  <p>Small vs Large Samples · Student's t-distribution · Degrees of Freedom · t-test for Single Mean · t-test for Two Means · Paired t-test · F-test for Variances</p>
+</header>
+<nav>
+  <a href="#intro" class="active">Introduction</a>
+  <a href="#tdist">t-distribution</a>
+  <a href="#t1">t: Single Mean</a>
+  <a href="#t2">t: Two Means</a>
+  <a href="#paired">Paired t-test</a>
+  <a href="#ftest">F-test</a>
+  <a href="#errata">Corrections</a>
+  <a href="#revision">Quick Revision</a>
+  <a href="#practice">Practice</a>
+  <a href="#interactive">Interactive Tools</a>
+</nav>
+
+<div class="container">
+
+<div class="exam-banner">
+  <div class="eb-label">⭐ High exam priority</div>
+  <p style="margin:0;color:#e2e8f0;line-height:1.65;">This week covers <b>Small sample tests</b> and the <b>T test</b> — both on the professor's priority list. Expect a numerical on the <b>t-test for a single mean</b>, <b>difference of two means (pooled)</b> or the <b>paired t-test</b> (the F-test may appear too). Know which formula of the standard deviation (divisor n vs n−1) goes with which form of t, the degrees of freedom, and how to read the t-table. All problems from the notes are fully worked below.</p>
+  <a href="exam_questions.html">→ See all important questions &amp; exam guidance</a>
+</div>
+
+<!-- ============ INTRO ============ -->
+<section id="intro">
+  <h2>📘 Introduction to Small Sample Tests <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>A <b>small sample test</b> (small sample hypothesis test) is a statistical method used to make inferences about a population based on a <b>limited or small set of data</b>. A "sample" is a subset of individuals or observations taken from a larger population; small sample tests matter when it is impractical or impossible to collect data from the entire population.</p>
+    <div class="highlight">
+      <b>Large sampling theory rests on two assumptions:</b>
+      <ol style="margin-bottom:0">
+        <li>The random sampling distribution of a statistic is approximately <b>normal</b>.</li>
+        <li>The values given by the sample data are sufficiently close to the population values and can be used in their place for calculating the <b>standard error</b> of the estimate.</li>
+      </ol>
+    </div>
+    <ul>
+      <li>These assumptions <b>do not hold good</b> in the theory of small samples.</li>
+      <li>So a new technique is needed to deal with small samples.</li>
+      <li>A sample is <b>small when it consists of less than 30 items (n &lt; 30)</b>.</li>
+    </ul>
+
+    <h3>Difference between large and small sample tests</h3>
+    <table>
+      <tr><th>Large sample</th><th>Small sample</th></tr>
+      <tr><td>n ≥ 30 observations</td><td>n &lt; 30</td></tr>
+      <tr><td>The CLT applies — the sampling distribution of the mean approaches a normal distribution regardless of the shape of the population. The CLT allows accurate estimation of parameters (mean, proportion) from sample statistics.</td><td>The CLT may not apply; the sampling distribution of the mean may not be normal.</td></tr>
+      <tr><td>Standard error tends to be smaller → more precise and reliable estimates.</td><td>Standard error tends to be larger → less precise and reliable estimates.</td></tr>
+      <tr><td>More likely to give representative and unbiased estimates of population parameters.</td><td>More susceptible to sampling variability; may not accurately represent the population.</td></tr>
+      <tr><td>Tests and confidence intervals tend to be more robust and accurate.</td><td>Tests and CIs may be less reliable and may need additional assumptions or adjustments; specialised techniques such as <b>non-parametric tests</b> may be more appropriate.</td></tr>
+      <tr><td>Sampling distributions of statistics are normal (<b>Z test</b>).</td><td>Sampling distributions are <b>t, F and chi-square</b>.</td></tr>
+    </table>
+
+    <h3>Need for small sample tests</h3>
+    <div class="two-col">
+      <div class="highlight3"><b>Cost.</b> The cost of a study increases with sample size. With limited resources (money) we don't take large samples when the units are very costly, e.g. aeroplanes, computers.</div>
+      <div class="highlight3"><b>Destructive testing.</b> Sometimes the units get destroyed under investigation (e.g. testing bulb life, crash tests) — a warning not to take a large sample.</div>
+    </div>
+
+    <h3>Commonly used small sample tests</h3>
+    <div class="grid3">
+      <div class="card" style="border-top:4px solid #6c63ff; background:#1e1b3a;"><h4>t-test (Student's t)</h4>
+        <ul style="margin:0"><li>single mean, population variance unknown</li><li>difference of two means, variances equal but unknown (independent samples)</li><li>paired t-test</li></ul></div>
+      <div class="card" style="border-top:4px solid #00d4aa; background:#0d2b1e;"><h4>F-test</h4><p style="margin:0">Equality of two population variances (variance-ratio test).</p></div>
+      <div class="card" style="border-top:4px solid #f7c948; background:#1f1a00;"><h4>Chi-squared test</h4><ul style="margin:0"><li>goodness of fit</li><li>independence of attributes</li></ul><p style="margin:0;font-size:0.85rem;color:var(--muted)">(covered in Week 10)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ T DISTRIBUTION ============ -->
+<section id="tdist">
+  <h2>📐 Student's t-distribution &amp; Degrees of Freedom <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <h3>Assumptions of the t-test</h3>
+    <div class="step"><div class="step-num">1</div><div>The <b>parent population</b> from which the sample is drawn is <b>normal</b>.</div></div>
+    <div class="step"><div class="step-num">2</div><div>The sample observations are <b>random and independent</b>.</div></div>
+    <div class="step"><div class="step-num">3</div><div>The <b>population standard deviation σ is not known</b>.</div></div>
+
+    <h3>Properties of the t-distribution</h3>
+    <div class="step"><div class="step-num">1</div><div>The t-distribution ranges from −∞ to ∞, just as a normal distribution does.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Like the normal distribution, it is <b>symmetrical</b> and has <b>mean zero</b>.</div></div>
+    <div class="step"><div class="step-num">3</div><div>It has a <b>greater dispersion</b> than the standard normal distribution (variance ν/(ν−2) &gt; 1 for ν &gt; 2 degrees of freedom) — lower peak, heavier tails.</div></div>
+    <div class="step"><div class="step-num">4</div><div>As the sample size approaches 30, the t-distribution <b>approaches the normal distribution</b>.</div></div>
+
+    <h3>Comparison between the normal curve and the corresponding t-curve</h3>
+    <svg viewBox="0 0 700 245" width="100%" height="245" style="background:#12152a;border-radius:10px;">
+<line x1="20" y1="200" x2="680" y2="200" stroke="#94a3b8"/>
+<text x="50" y="218" fill="#94a3b8" font-size="11" text-anchor="middle">-4</text><text x="125" y="218" fill="#94a3b8" font-size="11" text-anchor="middle">-3</text><text x="200" y="218" fill="#94a3b8" font-size="11" text-anchor="middle">-2</text><text x="275" y="218" fill="#94a3b8" font-size="11" text-anchor="middle">-1</text><text x="350" y="218" fill="#94a3b8" font-size="11" text-anchor="middle">0</text><text x="425" y="218" fill="#94a3b8" font-size="11" text-anchor="middle">1</text><text x="500" y="218" fill="#94a3b8" font-size="11" text-anchor="middle">2</text><text x="575" y="218" fill="#94a3b8" font-size="11" text-anchor="middle">3</text><text x="650" y="218" fill="#94a3b8" font-size="11" text-anchor="middle">4</text>
+<path d="M20,200 L25.5,200 L31,200 L36.5,200 L42,200 L47.5,200 L53,199.9 L58.5,199.9 L64,199.9 L69.5,199.9 L75,199.8 L80.5,199.7 L86,199.7 L91.5,199.6 L97,199.5 L102.5,199.3 L108,199.1 L113.5,198.9 L119,198.6 L124.5,198.3 L130,197.8 L135.5,197.3 L141,196.7 L146.5,196 L152,195.1 L157.5,194.1 L163,192.9 L168.5,191.5 L174,189.8 L179.5,188 L185,185.8 L190.5,183.4 L196,180.6 L201.5,177.5 L207,174.1 L212.5,170.3 L218,166.1 L223.5,161.5 L229,156.6 L234.5,151.2 L240,145.6 L245.5,139.5 L251,133.2 L256.5,126.6 L262,119.8 L267.5,112.9 L273,105.8 L278.5,98.7 L284,91.7 L289.5,84.7 L295,78 L300.5,71.7 L306,65.7 L311.5,60.1 L317,55.1 L322.5,50.8 L328,47.1 L333.5,44.2 L339,42.1 L344.5,40.9 L350,40.4 L355.5,40.9 L361,42.1 L366.5,44.2 L372,47.1 L377.5,50.8 L383,55.1 L388.5,60.1 L394,65.7 L399.5,71.7 L405,78 L410.5,84.7 L416,91.7 L421.5,98.7 L427,105.8 L432.5,112.9 L438,119.8 L443.5,126.6 L449,133.2 L454.5,139.5 L460,145.6 L465.5,151.2 L471,156.6 L476.5,161.5 L482,166.1 L487.5,170.3 L493,174.1 L498.5,177.5 L504,180.6 L509.5,183.4 L515,185.8 L520.5,188 L526,189.8 L531.5,191.5 L537,192.9 L542.5,194.1 L548,195.1 L553.5,196 L559,196.7 L564.5,197.3 L570,197.8 L575.5,198.3 L581,198.6 L586.5,198.9 L592,199.1 L597.5,199.3 L603,199.5 L608.5,199.6 L614,199.7 L619.5,199.7 L625,199.8 L630.5,199.9 L636,199.9 L641.5,199.9 L647,199.9 L652.5,200 L658,200 L663.5,200 L669,200 L674.5,200 L680,200" fill="none" stroke="#6c63ff" stroke-width="3"/>
+<path d="M20,198.7 L25.5,198.6 L31,198.5 L36.5,198.3 L42,198.2 L47.5,198 L53,197.9 L58.5,197.7 L64,197.5 L69.5,197.2 L75,197 L80.5,196.7 L86,196.4 L91.5,196.1 L97,195.7 L102.5,195.3 L108,194.8 L113.5,194.3 L119,193.8 L124.5,193.1 L130,192.5 L135.5,191.7 L141,190.9 L146.5,190 L152,188.9 L157.5,187.8 L163,186.6 L168.5,185.2 L174,183.6 L179.5,181.9 L185,180.1 L190.5,178 L196,175.8 L201.5,173.3 L207,170.5 L212.5,167.5 L218,164.3 L223.5,160.7 L229,156.8 L234.5,152.6 L240,148.1 L245.5,143.2 L251,138.1 L256.5,132.6 L262,126.8 L267.5,120.7 L273,114.5 L278.5,108 L284,101.4 L289.5,94.8 L295,88.2 L300.5,81.8 L306,75.6 L311.5,69.8 L317,64.5 L322.5,59.8 L328,55.7 L333.5,52.5 L339,50.1 L344.5,48.6 L350,48.2 L355.5,48.6 L361,50.1 L366.5,52.5 L372,55.7 L377.5,59.8 L383,64.5 L388.5,69.8 L394,75.6 L399.5,81.8 L405,88.2 L410.5,94.8 L416,101.4 L421.5,108 L427,114.5 L432.5,120.7 L438,126.8 L443.5,132.6 L449,138.1 L454.5,143.2 L460,148.1 L465.5,152.6 L471,156.8 L476.5,160.7 L482,164.3 L487.5,167.5 L493,170.5 L498.5,173.3 L504,175.8 L509.5,178 L515,180.1 L520.5,181.9 L526,183.6 L531.5,185.2 L537,186.6 L542.5,187.8 L548,188.9 L553.5,190 L559,190.9 L564.5,191.7 L570,192.5 L575.5,193.1 L581,193.8 L586.5,194.3 L592,194.8 L597.5,195.3 L603,195.7 L608.5,196.1 L614,196.4 L619.5,196.7 L625,197 L630.5,197.2 L636,197.5 L641.5,197.7 L647,197.9 L652.5,198 L658,198.2 L663.5,198.3 L669,198.5 L674.5,198.6 L680,198.7" fill="none" stroke="#00d4aa" stroke-width="2.5" stroke-dasharray="7,4"/>
+<path d="M20,193.7 L25.5,193.5 L31,193.3 L36.5,193.1 L42,192.9 L47.5,192.6 L53,192.4 L58.5,192.1 L64,191.8 L69.5,191.5 L75,191.2 L80.5,190.8 L86,190.5 L91.5,190.1 L97,189.7 L102.5,189.3 L108,188.8 L113.5,188.4 L119,187.9 L124.5,187.3 L130,186.7 L135.5,186.1 L141,185.5 L146.5,184.8 L152,184 L157.5,183.2 L163,182.4 L168.5,181.4 L174,180.4 L179.5,179.4 L185,178.2 L190.5,176.9 L196,175.6 L201.5,174.1 L207,172.5 L212.5,170.8 L218,168.9 L223.5,166.9 L229,164.7 L234.5,162.2 L240,159.6 L245.5,156.7 L251,153.6 L256.5,150.2 L262,146.4 L267.5,142.4 L273,138 L278.5,133.3 L284,128.2 L289.5,122.9 L295,117.2 L300.5,111.3 L306,105.3 L311.5,99.2 L317,93.3 L322.5,87.8 L328,82.8 L333.5,78.6 L339,75.4 L344.5,73.4 L350,72.7 L355.5,73.4 L361,75.4 L366.5,78.6 L372,82.8 L377.5,87.8 L383,93.3 L388.5,99.2 L394,105.3 L399.5,111.3 L405,117.2 L410.5,122.9 L416,128.2 L421.5,133.3 L427,138 L432.5,142.4 L438,146.4 L443.5,150.2 L449,153.6 L454.5,156.7 L460,159.6 L465.5,162.2 L471,164.7 L476.5,166.9 L482,168.9 L487.5,170.8 L493,172.5 L498.5,174.1 L504,175.6 L509.5,176.9 L515,178.2 L520.5,179.4 L526,180.4 L531.5,181.4 L537,182.4 L542.5,183.2 L548,184 L553.5,184.8 L559,185.5 L564.5,186.1 L570,186.7 L575.5,187.3 L581,187.9 L586.5,188.4 L592,188.8 L597.5,189.3 L603,189.7 L608.5,190.1 L614,190.5 L619.5,190.8 L625,191.2 L630.5,191.5 L636,191.8 L641.5,192.1 L647,192.4 L652.5,192.6 L658,192.9 L663.5,193.1 L669,193.3 L674.5,193.5 L680,193.7" fill="none" stroke="#f7c948" stroke-width="2.5" stroke-dasharray="3,3"/>
+<rect x="470" y="25" width="200" height="70" rx="6" fill="#1a1d2e" stroke="#2d3748"/>
+<line x1="480" y1="42" x2="510" y2="42" stroke="#6c63ff" stroke-width="3"/><text x="518" y="46" fill="#e2e8f0" font-size="12">Standard normal N(0,1)</text>
+<line x1="480" y1="62" x2="510" y2="62" stroke="#00d4aa" stroke-width="2.5" stroke-dasharray="7,4"/><text x="518" y="66" fill="#e2e8f0" font-size="12">t with 5 df</text>
+<line x1="480" y1="82" x2="510" y2="82" stroke="#f7c948" stroke-width="2.5" stroke-dasharray="3,3"/><text x="518" y="86" fill="#e2e8f0" font-size="12">t with 1 df</text>
+<text x="40" y="40" fill="#94a3b8" font-size="12">Lower peak, heavier tails for small df</text>
+<text x="350" y="238" fill="#94a3b8" font-size="12" text-anchor="middle">as df → ∞ (n ≥ 30 in practice) the t-curve → normal curve</text></svg>
+
+    <div class="highlight">
+      <b>Definition (for reference).</b> If Z ~ N(0,1) and V ~ χ²<sub>ν</sub> are independent, then t = Z/√(V/ν) has Student's t-distribution with ν degrees of freedom. For a normal sample, Z = (X̄ − μ)/(σ/√n) and V = (n−1)S²/σ² ~ χ²<sub>n−1</sub>, giving
+      <div class="formula-sm">t = (X̄ − μ)/(S/√n) ~ t<sub>n−1</sub> — σ cancels, which is why the t-test works when σ is unknown.</div>
+    </div>
+
+    <h3>Degrees of freedom</h3>
+    <p><b>Degrees of freedom (df)</b> = the number of observations that are <b>free to vary</b> after the sample mean has been calculated.</p>
+    <div class="worked-step">
+      <b>Example.</b> Suppose the mean of 3 numbers is 8.0. Let X₁ = 7 and X₂ = 8. What is X₃?<br>
+      Sum must be 3 × 8 = 24 ⇒ X₃ = 24 − 7 − 8 = <b>9</b>. X₃ is not free to vary.<br>
+      Here n = 3, so df = n − 1 = 3 − 1 = <b>2</b> (two values can be any numbers; the third is fixed for a given mean).
+    </div>
+    <table>
+      <tr><th>Test</th><th>Degrees of freedom</th></tr>
+      <tr><td>t for single mean</td><td>n − 1</td></tr>
+      <tr><td>t for two independent means (pooled)</td><td>n₁ + n₂ − 2</td></tr>
+      <tr><td>Paired t</td><td>n − 1 (n = number of pairs)</td></tr>
+      <tr><td>F for two variances</td><td>(n₁ − 1, n₂ − 1)</td></tr>
+    </table>
+
+    <h3>Reference: critical values of t</h3>
+    <table>
+      <tr><th>df</th><th class="num">one-tailed 5% (two-tailed 10%)</th><th class="num">two-tailed 5% (one-tailed 2.5%)</th><th class="num">two-tailed 1% (one-tailed 0.5%)</th></tr>
+      <tr><td>1</td><td class="num">6.314</td><td class="num">12.706</td><td class="num">63.657</td></tr>
+      <tr><td>2</td><td class="num">2.920</td><td class="num">4.303</td><td class="num">9.925</td></tr>
+      <tr><td>3</td><td class="num">2.353</td><td class="num">3.182</td><td class="num">5.841</td></tr>
+      <tr><td>4</td><td class="num">2.132</td><td class="num">2.776</td><td class="num">4.604</td></tr>
+      <tr><td>5</td><td class="num">2.015</td><td class="num">2.571</td><td class="num">4.032</td></tr>
+      <tr><td>6</td><td class="num">1.943</td><td class="num">2.447</td><td class="num">3.707</td></tr>
+      <tr><td>7</td><td class="num">1.895</td><td class="num">2.365</td><td class="num">3.499</td></tr>
+      <tr><td>8</td><td class="num">1.860</td><td class="num">2.306</td><td class="num">3.355</td></tr>
+      <tr><td>9</td><td class="num">1.833</td><td class="num">2.262</td><td class="num">3.250</td></tr>
+      <tr><td>10</td><td class="num">1.812</td><td class="num">2.228</td><td class="num">3.169</td></tr>
+      <tr><td>13</td><td class="num">1.771</td><td class="num">2.160</td><td class="num">3.012</td></tr>
+      <tr><td>15</td><td class="num">1.753</td><td class="num">2.131</td><td class="num">2.947</td></tr>
+      <tr><td>20</td><td class="num">1.725</td><td class="num">2.086</td><td class="num">2.845</td></tr>
+      <tr><td>24</td><td class="num">1.711</td><td class="num">2.064</td><td class="num">2.797</td></tr>
+      <tr><td>25</td><td class="num">1.708</td><td class="num">2.060</td><td class="num">2.787</td></tr>
+      <tr><td>30</td><td class="num">1.697</td><td class="num">2.042</td><td class="num">2.750</td></tr>
+      <tr><td>∞ (normal)</td><td class="num">1.645</td><td class="num">1.960</td><td class="num">2.576</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ ONE-SAMPLE T ============ -->
+<section id="t1">
+  <h2>🎯 t-test – Test of Significance for a Single Mean <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>The t-test (Student's t-distribution) family: (a) single mean, population variance unknown; (b) difference between two sample means, population variances equal but unknown (independent samples); (c) paired t-test.</p>
+    <h3>General procedure</h3>
+    <div class="step"><div class="step-num">1</div><div>Write all the parameters of the distribution.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Frame <b>H₀: μ = μ₀</b> and choose H₁ from (i) μ ≠ μ₀ (ii) μ &gt; μ₀ (iii) μ &lt; μ₀.</div></div>
+    <div class="step"><div class="step-num">3</div><div>Let the level of significance be α.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Calculation of statistic</b> (two equivalent forms):
+      <div class="formula">t = (X̄ − μ₀)/(S/√n) &nbsp;&nbsp; or &nbsp;&nbsp; t = (X̄ − μ₀)/(s/√(n−1))</div>
+      <div class="formula-sm">X̄ = (1/n) Σ Xᵢ, &nbsp; S² = (1/(n−1)) Σ (Xᵢ − X̄)² &nbsp;(unbiased), &nbsp; s² = (1/n) Σ (Xᵢ − X̄)² &nbsp;(divisor n)</div>
+      <span style="color:var(--muted);font-size:0.9rem">(The notes write "S = 1/(n−1) Σ(Xᵢ−X̄)²" and "s = 1/n Σ(Xᵢ−X̄)²"; these are the <b>variances</b> S² and s² — take square roots for S and s.)</span></div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Expected (table) value:</b> t<sub>e</sub> from Student's t-distribution with <b>n − 1 degrees of freedom</b> at level α.</div></div>
+    <div class="step"><div class="step-num">6</div><div><b>Conclusion:</b> if |t₀| ≤ t<sub>e</sub>, it falls in the acceptance region and H₀ is accepted; if |t₀| &gt; t<sub>e</sub>, H₀ may be rejected at the given level of significance.</div></div>
+
+    <div class="highlight3">
+      <b>Why the two forms are identical.</b> n·s² = (n−1)·S² = Σ(Xᵢ − X̄)². Hence s/√(n−1) = √(Σ(xᵢ−x̄)²/(n(n−1))) = S/√n.<br>
+      <b>Rule:</b> if the SD in the problem is computed with divisor <b>n</b> (typical when "standard deviation of the sample" is given), divide by <b>√(n−1)</b>; if it is the unbiased S (divisor n−1), divide by <b>√n</b>. The notes' problems use the first form.
+    </div>
+
+    <!-- P1 -->
+    <div class="prob">
+      <h4>Problem 1 – Insulating washers (two-tailed, 5%)</h4>
+      <p class="q">A machine is designed to produce insulating washers of average thickness 0.025 cm. A random sample of 10 washers was found to have an average thickness of 0.024 cm with a standard deviation of 0.002 cm. Test the significance of the deviation. Value of t for 9 df at 5% level is 2.262.</p>
+      <div class="worked-step"><b>Given:</b> μ₀ = 0.025, n = 10, x̄ = 0.024 (notes print 0.24 — typo), s = 0.002. n = 10 &lt; 30 ⇒ small sample ⇒ t-test.</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: μ = 0.025 &nbsp; H₁: μ ≠ 0.025.</div>
+      <div class="worked-step"><b>Test statistic</b> (s with divisor n ⇒ √(n−1)):
+        <div class="formula-sm">t = (x̄ − μ)/(s/√(n−1)) = (0.024 − 0.025)/(0.002/√9) = −0.001/0.000667 = <b>−1.5</b></div>
+        |t| = 1.5, df = n − 1 = 9.</div>
+      <div class="worked-step"><b>Table value:</b> t<sub>0.05, 9</sub> = 2.262. &nbsp; <b>Decision:</b> 1.5 &lt; 2.262 ⇒ <span class="verdict acc">Accept H₀</span></div>
+      <p><b>Conclusion:</b> the deviation is not significant; the machine is producing washers of the specified thickness.</p>
+    </div>
+
+    <!-- P2 -->
+    <div class="prob">
+      <h4>Problem 2 – Edible oil tins (two-tailed, 5%)</h4>
+      <p class="q">Edible oil is packed in tins holding 16 kg each. The filling machine can maintain this with a standard deviation of 0.5 kg. Samples of 25 are taken from the production line. If a sample mean is (i) 16.35 kg (ii) 15.8 kg, can we be 95% sure that the sample has come from a population of 16 kg tins?</p>
+      <div class="worked-step"><b>Given:</b> μ₀ = 16 kg, s = 0.5 kg, n = 25; (i) x̄ = 16.35, (ii) x̄ = 15.8. H₀: μ = 16, H₁: μ ≠ 16. df = n − 1 = 24; t<sub>0.05, 24</sub> = 2.064.</div>
+      <div class="worked-step"><b>Case (i) x̄ = 16.35:</b>
+        <div class="formula-sm">t = (16.35 − 16)/(0.5/√24) = 0.35 × √24/0.5 = 0.35 × 4.899/0.5 = <b>3.43</b></div>
+        3.43 &gt; 2.064 ⇒ <span class="verdict rej">Reject H₀</span> — the population mean is not 16 kg.</div>
+      <div class="worked-step"><b>Case (ii) x̄ = 15.8:</b>
+        <div class="formula-sm">|t| = |15.8 − 16|/(0.5/√24) = 0.2 × 4.899/0.5 = <b>1.96</b></div>
+        1.96 &lt; 2.064 ⇒ <span class="verdict acc">Accept H₀</span> — the population mean can be 16 kg.</div>
+      <div class="fix"><b class="t">Notes check.</b> df is printed as "n − 1 = 24 − 1 = 24"; it is 25 − 1 = <b>24</b>. The notes treat 0.5 as the sample SD with divisor n (hence √24). <i>Remark:</i> if 0.5 kg is genuinely the known population σ, the proper test is a Z-test: Z = 0.35/(0.5/5) = 3.5 (reject) and Z = −0.2/0.1 = −2.0, |Z| = 2.0 &gt; 1.96 (borderline reject) — case (ii) flips, so follow the notes' t-method in the exam unless told σ is the population SD.</div>
+    </div>
+
+    <!-- P3 -->
+    <div class="prob">
+      <h4>Problem 3 – IQ of 10 boys (two-tailed, 5%)</h4>
+      <p class="q">A random sample of 10 boys has the following IQs: 70, 120, 110, 101, 88, 83, 95, 98, 107, 100. Do these data support the assumption of a population mean IQ of 100?</p>
+      <div class="worked-step"><b>Step 1 – mean:</b> Σx = 972, x̄ = 972/10 = <b>97.2</b>. Take deviations from the working value 97: d = x − 97.
+        <table>
+          <tr><th class="num">x</th><th class="num">d = x − 97</th><th class="num">d²</th><th class="num">x</th><th class="num">d = x − 97</th><th class="num">d²</th></tr>
+          <tr><td class="num">70</td><td class="num">−27</td><td class="num">729</td><td class="num">83</td><td class="num">−14</td><td class="num">196</td></tr>
+          <tr><td class="num">120</td><td class="num">23</td><td class="num">529</td><td class="num">95</td><td class="num">−2</td><td class="num">4</td></tr>
+          <tr><td class="num">110</td><td class="num">13</td><td class="num">169</td><td class="num">98</td><td class="num">1</td><td class="num">1</td></tr>
+          <tr><td class="num">101</td><td class="num">4</td><td class="num">16</td><td class="num">107</td><td class="num">10</td><td class="num">100</td></tr>
+          <tr><td class="num">88</td><td class="num">−9</td><td class="num">81</td><td class="num">100</td><td class="num">3</td><td class="num">9</td></tr>
+          <tr><td colspan="3"><b>Totals:</b> Σx = 972</td><td colspan="3"><b>Σd = 2, Σd² = 1834</b></td></tr>
+        </table></div>
+      <div class="worked-step"><b>Step 2 – SD (divisor n):</b>
+        <div class="formula-sm">s = √( Σd²/n − (Σd/n)² ) = √( 1834/10 − (2/10)² ) = √(183.4 − 0.04) = √183.36 = <b>13.54</b></div></div>
+      <div class="worked-step"><b>Step 3 – hypotheses:</b> H₀: μ = 100 &nbsp; H₁: μ ≠ 100.</div>
+      <div class="worked-step"><b>Step 4 – test statistic:</b>
+        <div class="formula-sm">t = (x̄ − μ)/(s/√(n−1)) = (97.2 − 100)/(13.54/√9) = −2.8/4.514 = <b>−0.62</b>, &nbsp; |t| = 0.62</div>
+        df = 9, table value t<sub>0.05, 9</sub> = 2.262.</div>
+      <div class="worked-step"><b>Decision:</b> 0.62 &lt; 2.262 ⇒ <span class="verdict acc">Accept H₀</span></div>
+      <p><b>Conclusion:</b> the mean IQ of the population can be assumed to be 100.</p>
+      <div class="fix"><b class="t">⚠ Arithmetic slips in notes.</b> (a) √183.36 is <b>13.54</b>, not 13.72. (b) The denominator is printed as "13.72/9" but the value −0.612 corresponds to 13.72/√9 = 13.72/3. Correct: t = −2.8/(13.54/3) = <b>−0.620</b>. (c) The Σd total is printed as "72"; Σd = 2 (consistent with the (2/10)² used). Conclusion unchanged.</div>
+    </div>
+
+    <!-- P4 -->
+    <div class="prob">
+      <h4>Problem 4 – Fertilizer mixing machine (two-tailed, 5%)</h4>
+      <p class="q">A fertilizer mixing machine is set to give 12 kg of nitrate for every 100 kg bag. Ten bags are examined and the percentages of nitrate are: 11, 14, 13, 12, 13, 12, 13, 14, 11, 12. Is there reason to believe that the machine is defective?</p>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: μ = 12 kg &nbsp; H₁: μ ≠ 12 kg. Small sample ⇒ t-test.</div>
+      <div class="worked-step"><b>Computation:</b>
+        <table>
+          <tr><th>x</th><td>11</td><td>14</td><td>13</td><td>12</td><td>13</td><td>12</td><td>13</td><td>14</td><td>11</td><td>12</td><td><b>Σ = 125</b></td></tr>
+          <tr><th>x²</th><td>121</td><td>196</td><td>169</td><td>144</td><td>169</td><td>144</td><td>169</td><td>196</td><td>121</td><td>144</td><td><b>Σ = 1573</b></td></tr>
+        </table>
+        <div class="formula-sm">x̄ = 125/10 = 12.5</div>
+        <div class="formula-sm">s = √( Σx²/n − (Σx/n)² ) = √(1573/10 − 12.5²) = √(157.3 − 156.25) = √1.05 = <b>1.025</b></div></div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">t = (12.5 − 12)/(1.025/√9) = 0.5 × 3/1.025 = 1.5/1.025 = <b>1.46</b></div>
+        df = 9, table value 2.262.</div>
+      <div class="worked-step"><b>Decision:</b> 1.46 &lt; 2.262 ⇒ <span class="verdict acc">Accept H₀</span></div>
+      <p><b>Conclusion:</b> the machine is not defective.</p>
+    </div>
+
+    <!-- P5 -->
+    <div class="prob">
+      <h4>Problem 5 – Advertisement campaign (right-tailed, 5%)</h4>
+      <p class="q">Before a heavy advertisement campaign, mean sales per week per shop were 140 dozens. After the campaign, a sample of 26 shops gave mean sales of 147 dozens with standard deviation 16. Can you consider the advertisement effective?</p>
+      <div class="worked-step"><b>Given:</b> n = 26, x̄ = 147, s = 16, μ₀ = 140.</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: μ = 140 (advertisement not effective) &nbsp; H₁: μ &gt; 140 (right-tailed).</div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">t = (x̄ − μ)/(s/√(n−1)) = (147 − 140)/(16/√25) = 7/(16/5) = 7/3.2 = <b>2.19</b></div>
+        df = 26 − 1 = 25; one-tailed 5% table value t<sub>0.05, 25</sub> = 1.708.</div>
+      <div class="worked-step"><b>Decision:</b> 2.19 &gt; 1.708 ⇒ <span class="verdict rej">Reject H₀</span></div>
+      <p><b>Conclusion:</b> the advertisement is effective in increasing sales. (The notes give only the final value 2.19 — the full substitution is shown above; it uses s/√(n−1) = 16/5.)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TWO-SAMPLE T ============ -->
+<section id="t2">
+  <h2>⚖️ t-test for the Difference Between Two Means (Independent Samples) <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <h3>General procedure</h3>
+    <div class="step"><div class="step-num">1</div><div>We test whether two independent samples come from two <b>normal populations with the same mean</b>, the population variances being <b>equal but unknown</b>.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Let x₁, …, x<sub>n₁</sub> and y₁, …, y<sub>n₂</sub> be two independent random samples from the populations.</div></div>
+    <div class="step"><div class="step-num">3</div><div>Frame <b>H₀: μₓ = μᵧ</b>; choose H₁ from (i) μₓ ≠ μᵧ (ii) μₓ &gt; μᵧ (iii) μₓ &lt; μᵧ. Level of significance α.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Statistic:</b>
+      <div class="formula">t = (X̄ − Ȳ) / ( S √(1/n₁ + 1/n₂) )</div>
+      <div class="formula-sm">X̄ = Σx/n₁, &nbsp; Ȳ = Σy/n₂, &nbsp; S = √( [Σ(x − x̄)² + Σ(y − ȳ)²] / (n₁ + n₂ − 2) ) = √( (n₁s₁² + n₂s₂²)/(n₁ + n₂ − 2) )</div>
+      <div class="formula-sm">equivalently, with unbiased variances: S = √( ((n₁−1)S₁² + (n₂−1)S₂²)/(n₁ + n₂ − 2) )</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Table value</b> t<sub>e</sub> from Student's t with <b>n₁ + n₂ − 2</b> degrees of freedom.</div></div>
+    <div class="step"><div class="step-num">6</div><div><b>Conclusion:</b> |t₀| ≤ t<sub>e</sub> ⇒ accept H₀; |t₀| &gt; t<sub>e</sub> ⇒ reject H₀.</div></div>
+    <div class="highlight"><b>Pooled S</b> combines the two samples' sums of squares because, under the equal-variance assumption, both estimate the same σ². It loses 2 df because two means (x̄ and ȳ) are estimated.</div>
+
+    <!-- P1 -->
+    <div class="prob">
+      <h4>Problem 1 – Two machines (two-tailed, 1%)</h4>
+      <p class="q">The average number of articles produced by two machines per day are 200 and 250 with standard deviations 20 and 25 respectively, on the basis of records of 25 days' production. Can you regard both machines as equally efficient at the 1% level?</p>
+      <div class="worked-step"><b>Given:</b> x̄₁ = 200, x̄₂ = 250, s₁ = 20, s₂ = 25, n₁ = n₂ = 25.</div>
+      <div class="worked-step"><b>Pooled SD:</b>
+        <div class="formula-sm">S = √( (n₁s₁² + n₂s₂²)/(n₁ + n₂ − 2) ) = √( (25 × 400 + 25 × 625)/48 ) = √( (10000 + 15625)/48 ) = √533.85 = <b>23.11</b></div></div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: μ₁ = μ₂ &nbsp; H₁: μ₁ ≠ μ₂.</div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">√(1/25 + 1/25) = √0.08 = 0.2828</div>
+        <div class="formula-sm">t = (200 − 250)/(23.11 × 0.2828) = −50/6.535 = <b>−7.65</b>, &nbsp; |t| = 7.65</div>
+        df = 25 + 25 − 2 = 48.</div>
+      <div class="worked-step"><b>Table value:</b> notes use 2.58 (normal approximation for large df); the exact t<sub>0.01, 48</sub> ≈ 2.68. &nbsp; <b>Decision:</b> 7.65 ≫ 2.68 ⇒ <span class="verdict rej">Reject H₀</span></div>
+      <p><b>Conclusion:</b> the two machines cannot be regarded as equally efficient.</p>
+      <div class="fix"><b class="t">⚠ Rounding in notes.</b> The notes round √0.08 to 0.28, getting 23.11 × 0.28 = 6.47 and t = −7.73. With √0.08 = 0.2828, the denominator is 6.535 and <b>t = −7.65</b>. Conclusion unchanged.</div>
+    </div>
+
+    <!-- P2 -->
+    <div class="prob">
+      <h4>Problem 2 – Weights of two samples (two-tailed, 5%)</h4>
+      <p class="q">Two independent samples of 8 and 7 items give weights (oz): Sample I: 10, 12, 13, 11, 15, 9, 12, 14; Sample II: 9, 11, 10, 13, 9, 8, 10. Is the difference between the means significant?</p>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: μ₁ = μ₂ &nbsp; H₁: μ₁ ≠ μ₂. n₁ = 8, n₂ = 7.</div>
+      <div class="worked-step"><b>Means:</b> Σx = 96 ⇒ x̄ = 96/8 = 12; Σy = 70 ⇒ ȳ = 70/7 = 10.
+        <table>
+          <tr><th class="num">x</th><th class="num">x − x̄</th><th class="num">(x − x̄)²</th><th class="num">y</th><th class="num">y − ȳ</th><th class="num">(y − ȳ)²</th></tr>
+          <tr><td class="num">10</td><td class="num">−2</td><td class="num">4</td><td class="num">9</td><td class="num">−1</td><td class="num">1</td></tr>
+          <tr><td class="num">12</td><td class="num">0</td><td class="num">0</td><td class="num">11</td><td class="num">1</td><td class="num">1</td></tr>
+          <tr><td class="num">13</td><td class="num">1</td><td class="num">1</td><td class="num">10</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="num">11</td><td class="num">−1</td><td class="num">1</td><td class="num">13</td><td class="num">3</td><td class="num">9</td></tr>
+          <tr><td class="num">15</td><td class="num">3</td><td class="num">9</td><td class="num">9</td><td class="num">−1</td><td class="num">1</td></tr>
+          <tr><td class="num">9</td><td class="num">−3</td><td class="num">9</td><td class="num">8</td><td class="num">−2</td><td class="num">4</td></tr>
+          <tr><td class="num">12</td><td class="num">0</td><td class="num">0</td><td class="num">10</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="num">14</td><td class="num">2</td><td class="num">4</td><td></td><td></td><td></td></tr>
+          <tr><td class="num"><b>96</b></td><td></td><td class="num"><b>28</b></td><td class="num"><b>70</b></td><td></td><td class="num"><b>16</b></td></tr>
+        </table></div>
+      <div class="worked-step"><b>Pooled SD:</b>
+        <div class="formula-sm">S = √( (28 + 16)/(8 + 7 − 2) ) = √(44/13) = √3.3846 = <b>1.84</b></div></div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">√(1/8 + 1/7) = √0.26786 = 0.5175</div>
+        <div class="formula-sm">t = (12 − 10)/(1.84 × 0.5175) = 2/0.9521 = <b>2.10</b></div>
+        df = 8 + 7 − 2 = 13; t<sub>0.05, 13</sub> = 2.16.</div>
+      <div class="worked-step"><b>Decision:</b> 2.10 &lt; 2.16 ⇒ <span class="verdict acc">Accept H₀</span></div>
+      <p><b>Conclusion:</b> the difference between the means of the two samples is not significant.</p>
+      <div class="fix"><b class="t">⚠ Notes.</b> (a) S is rounded to 1.8, which gives t = 2.15; with S = 1.84, <b>t = 2.10</b>. Both are below 2.16, so the conclusion stands — but note how close this is: rounding matters near the boundary! (b) The question says "for 15 degrees of freedom is 2.16"; the correct df is n₁ + n₂ − 2 = <b>13</b>, and 2.16 is indeed t<sub>0.05,13</sub> (as the solution says).</div>
+    </div>
+
+    <!-- P3 -->
+    <div class="prob">
+      <h4>Problem 3 – Two sets of observations (two-tailed, 5%)</h4>
+      <p class="q">A set of 15 observations has mean 68.57 and SD 2.4; another set of 7 observations has mean 64.14 and SD 2.7. Use the t-test to find whether the two sets are drawn from populations with the same mean, assuming the population SDs are equal.</p>
+      <div class="worked-step"><b>Given:</b> n₁ = 15, n₂ = 7, x̄ = 68.57, ȳ = 64.14, sₓ = 2.4, sᵧ = 2.7 (treated as unbiased SDs). H₀: μ₁ = μ₂.</div>
+      <div class="worked-step"><b>Pooled SD:</b>
+        <div class="formula-sm">s = √( ((n₁−1)sₓ² + (n₂−1)sᵧ²)/(n₁ + n₂ − 2) ) = √( (14 × 5.76 + 6 × 7.29)/20 ) = √( (80.64 + 43.74)/20 ) = √6.219 = <b>2.49</b></div></div>
+      <div class="worked-step"><b>Test statistic:</b>
+        <div class="formula-sm">√(1/15 + 1/7) = √(0.06667 + 0.14286) = √0.20952 = 0.4577</div>
+        <div class="formula-sm">t = (68.57 − 64.14)/(2.49 × 0.4577) = 4.43/1.1415 = <b>3.88</b></div>
+        df = 15 + 7 − 2 = 20; t<sub>0.05, 20</sub> = 2.086.</div>
+      <div class="worked-step"><b>Decision:</b> 3.88 &gt; 2.086 ⇒ <span class="verdict rej">Reject H₀</span></div>
+      <p><b>Conclusion:</b> the difference between the two means is highly significant (notes write "difference between two batteries" — read "two sets"; notes' value 3.89 is rounding).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAIRED ============ -->
+<section id="paired">
+  <h2>🔗 Paired Sample t-test <span class="imp">IMPORTANT</span></h2>
+  <div class="card">
+    <p>The two-sample t-test above assumed the samples were <b>independent</b>. Now consider:</p>
+    <ol>
+      <li>the sample sizes are equal, n₁ = n₂ = n, and</li>
+      <li>the observations (x₁, …, xₙ) and (y₁, …, yₙ) are <b>not completely independent but dependent in pairs</b> (same unit measured twice).</li>
+    </ol>
+    <p><b>Example:</b> a pharmaceutical company wants to test the efficiency of a drug for inducing sleep — hours of sleep of the same patients before and after the drug. Such situations call for the <b>paired t-test</b>.</p>
+
+    <h3>General procedure</h3>
+    <div class="step"><div class="step-num">1</div><div>Let dᵢ = Xᵢ − Yᵢ (i = 1, 2, …, n) be the difference for the iᵗʰ unit.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Frame <b>H₀: μₓ = μᵧ</b> (i.e. mean difference μ_d = 0); H₁ from (i) μₓ ≠ μᵧ (ii) μₓ &gt; μᵧ (iii) μₓ &lt; μᵧ. Level α.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Statistic:</b>
+      <div class="formula">t = | d̄ / (S/√n) |, &nbsp;&nbsp; d̄ = Σd/n</div>
+      <div class="formula-sm">S² = (1/(n−1)) Σ(d − d̄)² = (1/(n−1)) [ Σd² − (Σd)²/n ]</div>
+      <span style="color:var(--muted);font-size:0.9rem">(Equivalently t = d̄/(s/√(n−1)) with s² = Σd²/n − d̄², divisor n.)</span></div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Table value</b> t<sub>e</sub> with <b>n − 1</b> degrees of freedom.</div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Conclusion:</b> |t₀| ≤ t<sub>e</sub> ⇒ accept H₀; otherwise reject.</div></div>
+    <div class="highlight2"><b>Why pair?</b> Differencing removes the unit-to-unit variation (e.g. some people naturally have higher IQ), so the paired test is more sensitive than treating the two columns as independent samples. It is simply a <b>one-sample t-test on the differences</b> with μ₀ = 0.</div>
+
+    <!-- P1 -->
+    <div class="prob">
+      <h4>Problem 1 – IQ before and after training (two-tailed, 1%)</h4>
+      <p class="q">An IQ test was administered to 5 persons before and after training. Test whether there is any change in IQ after the training programme.</p>
+      <table>
+        <tr><th>Candidate</th><th class="num">IQ before x</th><th class="num">IQ after y</th><th class="num">d = y − x</th><th class="num">d²</th></tr>
+        <tr><td>I</td><td class="num">110</td><td class="num">120</td><td class="num">10</td><td class="num">100</td></tr>
+        <tr><td>II</td><td class="num">120</td><td class="num">118</td><td class="num">−2</td><td class="num">4</td></tr>
+        <tr><td>III</td><td class="num">123</td><td class="num">125</td><td class="num">2</td><td class="num">4</td></tr>
+        <tr><td>IV</td><td class="num">132</td><td class="num">136</td><td class="num">4</td><td class="num">16</td></tr>
+        <tr><td>V</td><td class="num">125</td><td class="num">121</td><td class="num">−4</td><td class="num">16</td></tr>
+        <tr><td><b>Total</b></td><td></td><td></td><td class="num"><b>10</b></td><td class="num"><b>140</b></td></tr>
+      </table>
+      <div class="worked-step"><b>Hypotheses:</b> the values are correlated pairs ⇒ difference test. H₀: μ_d = 0 (no change in IQ) &nbsp; H₁: μ_d ≠ 0.</div>
+      <div class="worked-step"><b>Computation:</b>
+        <div class="formula-sm">d̄ = 10/5 = 2</div>
+        <div class="formula-sm">s² = Σd²/n − (Σd/n)² = 140/5 − 2² = 28 − 4 = 24 ⇒ s = 4.899</div>
+        <div class="formula-sm">t = |d̄|/(s/√(n−1)) = 2/(4.899/√4) = 2 × 2/4.899 = 4/4.899 = <b>0.816</b></div>
+        <span style="color:var(--muted);font-size:0.9rem">Check with S² = (140 − 10²/5)/4 = 120/4 = 30, S = 5.477: t = 2/(5.477/√5) = 2/2.449 = 0.816 ✔</span></div>
+      <div class="worked-step"><b>Table value:</b> df = 4, t<sub>0.01, 4</sub> = 4.60. &nbsp; <b>Decision:</b> 0.816 &lt; 4.60 ⇒ <span class="verdict acc">Accept H₀</span></div>
+      <p><b>Conclusion:</b> there is no significant change in IQ due to the training programme. (Also not significant at 5%: t<sub>0.05,4</sub> = 2.776.)</p>
+    </div>
+
+    <!-- P2 -->
+    <div class="prob">
+      <h4>Problem 2 – Lead content measured by two labs (two-tailed, 5%)</h4>
+      <p class="q">Two laboratories carried out independent estimates of lead content (mg) in noodles. A sample from each batch was halved and the halves tested in the two labs. Does the testing suggest the same average lead content?</p>
+      <table>
+        <tr><th>Batch</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+        <tr><th>Lab A</th><td>9</td><td>8</td><td>8</td><td>4</td><td>7</td><td>7</td><td>9</td><td>6</td><td>6</td><td>6</td></tr>
+        <tr><th>Lab B</th><td>7</td><td>8</td><td>7</td><td>3</td><td>8</td><td>6</td><td>9</td><td>4</td><td>7</td><td>8</td></tr>
+        <tr><th>m = A − B</th><td>2</td><td>0</td><td>1</td><td>1</td><td>−1</td><td>1</td><td>0</td><td>2</td><td>−1</td><td>−2</td></tr>
+        <tr><th>m − m̄</th><td>1.7</td><td>−0.3</td><td>0.7</td><td>0.7</td><td>−1.3</td><td>0.7</td><td>−0.3</td><td>1.7</td><td>−1.3</td><td>−2.3</td></tr>
+        <tr><th>(m − m̄)²</th><td>2.89</td><td>0.09</td><td>0.49</td><td>0.49</td><td>1.69</td><td>0.49</td><td>0.09</td><td>2.89</td><td>1.69</td><td>5.29</td></tr>
+      </table>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: average lead content of the two labs is equal (Δ = 0) &nbsp; H₁: not equal.</div>
+      <div class="worked-step"><b>Computation:</b>
+        <div class="formula-sm">Σm = 3 ⇒ m̄ = 3/10 = 0.3; &nbsp; Σ(m − m̄)² = 16.10</div>
+        <div class="formula-sm">S = √( Σ(m − m̄)²/(n − 1) ) = √(16.1/9) = √1.7889 = <b>1.34</b></div>
+        <div class="formula-sm">t = (m̄ − Δ)/(S/√n) = (0.3 − 0)√10/1.34 = 0.9487/1.3375 = <b>0.71</b></div>
+        (Δ = 0 since we test for equal means.) df = 9, t<sub>0.05, 9</sub> = 2.26.</div>
+      <div class="worked-step"><b>Decision:</b> 0.71 &lt; 2.26 ⇒ <span class="verdict acc">Accept H₀</span></div>
+      <p><b>Conclusion:</b> the average lead content measured by the two labs is the same.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ F TEST ============ -->
+<section id="ftest">
+  <h2>📊 F-test for Equality of Population Variances</h2>
+  <div class="card">
+    <ul>
+      <li>The F statistic is the ratio of two sums of squares of deviations of observations from their respective means (each divided by its df); its sampling distribution is the <b>F distribution</b>.</li>
+      <li>The F-test is based on the <b>ratio of variances</b> — also known as the <b>variance ratio test</b>.</li>
+      <li>Named after the statistician <b>R. A. Fisher</b> (1890–1962).</li>
+    </ul>
+    <div class="highlight3">
+      <b>Definition of the F distribution.</b> Let X and Y be two independent chi-square variates with m and n degrees of freedom. Then
+      <div class="formula">F = (X/m) / (Y/n)</div>
+      follows the F distribution with <b>(m, n) degrees of freedom</b>.
+    </div>
+    <h3>Assumptions</h3>
+    <ol>
+      <li>The populations from which the samples were obtained are <b>normally distributed</b>.</li>
+      <li>The two samples are <b>independent</b> of each other.</li>
+    </ol>
+    <h3>General procedure</h3>
+    <div class="step"><div class="step-num">1</div><div>Frame <b>H₀: σₓ² = σᵧ²</b> (no significant difference between the variances of the two normal populations); H₁ from (i) σₓ² ≠ σᵧ² (ii) σₓ² &gt; σᵧ² (iii) σₓ² &lt; σᵧ².</div></div>
+    <div class="step"><div class="step-num">2</div><div>Level of significance α.</div></div>
+    <div class="step"><div class="step-num">3</div><div>Test statistic:
+      <div class="formula">F = Sₓ² / Sᵧ², &nbsp;&nbsp; Sₓ² = Σ(x − x̄)²/(m − 1), &nbsp; Sᵧ² = Σ(y − ȳ)²/(n − 1)</div>
+      Put the <b>larger</b> estimate in the numerator so that F ≥ 1.</div></div>
+    <div class="step"><div class="step-num">4</div><div>Degrees of freedom: <b>(m − 1, n − 1)</b> — numerator df first.</div></div>
+    <div class="step"><div class="step-num">5</div><div>Find the table value of F; if calculated F ≤ table F, accept H₀, else reject. (The notes' conclusion line repeats "t₀ ≤ tₑ" from the t-test; read it as F₀ ≤ Fₑ.)</div></div>
+    <div class="highlight"><b>Link:</b> if s² is the divisor-n variance, the unbiased estimate is S² = n s²/(n − 1).</div>
+
+    <!-- F1 -->
+    <div class="prob">
+      <h4>Problem 1 – Sums of squared deviations 94.5 and 101.7 (5%)</h4>
+      <p class="q">In a sample of 8 observations the sum of squared deviations from the mean was 94.5. In another sample of 10 observations it was 101.7. Test whether the difference in variances is significant at 5%.</p>
+      <div class="worked-step"><b>Given:</b> n₁ = 8, Σ(x − x̄)² = 94.5; n₂ = 10, Σ(y − ȳ)² = 101.7. Sample variances s₁² = 94.5/8, s₂² = 101.7/10.</div>
+      <div class="worked-step"><b>Hypotheses:</b> H₀: σ₁² = σ₂² &nbsp; H₁: σ₁² ≠ σ₂² (notes label both "H₀").</div>
+      <div class="worked-step"><b>Population variance estimates:</b>
+        <div class="formula-sm">S₁² = n₁s₁²/(n₁ − 1) = (8/7)(94.5/8) = 94.5/7 = <b>13.5</b></div>
+        <div class="formula-sm">S₂² = n₂s₂²/(n₂ − 1) = (10/9)(101.7/10) = 101.7/9 = <b>11.3</b></div></div>
+      <div class="worked-step"><b>Test statistic:</b> S₁² &gt; S₂², so
+        <div class="formula-sm">F = 13.5/11.3 = <b>1.195</b>, &nbsp; df = (7, 9)</div>
+        Table F<sub>0.05</sub>(7, 9) = 3.29.</div>
+      <div class="worked-step"><b>Decision:</b> 1.195 &lt; 3.29 ⇒ <span class="verdict acc">Accept H₀</span></div>
+      <p><b>Conclusion:</b> the samples come from populations with equal variance.</p>
+      <div class="fix"><b class="t">⚠ Arithmetic in notes.</b> 13.5/11.3 = <b>1.195</b>, not 1.174. Conclusion unchanged.</div>
+    </div>
+
+    <!-- F2 -->
+    <div class="prob">
+      <h4>Problem 2 – Sums of squares 160 and 91 (5%)</h4>
+      <p class="q">Two samples of sizes 9 and 8 give sums of squares of deviations from their means of 160 in² and 91 in². Can they be regarded as drawn from two normal populations with the same variance? (F for 8 and 7 df is 3.73.)</p>
+      <div class="worked-step"><b>H₀:</b> the two samples come from normal populations with the same variance.</div>
+      <div class="worked-step"><b>Estimates:</b>
+        <div class="formula-sm">Sₓ² = 160/(9 − 1) = 20, &nbsp; Sᵧ² = 91/(8 − 1) = 13</div>
+        <div class="formula-sm">F = 20/13 = <b>1.54</b> (Sₓ² &gt; Sᵧ²), &nbsp; df = (8, 7)</div></div>
+      <div class="worked-step"><b>Decision:</b> 1.54 &lt; 3.73 ⇒ <span class="verdict acc">Accept H₀</span></div>
+      <p><b>Conclusion:</b> the two samples may be regarded as drawn from normal populations with the same variance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ERRATA ============ -->
+<section id="errata">
+  <h2>🛠️ Corrections Summary (notes vs correct values)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Item</th><th>Notes</th><th>Correct</th><th>Conclusion changes?</th></tr>
+      <tr><td>S, s formulas</td><td>S = (1/(n−1))Σ(…)²</td><td>That is S²; S is its square root</td><td>—</td></tr>
+      <tr><td>Single mean P1</td><td>x̄ = 0.24</td><td>x̄ = 0.024</td><td>No</td></tr>
+      <tr><td>Single mean P2</td><td>df = 24 − 1 = 24</td><td>df = 25 − 1 = 24</td><td>No</td></tr>
+      <tr><td>Single mean P3 (IQ)</td><td>s = 13.72, t = −0.612</td><td>s = 13.54, t = −0.620</td><td>No (accept)</td></tr>
+      <tr><td>Two means P1</td><td>t = −7.73 (√0.08 ≈ 0.28)</td><td>t = −7.65</td><td>No (reject)</td></tr>
+      <tr><td>Two means P2</td><td>S = 1.8, t = 2.15; "15 df"</td><td>S = 1.84, t = 2.10; 13 df</td><td>No (accept)</td></tr>
+      <tr><td>Paired formula</td><td>(1/(n−1))Σd² − (Σd)²/n</td><td>(1/(n−1))[Σd² − (Σd)²/n]</td><td>—</td></tr>
+      <tr><td>F-test P1</td><td>F = 1.174</td><td>F = 1.195</td><td>No (accept)</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ REVISION ============ -->
+<section id="revision">
+  <h2>📝 Quick Revision / Key Formulas</h2>
+  <div class="card">
+    <table>
+      <tr><th>Test</th><th>Statistic</th><th>df</th></tr>
+      <tr><td>Single mean</td><td>t = (x̄ − μ₀)/(S/√n) = (x̄ − μ₀)/(s/√(n−1))</td><td>n − 1</td></tr>
+      <tr><td>Two means (pooled)</td><td>t = (x̄ − ȳ)/(S√(1/n₁ + 1/n₂)), S² = [Σ(x−x̄)² + Σ(y−ȳ)²]/(n₁+n₂−2) = (n₁s₁² + n₂s₂²)/(n₁+n₂−2)</td><td>n₁ + n₂ − 2</td></tr>
+      <tr><td>Paired</td><td>t = d̄/(S/√n), S² = [Σd² − (Σd)²/n]/(n−1)</td><td>n − 1</td></tr>
+      <tr><td>F (variances)</td><td>F = S₁²/S₂² (larger on top), Sᵢ² = Σ(dev)²/(nᵢ − 1)</td><td>(n₁ − 1, n₂ − 1)</td></tr>
+    </table>
+    <div class="two-col">
+      <div class="highlight3"><b>Assumptions of t:</b> normal parent population; random, independent observations; σ unknown. Small sample: n &lt; 30.</div>
+      <div class="highlight2"><b>Key t values:</b> t<sub>0.05</sub>(9) = 2.262, (13) = 2.160, (20) = 2.086, (24) = 2.064; one-tailed (25) = 1.708; t<sub>0.01</sub>(4) = 4.604.</div>
+    </div>
+    <div class="highlight"><b>Decision:</b> |t| ≤ table ⇒ accept H₀; |t| &gt; table ⇒ reject H₀. As df → ∞, t → Z.</div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice">
+  <h2>✍️ Practice Questions</h2>
+  <div class="card">
+    <p><b>Q1.</b> A sample of 9 items has mean 47 and SD (divisor n) 6. Test at 5% whether the population mean could be 50.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>t = (47 − 50)/(6/√8) = −3/2.121 = −1.41; |t| = 1.41 &lt; t<sub>0.05,8</sub> = 2.306 ⇒ accept H₀.</p>
+    </details>
+
+    <p><b>Q2.</b> Recompute the IQ problem: 70, 120, 110, 101, 88, 83, 95, 98, 107, 100 with μ₀ = 100.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>x̄ = 97.2; s = √(183.4 − 0.04) = 13.54; t = −2.8/(13.54/3) = −0.62; |t| &lt; 2.262 ⇒ accept H₀.</p>
+    </details>
+
+    <p><b>Q3.</b> Distinguish between large and small sample tests. Why can't we use Z when n &lt; 30 and σ is unknown?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>For small n, replacing σ by S adds extra variability, so (x̄−μ)/(S/√n) is not N(0,1) but t<sub>n−1</sub> (heavier tails). Using Z would understate critical values and inflate Type I error. Large samples: CLT, normal, smaller SE; small samples: t, F, χ², larger SE, normality of parent required.</p>
+    </details>
+
+    <p><b>Q4.</b> Two samples: n₁ = 10, x̄₁ = 20, Σ(x−x̄)² = 120; n₂ = 12, x̄₂ = 17, Σ(y−ȳ)² = 314. Test equality of means at 5%.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>S² = (120 + 314)/20 = 21.7, S = 4.658. SE = 4.658√(1/10 + 1/12) = 4.658 × 0.4282 = 1.995. t = 3/1.995 = 1.50 &lt; t<sub>0.05,20</sub> = 2.086 ⇒ accept H₀.</p>
+    </details>
+
+    <p><b>Q5.</b> Blood pressure of 6 patients before/after a drug: before 120, 124, 130, 118, 140, 128; after 116, 120, 124, 118, 132, 124. Is the drug effective (5%, one-tailed)?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>d = before − after: 4, 4, 6, 0, 8, 4; Σd = 26, d̄ = 4.333, Σd² = 148. S² = (148 − 26²/6)/5 = (148 − 112.667)/5 = 7.067, S = 2.658. t = 4.333/(2.658/√6) = 4.333/1.085 = 3.99 &gt; t<sub>0.05,5</sub> (one-tailed) = 2.015 ⇒ reject H₀; the drug lowers BP.</p>
+    </details>
+
+    <p><b>Q6.</b> Explain degrees of freedom with an example, and give df for single-mean, two-sample and paired t-tests.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>Number of observations free to vary after estimating the mean. Mean of 3 numbers is 8, X₁ = 7, X₂ = 8 ⇒ X₃ = 9 is fixed ⇒ df = 2. Single mean: n − 1; two independent means: n₁ + n₂ − 2; paired: n − 1 (pairs).</p>
+    </details>
+
+    <p><b>Q7.</b> Samples of size 8 and 10 have sums of squared deviations 94.5 and 101.7. Test equality of variances at 5%.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>S₁² = 94.5/7 = 13.5, S₂² = 101.7/9 = 11.3, F = 1.195 with (7, 9) df &lt; 3.29 ⇒ accept H₀ (equal variances).</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE ============ -->
+<section id="interactive">
+  <h2>🧪 Interactive Tools</h2>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0; color:#f7c948;">One-sample t-test (raw data or summary)</h3>
+    <p style="color:var(--muted);font-size:0.9rem">Enter raw data (comma/space separated) — or leave it empty and use the summary fields. For summary, choose whether the SD was computed with divisor n or n−1.</p>
+    <label>Raw data (optional)</label>
+    <textarea id="t1_data" rows="2">70, 120, 110, 101, 88, 83, 95, 98, 107, 100</textarea>
+    <div class="calc-row">
+      <div><label>x̄ (summary)</label><input type="number" id="t1_x" value="147" step="any"></div>
+      <div><label>SD (summary)</label><input type="number" id="t1_s" value="16" step="any"></div>
+      <div><label>n (summary)</label><input type="number" id="t1_n" value="26"></div>
+    </div>
+    <div class="calc-row">
+      <div><label>SD divisor (summary)</label><select id="t1_div"><option value="n">n (use √(n−1))</option><option value="n1">n − 1 (use √n)</option></select></div>
+      <div><label>μ₀</label><input type="number" id="t1_mu" value="100" step="any"></div>
+      <div><label>α</label><input type="number" id="t1_a" value="0.05" step="any"></div>
+    </div>
+    <div class="calc-row">
+      <div><label>Alternative</label><select id="t1_alt"><option value="ne">≠ (two-tailed)</option><option value="gt">&gt; (right)</option><option value="lt">&lt; (left)</option></select></div>
+    </div>
+    <button onclick="t1Calc()">Run t-test</button>
+    <div class="result-box" id="t1_out">Results will appear here...</div>
+  </div>
+
+  <div class="interactive-box" style="border-color:#00d4aa;">
+    <h3 style="margin-top:0; color:#00d4aa;">Two-sample (pooled) or Paired t-test from raw data</h3>
+    <label>Sample 1 / "before" (x)</label>
+    <textarea id="t2_x" rows="2">10 12 13 11 15 9 12 14</textarea>
+    <label>Sample 2 / "after" (y)</label>
+    <textarea id="t2_y" rows="2">9 11 10 13 9 8 10</textarea>
+    <div class="calc-row">
+      <div><label>Test</label><select id="t2_type"><option value="pooled">Independent (pooled S)</option><option value="paired">Paired (d = x − y)</option></select></div>
+      <div><label>Alternative</label><select id="t2_alt"><option value="ne">≠ (two-tailed)</option><option value="gt">μₓ &gt; μᵧ</option><option value="lt">μₓ &lt; μᵧ</option></select></div>
+      <div><label>α</label><input type="number" id="t2_a" value="0.05" step="any"></div>
+    </div>
+    <button onclick="t2Calc()">Run t-test</button>
+    <div class="result-box" id="t2_out">Results will appear here...</div>
+  </div>
+
+  <div class="interactive-box" style="border-color:#f7c948;">
+    <h3 style="margin-top:0; color:#f7c948;">F-test for Equality of Variances</h3>
+    <div class="calc-row">
+      <div><label>n₁</label><input type="number" id="f_n1" value="8"></div>
+      <div><label>Σ(x − x̄)² for sample 1</label><input type="number" id="f_ss1" value="94.5" step="any"></div>
+      <div><label>α (upper tail)</label><input type="number" id="f_a" value="0.05" step="any"></div>
+    </div>
+    <div class="calc-row">
+      <div><label>n₂</label><input type="number" id="f_n2" value="10"></div>
+      <div><label>Σ(y − ȳ)² for sample 2</label><input type="number" id="f_ss2" value="101.7" step="any"></div>
+    </div>
+    <button onclick="fCalc()">Run F-test</button>
+    <div class="result-box" id="f_out">Results will appear here...</div>
+  </div>
+
+  <div class="interactive-box" style="border-color:#6c63ff;">
+    <h3 style="margin-top:0; color:#6c63ff;">t Critical Value Lookup</h3>
+    <div class="calc-row">
+      <div><label>df</label><input type="number" id="tl_df" value="9"></div>
+      <div><label>α</label><input type="number" id="tl_a" value="0.05" step="any"></div>
+    </div>
+    <button onclick="tlCalc()">Look up</button>
+    <div class="result-box" id="tl_out">Results will appear here...</div>
+  </div>
+</section>
+
+</div>
+
+<nav class="week-pagination" aria-label="Week navigation"><!--PAGINATION-->
+<a class="pg pg-prev" href="week8.html"><span class="pg-dir">← Previous</span><span class="pg-title">Week 8 – Large Sample Tests</span></a>
+<a class="pg pg-index" href="index.html">⌂ All Weeks</a>
+<a class="pg pg-next" href="week10.html"><span class="pg-dir">Next →</span><span class="pg-title">Week 10 – Small Sample Tests – II (Chi-Square)</span></a>
+</nav>
+
+<script>
+function lgamma(x){const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(x<0.5)return Math.log(Math.PI/Math.sin(Math.PI*x))-lgamma(1-x);x-=1;let a=c[0];const t=x+7.5;for(let i=1;i<9;i++)a+=c[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a);}
+function betacf(a,b,x){const MAXIT=300,EPS=3e-14,FPMIN=1e-300;let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<FPMIN)d=FPMIN;d=1/d;let h=d;for(let m=1;m<=MAXIT;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<FPMIN)d=FPMIN;c=1+aa/c;if(Math.abs(c)<FPMIN)c=FPMIN;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<FPMIN)d=FPMIN;c=1+aa/c;if(Math.abs(c)<FPMIN)c=FPMIN;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<EPS)break;}return h;}
+function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+function tcdf(t,df){const ib=ibeta(df/(df+t*t),df/2,0.5);return t>0?1-0.5*ib:0.5*ib;}
+function tinv(p,df){let lo=-1000,hi=1000;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(tcdf(m,df)<p)lo=m;else hi=m;}return (lo+hi)/2;}
+function fcdf(F,d1,d2){if(F<=0)return 0;return ibeta(d1*F/(d1*F+d2),d1/2,d2/2);}
+function finv(p,d1,d2){let lo=0,hi=1e5;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(fcdf(m,d1,d2)<p)lo=m;else hi=m;}return (lo+hi)/2;}
+function v(id){return parseFloat(document.getElementById(id).value);}
+function fx(x,d){return x.toFixed(d===undefined?4:d);}
+function parse(id){return document.getElementById(id).value.split(/[\s,;]+/).filter(s=>s.length).map(Number);}
+function tdecide(t,df,alt,a){
+  let crit,rej,p,rule;
+  if(alt==='ne'){crit=tinv(1-a/2,df);rej=Math.abs(t)>crit;p=2*(1-tcdf(Math.abs(t),df));rule='|t| &gt; '+fx(crit,3);}
+  else if(alt==='gt'){crit=tinv(1-a,df);rej=t>crit;p=1-tcdf(t,df);rule='t &gt; '+fx(crit,3);}
+  else{crit=tinv(1-a,df);rej=t<-crit;p=tcdf(t,df);rule='t &lt; −'+fx(crit,3);}
+  return '<br>df = '+df+'; reject H₀ if '+rule+' &nbsp;|&nbsp; p-value = '+fx(p,5)+'<br><b>Decision: '+(rej?'<span style="color:#ff6b6b">Reject H₀</span>':'Accept (do not reject) H₀')+'</b> at α = '+a;
+}
+function t1Calc(){
+  const o=document.getElementById('t1_out'),mu=v('t1_mu'),a=v('t1_a'),alt=document.getElementById('t1_alt').value;
+  if(isNaN(mu)||!(a>0&&a<1)){o.innerHTML='Enter μ₀ and 0&lt;α&lt;1.';return;}
+  const d=parse('t1_data');let n,xb,S,h;
+  if(d.length){if(d.some(isNaN)||d.length<2){o.innerHTML='Raw data must contain at least 2 numbers.';return;}
+    n=d.length;xb=d.reduce((s,x)=>s+x,0)/n;const ss=d.reduce((s,x)=>s+(x-xb)*(x-xb),0);S=Math.sqrt(ss/(n-1));
+    h='Raw data: n = '+n+', Σx = '+fx(xb*n,3)+', x̄ = '+fx(xb)+', Σ(x−x̄)² = '+fx(ss)+'<br>s (divisor n) = '+fx(Math.sqrt(ss/n))+', S (divisor n−1) = '+fx(S);}
+  else{n=v('t1_n');xb=v('t1_x');const s=v('t1_s');if(!(n>=2&&s>0)||isNaN(xb)){o.innerHTML='Enter valid summary values (n≥2, SD&gt;0).';return;}
+    S=document.getElementById('t1_div').value==='n'?s*Math.sqrt(n/(n-1)):s;
+    h='Summary: n = '+n+', x̄ = '+xb+', SD = '+s+' ⇒ S (divisor n−1) = '+fx(S);}
+  const se=S/Math.sqrt(n),t=(xb-mu)/se;
+  o.innerHTML=h+'<br>SE = S/√n = '+fx(se)+'<br>t = ('+fx(xb)+' − '+mu+')/'+fx(se)+' = <b>'+fx(t,3)+'</b>'+tdecide(t,n-1,alt,a);
+}
+function t2Calc(){
+  const o=document.getElementById('t2_out'),x=parse('t2_x'),y=parse('t2_y'),type=document.getElementById('t2_type').value,alt=document.getElementById('t2_alt').value,a=v('t2_a');
+  if(x.some(isNaN)||y.some(isNaN)||x.length<2||y.length<2||!(a>0&&a<1)){o.innerHTML='Enter at least 2 numbers in each sample and 0&lt;α&lt;1.';return;}
+  const mean=r=>r.reduce((s,v)=>s+v,0)/r.length,ss=r=>{const m=mean(r);return r.reduce((s,v)=>s+(v-m)*(v-m),0);};
+  if(type==='paired'){
+    if(x.length!==y.length){o.innerHTML='Paired test needs equal-length samples.';return;}
+    const d=x.map((v,i)=>v-y[i]),n=d.length,db=mean(d),S=Math.sqrt(ss(d)/(n-1)),se=S/Math.sqrt(n),t=db/se;
+    o.innerHTML='d = x − y: '+d.join(', ')+'<br>Σd = '+fx(db*n,3)+', d̄ = '+fx(db)+', Σd² = '+fx(d.reduce((s,v)=>s+v*v,0),3)+'<br>S² = [Σd² − (Σd)²/n]/(n−1) = '+fx(S*S)+', S = '+fx(S)+'<br>t = d̄/(S/√n) = '+fx(db)+'/'+fx(se)+' = <b>'+fx(t,3)+'</b>'+tdecide(t,n-1,alt,a);
+  }else{
+    const n1=x.length,n2=y.length,m1=mean(x),m2=mean(y),s1=ss(x),s2=ss(y),df=n1+n2-2,S=Math.sqrt((s1+s2)/df),se=S*Math.sqrt(1/n1+1/n2),t=(m1-m2)/se;
+    o.innerHTML='x̄ = '+fx(m1)+' (n₁ = '+n1+'), ȳ = '+fx(m2)+' (n₂ = '+n2+')<br>Σ(x−x̄)² = '+fx(s1)+', Σ(y−ȳ)² = '+fx(s2)+'<br>Pooled S = √(('+fx(s1)+' + '+fx(s2)+')/'+df+') = '+fx(S)+'<br>SE = S√(1/n₁ + 1/n₂) = '+fx(se)+'<br>t = ('+fx(m1)+' − '+fx(m2)+')/'+fx(se)+' = <b>'+fx(t,3)+'</b>'+tdecide(t,df,alt,a);
+  }
+}
+function fCalc(){
+  const o=document.getElementById('f_out'),n1=v('f_n1'),n2=v('f_n2'),s1=v('f_ss1'),s2=v('f_ss2'),a=v('f_a');
+  if(!(n1>=2&&n2>=2&&s1>0&&s2>0&&a>0&&a<1)){o.innerHTML='Enter n ≥ 2, positive sums of squares and 0&lt;α&lt;1.';return;}
+  const V1=s1/(n1-1),V2=s2/(n2-1);let F,d1,d2,lab;
+  if(V1>=V2){F=V1/V2;d1=n1-1;d2=n2-1;lab='S₁²/S₂²';}else{F=V2/V1;d1=n2-1;d2=n1-1;lab='S₂²/S₁²';}
+  const crit=finv(1-a,d1,d2),p=1-fcdf(F,d1,d2);
+  o.innerHTML='S₁² = '+s1+'/'+(n1-1)+' = '+fx(V1)+', S₂² = '+s2+'/'+(n2-1)+' = '+fx(V2)+'<br>F = '+lab+' = <b>'+fx(F)+'</b> with ('+d1+', '+d2+') df<br>Table F<sub>'+a+'</sub>('+d1+', '+d2+') = '+fx(crit,3)+' &nbsp;|&nbsp; upper-tail p = '+fx(p,5)+'<br><b>Decision: '+(F>crit?'<span style="color:#ff6b6b">Reject H₀</span> (variances differ)':'Accept H₀ (variances equal)')+'</b>';
+}
+function tlCalc(){
+  const df=v('tl_df'),a=v('tl_a'),o=document.getElementById('tl_out');
+  if(!(df>0&&a>0&&a<1)){o.innerHTML='Enter df &gt; 0 and 0&lt;α&lt;1.';return;}
+  o.innerHTML='df = '+df+': one-tailed t<sub>α</sub> = <b>'+fx(tinv(1-a,df),3)+'</b>, two-tailed t<sub>α/2</sub> = <b>'+fx(tinv(1-a/2,df),3)+'</b>';
+}
+</script>
+</body>
+</html>

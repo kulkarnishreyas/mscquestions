@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 6 – Introduction to Testing of Hypothesis</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .note-fix { border-left:4px solid #ff6b6b; background:rgba(255,107,107,0.08); border-radius:0 8px 8px 0; padding:0.8rem 1rem; margin:0.8rem 0; font-size:0.92rem; }
+  .note-fix b:first-child { color:#ff6b6b; }
+  .mono { font-family:monospace; }
+  .err-tbl td, .err-tbl th { text-align:center; }
+  .ok { color:#00d4aa; font-weight:700; } .bad { color:#ff6b6b; font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚖️ Week 6: Introduction to Testing of Hypothesis</h1>
+  <p>Population &amp; Sample · Null &amp; Alternative Hypotheses · One- and Two-tailed Tests · Critical Region · Type I &amp; Type II Errors · Steps of Hypothesis Testing · p-value · Power of a Test &amp; its Factors · Power Analysis · Simple &amp; Composite Hypotheses · Most Powerful Test</p>
+</header>
+<nav>
+  <a href="#overview" class="active">Overview</a>
+  <a href="#hypotheses">H₀ &amp; H₁</a>
+  <a href="#tails">One/Two-tailed</a>
+  <a href="#errors">Type I &amp; II Errors</a>
+  <a href="#steps">Steps of Testing</a>
+  <a href="#power">Power of a Test</a>
+  <a href="#factors">Factors Affecting Power</a>
+  <a href="#power-analysis">Power Analysis</a>
+  <a href="#power-example">Power Numerical</a>
+  <a href="#simple">Simple vs Composite</a>
+  <a href="#mp">Most Powerful Test</a>
+  <a href="#revision">Quick Revision</a>
+  <a href="#practice">Practice Questions</a>
+  <a href="#interactive">Interactive Tools</a>
+</nav>
+
+<div class="container">
+
+<div class="highlight3" style="margin-top:0;"><b>How this week connects to the exam:</b> the vocabulary here (H₀/H₁, α, critical region, one- vs two-tailed, p-value, Type I/II errors, power) is the foundation for the high-priority <b>Z test, large-sample, small-sample, t and χ² tests</b> in Weeks 8–12 — every numerical there starts with "state H₀ and H₁, choose α, find the critical region".</div>
+
+<!-- ============================ OVERVIEW ============================ -->
+<section id="overview">
+  <h2>🧭 Overview: Population, Sample, Inference</h2>
+  <div class="card">
+    <div class="two-col">
+      <div class="highlight">
+        <h4 style="margin-top:0;">Population</h4>
+        <p style="margin:0;">The <b>entire set</b> of individuals, objects or events of interest about which conclusions are desired — the complete collection of all elements sharing at least one common characteristic. <i>E.g. all adults in a country, when studying average adult height.</i></p>
+      </div>
+      <div class="highlight2">
+        <h4 style="margin-top:0;">Sample</h4>
+        <p style="margin:0;">A <b>subset</b> of the population selected for study, chosen to represent the population as a whole. <i>E.g. 100 adults selected from that country whose heights are measured.</i></p>
+      </div>
+    </div>
+    <p>Samples are used because collecting data from every member of a population is usually impractical or impossible. Generalising findings from the sample to the population is called <b>inference</b> — valid only if the sample is <b>representative</b>, properly selected and free from <b>bias</b>.</p>
+    <svg viewBox="0 0 700 150" width="100%" height="150" style="background:#12152a;border-radius:10px;">
+      <defs><marker id="a6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/></marker></defs>
+      <ellipse cx="140" cy="75" rx="115" ry="60" fill="#1e1b3a" stroke="#6c63ff"/>
+      <text x="140" y="70" text-anchor="middle" fill="#e2e8f0" font-size="14">Population</text><text x="140" y="90" text-anchor="middle" fill="#94a3b8" font-size="12">parameters μ, σ, p (unknown)</text>
+      <ellipse cx="560" cy="75" rx="90" ry="45" fill="#0d2b1e" stroke="#00d4aa"/>
+      <text x="560" y="70" text-anchor="middle" fill="#e2e8f0" font-size="14">Sample</text><text x="560" y="90" text-anchor="middle" fill="#94a3b8" font-size="12">statistics x̄, s, p̂</text>
+      <path d="M255,55 Q400,10 470,55" fill="none" stroke="#94a3b8" marker-end="url(#a6)"/><text x="365" y="28" text-anchor="middle" fill="#94a3b8" font-size="12">random sampling</text>
+      <path d="M470,100 Q400,140 255,100" fill="none" stroke="#f7c948" marker-end="url(#a6)"/><text x="365" y="138" text-anchor="middle" fill="#f7c948" font-size="12">inference (estimation &amp; testing)</text>
+    </svg>
+    <h3>Hypothesis testing</h3>
+    <p><b>Hypothesis testing</b> is a statistical method used to make inferences about population parameters based on sample data. Its components are:</p>
+    <div class="grid3">
+      <div class="card" style="margin:0;"><b>Null Hypothesis (H₀)</b></div>
+      <div class="card" style="margin:0;"><b>Alternative Hypothesis (H₁ / Hₐ)</b></div>
+      <div class="card" style="margin:0;"><b>Test Statistic</b></div>
+      <div class="card" style="margin:0;"><b>Significance Level (α)</b></div>
+      <div class="card" style="margin:0;"><b>P-value</b></div>
+      <div class="card" style="margin:0;"><b>Type I and Type II Errors</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ HYPOTHESES ============================ -->
+<section id="hypotheses">
+  <h2>🅷 Null and Alternative Hypotheses</h2>
+  <div class="card">
+    <p>H₀ and H₁ are two <b>competing statements</b> about a population parameter or phenomenon. They formulate the research question and guide the analysis. The goal is to collect data and decide whether there is <b>sufficient evidence to reject H₀ in favour of H₁</b> at a predetermined level of significance.</p>
+    <div class="two-col">
+      <div class="worked-step">
+        <h4 style="margin-top:0;">Null Hypothesis (H₀)</h4>
+        <p>A statement of <b>no effect, no difference or no change</b> — the status quo / default assumption that there is no relationship or no effect of the intervention.</p>
+        <ol>
+          <li>Drug trial: the new drug has <b>no effect</b> compared to a placebo.</li>
+          <li>Quality control: the manufacturing process <b>meets</b> the required standard.</li>
+        </ol>
+      </div>
+      <div class="worked-step">
+        <h4 style="margin-top:0;">Alternative Hypothesis (H₁ or Hₐ)</h4>
+        <p>A statement that <b>contradicts H₀</b> — the researcher's claim / effect of interest: there is a relationship, difference or effect in the population.</p>
+        <ol>
+          <li>Drug trial: the drug <b>is effective</b> in treating the condition.</li>
+          <li>Quality control: the process <b>does not meet</b> the required standard.</li>
+        </ol>
+      </div>
+    </div>
+    <h3>Relationship between H₀ and H₁</h3>
+    <ul>
+      <li>They are <b>complementary and exhaustive</b>: one must be true and the other false.</li>
+      <li>H₀ is initially <b>assumed true</b> and tested against evidence from the sample.</li>
+      <li>H₁ is what the researcher is trying to find <b>evidence for</b>.</li>
+      <li>The outcome decides whether there is <b>enough evidence to reject H₀</b> in favour of H₁.</li>
+    </ul>
+    <div class="highlight3"><b>Language:</b> we either "<b>reject H₀</b>" or "<b>fail to reject H₀</b>". We never "prove" H₀ — not rejecting it only means the data are not inconsistent with it (like "not guilty" ≠ "innocent").</div>
+  </div>
+</section>
+
+<!-- ============================ TAILS ============================ -->
+<section id="tails">
+  <h2>↔️ One-tailed and Two-tailed Tests</h2>
+  <div class="card">
+    <p>It is most convenient to always let H₀ contain an <b>equals sign</b>, e.g. H₀: μ = 100 vs H₁: μ &gt; 100. The true value of the parameter should be in the set specified by H₀ or by H₁ — in this example we are presumably sure that μ is <i>at least</i> 100.</p>
+    <div class="two-col">
+      <div class="highlight">
+        <h4 style="margin-top:0;">One-sided (one-tailed) test</h4>
+        <p>H₁ says the parameter lies <b>entirely above or below</b> the H₀ value.</p>
+        <div class="formula-sm">H₀: μ = 100   H₁: μ &gt; 100</div>
+      </div>
+      <div class="highlight2">
+        <h4 style="margin-top:0;">Two-sided (two-tailed) test</h4>
+        <p>H₁ says the parameter can lie on <b>either side</b> of the H₀ value.</p>
+        <div class="formula-sm">H₀: μ = 100   H₁: μ ≠ 100</div>
+      </div>
+    </div>
+    <p>Which one to use depends on the <b>nature of the problem</b>. Example: H₀ — the wages of men and women are equal. A <b>two-tailed</b> alternative says they are <i>not equal</i> (men could earn more or less). A <b>one-tailed</b> alternative says <i>men earn more</i> — a stronger statement needing more theory, because it claims the <b>direction</b> of the difference as well.</p>
+    <p>In practice a one-tailed test H₀: μ = 100 vs H₁: μ &gt; 100 is tested <b>the same way</b> as H₀: μ ≤ 100 vs H₁: μ &gt; 100 — if we conclude μ &gt; 100, we also conclude μ &gt; 90, μ &gt; 80, etc.</p>
+
+    <h3>The three possible pairs of hypotheses (c is a constant)</h3>
+    <table>
+      <tr><th></th><th>Two-sided</th><th>Left-sided</th><th>Right-sided</th></tr>
+      <tr><td><b>H₀</b></td><td>μ = c</td><td>μ ≥ c  or  μ = c</td><td>μ ≤ c  or  μ = c</td></tr>
+      <tr><td><b>H₁</b></td><td>μ ≠ c</td><td>μ &lt; c</td><td>μ &gt; c</td></tr>
+      <tr><td><b>Critical region</b></td><td>both tails (α/2 each)</td><td>left tail (α)</td><td>right tail (α)</td></tr>
+      <tr><td><b>Critical value(s), α = 0.05</b></td><td>±1.96</td><td>−1.645</td><td>+1.645</td></tr>
+      <tr><td><b>Critical value(s), α = 0.01</b></td><td>±2.58</td><td>−2.33</td><td>+2.33</td></tr>
+    </table>
+    <p>By the <b>Central Limit Theorem</b>, the sampling distribution of a statistic such as the sample mean is approximately normal for large samples. The <b>critical (rejection) region</b> — the set of values of the test statistic for which H₀ is rejected — is determined by the <b>level of significance</b> and the <b>type of test</b>.</p>
+
+    <div id="svg_tails"></div>
+    <div class="grid3">
+      <div class="worked-step"><h4 style="margin-top:0;">Two-sided test</h4><p style="margin:0;">Is the parameter equal to vs <b>not equal</b> to a value? H₀: μ = 12, H₁: μ ≠ 12. Critical region divided <b>equally into both tails</b>; critical values are <b>± values</b>.</p></div>
+      <div class="worked-step"><h4 style="margin-top:0;">Right-sided test</h4><p style="margin:0;">Equal to vs <b>greater than</b>. H₀: μ = 12, H₁: μ &gt; 12. Critical region in the <b>right tail</b>; critical value is <b>positive</b>.</p></div>
+      <div class="worked-step"><h4 style="margin-top:0;">Left-sided test</h4><p style="margin:0;">Equal to vs <b>less than</b>. H₀: μ = 12, H₁: μ &lt; 12. Critical region in the <b>left tail</b>; critical value is <b>negative</b>.</p></div>
+    </div>
+    <div class="highlight2"><b>Rule of thumb:</b> the critical region always points in the direction of H₁ (the "&lt;", "&gt;" or "≠" sign).</div>
+  </div>
+</section>
+
+<!-- ============================ ERRORS ============================ -->
+<section id="errors">
+  <h2>❌ Decision Problem: Type I and Type II Errors</h2>
+  <div class="card">
+    <p>How do we choose between H₀ and H₁? The standard procedure is to <b>assume H₀ is true</b> — just as we presume someone <b>innocent until proven guilty</b> — and use probability theory to decide whether there is sufficient evidence to declare H₀ false. We reject H₀ only when the chance is small that H₀ is true. Because decisions are based on probability rather than certainty, <b>errors</b> can occur.</p>
+    <div class="two-col">
+      <div class="highlight" style="border-color:#ff6b6b;background:rgba(255,107,107,0.08);">
+        <h4 style="margin-top:0;color:#ff6b6b;">Type I error (false positive)</h4>
+        <p>Rejecting H₀ when H₀ is <b>true</b>.</p>
+        <div class="formula-sm">α = P(Type I error) = P(reject H₀ | H₀ true)</div>
+        <p style="margin:0;">Typical α: 0.05 or 0.01. With α = 0.05 there is a 5% chance of wrongly rejecting a true H₀ — "one out of twenty".</p>
+      </div>
+      <div class="highlight3">
+        <h4 style="margin-top:0;">Type II error (false negative)</h4>
+        <p>Accepting (failing to reject) H₀ when H₀ is <b>false</b>.</p>
+        <div class="formula-sm">β = P(Type II error) = P(accept H₀ | H₀ false)</div>
+        <p style="margin:0;">Power = 1 − β.</p>
+      </div>
+    </div>
+    <h3>Decision table</h3>
+    <table class="err-tbl">
+      <tr><th rowspan="2">Action</th><th colspan="2">The true situation is</th></tr>
+      <tr><th>H₀ is true</th><th>Hₐ is true</th></tr>
+      <tr><td><b>Reject H₀</b> (accept Hₐ)</td><td class="bad">Type I error (α)</td><td class="ok">Correct decision (power, 1 − β)</td></tr>
+      <tr><td><b>Reject Hₐ</b> (accept H₀)</td><td class="ok">Correct decision (1 − α)</td><td class="bad">Type II error (β)</td></tr>
+    </table>
+    <div class="worked-step"><b>Example.</b> H₀: μ = 100, H₁: μ ≠ 100. If μ really equals 100 but the researcher accepts H₁ ⇒ <b>Type I error</b>. If μ = 105 but the researcher accepts H₀ ⇒ <b>Type II error</b>.</div>
+
+    <h3>Probabilities of Type I and Type II errors</h3>
+    <div class="two-col">
+      <div>
+        <h4>Alpha (α)</h4>
+        <ul>
+          <li>Probability of a Type I error that can be <b>tolerated</b>, fixed <b>in advance</b>.</li>
+          <li>Normally set to be <b>no more than 5%</b>: the chance of a false-positive result is at most 5%.</li>
+          <li>A false positive can still happen, but with chance 5% — one out of twenty.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Beta (β)</h4>
+        <ul>
+          <li>Probability of committing a <b>Type II error</b> — the "opposite" of a Type I error.</li>
+          <li>Incorrectly <b>failing to reject</b> H₀ when it is actually false.</li>
+          <li>Data show no significant difference when in reality there is one; the study <b>fails to capture</b> a real finding — a <b>false negative</b>.</li>
+          <li>Related to the <b>power</b> of the test (power = 1 − β).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight2"><b>Trade-off:</b> α and β are <b>not independent</b> — for a fixed sample size, as one increases the other decreases. However, increasing <b>N</b> (the sample size) causes <b>both to decrease</b>, since sampling error is reduced.</div>
+  </div>
+</section>
+
+<!-- ============================ STEPS ============================ -->
+<section id="steps">
+  <h2>🪜 Steps to Hypothesis Testing</h2>
+  <div class="card">
+    <div class="step"><div class="step-num">0</div><div><b>Identify population and sample.</b> E.g. Population: all students who enrolled for a course during a semester. Sample: 50 randomly selected students who enrolled for the course during the semester.</div></div>
+    <div class="step"><div class="step-num">1</div><div><b>State the hypotheses in terms of population parameters.</b> H₀ is usually the opposite of the research hypothesis and <b>always includes equality</b>; H₁ corresponds to the research hypothesis and does <b>not</b> include equality.
+      <table style="width:auto;margin:0.6rem 0;"><tr><th>H₀</th><td>≥</td><td>≤</td><td>=</td></tr><tr><th>H₁</th><td>&lt;</td><td>&gt;</td><td>≠</td></tr></table>
+      <i>Make sure you match the signs, so they are opposite of each other.</i><br>
+      <b>Example:</b> H₀: the mean number of students enrolled for the course during the semester who speak English as a second language is 15 (μ = 15). H₁: that mean is not equal to 15 (μ ≠ 15).</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>State the level of significance</b> α — usually 0.05 or 0.01.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Compute the test statistic</b> — it depends on the test (e.g. Z = (x̄ − μ₀)/(σ/√n), t = (x̄ − μ₀)/(s/√n), χ², …).</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Calculate the p-value</b> — the probability of getting the observed test statistic <b>or something more extreme</b> when H₀ is true (calculator or statistical table).</div></div>
+    <div class="step"><div class="step-num">5</div><div><b>State the conclusion.</b>
+      <ul style="margin:0.3rem 0 0;">
+        <li>If <b>p-value &gt; α</b> ⇒ <b>fail to reject</b> H₀: "There is <u>insufficient</u> evidence to conclude [H₁ in words]".</li>
+        <li>If <b>p-value &lt; α</b> ⇒ <b>reject</b> H₀: "There is <u>sufficient</u> evidence to conclude [H₁ in words]".</li>
+      </ul></div></div>
+    <h3>p-value by type of test (Z statistic z₀)</h3>
+    <table>
+      <tr><th>Test</th><th>p-value</th><th>Equivalent critical-value rule</th></tr>
+      <tr><td>Right-tailed (H₁: μ &gt; μ₀)</td><td>P(Z ≥ z₀) = 1 − Φ(z₀)</td><td>Reject if z₀ &gt; z<sub>α</sub></td></tr>
+      <tr><td>Left-tailed (H₁: μ &lt; μ₀)</td><td>P(Z ≤ z₀) = Φ(z₀)</td><td>Reject if z₀ &lt; −z<sub>α</sub></td></tr>
+      <tr><td>Two-tailed (H₁: μ ≠ μ₀)</td><td>2·P(Z ≥ |z₀|)</td><td>Reject if |z₀| &gt; z<sub>α/2</sub></td></tr>
+    </table>
+    <div class="worked-step"><b>Illustration (not from the notes):</b> H₀: μ = 50 vs H₁: μ ≠ 50, σ = 6, n = 36, x̄ = 52, α = 0.05. z₀ = (52 − 50)/(6/√36) = 2/1 = 2.00. p = 2·P(Z ≥ 2) = 2(0.02275) = 0.0455 &lt; 0.05 ⇒ <b>reject H₀</b>; sufficient evidence that the mean differs from 50. (Critical-value route: |2.00| &gt; 1.96 — same decision.) At α = 0.01 we would fail to reject (0.0455 &gt; 0.01).</div>
+  </div>
+</section>
+
+<!-- ============================ POWER ============================ -->
+<section id="power">
+  <h2>⚡ Power of a Test</h2>
+  <div class="card">
+    <p>One way to quantify the <b>quality</b> of a hypothesis test is to ensure it is a <b>powerful</b> test. A test lacking statistical power can easily result in a costly study that produces no significant findings.</p>
+    <ul>
+      <li>H₀ makes a statement about parameter values. <b>Power is the probability of correctly rejecting H₀</b>; we care about power when H₀ is in fact <b>false</b>.</li>
+      <li>Power is a <b>conditional probability</b> — conditional on the true values of the parameters.</li>
+      <li>The power of a test is the probability that it will correctly lead to the <b>rejection of a false null hypothesis</b> — the ability of a test to <b>detect an effect if the effect actually exists</b>.</li>
+    </ul>
+    <div class="formula" style="font-size:1.3rem;">Power = 1 − β = P(reject H₀ | H₀ false)</div>
+    <p>Since β is the probability of failing to reject a false H₀, 1 − β is the probability of rejecting a false H₀ — the probability of <b>not</b> committing a Type II error. Power gauges a test's effectiveness in recognising that H₀ is false.</p>
+    <div class="two-col">
+      <div class="highlight"><b>Prospective (a priori) power analysis</b> — done <b>before</b> the study, usually to determine the <b>sample size</b> required to achieve a target power.</div>
+      <div class="highlight2"><b>Retrospective (post hoc) power analysis</b> — done <b>after</b> the study, computing the power of the test given the sample size and effect size.</div>
+    </div>
+    <h3>Graphical representation</h3>
+    <div id="svg_power"></div>
+    <ul>
+      <li>To depict β and power, imagine <b>next to the null distribution a second distribution for the true alternative</b>.</li>
+      <li>If the alternative is actually true but you fail to reject H₀ for all values of the test statistic to the <b>left of the critical value</b>, the area of the alternative (true) curve <b>left of the critical value is β</b> — the proportion of times you would make a Type II error.</li>
+      <li>The area of the alternative curve <b>right of the critical value is the power</b>; the area of the null curve right of the critical value is <b>α</b>.</li>
+    </ul>
+    <h3>Maximising the power of a test</h3>
+    <div class="highlight3">It is desirable to have <b>power ≥ 0.80</b>; equivalently aim for a Type II error rate <b>β ≤ 0.20</b>.</div>
+    <p><b>Power</b> is the probability of <b>accepting the alternative hypothesis when it is true</b> — the ability of a test to detect a specific effect, if that effect actually exists.</p>
+  </div>
+</section>
+
+<!-- ============================ FACTORS ============================ -->
+<section id="factors">
+  <h2>🎛️ Factors Affecting the Power of a Test</h2>
+  <div class="card">
+    <table>
+      <tr><th>Factor</th><th>Effect on power</th><th>Price / remarks</th></tr>
+      <tr><td><b>Significance level α</b></td><td>α ↑ ⇒ power ↑ (larger rejection region, greater chance of rejecting H₀)</td><td>Higher probability of a Type I error if H₀ is in fact true</td></tr>
+      <tr><td><b>Sample size n</b></td><td>n ↑ ⇒ power ↑</td><td>More time and resources; diminishing returns</td></tr>
+      <tr><td><b>Effect size</b> (true − hypothesised value)</td><td>Larger effect ⇒ power ↑</td><td>Usually not under the researcher's control</td></tr>
+      <tr><td><b>Inherent variability σ</b></td><td>Variability ↑ ⇒ power ↓</td><td>Can sometimes be reduced by careful data collection / design</td></tr>
+    </table>
+    <h3>1. Significance level of a test</h3>
+    <ul>
+      <li>All else constant, <b>power increases as α increases</b>.</li>
+      <li>Larger α ⇒ larger rejection region ⇒ greater probability of rejecting H₀ ⇒ more powerful test.</li>
+      <li>The price: as α increases so does the probability of a Type I error, should H₀ in fact be true.</li>
+    </ul>
+    <h3>2. Sample size n</h3>
+    <ul>
+      <li>Power <b>increases as n increases</b>: a larger sample makes the distribution of the test statistic <b>narrower</b> (SE = σ/√n).</li>
+      <li>The hypothesised and the true distributions become <b>more distinct</b> as they become narrower, so it is easier to identify which distribution the observed statistic came from.</li>
+      <li>Price: higher cost in time and resources for collecting more data.</li>
+      <li>There is usually a "<b>point of diminishing returns</b>" up to which extra power is worth the cost, beyond which it is not.</li>
+    </ul>
+    <h3>3. Difference between hypothesised and true value (effect size)</h3>
+    <div class="formula">Effect size = True value − Hypothesised value</div>
+    <ul>
+      <li>The <b>larger the effect, the more powerful</b> the test.</li>
+      <li>When the effect is large, the true distribution of the test statistic is far from its hypothesised distribution; the two are distinct and it is easy to tell which one an observation came from.</li>
+    </ul>
+    <h3>4. Inherent variability in the measured response</h3>
+    <ul>
+      <li>As variability increases, the power of the test <b>decreases</b>.</li>
+      <li>Variability cannot be controlled completely, but can sometimes be reduced by <b>especially careful data collection</b>.</li>
+      <li>The <b>design of a study</b> may also reduce unexplained variability — one main reason for choosing an appropriate design is to increase power <b>without exorbitantly costly sample sizes</b>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ POWER ANALYSIS ============================ -->
+<section id="power-analysis">
+  <h2>🔗 Components of Statistical Power Analysis</h2>
+  <div class="card">
+    <p>Statistical power analysis explores relationships among <b>four components</b>:</p>
+    <ol>
+      <li><b>Standardised effect size</b>: (1) effect size and (2) variation (variability)</li>
+      <li><b>Sample size</b> (N)</li>
+      <li><b>Test size</b> (significance level α)</li>
+      <li><b>Power of the test</b> (1 − β)</li>
+    </ol>
+    <div class="two-col">
+      <div>
+        <ul>
+          <li>A <b>standardised effect size</b> (a test statistic, e.g. T or F scores) is computed by combining the (unstandardised) effect and the variation — e.g. (x̄ − μ₀)/(s/√n).</li>
+          <li><b>Effect size</b> in actual units of the response is the "degree to which the phenomenon exists".</li>
+          <li><b>Variation</b> is the standard deviation or standard error of the population — often from previous research or pilot studies; otherwise it must be estimated.</li>
+          <li><b>Sample size N</b>: number of observations. Equal numbers per group ⇒ <b>balanced</b> data; otherwise <b>unbalanced</b>.</li>
+          <li><b>Test size α</b>: probability of rejecting a true H₀.</li>
+          <li><b>Power 1 − β</b>: probability of correctly rejecting a false H₀.</li>
+        </ul>
+      </div>
+      <svg viewBox="0 0 380 300" width="100%" height="300" style="background:#12152a;border-radius:10px;">
+        <defs><marker id="a7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#00d4aa"/></marker></defs>
+        <circle cx="80" cy="70" r="48" fill="#1e1b3a" stroke="#6c63ff"/><text x="80" y="62" text-anchor="middle" fill="#94a3b8" font-size="10">Standardized</text><text x="80" y="80" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">Effect Size</text>
+        <circle cx="290" cy="70" r="48" fill="#1e1b3a" stroke="#6c63ff"/><text x="290" y="66" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">Test Size</text><text x="290" y="84" text-anchor="middle" fill="#94a3b8" font-size="11" font-style="italic">Alpha</text>
+        <circle cx="80" cy="235" r="48" fill="#1e1b3a" stroke="#6c63ff"/><text x="80" y="232" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">Sample</text><text x="80" y="250" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700">Size</text>
+        <circle cx="290" cy="235" r="48" fill="#0d2b1e" stroke="#00d4aa" stroke-width="2"/><text x="290" y="232" text-anchor="middle" fill="#00d4aa" font-size="15" font-weight="700">Power</text><text x="290" y="250" text-anchor="middle" fill="#94a3b8" font-size="11">1 − β</text>
+        <line x1="80" y1="187" x2="80" y2="122" stroke="#00d4aa" stroke-width="2" marker-end="url(#a7)"/><text x="86" y="160" fill="#00d4aa" font-size="11">+</text>
+        <line x1="128" y1="235" x2="238" y2="235" stroke="#00d4aa" stroke-width="2" marker-end="url(#a7)"/><text x="183" y="228" text-anchor="middle" fill="#00d4aa" font-size="11">Positive (+)</text>
+        <line x1="114" y1="104" x2="252" y2="200" stroke="#00d4aa" stroke-width="2" marker-end="url(#a7)"/><text x="170" y="140" fill="#00d4aa" font-size="11">Positive (+)</text>
+        <line x1="290" y1="118" x2="290" y2="183" stroke="#00d4aa" stroke-width="2" marker-end="url(#a7)"/><text x="296" y="155" fill="#00d4aa" font-size="11">Positive (+)</text>
+        <text x="190" y="295" text-anchor="middle" fill="#94a3b8" font-size="11">Relationships among the components</text>
+      </svg>
+    </div>
+    <h3>How are the components related?</h3>
+    <div class="step"><div class="step-num">1</div><div><b>Effect size → power (+):</b> as the standardised effect size increases, power increases (other things constant). A large standardised effect means the sample statistic differs substantially from the hypothesised value, so the effect is more likely to be detected. If the standardised effect is small, effects are hard to detect even when they exist — the test is less powerful.</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Test size α → power (+):</b> there is a trade-off between α and β. A lenient level such as α = 0.10 gives larger power; a stringent level such as 0.01 increases the Type II error and decreases power.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Sample size N → effect size (+) → power (+):</b> a larger N makes the variation (standard error) smaller, so the standardised effect size becomes larger and power increases.</div></div>
+    <div class="highlight2"><b>Sample size is the most important practical lever:</b> the most frequent question in practice is "how many observations do we need?". There is little room to change α (conventional 0.05 or 0.01), effect sizes are hard to control, and more observations are costly and time-consuming.</div>
+    <div class="highlight3"><b>Too much or too little power:</b> with a very large sample (a test that is "too powerful"), even a <b>trivial effect</b> may be detected as significant — virtually anything can be "proved" regardless of practical importance. With too few observations the test is weak and unconvincing, and there may be little chance to detect a meaningful effect even when it exists.</div>
+    <h3>Comparing experiments by power</h3>
+    <p>Experiment A has power 0.75 and experiment B has power 0.96. Then A has a higher probability of a <b>Type II error</b> (β = 0.25 vs 0.04), which reduces A's sensitivity to detect significant effects. The notes add that A is "more reliable than B because of its lower probability of a Type I error".</p>
+    <div class="note-fix"><b>Caution on that last statement:</b> power alone does not determine α. If both experiments use the same α (e.g. 0.05), they have the <i>same</i> Type I error probability, and B is simply better. A lower power implies a lower α only when the power difference comes from choosing a <i>smaller α</i> with everything else equal (the α–β trade-off).</div>
+  </div>
+</section>
+
+<!-- ============================ POWER NUMERICAL ============================ -->
+<section id="power-example">
+  <h2>🧮 Worked Numerical: Computing β and Power</h2>
+  <div class="card">
+    <p class="highlight3" style="margin-top:0;">This numerical is <b>not in the week's notes</b>; it puts the four factors above into numbers (it is the standard exam form of a power question).</p>
+    <p><b>Problem.</b> X ~ N(μ, σ²) with σ = 15. Test H₀: μ = 100 vs H₁: μ &gt; 100 at α = 0.05 using n = 25. Find β and the power if the true mean is μ = 105.</p>
+    <div class="step"><div class="step-num">1</div><div>SE = σ/√n = 15/5 = 3. Right-tailed, z<sub>0.05</sub> = 1.645.</div></div>
+    <div class="step"><div class="step-num">2</div><div>Critical region in x̄ units: reject H₀ if x̄ &gt; 100 + 1.645 × 3 = <b>104.935</b>.</div></div>
+    <div class="step"><div class="step-num">3</div><div>β = P(x̄ ≤ 104.935 | μ = 105) = Φ((104.935 − 105)/3) = Φ(−0.0217) = <b>0.4914</b>.</div></div>
+    <div class="step"><div class="step-num">4</div><div>Power = 1 − β = <b>0.5086</b> — well below the 0.80 target.</div></div>
+    <h3>Changing one factor at a time</h3>
+    <table>
+      <tr><th>Scenario</th><th>SE</th><th>Critical x̄</th><th>β</th><th>Power</th><th>Lesson</th></tr>
+      <tr><td>Base: n = 25, α = 0.05, σ = 15, μ = 105</td><td>3</td><td>104.935</td><td>0.4914</td><td>0.5086</td><td>—</td></tr>
+      <tr><td>n = 100</td><td>1.5</td><td>102.468</td><td>0.0457</td><td><b>0.9543</b></td><td>n ↑ ⇒ power ↑</td></tr>
+      <tr><td>α = 0.01 (z = 2.326)</td><td>3</td><td>106.978</td><td>0.7452</td><td><b>0.2548</b></td><td>α ↓ ⇒ power ↓</td></tr>
+      <tr><td>True μ = 110 (effect 10)</td><td>3</td><td>104.935</td><td>0.0457</td><td><b>0.9543</b></td><td>effect ↑ ⇒ power ↑</td></tr>
+      <tr><td>σ = 30</td><td>6</td><td>109.87</td><td>0.7915</td><td><b>0.2085</b></td><td>variability ↑ ⇒ power ↓</td></tr>
+    </table>
+    <div class="formula-sm">General (right-tailed Z test): Power = 1 − Φ( z<sub>α</sub> − (μ₁ − μ₀)/(σ/√n) )</div>
+    <div class="formula-sm">Sample size for power 1 − β: n = [ (z<sub>α</sub> + z<sub>β</sub>) σ / (μ₁ − μ₀) ]²</div>
+    <p>E.g. for power 0.80 (z<sub>0.20</sub> = 0.8416) in the base problem: n = [(1.645 + 0.8416)·15/5]² = (7.459)² = 55.6 ⇒ <b>n = 56</b>.</p>
+  </div>
+</section>
+
+<!-- ============================ SIMPLE / COMPOSITE ============================ -->
+<section id="simple">
+  <h2>🧷 Simple and Composite Hypotheses</h2>
+  <div class="card">
+    <div class="two-col">
+      <div class="worked-step">
+        <h4 style="margin-top:0;">Simple hypothesis</h4>
+        <p>A hypothesis in which <b>all parameters</b> of the distribution are specified.</p>
+        <p><b>Example:</b> heights of college students are normal with σ² = 4, and H₀: μ = 62″. Mean and variance together <b>completely specify</b> the normal distribution.</p>
+        <div class="formula-sm">General form: θ = θ₀  (θ may be μ, p, μ₁ − μ₂, …)</div>
+      </div>
+      <div class="worked-step">
+        <h4 style="margin-top:0;">Composite hypothesis</h4>
+        <p>A hypothesis which is <b>not simple</b> — not all parameters are specified.</p>
+        <p><b>Example:</b> H₀: μ ≥ 62 (and σ² = 4), or H₀: μ = 62 (and σ² ≤ 4). The exact distribution of the population is not known in either case.</p>
+        <div class="formula-sm">General form: θ ≤ θ₀  or  θ ≥ θ₀</div>
+      </div>
+    </div>
+    <p>The concept of simple and composite hypotheses applies to <b>both</b> the null and the alternative hypothesis. E.g. H₀: μ = 62 vs H₁: μ = 65 (σ² known) is simple vs simple; H₀: μ = 62 vs H₁: μ ≠ 62 is simple vs composite.</p>
+  </div>
+</section>
+
+<!-- ============================ MOST POWERFUL ============================ -->
+<section id="mp">
+  <h2>🥇 Most Powerful Test</h2>
+  <div class="card">
+    <p>A <b>most powerful (MP) test</b> is a statistical test that has the <b>greatest power</b> among all tests with the <b>same significance level</b>.</p>
+    <ul>
+      <li>Observations are used to test a hypothesis H₀ against a <b>simple alternative</b> H₁, with α the given admissible probability of a Type I error.</li>
+      <li>Among all tests of H₀ vs H₁ with the same significance level α, the <b>best test is the one with the highest power</b>. It is one among all tests of level α.</li>
+      <li>It offers the <b>highest probability of rejecting H₀</b> when the alternative H₁ is true.</li>
+      <li>An MP test is intended for testing a <b>simple H₀ against a simple H₁</b>.</li>
+    </ul>
+    <div class="formula-sm">Test φ* is MP of size α if P<sub>H₀</sub>(reject) = α and P<sub>H₁</sub>(reject by φ*) ≥ P<sub>H₁</sub>(reject by φ) for every test φ with P<sub>H₀</sub>(reject by φ) ≤ α</div>
+    <div class="highlight2">The problem of constructing most powerful tests for simple hypotheses is solved by the <b>Neyman–Pearson lemma</b>: the <b>likelihood-ratio test</b> — reject H₀ when L(θ₁)/L(θ₀) &gt; k, with k chosen so the size is α — is a most powerful test. (Covered in detail in Week 7.)</div>
+  </div>
+</section>
+
+<!-- ============================ REVISION ============================ -->
+<section id="revision">
+  <h2>⚡ Quick Revision / Key Formulas</h2>
+  <div class="card">
+    <div class="two-col">
+      <div>
+        <div class="formula-sm">α = P(reject H₀ | H₀ true)  — Type I</div>
+        <div class="formula-sm">β = P(accept H₀ | H₀ false) — Type II</div>
+        <div class="formula-sm">Power = 1 − β = P(reject H₀ | H₀ false)</div>
+        <div class="formula-sm">H₀ has =, ≤, ≥ ; H₁ has ≠, &gt;, &lt;</div>
+        <div class="formula-sm">Two-tailed: ±z<sub>α/2</sub> (±1.96 at 5%, ±2.58 at 1%)</div>
+        <div class="formula-sm">One-tailed: z<sub>α</sub> (1.645 at 5%, 2.33 at 1%)</div>
+        <div class="formula-sm">p &lt; α ⇒ reject H₀ ; p &gt; α ⇒ fail to reject</div>
+      </div>
+      <div>
+        <div class="formula-sm">Power ↑ with α ↑, n ↑, effect ↑, σ ↓</div>
+        <div class="formula-sm">Fixed n: α ↓ ⇒ β ↑ ; n ↑ ⇒ both ↓</div>
+        <div class="formula-sm">Target: power ≥ 0.80 (β ≤ 0.20)</div>
+        <div class="formula-sm">Power (right-tail Z) = 1 − Φ(z<sub>α</sub> − δ√n/σ)</div>
+        <div class="formula-sm">Simple: θ = θ₀ ; Composite: θ ≤ θ₀ / θ ≥ θ₀</div>
+        <div class="formula-sm">MP test: max power among level-α tests (simple vs simple)</div>
+        <div class="formula-sm">Neyman–Pearson: likelihood-ratio test is MP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PRACTICE ============================ -->
+<section id="practice">
+  <h2>📝 Practice Questions</h2>
+  <div class="card">
+    <p><b>Q1.</b> Define null and alternative hypotheses. Write H₀ and H₁ for: "A manufacturer claims the mean life of its bulbs is at least 1000 hours; a consumer group suspects it is less."</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>H₀: statement of no effect/no difference (status quo, contains equality); H₁: contradicts H₀, the researcher's claim. Here H₀: μ ≥ 1000 (or μ = 1000) vs H₁: μ &lt; 1000 — a <b>left-tailed</b> test.</p>
+    </details>
+
+    <p><b>Q2.</b> Distinguish between Type I and Type II errors with an example. Which one does α control?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>Type I: rejecting a true H₀ (probability α, false positive). Type II: accepting a false H₀ (probability β, false negative). Example H₀: μ = 100 vs H₁: μ ≠ 100 — if μ = 100 and we reject H₀, Type I; if μ = 105 and we accept H₀, Type II. α (fixed in advance) controls the Type I error.</p>
+    </details>
+
+    <p><b>Q3.</b> What is the power of a test? List and explain the factors that affect it.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>Power = 1 − β = P(reject H₀ | H₀ false): ability to detect a real effect. Factors: (i) significance level — larger α, larger rejection region, more power (but more Type I risk); (ii) sample size — larger n narrows the sampling distribution, more power (but more cost); (iii) effect size (true − hypothesised) — larger effect, more power; (iv) variability — larger σ, less power (reduce through careful data collection / design).</p>
+    </details>
+
+    <p><b>Q4.</b> State whether each test is one- or two-tailed and give the 5% critical value(s) for a Z test: (a) H₁: μ ≠ 12 (b) H₁: μ &gt; 12 (c) H₁: μ &lt; 12.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>(a) Two-tailed, ±1.96 (α/2 = 0.025 in each tail). (b) Right-tailed, +1.645. (c) Left-tailed, −1.645.</p>
+    </details>
+
+    <p><b>Q5.</b> A Z test of H₀: μ = 50 vs H₁: μ ≠ 50 gives z₀ = 2.10. Find the p-value and decide at α = 0.05 and α = 0.01.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>p = 2·P(Z ≥ 2.10) = 2(0.0179) = 0.0357. At α = 0.05: p &lt; α ⇒ reject H₀. At α = 0.01: p &gt; α ⇒ fail to reject H₀.</p>
+    </details>
+
+    <p><b>Q6.</b> H₀: μ = 100 vs H₁: μ &gt; 100, σ = 15, n = 25, α = 0.05. Find the power when the true μ = 110.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>SE = 3; reject if x̄ &gt; 100 + 1.645(3) = 104.935. β = Φ((104.935 − 110)/3) = Φ(−1.688) = 0.0457. Power = <b>0.9543</b>.</p>
+    </details>
+
+    <p><b>Q7.</b> Distinguish simple and composite hypotheses with examples. What is a most powerful test and which result constructs it?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>Simple: all parameters specified, e.g. N(μ, 4) with H₀: μ = 62. Composite: not all specified, e.g. H₀: μ ≥ 62 (σ² = 4) or μ = 62 (σ² ≤ 4). An MP test of size α has the greatest power among all level-α tests of a simple H₀ against a simple H₁; it is constructed by the Neyman–Pearson lemma (likelihood-ratio test).</p>
+    </details>
+
+    <p><b>Q8.</b> Why can a very large sample be a problem in hypothesis testing? Why is α usually not changed to gain power?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>With huge n the test becomes so powerful that trivial, practically unimportant differences are declared significant. α is conventionally fixed at 0.05 or 0.01; increasing it raises power only by accepting a higher Type I error risk, so sample size is the main practical lever.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============================ INTERACTIVE ============================ -->
+<section id="interactive">
+  <h2>🧪 Interactive Tools</h2>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0;color:#f7c948;">Power &amp; Type II Error Explorer (one-sample Z test)</h3>
+    <p>See α, β and power as areas under the null and true-alternative curves. Defaults are the worked numerical above.</p>
+    <div class="calc-row">
+      <div><label>μ₀ (H₀ value)</label><input type="number" id="pw_m0" value="100" step="any"></div>
+      <div><label>True mean μ₁</label><input type="number" id="pw_m1" value="105" step="any"></div>
+      <div><label>σ</label><input type="number" id="pw_s" value="15" step="any"></div>
+    </div>
+    <div class="calc-row">
+      <div><label>n</label><input type="number" id="pw_n" value="25" step="1"></div>
+      <div><label>α</label><input type="number" id="pw_a" value="0.05" step="0.01"></div>
+      <div><label>H₁</label><select id="pw_t"><option value="right">μ &gt; μ₀ (right-tailed)</option><option value="left">μ &lt; μ₀ (left-tailed)</option><option value="two">μ ≠ μ₀ (two-tailed)</option></select></div>
+    </div>
+    <div class="calc-row" style="grid-template-columns:1fr;">
+      <div><label>Target power (for required n)</label><input type="number" id="pw_target" value="0.8" step="0.05"></div>
+    </div>
+    <button onclick="runPower()">Compute power</button>
+    <div class="result-box" id="pw_out" style="font-weight:400;">Results will appear here...</div>
+    <div id="pw_svg"></div>
+  </div>
+
+  <div class="interactive-box" style="border-color:#00d4aa;">
+    <h3 style="margin-top:0;color:#00d4aa;">Test-Statistic → p-value → Decision</h3>
+    <p>Enter summary data (or a test statistic directly). Uses Z when σ is known or n ≥ 30, else t with n − 1 d.f.</p>
+    <div class="calc-row">
+      <div><label>x̄</label><input type="number" id="pv_x" value="52" step="any"></div>
+      <div><label>μ₀</label><input type="number" id="pv_m0" value="50" step="any"></div>
+      <div><label>n</label><input type="number" id="pv_n" value="36" step="1"></div>
+    </div>
+    <div class="calc-row">
+      <div><label>σ (blank if unknown)</label><input type="number" id="pv_s" value="6" step="any"></div>
+      <div><label>s (sample SD, if σ blank)</label><input type="number" id="pv_ss" value="" step="any"></div>
+      <div><label>α</label><input type="number" id="pv_a" value="0.05" step="0.01"></div>
+    </div>
+    <div class="calc-row">
+      <div><label>H₁</label><select id="pv_t"><option value="two">μ ≠ μ₀</option><option value="right">μ &gt; μ₀</option><option value="left">μ &lt; μ₀</option></select></div>
+      <div><label>…or enter statistic directly (overrides)</label><input type="number" id="pv_stat" value="" step="any" placeholder="e.g. 2.10"></div>
+      <div><label>d.f. if statistic is t (blank = Z)</label><input type="number" id="pv_df" value="" step="1"></div>
+    </div>
+    <button onclick="runPval()">Test</button>
+    <div class="result-box" id="pv_out" style="font-weight:400;">Results will appear here...</div>
+    <div id="pv_svg"></div>
+  </div>
+</section>
+
+</div><!-- end container -->
+
+<nav class="week-pagination" aria-label="Week navigation"><!--PAGINATION-->
+<a class="pg pg-prev" href="week5.html"><span class="pg-dir">← Previous</span><span class="pg-title">Week 5 – Interval Estimation</span></a>
+<a class="pg pg-index" href="index.html">⌂ All Weeks</a>
+<a class="pg pg-next" href="week7.html"><span class="pg-dir">Next →</span><span class="pg-title">Week 7 – Testing of Hypothesis – Neyman–Pearson Lemma</span></a>
+</nav>
+
+<script>
+// ---------- small offline stats library ----------
+function normCdf(z){var a=Math.abs(z),p=0;if(a<7){var t=1/(1+0.2316419*a),d=0.3989422804014327*Math.exp(-a*a/2);p=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));}return z>=0?1-p:p;}
+function normInv(p){if(p<=0)return -Infinity;if(p>=1)return Infinity;
+  var a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00],
+      b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01],
+      c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00],
+      d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00],pl=0.02425,q,r;
+  if(p<pl){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  if(p<=1-pl){q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
+  q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+function lgamma(x){var g=7,c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if(x<0.5)return Math.log(Math.PI/Math.sin(Math.PI*x))-lgamma(1-x);x-=1;var a=c[0],t=x+g+0.5;for(var i=1;i<9;i++)a+=c[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a);}
+function betacf(a,b,x){var qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;var h=d;
+  for(var m=1;m<=300;m++){var m2=2*m,aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;
+    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;var del=d*c;h*=del;if(Math.abs(del-1)<1e-12)break;}return h;}
+function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;var bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+function tCdf(t,df){var x=df/(df+t*t),p=0.5*ibeta(x,df/2,0.5);return t>=0?1-p:p;}
+function tInv(p,df){var lo=-1000,hi=1000;for(var i=0;i<200;i++){var m=(lo+hi)/2;if(tCdf(m,df)<p)lo=m;else hi=m;}return (lo+hi)/2;}
+function tPdf(t,df){return Math.exp(lgamma((df+1)/2)-lgamma(df/2))/Math.sqrt(df*Math.PI)*Math.pow(1+t*t/df,-(df+1)/2);}
+function nPdf(z){return Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);}
+function fmt(v,d){if(!isFinite(v))return String(v);return (+v.toFixed(d===undefined?4:d)).toString();}
+
+// ---------- generic SVG plotter: curves on a common x-axis ----------
+// curves: [{pdf, color, shade:[[a,b,color,op]], label}], xs: [xmin,xmax], marks: [[x,label,color]]
+function plotSVG(o){
+  var W=o.W||640,H=o.H||220,L=20,R=20,T=24,B=42,x0=o.xs[0],x1=o.xs[1],peak=0;
+  o.curves.forEach(function(c){for(var x=x0;x<=x1;x+=(x1-x0)/300)peak=Math.max(peak,c.pdf(x));});
+  function X(x){return L+(x-x0)/(x1-x0)*(W-L-R);} function Y(y){return H-B-y/peak*(H-T-B);}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="background:#12152a;border-radius:10px;">',st=(x1-x0)/300;
+  o.curves.forEach(function(c){(c.shade||[]).forEach(function(sh){var a=Math.max(sh[0],x0),b=Math.min(sh[1],x1);if(b<=a)return;var p='M'+X(a)+','+Y(0);
+    for(var x=a;x<=b+1e-9;x+=st)p+=' L'+X(x).toFixed(1)+','+Y(c.pdf(x)).toFixed(1);p+=' L'+X(b).toFixed(1)+','+Y(c.pdf(b)).toFixed(1)+' L'+X(b)+','+Y(0)+' Z';
+    s+='<path d="'+p+'" fill="'+sh[2]+'" opacity="'+(sh[3]||0.45)+'"/>';});});
+  o.curves.forEach(function(c){var p='';for(var x=x0;x<=x1+1e-9;x+=st)p+=(p?' L':'M')+X(x).toFixed(1)+','+Y(c.pdf(x)).toFixed(1);
+    s+='<path d="'+p+'" fill="none" stroke="'+c.color+'" stroke-width="2.5"/>';
+    if(c.label)s+='<text x="'+X(c.lx)+'" y="'+(T+4)+'" text-anchor="middle" fill="'+c.color+'" font-size="12" font-weight="700">'+c.label+'</text>';});
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#94a3b8"/>';
+  (o.marks||[]).forEach(function(m){s+='<line x1="'+X(m[0])+'" x2="'+X(m[0])+'" y1="'+Y(0)+'" y2="'+T+'" stroke="'+(m[2]||'#f7c948')+'" stroke-dasharray="4,3"/><text x="'+X(m[0])+'" y="'+(H-B+16)+'" text-anchor="middle" fill="'+(m[2]||'#f7c948')+'" font-size="12">'+m[1]+'</text>';});
+  (o.texts||[]).forEach(function(t){s+='<text x="'+X(t[0])+'" y="'+t[1]+'" text-anchor="middle" fill="'+(t[3]||'#e2e8f0')+'" font-size="'+(t[4]||12)+'">'+t[2]+'</text>';});
+  (o.legend||[]).forEach(function(l,i){s+='<rect x="'+(W-150)+'" y="'+(T+20+i*18)+'" width="12" height="12" fill="'+l[1]+'" opacity="0.7"/><text x="'+(W-132)+'" y="'+(T+30+i*18)+'" fill="#e2e8f0" font-size="11">'+l[0]+'</text>';});
+  if(o.title)s+='<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle" fill="#94a3b8" font-size="11">'+o.title+'</text>';
+  return s+'</svg>';
+}
+function N(m,s){return function(x){return nPdf((x-m)/s)/s;};}
+// static figures
+(function(){
+  var html='';
+  html+=plotSVG({W:640,H:180,xs:[-3.8,3.8],curves:[{pdf:nPdf,color:'#38bdf8',shade:[[-3.8,-1.96,'#ff6b6b',0.6],[1.96,3.8,'#ff6b6b',0.6],[-1.96,1.96,'#00d4aa',0.18]]}],marks:[[-1.96,'−1.96','#ff6b6b'],[1.96,'+1.96','#ff6b6b']],texts:[[0,110,'Acceptance region'],[-3,120,'α/2','#ff6b6b'],[3,120,'α/2','#ff6b6b']],title:'Two-sided: H₁: μ ≠ 12 (α = 0.05)'});
+  html+='<div class="two-col" style="margin-top:0.6rem;">';
+  html+='<div>'+plotSVG({W:400,H:180,xs:[-3.8,3.8],curves:[{pdf:nPdf,color:'#38bdf8',shade:[[-3.8,-1.645,'#ff6b6b',0.6]]}],marks:[[-1.645,'−1.645','#ff6b6b']],texts:[[-3,120,'α','#ff6b6b']],title:'Left-sided: H₁: μ < 12'})+'</div>';
+  html+='<div>'+plotSVG({W:400,H:180,xs:[-3.8,3.8],curves:[{pdf:nPdf,color:'#38bdf8',shade:[[1.645,3.8,'#ff6b6b',0.6]]}],marks:[[1.645,'+1.645','#ff6b6b']],texts:[[3,120,'α','#ff6b6b']],title:'Right-sided: H₁: μ > 12'})+'</div></div>';
+  document.getElementById('svg_tails').innerHTML=html;
+  var c=1.645,d=2.2;
+  document.getElementById('svg_power').innerHTML=plotSVG({W:680,H:240,xs:[-3.5,5.8],
+    curves:[{pdf:N(0,1),color:'#94a3b8',label:'Null hypothesis',lx:-1.2,shade:[[c,5.8,'#ff6b6b',0.7]]},{pdf:N(d,1),color:'#00d4aa',label:'True alternative',lx:3.6,shade:[[-3.5,c,'#f7c948',0.45],[c,5.8,'#00d4aa',0.3]]}],
+    marks:[[c,'Critical value','#e2e8f0']],legend:[['Type I error (α)','#ff6b6b'],['Type II error (β)','#f7c948'],['Power (1 − β)','#00d4aa']],title:'β = area of the true curve left of the critical value; power = area to the right'});
+})();
+
+// ---------- power tool ----------
+function runPower(){
+  var g=function(id){return parseFloat(document.getElementById(id).value);},m0=g('pw_m0'),m1=g('pw_m1'),s=g('pw_s'),n=parseInt(document.getElementById('pw_n').value,10),a=g('pw_a'),tp=g('pw_target'),t=document.getElementById('pw_t').value,out=document.getElementById('pw_out');
+  if(!(s>0)||!(n>=1)||!(a>0&&a<1)||!isFinite(m0)||!isFinite(m1)){out.innerHTML='<span style="color:#ff6b6b;">Check inputs: σ &gt; 0, n ≥ 1, 0 &lt; α &lt; 1.</span>';return;}
+  var se=s/Math.sqrt(n),beta,cl,cu,h='SE = σ/√n = '+fmt(s)+'/√'+n+' = '+fmt(se,4)+'<br>';
+  if(t==='right'){var z=normInv(1-a);cu=m0+z*se;beta=normCdf((cu-m1)/se);h+='z<sub>α</sub> = '+fmt(z,4)+'; reject H₀ if x̄ &gt; '+fmt(m0)+' + '+fmt(z,4)+'×'+fmt(se,4)+' = <b>'+fmt(cu,4)+'</b><br>β = P(x̄ ≤ '+fmt(cu,4)+' | μ = '+m1+') = Φ('+fmt((cu-m1)/se,4)+') = <b>'+fmt(beta,4)+'</b><br>';}
+  else if(t==='left'){var z2=normInv(1-a);cl=m0-z2*se;beta=1-normCdf((cl-m1)/se);h+='z<sub>α</sub> = '+fmt(z2,4)+'; reject H₀ if x̄ &lt; '+fmt(cl,4)+'<br>β = P(x̄ ≥ '+fmt(cl,4)+' | μ = '+m1+') = 1 − Φ('+fmt((cl-m1)/se,4)+') = <b>'+fmt(beta,4)+'</b><br>';}
+  else {var z3=normInv(1-a/2);cl=m0-z3*se;cu=m0+z3*se;beta=normCdf((cu-m1)/se)-normCdf((cl-m1)/se);h+='z<sub>α/2</sub> = '+fmt(z3,4)+'; reject H₀ if x̄ &lt; '+fmt(cl,4)+' or x̄ &gt; '+fmt(cu,4)+'<br>β = P('+fmt(cl,4)+' ≤ x̄ ≤ '+fmt(cu,4)+' | μ = '+m1+') = <b>'+fmt(beta,4)+'</b><br>';}
+  var pw=1-beta;
+  h+='<span style="color:#00d4aa;font-size:1.1rem;font-weight:700;">Power = 1 − β = '+fmt(pw,4)+'</span> '+(pw>=0.8?'(meets the 0.80 target ✔)':'(below the 0.80 target)');
+  if(m1===m0)h+='<br><span style="color:#f7c948;">μ₁ = μ₀: H₀ is true, so "power" here equals α (no Type II error possible).</span>';
+  else if(tp>0&&tp<1){var za=t==='two'?normInv(1-a/2):normInv(1-a),zb=normInv(tp),dir=(t==='right'&&m1<m0)||(t==='left'&&m1>m0);
+    if(dir)h+='<br><span style="color:#f7c948;">The true mean lies on the H₀ side of μ₀ — this one-tailed test cannot detect it.</span>';
+    else{var nreq=Math.pow((za+zb)*s/Math.abs(m1-m0),2);h+='<br>Required n for power '+tp+': n = [(z<sub>α'+(t==='two'?'/2':'')+'</sub> + z<sub>β</sub>)σ/|μ₁ − μ₀|]² = [('+fmt(za,4)+' + '+fmt(zb,4)+')×'+s+'/'+fmt(Math.abs(m1-m0))+']² = '+fmt(nreq,2)+' ⇒ <b>n = '+Math.ceil(nreq-1e-9)+'</b>'+(t==='two'?' (approx., ignores the far tail)':'');}}
+  out.innerHTML=h;
+  var lo=Math.min(m0,m1)-4*se,hi=Math.max(m0,m1)+4*se,shN=[],shA=[];
+  if(t==='right'){shN=[[cu,hi,'#ff6b6b',0.7]];shA=[[lo,cu,'#f7c948',0.45],[cu,hi,'#00d4aa',0.3]];}
+  else if(t==='left'){shN=[[lo,cl,'#ff6b6b',0.7]];shA=[[cl,hi,'#f7c948',0.45],[lo,cl,'#00d4aa',0.3]];}
+  else{shN=[[lo,cl,'#ff6b6b',0.7],[cu,hi,'#ff6b6b',0.7]];shA=[[cl,cu,'#f7c948',0.45],[lo,cl,'#00d4aa',0.3],[cu,hi,'#00d4aa',0.3]];}
+  var marks=[];if(cl!==undefined)marks.push([cl,fmt(cl,2),'#e2e8f0']);if(cu!==undefined)marks.push([cu,fmt(cu,2),'#e2e8f0']);
+  document.getElementById('pw_svg').innerHTML=plotSVG({W:680,H:240,xs:[lo,hi],curves:[{pdf:N(m0,se),color:'#94a3b8',label:'H₀: μ = '+m0,lx:m0,shade:shN},{pdf:N(m1,se),color:'#00d4aa',label:m1!==m0?'True: μ = '+m1:'',lx:m1,shade:m1!==m0?shA:[]}],
+    marks:marks,legend:[['α','#ff6b6b'],['β','#f7c948'],['Power','#00d4aa']],title:'Sampling distributions of x̄ under H₀ and under the true mean'});
+}
+// ---------- p-value tool ----------
+function runPval(){
+  var g=function(id){var v=document.getElementById(id).value;return v===''?NaN:parseFloat(v);},a=g('pv_a'),t=document.getElementById('pv_t').value,stat=g('pv_stat'),df=g('pv_df'),out=document.getElementById('pv_out'),h='',isT=false;
+  if(!(a>0&&a<1)){out.innerHTML='<span style="color:#ff6b6b;">0 &lt; α &lt; 1 required.</span>';return;}
+  if(!isNaN(stat)){isT=df>=1;h+='Statistic entered directly: '+(isT?'t = ':'z = ')+stat+(isT?' with '+df+' d.f.':'')+'<br>';}
+  else{var x=g('pv_x'),m0=g('pv_m0'),n=parseInt(document.getElementById('pv_n').value,10),s=g('pv_s'),ss=g('pv_ss');
+    if(!isFinite(x)||!isFinite(m0)||!(n>=2)){out.innerHTML='<span style="color:#ff6b6b;">Enter x̄, μ₀ and n ≥ 2 (or a statistic).</span>';return;}
+    var sd=s>0?s:ss;if(!(sd>0)){out.innerHTML='<span style="color:#ff6b6b;">Enter σ or s.</span>';return;}
+    isT=!(s>0)&&n<30;df=n-1;stat=(x-m0)/(sd/Math.sqrt(n));
+    h+=(isT?'σ unknown, n &lt; 30 ⇒ t test with '+df+' d.f.':(s>0?'σ known ⇒ Z test':'σ unknown, n ≥ 30 ⇒ large-sample Z test'))+'<br>';
+    h+=(isT?'t':'z')+' = (x̄ − μ₀)/('+(s>0?'σ':'s')+'/√n) = ('+x+' − '+m0+')/('+sd+'/√'+n+') = <b>'+fmt(stat,4)+'</b><br>';}
+  var cdf=isT?function(v){return tCdf(v,df);}:normCdf, inv=isT?function(p){return tInv(p,df);}:normInv, p, crit;
+  if(t==='two'){p=2*(1-cdf(Math.abs(stat)));crit=inv(1-a/2);h+='Two-tailed: p = 2·P(|T| ≥ '+fmt(Math.abs(stat),4)+') = <b>'+fmt(p,4)+'</b>; critical values ±'+fmt(crit,4)+'<br>';}
+  else if(t==='right'){p=1-cdf(stat);crit=inv(1-a);h+='Right-tailed: p = P(T ≥ '+fmt(stat,4)+') = <b>'+fmt(p,4)+'</b>; critical value +'+fmt(crit,4)+'<br>';}
+  else{p=cdf(stat);crit=-inv(1-a);h+='Left-tailed: p = P(T ≤ '+fmt(stat,4)+') = <b>'+fmt(p,4)+'</b>; critical value '+fmt(crit,4)+'<br>';}
+  h+=p<a?'<span style="color:#ff6b6b;font-size:1.1rem;font-weight:700;">p = '+fmt(p,4)+' &lt; α = '+a+' ⇒ Reject H₀</span><br>There is sufficient evidence to conclude H₁.':'<span style="color:#00d4aa;font-size:1.1rem;font-weight:700;">p = '+fmt(p,4)+' ≥ α = '+a+' ⇒ Fail to reject H₀</span><br>There is insufficient evidence to conclude H₁.';
+  out.innerHTML=h;
+  var pdf=isT?function(v){return tPdf(v,df);}:nPdf,R=Math.max(4,Math.abs(stat)+0.8),sh,mk=[[stat,(isT?'t':'z')+' = '+fmt(stat,2),'#f7c948']];
+  if(t==='two'){var c=Math.abs(crit);sh=[[-R,-c,'#ff6b6b',0.6],[c,R,'#ff6b6b',0.6]];mk.push([-c,'−'+fmt(c,2),'#ff6b6b'],[c,fmt(c,2),'#ff6b6b']);}
+  else if(t==='right'){sh=[[crit,R,'#ff6b6b',0.6]];mk.push([crit,fmt(crit,2),'#ff6b6b']);}
+  else{sh=[[-R,crit,'#ff6b6b',0.6]];mk.push([crit,fmt(crit,2),'#ff6b6b']);}
+  document.getElementById('pv_svg').innerHTML=plotSVG({W:640,H:200,xs:[-R,R],curves:[{pdf:pdf,color:'#38bdf8',shade:sh}],marks:mk,title:'Red = critical (rejection) region at level α; yellow line = observed statistic'});
+}
+runPower();runPval();
+</script>
+</body>
+</html>

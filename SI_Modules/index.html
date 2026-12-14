@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistical Inference — Complete Course</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d2e;
+    --card2: #1e2235;
+    --accent: #6c63ff;
+    --accent2: #00d4aa;
+    --accent3: #f7c948;
+    --text: #e2e8f0;
+    --muted: #8892a4;
+    --border: #2a2f45;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0f1117 0%, #1a1040 50%, #0f1117 100%);
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(108,99,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(108,99,255,0.15);
+    border: 1px solid rgba(108,99,255,0.4);
+    color: #a78bfa;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #00d4aa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Search */
+  .search-bar {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .search-bar input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-bar input:focus { border-color: var(--accent); }
+  .search-bar input::placeholder { color: var(--muted); }
+  .search-icon { color: var(--muted); font-size: 1.2rem; }
+
+  /* Main grid */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 30px 80px;
+  }
+  .section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+
+  /* Week cards */
+  .week-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+  }
+  .week-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    border-color: var(--accent);
+  }
+  .week-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--accent));
+  }
+  .card-header {
+    padding: 22px 24px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .week-num {
+    background: var(--card-accent, var(--accent));
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+  .card-title-block { flex: 1; }
+  .card-week-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .card-body {
+    padding: 0 24px 20px;
+    flex: 1;
+  }
+  .card-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .topic-tag {
+    background: rgba(108,99,255,0.1);
+    border: 1px solid rgba(108,99,255,0.25);
+    color: #a78bfa;
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+  .card-footer {
+    padding: 14px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .card-footer .open-link {
+    color: var(--accent2);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .week-card:hover .open-link { color: var(--accent); }
+
+  /* Color themes per week */
+  .w1  { --card-accent: #6c63ff; }
+  .w2  { --card-accent: #00d4aa; }
+  .w3  { --card-accent: #f7c948; }
+  .w4  { --card-accent: #f87171; }
+  .w5  { --card-accent: #60a5fa; }
+  .w6  { --card-accent: #a78bfa; }
+  .w7  { --card-accent: #34d399; }
+  .w8  { --card-accent: #fb923c; }
+  .w9  { --card-accent: #e879f9; }
+  .w10 { --card-accent: #38bdf8; }
+  .w11 { --card-accent: #facc15; }
+  .w12 { --card-accent: #4ade80; }
+
+  /* Quick reference section */
+  .quick-ref {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 50px;
+  }
+  .quick-ref h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--accent3);
+  }
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .ref-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ref-item span { color: var(--accent2); font-weight: 600; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .hero { padding: 50px 20px 40px; }
+    .search-bar { padding: 14px 20px; }
+    .container { padding: 30px 16px 60px; }
+    .hero-stats { gap: 24px; }
+  }
+  .imp-badge { background:#f7c948; color:#000; font-size:0.62rem; font-weight:800; letter-spacing:1px; padding:2px 8px; border-radius:10px; margin-left:auto; align-self:flex-start; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">VIT · MSc Data Science</div>
+  <h1>Statistical Inference<br>Complete Course</h1>
+  <p>12 interactive modules, from estimators (unbiased, MVUE, Cramér–Rao, least squares) to confidence intervals, Z / t / χ² tests and non-parametric tests, with worked examples and live calculators.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Modules</div></div>
+    <div class="stat"><div class="stat-num">20</div><div class="stat-label">Solved Numericals</div></div>
+    <div class="stat"><div class="stat-num">41</div><div class="stat-label">Practice Problems</div></div>
+    <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Calculators</div></div>
+  </div>
+</div>
+
+<div class="search-bar">
+  <span class="search-icon">&#128269;</span>
+  <input type="text" id="searchInput" placeholder="Search topics, tests, weeks…" oninput="filterCards()">
+</div>
+
+<div class="container">
+
+  <a href="exam_questions.html" style="display:block;text-decoration:none;background:linear-gradient(135deg,#f7c948,#14b8a6 70%);border-radius:14px;padding:22px 26px;margin-bottom:36px;color:#fff;box-shadow:0 8px 30px rgba(247,201,72,0.15);">
+    <div style="font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;opacity:0.9;margin-bottom:6px;">⭐ Exam Focus</div>
+    <h2 style="color:#fff;font-size:1.35rem;margin-bottom:6px;">Important Questions &amp; Topics →</h2>
+    <p style="margin:0;opacity:0.95;font-size:0.92rem;line-height:1.6;">Week 12 solved problems · Z test · Large &amp; small sample tests · t test · Chi-square · Interval estimation · Least squares · Cramér–Rao bound · Unbiased estimator · MVUE, with formulas, likely questions and critical-value tables.</p>
+  </a>
+
+  <div class="section-title">All Modules</div>
+
+  <div class="grid" id="cardGrid">
+
+    <a href="week1.html" class="week-card w1" data-keywords="statistics sampling parameter statistic estimation estimator unbiased consistency invariance">
+      <div class="card-header">
+        <div class="week-num">W1</div>
+        <div class="card-title-block">
+          <div class="card-week-label">Week 1</div>
+          <div class="card-title">Introduction to Estimation – I</div>
+        </div>
+        
+      </div>
+      <div class="card-body">
+        <div class="card-desc">Statistics stages, descriptive vs inferential, sampling, parameter vs statistic, point &amp; interval estimation and the properties of a good estimator.</div>
+        <div class="topics">
+          <span class="topic-tag">Point vs Interval</span>
+          <span class="topic-tag">Unbiasedness</span>
+          <span class="topic-tag">Consistency</span>
+          <span class="topic-tag">Parameter Space</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Descriptive Stats + CI + Consistency Explorer</span>
+        <span class="open-link">Open &#8594;</span>
+      </div>
+    </a>
+
+    <a href="week2.html" class="week-card w2" data-keywords="unbiased efficiency sufficiency factorization mvue mse blue likelihood">
+      <div class="card-header">
+        <div class="week-num">W2</div>
+        <div class="card-title-block">
+          <div class="card-week-label">Week 2</div>
+          <div class="card-title">Properties of Estimators</div>
+        </div>
+        <span class="imp-badge">EXAM ★</span>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">Unbiasedness, efficiency, sufficiency (factorization theorem), MVUE uniqueness, MSE = Var + Bias², and best linear unbiased weights.</div>
+        <div class="topics">
+          <span class="topic-tag">Unbiased Estimator</span>
+          <span class="topic-tag">Efficiency</span>
+          <span class="topic-tag">Sufficiency</span>
+          <span class="topic-tag">MVUE</span>
+          <span class="topic-tag">MSE</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Sampling Enumerator + Estimator Analyser</span>
+        <span class="open-link">Open &#8594;</span>
+      </div>
+    </a>
+
+    <a href="week3.html" class="week-card w3" data-keywords="point estimation mle maximum likelihood method of moments least squares">
+      <div class="card-header">
+        <div class="week-num">W3</div>
+        <div class="card-title-block">
+          <div class="card-week-label">Week 3</div>
+          <div class="card-title">Point Estimation – I</div>
+        </div>
+        <span class="imp-badge">EXAM ★</span>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">Point estimation methods: maximum likelihood (Binomial, Exponential, Poisson, Normal), method of moments, and an overview of least squares and MVUE.</div>
+        <div class="topics">
+          <span class="topic-tag">MLE</span>
+          <span class="topic-tag">Method of Moments</span>
+          <span class="topic-tag">Least Squares</span>
+          <span class="topic-tag">MSE</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>MLE + MoM + LS Calculators</span>
+        <span class="open-link">Open &#8594;</span>
+      </div>
+    </a>
+
+    <a href="week4.html" class="week-card w4" data-keywords="mvue minimum variance unbiased cramer rao lower bound crlb fisher information score rao blackwell least squares normal equations regression">
+      <div class="card-header">
+        <div class="week-num">W4</div>
+        <div class="card-title-block">
+          <div class="card-week-label">Week 4</div>
+          <div class="card-title">MVUE, CRLB &amp; Least Squares</div>
+        </div>
+        <span class="imp-badge">EXAM ★</span>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">Minimum variance unbiased estimators, the Cramér–Rao lower bound and Fisher information, Rao–Blackwell, and least squares with normal equations.</div>
+        <div class="topics">
+          <span class="topic-tag">MVUE</span>
+          <span class="topic-tag">Cramér–Rao</span>
+          <span class="topic-tag">Fisher Info</span>
+          <span class="topic-tag">Least Squares</span>
+          <span class="topic-tag">Normal Equations</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>LS Fitter + CRLB Calculator</span>
+        <span class="open-link">Open &#8594;</span>
+      </div>
+    </a>
+
+    <a href="week5.html" class="week-card w5" data-keywords="interval estimation confidence interval z t proportion sample size empirical rule">
+      <div class="card-header">
+        <div class="week-num">W5</div>
+        <div class="card-title-block">
+          <div class="card-week-label">Week 5</div>
+          <div class="card-title">Interval Estimation</div>
+        </div>
+        <span class="imp-badge">EXAM ★</span>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">Confidence intervals for a mean (σ known: Z; σ unknown: t), for a proportion and a difference of proportions, one- vs two-sided intervals, and sample size.</div>
+        <div class="topics">
+          <span class="topic-tag">CI for μ</span>
+          <span class="topic-tag">t-interval</span>
+          <span class="topic-tag">CI for Proportion</span>
+          <span class="topic-tag">Sample Size</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>CI + Sample-size Calculators</span>
+        <span class="open-link">Open &#8594;</span>
+      </div>
+    </a>
+
+    <a href="week6.html" class="week-card w6" data-keywords="hypothesis null alternative type i ii error p-value power significance one tailed two tailed">
+      <div class="card-header">
+        <div class="week-num">W6</div>
+        <div class="card-title-block">
+          <div class="card-week-label">Week 6</div>
+          <div class="card-title">Introduction to Testing of Hypothesis</div>
+        </div>
+        
+      </div>
+      <div class="card-body">
+        <div class="card-desc">H₀/H₁, one- and two-tailed tests, Type I/II errors, p-values, the steps of a test, power and its factors, simple vs composite hypotheses.</div>
+        <div class="topics">
+          <span class="topic-tag">H₀ / H₁</span>
+          <span class="topic-tag">Type I &amp; II</span>
+          <span class="topic-tag">p-value</span>
+          <span class="topic-tag">Power</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Power Explorer + p-value Tool</span>
+        <span class="open-link">Open &#8594;</span>
+      </div>
+    </a>
+
+    <a href="week7.html" class="week-card w7" data-keywords="neyman pearson lemma most powerful ump likelihood ratio power function">
+      <div class="card-header">
+        <div class="week-num">W7</div>
+        <div class="card-title-block">
+          <div class="card-week-label">Week 7</div>
+          <div class="card-title">Neyman–Pearson Lemma</div>
+        </div>
+        
+      </div>
+      <div class="card-body">
+        <div class="card-desc">Most powerful tests via the likelihood ratio, the Neyman–Pearson lemma, MP tests for normal and exponential means, UMP tests and the power function.</div>
+        <div class="topics">
+          <span class="topic-tag">Neyman–Pearson</span>
+          <span class="topic-tag">Likelihood Ratio</span>
+          <span class="topic-tag">MP Test</span>
+          <span class="topic-tag">UMP Test</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>LR + Power-function Calculators</span>
+        <span class="open-link">Open &#8594;</span>
+      </div>
+    </a>
+
+    <a href="week8.html" class="week-card w8" data-keywords="large sample z test clt mean proportion two means two proportions">
+      <div class="card-header">
+        <div class="week-num">W8</div>
+        <div class="card-title-block">
+          <div class="card-week-label">Week 8</div>
+          <div class="card-title">Large Sample Tests (Z)</div>
+        </div>
+        <span class="imp-badge">EXAM ★</span>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">The CLT and the Z test: tests for a single mean, two means, a single proportion and two proportions, all 16 problems fully worked.</div>
+        <div class="topics">
+          <span class="topic-tag">Z Test</span>
+          <span class="topic-tag">Single Mean</span>
+          <span class="topic-tag">Two Means</span>
+          <span class="topic-tag">Proportions</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Z-test Calculators</span>
+        <span class="open-link">Open &#8594;</span>
+      </div>
+    </a>
+
+    <a href="week9.html" class="week-card w9" data-keywords="small sample t test student degrees of freedom paired pooled f test variance">
+      <div class="card-header">
+        <div class="week-num">W9</div>
+        <div class="card-title-block">
+          <div class="card-week-label">Week 9</div>
+          <div class="card-title">Small Sample Tests – I (t &amp; F)</div>
+        </div>
+        <span class="imp-badge">EXAM ★</span>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">The t distribution and degrees of freedom; one-sample, pooled two-sample and paired t tests; the F test for variances.</div>
+        <div class="topics">
+          <span class="topic-tag">t Test</span>
+          <span class="topic-tag">Pooled t</span>
+          <span class="topic-tag">Paired t</span>
+          <span class="topic-tag">F Test</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>t / F Calculators</span>
+        <span class="open-link">Open &#8594;</span>
+      </div>
+    </a>
+
+    <a href="week10.html" class="week-card w10" data-keywords="chi square goodness of fit independence attributes contingency variance correlation regression">
+      <div class="card-header">
+        <div class="week-num">W10</div>
+        <div class="card-title-block">
+          <div class="card-week-label">Week 10</div>
+          <div class="card-title">Small Sample Tests – II (Chi-Square)</div>
+        </div>
+        <span class="imp-badge">EXAM ★</span>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">χ² goodness of fit, independence of attributes (contingency tables), the test for variance, and t tests for correlation and regression coefficients.</div>
+        <div class="topics">
+          <span class="topic-tag">χ² Goodness of Fit</span>
+          <span class="topic-tag">Independence</span>
+          <span class="topic-tag">Variance Test</span>
+          <span class="topic-tag">Correlation t</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>χ² Calculators + Table Lookup</span>
+        <span class="open-link">Open &#8594;</span>
+      </div>
+    </a>
+
+    <a href="week11.html" class="week-card w11" data-keywords="non parametric sign test wilcoxon signed rank median mann whitney">
+      <div class="card-header">
+        <div class="week-num">W11</div>
+        <div class="card-title-block">
+          <div class="card-week-label">Week 11</div>
+          <div class="card-title">Non-Parametric Tests – I</div>
+        </div>
+        
+      </div>
+      <div class="card-body">
+        <div class="card-desc">Distribution-free methods: sign test, Wilcoxon signed-rank, median test, Mann–Whitney U, and handling ranks and ties.</div>
+        <div class="topics">
+          <span class="topic-tag">Sign Test</span>
+          <span class="topic-tag">Wilcoxon</span>
+          <span class="topic-tag">Median Test</span>
+          <span class="topic-tag">Mann–Whitney</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Sign / Wilcoxon / U Calculators</span>
+        <span class="open-link">Open &#8594;</span>
+      </div>
+    </a>
+
+    <a href="week12.html" class="week-card w12" data-keywords="runs test randomness kolmogorov smirnov kruskal wallis solved problems weekday">
+      <div class="card-header">
+        <div class="week-num">W12</div>
+        <div class="card-title-block">
+          <div class="card-week-label">Week 12</div>
+          <div class="card-title">Non-Parametric Tests – II + Solved Problems</div>
+        </div>
+        <span class="imp-badge">EXAM ★</span>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">The runs test, one-sample Kolmogorov–Smirnov and Kruskal–Wallis H, plus the ⭐ Week 12 solved problems (weekday batch) with corrected solutions.</div>
+        <div class="topics">
+          <span class="topic-tag">Runs Test</span>
+          <span class="topic-tag">K–S Test</span>
+          <span class="topic-tag">Kruskal–Wallis</span>
+          <span class="topic-tag">⭐ Solved Problems</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Runs + K–S + KW Calculators</span>
+        <span class="open-link">Open &#8594;</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div style="background:linear-gradient(135deg,#0f766e,#134e4a);color:white;padding:22px 24px;border-radius:14px;margin:24px 0;text-align:center;">
+    <h2 style="color:white;margin-bottom:8px;">🔢 Numerical Problems Companion</h2>
+    <p style="margin-bottom:14px;opacity:0.95">The professor's solved numericals from the class PDF (consistency, unbiasedness, MVUE, CIs, Z, t, sign, Wilcoxon, runs, K–S) <em>plus</em> a 41-question interactive self-test bank.</p>
+    <a href="Numerical_Problems.html" style="display:inline-block;background:#ffd54f;color:#134e4a;padding:10px 22px;border-radius:8px;font-weight:700;text-decoration:none;margin:4px;">📖 Solved Numericals →</a>
+    <a href="Numerical_Practice.html" style="display:inline-block;background:#00d4aa;color:#08312a;padding:10px 22px;border-radius:8px;font-weight:700;text-decoration:none;margin:4px;">🧮 Interactive Practice →</a>
+  </div>
+
+  <div style="background:#1a1d2e;border:1px solid #2a2f45;padding:22px 24px;border-radius:14px;margin:24px 0;text-align:center;">
+    <h2 style="color:#e2e8f0;margin-bottom:8px;">📖 E-Reader PDFs (Kindle)</h2>
+    <p style="margin-bottom:14px;color:#8892a4;line-height:1.6;">Black-and-white, 6×4.5-inch pages for e-ink screens. Includes all the theory, worked examples, diagrams and answers, with bookmarks. The practice book has a tappable answer key at the end.</p>
+    <a href="ebook/SI_Complete_Study_Guide.pdf" style="display:inline-block;background:#e2e8f0;color:#0f1117;padding:10px 22px;border-radius:8px;font-weight:700;text-decoration:none;margin:4px;">⬇ Complete Study Guide (490 pages)</a>
+    <div style="margin-top:12px;font-size:0.85rem;line-height:2;">
+      <a href="ebook/SI_00_Important_Questions.pdf" style="color:#00d4aa;margin:0 6px;">Important Qs</a>
+      <a href="ebook/SI_Week_01.pdf" style="color:#00d4aa;margin:0 6px;">W1</a>
+      <a href="ebook/SI_Week_02.pdf" style="color:#00d4aa;margin:0 6px;">W2</a>
+      <a href="ebook/SI_Week_03.pdf" style="color:#00d4aa;margin:0 6px;">W3</a>
+      <a href="ebook/SI_Week_04.pdf" style="color:#00d4aa;margin:0 6px;">W4</a>
+      <a href="ebook/SI_Week_05.pdf" style="color:#00d4aa;margin:0 6px;">W5</a>
+      <a href="ebook/SI_Week_06.pdf" style="color:#00d4aa;margin:0 6px;">W6</a>
+      <a href="ebook/SI_Week_07.pdf" style="color:#00d4aa;margin:0 6px;">W7</a>
+      <a href="ebook/SI_Week_08.pdf" style="color:#00d4aa;margin:0 6px;">W8</a>
+      <a href="ebook/SI_Week_09.pdf" style="color:#00d4aa;margin:0 6px;">W9</a>
+      <a href="ebook/SI_Week_10.pdf" style="color:#00d4aa;margin:0 6px;">W10</a>
+      <a href="ebook/SI_Week_11.pdf" style="color:#00d4aa;margin:0 6px;">W11</a>
+      <a href="ebook/SI_Week_12.pdf" style="color:#00d4aa;margin:0 6px;">W12</a>
+      <a href="ebook/SI_13_Solved_Numericals.pdf" style="color:#00d4aa;margin:0 6px;">Solved Numericals</a>
+      <a href="ebook/SI_14_Practice_Problems.pdf" style="color:#00d4aa;margin:0 6px;">Practice + Answer Key</a>
+    </div>
+  </div>
+
+  <div class="quick-ref">
+    <h2>&#128218; Key Formula Quick Reference</h2>
+    <div class="ref-grid">
+      <div class="ref-item"><span>Bias:</span> E(θ̂) − θ</div>
+      <div class="ref-item"><span>MSE:</span> Var(θ̂) + Bias²</div>
+      <div class="ref-item"><span>CRLB:</span> Var(T) ≥ 1/[n·I(θ)]</div>
+      <div class="ref-item"><span>Fisher I(θ):</span> −E[∂²log f/∂θ²]</div>
+      <div class="ref-item"><span>Normal eqs:</span> Σy = na + bΣx ; Σxy = aΣx + bΣx²</div>
+      <div class="ref-item"><span>CI (σ known):</span> x̄ ± z·σ/√n</div>
+      <div class="ref-item"><span>CI (σ unknown):</span> x̄ ± t·s/√n</div>
+      <div class="ref-item"><span>Z (mean):</span> (x̄ − μ)/(σ/√n)</div>
+      <div class="ref-item"><span>Z (prop.):</span> (p − P)/√(PQ/n)</div>
+      <div class="ref-item"><span>t (one):</span> (x̄ − μ)/(s/√n), ν=n−1</div>
+      <div class="ref-item"><span>t (pooled):</span> (x̄₁−x̄₂)/(S√(1/n₁+1/n₂))</div>
+      <div class="ref-item"><span>F:</span> s₁²/s₂² (larger on top)</div>
+      <div class="ref-item"><span>χ²:</span> Σ(O − E)²/E</div>
+      <div class="ref-item"><span>χ² var.:</span> (n−1)s²/σ₀²</div>
+      <div class="ref-item"><span>Runs E(R):</span> 2n₁n₂/(n₁+n₂) + 1</div>
+      <div class="ref-item"><span>Kruskal–Wallis:</span> 12/(N(N+1))·ΣRᵢ²/nᵢ − 3(N+1)</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  VIT MSc Data Science · Statistical Inference · All 12 weeks · Interactive HTML Study Guide
+</footer>
+
+<script>
+  function filterCards() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('.week-card').forEach(card => {
+      const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+      card.style.display = text.includes(q) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 7 – Testing of Hypothesis – Neyman–Pearson Lemma</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .fix { border-left:4px solid #ff6b6b; background:rgba(255,107,107,0.08); border-radius:0 8px 8px 0; padding:0.9rem 1rem 0.9rem 1.2rem; margin:1rem 0; }
+  .fix b.t { color:#ff6b6b; }
+  .frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 0.15rem; }
+  .frac > span:first-child { border-bottom:1px solid currentColor; padding:0 0.2rem; }
+  .frac > span:last-child { padding:0 0.2rem; }
+  td.num, th.num { text-align:right; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚖️ Week 7: Testing of Hypothesis – Neyman–Pearson Lemma</h1>
+  <p>Most Powerful Test · Likelihood Ratio · Neyman–Pearson Lemma · Normal & Exponential Examples · Uniformly Most Powerful Test · Power Function</p>
+</header>
+<nav>
+  <a href="#intro" class="active">Introduction</a>
+  <a href="#recap">Testing Recap</a>
+  <a href="#np">N–P Lemma</a>
+  <a href="#np-steps">Key Points &amp; Steps</a>
+  <a href="#ex-ump1">Example: θ/(θ+x)²</a>
+  <a href="#normal">Normal Mean</a>
+  <a href="#expo">Exponential Mean</a>
+  <a href="#ump">UMP Test</a>
+  <a href="#ump-ex">UMP Examples</a>
+  <a href="#revision">Quick Revision</a>
+  <a href="#practice">Practice</a>
+  <a href="#interactive">Interactive Tools</a>
+</nav>
+
+<div class="container">
+
+<!-- ============ INTRO ============ -->
+<section id="intro">
+  <h2>🎯 Introduction – Why a "Most Powerful" Test?</h2>
+  <div class="card">
+    <p>Whenever we perform a hypothesis test we should make sure that the test has <b>sufficient power to detect a meaningful difference</b> from the null hypothesis. That raises a natural question: how can we be sure that, say, the <b>t-test for a mean</b> is the "most powerful" test we could use? Could there be a K-test, a V-test or some "you-name-the-alphabet" test that does better?</p>
+    <div class="highlight">
+      A very important result, the <b>Neyman–Pearson Lemma</b>, lets us <b>identify the most powerful test</b>. It is particularly useful when we are dealing with <b>two simple hypotheses</b> — simple in the sense that each hypothesis specifies a <b>unique value</b> for a parameter.
+    </div>
+    <h3>Key terminology for the Neyman–Pearson Lemma</h3>
+    <table>
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td><b>Simple Hypotheses</b></td><td>Hypotheses under consideration are simple, i.e. each hypothesis specifies a unique value for the parameter (e.g. H₀: θ = θ₀, H₁: θ = θ₁).</td></tr>
+      <tr><td><b>Known Alternative Hypothesis</b></td><td>We have a specific alternative in mind, e.g. <b>H₁: μ = μ₁</b>.</td></tr>
+      <tr><td><b>Binary Decision</b></td><td>The decision is binary — either <b>reject</b> H₀ or <b>do not reject</b> it.</td></tr>
+      <tr><td><b>Controlled Type I Error Rate</b></td><td>Useful when we want to control the Type I error rate (probability of rejecting a true H₀) at a pre-specified level, the <b>significance level α</b>.</td></tr>
+      <tr><td><b>Most Powerful Test</b></td><td>Design the test with the <b>highest power</b> for a given level of significance.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ RECAP ============ -->
+<section id="recap">
+  <h2>🔁 Testing Recap – Size, Power and Critical Region</h2>
+  <div class="card">
+    <p>The lemma is stated in terms of a few quantities from Week 6. Keep these definitions at your fingertips — they appear in almost every derivation below.</p>
+    <div class="grid3">
+      <div class="card" style="border-top:4px solid #6c63ff; background:#1e1b3a;">
+        <h4>Critical region C</h4>
+        <p style="margin:0">The set of sample points x = (x₁,…,xₙ) for which we <b>reject H₀</b>. Choosing a test = choosing C.</p>
+      </div>
+      <div class="card" style="border-top:4px solid #f7c948; background:#1f1a00;">
+        <h4>Size α (Type I error)</h4>
+        <p style="margin:0">α = P(X ∈ C | H₀ true) = P(reject H₀ | θ = θ₀).</p>
+      </div>
+      <div class="card" style="border-top:4px solid #00d4aa; background:#0d2b1e;">
+        <h4>Power 1 − β</h4>
+        <p style="margin:0">1 − β = P(X ∈ C | H₁ true) = P(reject H₀ | θ = θ₁). β = Type II error.</p>
+      </div>
+    </div>
+    <table>
+      <tr><th>Decision ↓ / Truth →</th><th>H₀ true</th><th>H₁ true</th></tr>
+      <tr><td>Reject H₀</td><td style="color:#ff6b6b">Type I error (prob. α)</td><td style="color:#00d4aa">Correct (prob. 1 − β = power)</td></tr>
+      <tr><td>Do not reject H₀</td><td style="color:#00d4aa">Correct (prob. 1 − α)</td><td style="color:#ff6b6b">Type II error (prob. β)</td></tr>
+    </table>
+    <div class="highlight2">
+      <b>Most Powerful (MP) critical region of size α:</b> a region C* with P(X ∈ C* | θ₀) = α such that for <i>every</i> other region C with P(X ∈ C | θ₀) ≤ α,
+      <div class="formula-sm">P(X ∈ C* | θ₁) ≥ P(X ∈ C | θ₁)</div>
+      i.e. among all tests that keep Type I error at α, C* has the largest power (smallest β).
+    </div>
+    <h3>Simple vs composite hypotheses</h3>
+    <table>
+      <tr><th>Type</th><th>Definition</th><th>Examples</th></tr>
+      <tr><td><b>Simple</b></td><td>Specifies the distribution completely (one unique parameter value)</td><td>H₀: μ = 10, H₁: μ = 12;  H₀: θ = 2000, H₁: θ = 1000</td></tr>
+      <tr><td><b>Composite</b></td><td>Specifies a range/set of parameter values</td><td>H₁: μ &gt; 20;  H₁: θ &gt; 2;  H₁: p &gt; p₀;  H₁: μ ≠ μ₀</td></tr>
+    </table>
+    <p>The Neyman–Pearson lemma handles <b>simple vs simple</b>. The <b>Uniformly Most Powerful (UMP) test</b> extends the idea to a <b>simple H₀ vs composite H₁</b>.</p>
+  </div>
+</section>
+
+<!-- ============ NP LEMMA ============ -->
+<section id="np">
+  <h2>📜 The Neyman–Pearson Lemma</h2>
+  <div class="card">
+    <p>Consider testing the hypotheses</p>
+    <ul>
+      <li><b>Null hypothesis</b> H₀: θ = θ₀</li>
+      <li><b>Alternative hypothesis</b> H₁: θ = θ₁</li>
+    </ul>
+    <p>where θ is the parameter to be estimated. Let <b>f(x; θ)</b> denote the <b>joint probability density function</b> (or probability mass function) of the random sample X = (X₁, X₂, …, Xₙ), where the Xᵢ are independent and identically distributed random variables. Hence f(x; θ) = ∏ f(xᵢ; θ) = L(θ), the <b>likelihood</b>.</p>
+
+    <div class="highlight3">
+      <b>Neyman–Pearson Lemma.</b> For a given significance level α, the <b>most powerful test</b> is given by:
+      <div class="formula">Reject H₀ if &nbsp; λ(x) = f(x; θ₁) / f(x; θ₀) &gt; k ;&nbsp;&nbsp; do not reject H₀ otherwise.</div>
+      <ul style="margin-bottom:0">
+        <li><b>k</b> is a constant chosen such that the <b>size of the test</b> (probability of Type I error) is <b>α</b>, i.e. P( f(X;θ₁)/f(X;θ₀) &gt; k | θ = θ₀ ) = α.</li>
+        <li>The ratio f(x; θ₁)/f(x; θ₀) is known as the <b>likelihood ratio</b>.</li>
+      </ul>
+    </div>
+
+    <div class="highlight">
+      <b>Equivalent form (used in several textbook examples, including the ones below).</b> Some books write the ratio the other way up, λ(x) = L(θ₀)/L(θ₁), and reject H₀ when it is <b>small</b>:
+      <div class="formula-sm">C* = { x : L(θ₀)/L(θ₁) ≤ k }  ⇔  { x : L(θ₁)/L(θ₀) ≥ 1/k }</div>
+      Both describe the same critical region — the points where the data are <b>much more likely under H₁ than under H₀</b>.
+    </div>
+
+    <h3>Picture: what the lemma optimises</h3>
+    <svg viewBox="0 0 700 250" width="100%" height="250" style="background:#12152a;border-radius:10px;">
+<path d="M60,200 L63.2,200 L66.3,200 L69.5,200 L72.6,200 L75.8,200 L78.9,200 L82.1,200 L85.2,200 L88.4,200 L91.5,200 L94.7,200 L97.8,200 L101,200 L104.1,200 L107.3,200 L110.4,200 L113.6,200 L116.7,200 L119.9,200 L123,200 L126.2,200 L129.3,200 L132.5,200 L135.6,200 L138.8,200 L141.9,200 L145.1,200 L148.2,200 L151.4,200 L154.5,200 L157.7,200 L160.8,200 L164,200 L167.1,200 L170.3,200 L173.4,200 L176.6,200 L179.7,200 L182.9,200 L186,200 L189.2,200 L192.3,200 L195.5,200 L198.6,200 L201.8,199.9 L204.9,199.9 L208.1,199.9 L211.2,199.9 L214.4,199.8 L217.5,199.8 L220.7,199.8 L223.8,199.7 L227,199.6 L230.1,199.5 L233.3,199.4 L236.4,199.3 L239.6,199.1 L242.7,198.9 L245.9,198.7 L249,198.4 L252.2,198.1 L255.3,197.7 L258.5,197.3 L261.6,196.7 L264.8,196.1 L267.9,195.4 L271.1,194.6 L274.2,193.7 L277.4,192.6 L280.5,191.4 L283.7,190 L286.8,188.4 L290,186.7 L293.1,184.7 L296.3,182.6 L299.4,180.2 L302.6,177.5 L305.7,174.7 L308.9,171.5 L312,168.1 L312,200 L60,200 Z" fill="rgba(255,107,107,0.25)"/>
+<path d="M312,168.1 L315.6,163.9 L319.2,159.4 L322.8,154.5 L326.4,149.2 L330,143.7 L333.6,137.9 L337.2,131.8 L340.8,125.6 L344.4,119.2 L348,112.7 L351.6,106.1 L355.2,99.6 L358.8,93.2 L362.4,86.9 L366,81 L369.6,75.3 L373.2,70.1 L376.8,65.3 L380.4,61.1 L384,57.5 L387.6,54.5 L391.2,52.3 L394.8,50.8 L398.4,50.1 L402,50.1 L405.6,50.9 L409.2,52.5 L412.8,54.8 L416.4,57.9 L420,61.5 L423.6,65.8 L427.2,70.6 L430.8,75.9 L434.4,81.6 L438,87.6 L441.6,93.9 L445.2,100.3 L448.8,106.8 L452.4,113.4 L456,119.9 L459.6,126.3 L463.2,132.5 L466.8,138.6 L470.4,144.3 L474,149.8 L477.6,155 L481.2,159.9 L484.8,164.4 L488.4,168.6 L492,172.4 L495.6,175.9 L499.2,179 L502.8,181.9 L506.4,184.4 L510,186.7 L513.6,188.6 L517.2,190.4 L520.8,191.9 L524.4,193.2 L528,194.3 L531.6,195.3 L535.2,196.1 L538.8,196.8 L542.4,197.4 L546,197.9 L549.6,198.3 L553.2,198.6 L556.8,198.9 L560.4,199.1 L564,199.3 L567.6,199.5 L571.2,199.6 L574.8,199.7 L578.4,199.7 L582,199.8 L585.6,199.8 L589.2,199.9 L592.8,199.9 L596.4,199.9 L600,199.9 L600,200 L312,200 Z" fill="rgba(0,212,170,0.35)"/>
+<path d="M312,160.9 L316.1,165.9 L320.2,170.5 L324.3,174.7 L328.4,178.4 L332.5,181.7 L336.6,184.5 L340.7,187.1 L344.8,189.3 L348.9,191.1 L353,192.7 L357.1,194.1 L361.2,195.2 L365.3,196.1 L369.4,196.9 L373.5,197.6 L377.6,198.1 L381.7,198.5 L385.8,198.8 L389.9,199.1 L394,199.3 L398.1,199.5 L402.2,199.6 L406.3,199.7 L410.4,199.8 L414.5,199.8 L418.6,199.9 L422.7,199.9 L426.8,199.9 L430.9,200 L435,200 L439.1,200 L443.2,200 L447.3,200 L451.4,200 L455.5,200 L459.6,200 L463.7,200 L467.8,200 L471.9,200 L476,200 L480.1,200 L484.2,200 L488.3,200 L492.4,200 L496.5,200 L500.6,200 L504.7,200 L508.8,200 L512.9,200 L517,200 L521.1,200 L525.2,200 L529.3,200 L533.4,200 L537.5,200 L541.6,200 L545.7,200 L549.8,200 L553.9,200 L558,200 L562.1,200 L566.2,200 L570.3,200 L574.4,200 L578.5,200 L582.6,200 L586.7,200 L590.8,200 L594.9,200 L599,200 L603.1,200 L607.2,200 L611.3,200 L615.4,200 L619.5,200 L623.6,200 L627.7,200 L631.8,200 L635.9,200 L640,200 L640,200 L312,200 Z" fill="rgba(247,201,72,0.75)"/>
+<path d="M40,199.9 L45,199.8 L50,199.8 L55,199.7 L60,199.5 L65,199.4 L70,199.1 L75,198.8 L80,198.3 L85,197.8 L90,197 L95,196.1 L100,194.9 L105,193.4 L110,191.6 L115,189.3 L120,186.7 L125,183.5 L130,179.7 L135,175.3 L140,170.3 L145,164.6 L150,158.3 L155,151.3 L160,143.7 L165,135.6 L170,127 L175,118.1 L180,109 L185,100 L190,91.1 L195,82.6 L200,74.7 L205,67.6 L210,61.5 L215,56.6 L220,53 L225,50.7 L230,50 L235,50.7 L240,53 L245,56.6 L250,61.5 L255,67.6 L260,74.7 L265,82.6 L270,91.1 L275,100 L280,109 L285,118.1 L290,127 L295,135.6 L300,143.7 L305,151.3 L310,158.3 L315,164.6 L320,170.3 L325,175.3 L330,179.7 L335,183.5 L340,186.7 L345,189.3 L350,191.6 L355,193.4 L360,194.9 L365,196.1 L370,197 L375,197.8 L380,198.3 L385,198.8 L390,199.1 L395,199.4 L400,199.5 L405,199.7 L410,199.8 L415,199.8 L420,199.9 L425,199.9 L430,199.9 L435,200 L440,200 L445,200 L450,200 L455,200 L460,200 L465,200 L470,200 L475,200 L480,200 L485,200 L490,200 L495,200 L500,200 L505,200 L510,200 L515,200 L520,200 L525,200 L530,200 L535,200 L540,200 L545,200 L550,200 L555,200 L560,200 L565,200 L570,200 L575,200 L580,200 L585,200 L590,200 L595,200 L600,200 L605,200 L610,200 L615,200 L620,200 L625,200 L630,200 L635,200 L640,200" fill="none" stroke="#6c63ff" stroke-width="2.5"/>
+<path d="M60,200 L65,200 L70,200 L75,200 L80,200 L85,200 L90,200 L95,200 L100,200 L105,200 L110,200 L115,200 L120,200 L125,200 L130,200 L135,200 L140,200 L145,200 L150,200 L155,200 L160,200 L165,200 L170,200 L175,200 L180,200 L185,200 L190,200 L195,200 L200,199.9 L205,199.9 L210,199.9 L215,199.8 L220,199.8 L225,199.7 L230,199.5 L235,199.4 L240,199.1 L245,198.8 L250,198.3 L255,197.8 L260,197 L265,196.1 L270,194.9 L275,193.4 L280,191.6 L285,189.3 L290,186.7 L295,183.5 L300,179.7 L305,175.3 L310,170.3 L315,164.6 L320,158.3 L325,151.3 L330,143.7 L335,135.6 L340,127 L345,118.1 L350,109 L355,100 L360,91.1 L365,82.6 L370,74.7 L375,67.6 L380,61.5 L385,56.6 L390,53 L395,50.7 L400,50 L405,50.7 L410,53 L415,56.6 L420,61.5 L425,67.6 L430,74.7 L435,82.6 L440,91.1 L445,100 L450,109 L455,118.1 L460,127 L465,135.6 L470,143.7 L475,151.3 L480,158.3 L485,164.6 L490,170.3 L495,175.3 L500,179.7 L505,183.5 L510,186.7 L515,189.3 L520,191.6 L525,193.4 L530,194.9 L535,196.1 L540,197 L545,197.8 L550,198.3 L555,198.8 L560,199.1 L565,199.4 L570,199.5 L575,199.7 L580,199.8 L585,199.8 L590,199.9 L595,199.9 L600,199.9 L605,200 L610,200 L615,200 L620,200 L625,200 L630,200 L635,200 L640,200 L645,200 L650,200 L655,200 L660,200" fill="none" stroke="#00d4aa" stroke-width="2.5"/>
+<line x1="30" y1="200" x2="680" y2="200" stroke="#94a3b8"/>
+<line x1="312" y1="30" x2="312" y2="208" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="5,4"/>
+<text x="312" y="24" fill="#ff6b6b" font-size="12" text-anchor="middle">critical value c (from k)</text>
+<text x="230" y="44" fill="#6c63ff" font-size="13" text-anchor="middle">f(x; θ₀)  under H₀</text>
+<text x="400" y="44" fill="#00d4aa" font-size="13" text-anchor="middle">f(x; θ₁)  under H₁</text>
+<text x="345" y="192" fill="#f7c948" font-size="12">α</text>
+<text x="450" y="150" fill="#e2e8f0" font-size="12">Power = 1 − β</text>
+<text x="255" y="160" fill="#ff6b6b" font-size="12">β</text>
+<text x="150" y="225" fill="#94a3b8" font-size="12" text-anchor="middle">← Do not reject H₀ (LR ≤ k)</text>
+<text x="500" y="225" fill="#94a3b8" font-size="12" text-anchor="middle">Reject H₀ (LR &gt; k) →</text>
+</svg>
+    <p style="margin-top:0.6rem">The gold area under the H₀ curve is fixed at α. Among all critical regions with that gold area, the likelihood-ratio region makes the green area (power) under the H₁ curve as large as possible — equivalently, it makes β (red) as small as possible.</p>
+
+    <h3>Why it works (sketch of proof)</h3>
+    <div class="step"><div class="step-num">1</div><div>Let C* = {x : f(x;θ₁) &gt; k f(x;θ₀)} with P(C* | θ₀) = α, and let C be any other region with P(C | θ₀) ≤ α.</div></div>
+    <div class="step"><div class="step-num">2</div><div>On C* \ C we have f₁ &gt; k f₀; on C \ C* we have f₁ ≤ k f₀. Hence
+      <div class="formula-sm">P(C*|θ₁) − P(C|θ₁) = ∫<sub>C*\C</sub> f₁ − ∫<sub>C\C*</sub> f₁ ≥ k[ ∫<sub>C*\C</sub> f₀ − ∫<sub>C\C*</sub> f₀ ] = k[ P(C*|θ₀) − P(C|θ₀) ] ≥ 0</div></div></div>
+    <div class="step"><div class="step-num">3</div><div>So C* has power at least as large as any other test of size ≤ α ⇒ C* is the <b>most powerful</b> critical region. ∎</div></div>
+
+    <h3>Generic example (procedure)</h3>
+    <p>Suppose you are testing the mean of a normal distribution with H₀: μ = μ₀ and H₁: μ = μ₁. The Neyman–Pearson lemma suggests that the most powerful test involves:</p>
+    <ul>
+      <li>Comparing the likelihood ratio f(x; μ₁)/f(x; μ₀) to a constant <b>k</b>.</li>
+      <li><b>Rejecting H₀ if the ratio is greater than k.</b></li>
+      <li>The value of k is determined from the desired significance level α; statistical tables or software are used for this purpose.</li>
+      <li>The <b>likelihood ratio test</b> is a powerful tool widely used in hypothesis testing.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ KEY POINTS & STEPS ============ -->
+<section id="np-steps">
+  <h2>🧭 Key Points, Steps &amp; Usefulness</h2>
+  <div class="card">
+    <h3>Key points of the Neyman–Pearson Lemma</h3>
+    <div class="two-col">
+      <div class="highlight"><b>Optimality</b><br>Provides the <b>most powerful test for a given size (α)</b> among all tests.</div>
+      <div class="highlight2"><b>Likelihood Ratio Test</b><br>Compares the likelihood ratio of the observed data under H₀ and H₁ to a constant k.</div>
+      <div class="highlight3"><b>Usefulness</b><br>Particularly useful for testing <b>simple</b> hypotheses (each specifies a unique parameter value).</div>
+      <div class="highlight"><b>Generalization</b><br>Can be extended to <b>composite</b> hypotheses; forms the foundation for tests in a wide range of statistical problems (→ UMP tests, generalized LRT).</div>
+    </div>
+
+    <h3>Steps for applying the Neyman–Pearson Lemma</h3>
+    <div class="step"><div class="step-num">1</div><div><b>Formulate hypotheses</b> — a null hypothesis H₀ and an alternative hypothesis H₁ (both simple).</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Choose significance level</b> α.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Calculate likelihood ratio</b> — formulate L(θ₁)/L(θ₀), where θ₀ and θ₁ are the parameter values under H₀ and H₁ respectively.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Determine critical region</b> based on the likelihood ratio (simplify "λ &gt; k" to a condition on a simple statistic such as x̄ or Σxᵢ, and fix the cut-off using the size condition = α).</div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Calculate test statistic</b> based on the sample data.</div></div>
+    <div class="step"><div class="step-num">6</div><div><b>Make decision</b> — if the test statistic falls in the critical region, reject H₀; otherwise do not reject.</div></div>
+
+    <div class="highlight2">
+      <b>Usefulness.</b> The N–P lemma is useful when you want to design a test that <b>maximizes the power</b> for a specific alternative hypothesis — i.e. to ensure the test has the highest probability of detecting a true effect when H₁ is true. It is commonly used while testing <b>means, proportions or variances</b> in parametric testing of hypotheses.
+    </div>
+
+    <div class="highlight3">
+      <b>Exam tip — the standard "simplification trick".</b> λ(x) &gt; k is rarely used directly. Take logs, collect every term that does not involve the data into the constant, and keep track of the sign of the coefficient of the statistic:
+      <div class="formula-sm">log λ(x) &gt; log k  ⇒  a·T(x) &gt; k′  ⇒  T(x) &gt; c  (if a &gt; 0)   or   T(x) &lt; c  (if a &lt; 0)</div>
+      Then choose c from the null distribution of T so that P(T &gt; c | H₀) = α.
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXAMPLE θ/(θ+x)^2 ============ -->
+<section id="ex-ump1">
+  <h2>🧮 General Example – UMP Test for f(x; θ) = θ/(θ + x)²</h2>
+  <div class="card">
+    <p>A single observation x is taken from the density <b>f(x; θ) = θ/(θ + x)², x &gt; 0</b>. We want a test of <b>H₀: θ = 2</b>. First consider a particular θ₁ where <b>θ₁ &gt; 2</b>, and apply the Neyman–Pearson lemma to</p>
+    <div class="formula">H₀: θ = 2 &nbsp;&nbsp; vs &nbsp;&nbsp; H₁: θ = θ₁</div>
+
+    <div class="step"><div class="step-num">1</div><div><b>Likelihood ratio</b> (written as f₀/f₁ in the notes):
+      <div class="formula-sm">λ(x) = f₂(x)/f<sub>θ₁</sub>(x) = [2/(2+x)²] / [θ₁/(θ₁+x)²] = 2(θ₁ + x)² / [θ₁(2 + x)²]</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><b>MP critical region</b> = points where λ is small:
+      <div class="formula-sm">C*(x) = { x : (2/θ₁)·((θ₁+x)/(2+x))² ≤ k }</div>
+      <div class="formula-sm">= { x : (θ₁+x)/(2+x) ≤ k₂ } &nbsp; (since x &gt; 0, θ₁ &gt; 2, taking square root is monotone)</div>
+      <div class="formula-sm">= { x : θ₁ + x ≤ k₂(2 + x) } = { x : x(1 − k₂) ≤ 2k₂ − θ₁ }</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Direction of the region.</b> Notice (θ₁ + x)/(2 + x) is greater than 1 for θ₁ &gt; 2, so k₂ &gt; 1 if the test is to have size greater than zero. Then (1 − k₂) &lt; 0, and dividing flips the inequality:
+      <div class="formula-sm">⇒ C*(x) = { x : x ≥ k* }   (large x favours larger θ)</div></div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Find k*</b> from the size condition P(X ≥ k* | H₀) = α:
+      <div class="formula-sm">α = ∫<sub>k*</sub><sup>∞</sup> 2/(2 + x)² dx = [ −2/(2 + x) ]<sub>k*</sub><sup>∞</sup> = 2/(2 + k*)</div>
+      <div class="formula-sm">⇒ k* = 2/α − 2</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Size α = 0.05:</b> k* = 2/0.05 − 2 = 40 − 2 = <b>38</b>.</div></div>
+
+    <div class="big-result">Since k* is <b>independent of θ₁</b>, the same test is most powerful for every θ₁ &gt; 2.<br>⇒ The <b>Uniformly Most Powerful</b> size α = 0.05 test of H₀: θ = 2 vs H₁: θ &gt; 2 is: <b>reject H₀ if x ≥ 38</b>.</div>
+
+    <div class="highlight2"><b>Check:</b> under H₀, P(X ≥ 38) = 2/(2 + 38) = 2/40 = 0.05 ✔. Power at, e.g., θ = 10: P(X ≥ 38 | θ = 10) = ∫<sub>38</sub><sup>∞</sup> 10/(10+x)² dx = 10/48 ≈ 0.208 (in general β(θ) = θ/(θ + 38), which increases with θ).</div>
+  </div>
+</section>
+
+<!-- ============ NORMAL MEAN ============ -->
+<section id="normal">
+  <h2>📈 Neyman–Pearson Test for the Mean of a Normal Distribution</h2>
+  <div class="card">
+    <p>Consider a random sample (X₁, X₂, …, Xₙ) from a normal distribution with <b>known variance σ²</b> and the hypotheses</p>
+    <div class="formula">H₀: μ = μ₀ &nbsp;&nbsp;&nbsp; H₁: μ = μ₁</div>
+    <p>Let the significance level be α = 0.05. As per the N–P lemma, the most powerful test rejects H₀ if the likelihood ratio f(x; μ₁)/f(x; μ₀) is greater than a constant k, i.e. <b>L(μ₁)/L(μ₀) &gt; k</b>.</p>
+
+    <h3>Step-by-step derivation</h3>
+    <div class="step"><div class="step-num">1</div><div><b>Likelihoods</b> under H₀ and H₁:
+      <div class="formula-sm">L(μ₀) = (2πσ²)<sup>−n/2</sup> exp( −Σᵢ(Xᵢ − μ₀)² / (2σ²) ) &nbsp;&nbsp; L(μ₁) = (2πσ²)<sup>−n/2</sup> exp( −Σᵢ(Xᵢ − μ₁)² / (2σ²) )</div>
+      <span style="color:var(--muted);font-size:0.9rem">(The notes write the constant as 1/√(2πσ²); the exact power of the constant does not matter because it cancels in the ratio.)</span></div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Likelihood ratio</b>:
+      <div class="formula-sm">L(μ₁)/L(μ₀) = exp( −Σᵢ[ (Xᵢ − μ₁)² − (Xᵢ − μ₀)² ] / (2σ²) )</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Simplify</b> using Σ(Xᵢ − a)² = Σ(Xᵢ − X̄)² + n(X̄ − a)² — the Σ(Xᵢ − X̄)² terms cancel:
+      <div class="formula-sm">L(μ₁)/L(μ₀) = exp( −[ n(X̄ − μ₁)² <b style="color:#ff6b6b">−</b> n(X̄ − μ₀)² ] / (2σ²) )</div></div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Expand</b> the squares (useful form):
+      <div class="formula-sm">L(μ₁)/L(μ₀) = exp( (n/σ²)(μ₁ − μ₀)X̄ − n(μ₁² − μ₀²)/(2σ²) )</div></div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Decision rule</b>: reject H₀ if L(μ₁)/L(μ₀) &gt; k. Taking logs, for μ₁ &gt; μ₀ the coefficient of X̄ is positive, so
+      <div class="formula-sm">λ &gt; k ⇔ X̄ &gt; c, &nbsp; and the size condition P(X̄ &gt; c | μ₀) = α gives &nbsp; c = μ₀ + z<sub>α</sub>·σ/√n</div>
+      This is exactly the familiar <b>one-sided Z-test</b> — the N–P lemma proves it is the most powerful test.</div></div>
+
+    <div class="fix"><b class="t">⚠ Sign slip in the notes.</b> The notes print the simplified ratio as exp(−[n(X̄ − μ₁)² <b>+</b> n(X̄ − μ₀)²]/(2σ²)). The correct expression has a <b>minus</b> sign between the two terms (it comes from Σ(Xᵢ−μ₁)² − Σ(Xᵢ−μ₀)², as in the line above it in the notes). With "+" the ratio could never exceed 1, so no k &gt; 1 could ever lead to rejection.</div>
+
+    <p>In the notes the critical value k is found "from statistical tables or software from the distribution of the likelihood-ratio statistic" and, for illustration, it is <b>assumed that k = 2</b>. The decision rule becomes:</p>
+    <div class="formula">Reject H₀ if exp( −[ n(X̄ − μ₁)² − n(X̄ − μ₀)² ] / (2σ²) ) &gt; 2</div>
+    <p><b>Interpretation:</b> if the likelihood ratio is greater than 2 we reject H₀ in favour of H₁ at the 0.05 level. The test is designed to be most powerful in detecting a difference in the mean value.</p>
+
+    <h3>Numeric example – test for the mean of a normal distribution</h3>
+    <table>
+      <tr><th>Given</th><th>Value</th></tr>
+      <tr><td>Sample size n</td><td>20</td></tr>
+      <tr><td>Sample mean X̄</td><td>11.5</td></tr>
+      <tr><td>Known population SD σ</td><td>2</td></tr>
+      <tr><td>Significance level α</td><td>0.05</td></tr>
+      <tr><td>Critical value k</td><td>2 (assumed)</td></tr>
+      <tr><td>Hypotheses</td><td>H₀: μ = 10 &nbsp; vs &nbsp; H₁: μ = 12</td></tr>
+    </table>
+
+    <div class="two-col">
+      <div class="worked-step">
+        <h4>As printed in the notes ("+" version)</h4>
+        <div class="formula-sm">L(12)/L(10) = exp(−[20(11.5−12)² + 20(11.5−10)²]/(2×2²))</div>
+        <div class="formula-sm">= exp(−[20(−0.5)² + 20(1.5)²]/8) = exp(−[20×0.25 + 20×2.25]/8)</div>
+        <div class="formula-sm">= exp(−(5 + 45)/8) = exp(−50/8) = exp(−6.25) ≈ 0.00193</div>
+        <p style="margin:0">0.00193 &lt; k = 2 ⇒ notes conclude <b>do not reject H₀: μ = 10</b>.</p>
+      </div>
+      <div class="worked-step" style="border-color:rgba(0,212,170,0.5)">
+        <h4>Corrected ("−" version)</h4>
+        <div class="formula-sm">L(12)/L(10) = exp(−[20(−0.5)² − 20(1.5)²]/8)</div>
+        <div class="formula-sm">= exp(−(5 − 45)/8) = exp(40/8) = exp(5)</div>
+        <div class="formula-sm">≈ 148.41</div>
+        <p style="margin:0">148.41 &gt; k = 2 ⇒ <b>reject H₀</b>; the data favour μ = 12.</p>
+      </div>
+    </div>
+
+    <div class="highlight2">
+      <b>Cross-check with the expanded form:</b> (n/σ²)(μ₁ − μ₀)X̄ − n(μ₁² − μ₀²)/(2σ²) = (20/4)(2)(11.5) − 20(144 − 100)/8 = 115 − 110 = 5 ⇒ λ = e⁵ ≈ 148.4 ✔.<br>
+      <b>Intuition:</b> X̄ = 11.5 is only 0.5 from μ₁ = 12 but 1.5 from μ₀ = 10, so the data must be <i>more</i> likely under H₁ — a ratio below 1 (as in the printed version) cannot be right.<br>
+      <b>Proper size-0.05 version:</b> c = μ₀ + 1.645σ/√n = 10 + 1.645×2/√20 = 10 + 0.736 = 10.736. Since X̄ = 11.5 &gt; 10.736 (Z = 1.5/0.447 = 3.35), H₀ is rejected — the same conclusion as the corrected k = 2 rule.
+    </div>
+    <div class="fix"><b class="t">⚠ Conclusion in notes.</b> Because of the sign slip, the notes get λ ≈ 0.00193 and "do not reject H₀". With the correct formula λ = e⁵ ≈ 148.4 &gt; 2 and H₀: μ = 10 is <b>rejected</b>. In an exam, reproduce the method; if the "+" form is expected, mention the correction.</div>
+  </div>
+</section>
+
+<!-- ============ EXPONENTIAL ============ -->
+<section id="expo">
+  <h2>💡 Numeric Example – Mean of an Exponential Distribution (TV tubes)</h2>
+  <div class="card">
+    <p>Suppose the distribution of lifetimes of TV tubes can be adequately modelled by an exponential distribution with mean θ:</p>
+    <div class="formula">f(x | θ) = (1/θ) exp(−x/θ), &nbsp; x ≥ 0 &nbsp; (0 otherwise)</div>
+    <p>Under usual production conditions the mean lifetime is <b>2000 hours</b>, but if a fault occurs in the process the mean lifetime drops to <b>1000 hours</b>. A random sample of <b>20</b> tube lifetimes is taken to test</p>
+    <div class="formula">H₀: θ = 2000 &nbsp;&nbsp; versus &nbsp;&nbsp; H₁: θ = 1000</div>
+    <p>Use the Neyman–Pearson lemma to find the most powerful test with significance level α.</p>
+
+    <div class="step"><div class="step-num">1</div><div><b>Likelihood</b>:
+      <div class="formula-sm">L(θ) = ∏<sub>i=1</sub><sup>20</sup> f(xᵢ | θ) = (1/θ²⁰) exp( −(1/θ) Σ xᵢ ) = (1/θ²⁰) exp( −20x̄/θ )</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Likelihood ratio</b> (H₀ over H₁):
+      <div class="formula-sm">λ(x₁,…,x₂₀; θ₀, θ₁) = L(2000)/L(1000) = [2000⁻²⁰ exp(−20x̄/2000)] / [1000⁻²⁰ exp(−20x̄/1000)]</div>
+      <div class="formula-sm">= (1000/2000)²⁰ exp( −20x̄/2000 + 20x̄/1000 ) = (1/2²⁰) exp( x̄/100 )</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><b>MP critical region</b> (λ small):
+      <div class="formula-sm">C* = { (x₁,…,x₂₀) : (1/2²⁰) exp(x̄/100) ≤ k } = { x̄/100 ≤ log(2²⁰k) } = { x̄ ≤ k* }</div>
+      That is, a test of the form <b>reject H₀ if x̄ ≤ k*</b> — small average lifetime points to the faulty process. ✔ Makes sense: H₁ has the smaller mean.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Size condition</b>: to find k* we need the sampling distribution of X̄ when X₁, …, X₂₀ are iid exponential with θ = 2000:
+      <div class="formula-sm">P( X̄ ≤ k* | θ = 2000 ) = α</div></div></div>
+
+    <div class="highlight3">
+      <b>Completing the calculation (added — not in the notes).</b> If Xᵢ ~ Exp(mean θ), then ΣXᵢ ~ Gamma(n, θ) and <b>2ΣXᵢ/θ = 2n X̄/θ ~ χ²<sub>2n</sub></b>. With n = 20 and θ = 2000:
+      <div class="formula-sm">P(X̄ ≤ k*) = P( χ²₄₀ ≤ 40k*/2000 ) = α ⇒ k* = 2000·χ²<sub>40, lower α</sub>/40 = 50·χ²<sub>40, lower α</sub></div>
+      For α = 0.05, the lower 5% point of χ²₄₀ is 26.509, so <b>k* = 50 × 26.509 ≈ 1325.5 hours</b>: reject H₀ (process is faulty) if the average lifetime of the 20 tubes is at most about 1325 hours.
+    </div>
+    <div class="highlight"><b>Is it UMP?</b> The region "x̄ ≤ k*" does not depend on the particular value 1000 — it is the same for every θ₁ &lt; 2000. Hence it is also the UMP test of H₀: θ = 2000 vs H₁: θ &lt; 2000. This leads naturally to the next topic.</div>
+  </div>
+</section>
+
+<!-- ============ UMP ============ -->
+<section id="ump">
+  <h2>🏆 Uniformly Most Powerful Test (UMPT)</h2>
+  <div class="card">
+    <p>The Neyman–Pearson lemma derives the best test of a <b>simple</b> null against a <b>simple</b> alternative. Can it be extended to a simple null such as <b>H₀: θ = θ₀</b> against a <b>composite</b> alternative such as <b>H₁: θ &gt; θ₀</b>? <b>The answer is YES</b> — we have to take into account <b>each simple alternative</b> specified in H₁: apply the lemma to every θ₁ in H₁; if the resulting critical region is the same for all of them, that region is UMP.</p>
+
+    <div class="highlight3">
+      <b>Definition.</b> A test with critical region C* of size α is <b>Uniformly Most Powerful</b> for H₀: θ = θ₀ vs H₁: θ ∈ Θ₁ if, for <b>every</b> θ ∈ Θ₁ and every other test C of size ≤ α,
+      <div class="formula-sm">P(X ∈ C* | θ) ≥ P(X ∈ C | θ)</div>
+    </div>
+
+    <h3>Key features of UMPT</h3>
+    <div class="grid3">
+      <div class="card" style="border-top:4px solid #6c63ff; background:#1e1b3a;"><h4>Complex (composite) hypotheses</h4><p style="margin:0">Applicable when the parameter of interest takes a <b>range of values</b> rather than a single fixed value.</p></div>
+      <div class="card" style="border-top:4px solid #00d4aa; background:#0d2b1e;"><h4>Most powerful across parameter space</h4><p style="margin:0">Seeks a test most powerful against <b>all possible values</b> in the parameter space — maximise power for every possible θ.</p></div>
+      <div class="card" style="border-top:4px solid #f7c948; background:#1f1a00;"><h4>Family of distributions</h4><p style="margin:0">Useful with families of distributions characterised by a parameter; gives a test powerful across a range of distributions.</p></div>
+    </div>
+
+    <h3>Procedure for the Uniformly Most Powerful Test</h3>
+    <div class="step"><div class="step-num">1</div><div><b>Formulate hypotheses:</b> state H₀ and H₁.</div></div>
+    <div class="step"><div class="step-num">2</div><div><b>Determine parameter space:</b> identify the range of possible values of the parameter under consideration.</div></div>
+    <div class="step"><div class="step-num">3</div><div><b>Define the test statistic:</b> a function of the sample data that depends on the parameter. Options: the <b>Wald test</b> (large samples), <b>Score test</b> (small samples), <b>Likelihood Ratio test</b>, ratio test, <b>Z-test</b> or <b>t-test</b>.</div></div>
+    <div class="step"><div class="step-num">4</div><div><b>Calculate power function:</b> for each value in the parameter space compute the power — the probability of rejecting H₀ for that parameter value.
+      <div class="formula">β(θ) = P( Reject H₀ | H₁ is true with parameter θ )</div>
+      Different values of θ correspond to different scenarios under H₁. A higher value of the power function indicates greater ability to detect the specified alternative.</div></div>
+    <div class="step"><div class="step-num">5</div><div><b>Find the most powerful test:</b> identify the test statistic and critical region that maximise power across the entire parameter space.</div></div>
+    <div class="step"><div class="step-num">6</div><div><b>Ensure uniform optimality:</b> the goal is a test that is uniformly most powerful — maximising power across <b>all</b> possible values in the parameter space.</div></div>
+
+    <div class="highlight2">
+      <b>Note on notation.</b> In this week the symbol β(θ) is used for the <b>power function</b> (probability of rejecting H₀). Don't confuse it with β = P(Type II error) from Week 6: for θ in H₁, power function β(θ) = 1 − P(Type II error at θ); at θ = θ₀ it equals the size α.
+    </div>
+
+    <h3>UMPT – an illustration</h3>
+    <p>Consider testing the mean μ of a normal distribution with H₀: μ = μ₀ and H₁: μ &gt; μ₀. There is a whole range of possible values for μ under H₁, and the UMPT seeks a test that maximises power against all of them. A UMPT might involve:</p>
+    <ul>
+      <li>finding a critical region that is adaptive to the different values of μ, or</li>
+      <li>utilising a test statistic that achieves high power <b>uniformly</b> across the range of μ.</li>
+    </ul>
+    <p>In practice, calculations for UMPT may be complex. (For one-sided alternatives in "nice" families — normal, exponential, binomial, Poisson — the N–P region does not depend on θ₁, so a UMP test exists. For a <b>two-sided</b> alternative H₁: μ ≠ μ₀ a UMP test generally does <b>not</b> exist, because the best region for μ₁ &gt; μ₀ is the right tail while for μ₁ &lt; μ₀ it is the left tail.)</p>
+  </div>
+</section>
+
+<!-- ============ UMP EXAMPLES ============ -->
+<section id="ump-ex">
+  <h2>📊 UMP Test – Worked Examples</h2>
+  <div class="card">
+    <h3>Example 1 – Population mean of a normal distribution (σ known), one-tailed</h3>
+    <div class="formula">H₀: μ = 20 &nbsp;&nbsp;&nbsp; H₁: μ &gt; 20</div>
+    <p>Let the parameter space (range of possible values for μ) be from 20 to 25. Consider the test statistic</p>
+    <div class="formula">Z = (X̄ − μ) / (σ/√n)</div>
+    <p>where X̄ is the sample mean, σ the population standard deviation and n the sample size. We must calculate the power of the test for each value of μ in the parameter space — the power function is the probability of rejecting H₀ for each possible value of the parameter:</p>
+    <div class="formula-sm">Power(μ) = P( Z &gt; Z<sub>α</sub> | μ ) &nbsp;&nbsp; with α = 0.05: &nbsp; Power(μ) = P( Z &gt; Z<sub>0.05</sub> | μ ), &nbsp; Z<sub>0.05</sub> ≈ 1.645 (one-tailed, right)</div>
+    <p>Given a sample, compute Z for the observed mean (with μ = 20) and compare it with Z<sub>0.05</sub> = 1.645; if the observed statistic is greater than 1.645, reject H₀. Actual power values depend on σ and n.</p>
+
+    <div class="highlight">
+      <b>Making the power function explicit (added).</b> Rejecting when (X̄ − 20)/(σ/√n) &gt; 1.645 means X̄ &gt; 20 + 1.645σ/√n. If the true mean is μ, then (X̄ − μ)/(σ/√n) ~ N(0,1), so
+      <div class="formula-sm">Power(μ) = P( N(0,1) &gt; 1.645 − (μ − 20)/(σ/√n) ) = 1 − Φ( 1.645 − (μ − 20)√n/σ )</div>
+      Illustration with σ = 5, n = 25 (so σ/√n = 1):
+      <table>
+        <tr><th>μ</th><th class="num">20</th><th class="num">21</th><th class="num">22</th><th class="num">23</th><th class="num">24</th><th class="num">25</th></tr>
+        <tr><td>1.645 − (μ − 20)</td><td class="num">1.645</td><td class="num">0.645</td><td class="num">−0.355</td><td class="num">−1.355</td><td class="num">−2.355</td><td class="num">−3.355</td></tr>
+        <tr><td>Power(μ)</td><td class="num">0.050</td><td class="num">0.259</td><td class="num">0.639</td><td class="num">0.912</td><td class="num">0.991</td><td class="num">0.9996</td></tr>
+      </table>
+      The cut-off X̄ &gt; 21.645 does not depend on which μ &gt; 20 is true, so this one test is most powerful for every μ in (20, 25] — it is <b>UMP</b>.
+    </div>
+    <svg viewBox="0 0 700 245" width="100%" height="245" style="background:#12152a;border-radius:10px;"><line x1="65" y1="200" x2="660" y2="200" stroke="#2d3748"/><text x="58" y="204" fill="#94a3b8" font-size="11" text-anchor="end">0</text><line x1="65" y1="157.5" x2="660" y2="157.5" stroke="#2d3748"/><text x="58" y="161.5" fill="#94a3b8" font-size="11" text-anchor="end">0.25</text><line x1="65" y1="115" x2="660" y2="115" stroke="#2d3748"/><text x="58" y="119" fill="#94a3b8" font-size="11" text-anchor="end">0.5</text><line x1="65" y1="72.5" x2="660" y2="72.5" stroke="#2d3748"/><text x="58" y="76.5" fill="#94a3b8" font-size="11" text-anchor="end">0.75</text><line x1="65" y1="30" x2="660" y2="30" stroke="#2d3748"/><text x="58" y="34" fill="#94a3b8" font-size="11" text-anchor="end">1</text><line x1="70" y1="200" x2="70" y2="205" stroke="#94a3b8"/><text x="70" y="220" fill="#94a3b8" font-size="12" text-anchor="middle">20</text><line x1="180" y1="200" x2="180" y2="205" stroke="#94a3b8"/><text x="180" y="220" fill="#94a3b8" font-size="12" text-anchor="middle">21</text><line x1="290" y1="200" x2="290" y2="205" stroke="#94a3b8"/><text x="290" y="220" fill="#94a3b8" font-size="12" text-anchor="middle">22</text><line x1="400" y1="200" x2="400" y2="205" stroke="#94a3b8"/><text x="400" y="220" fill="#94a3b8" font-size="12" text-anchor="middle">23</text><line x1="510" y1="200" x2="510" y2="205" stroke="#94a3b8"/><text x="510" y="220" fill="#94a3b8" font-size="12" text-anchor="middle">24</text><line x1="620" y1="200" x2="620" y2="205" stroke="#94a3b8"/><text x="620" y="220" fill="#94a3b8" font-size="12" text-anchor="middle">25</text>
+<line x1="65" y1="200" x2="660" y2="200" stroke="#94a3b8"/>
+<path d="M70,191.5 L74.6,190.7 L79.2,189.9 L83.8,189.1 L88.3,188.2 L92.9,187.2 L97.5,186.1 L102.1,185 L106.7,183.9 L111.3,182.7 L115.8,181.4 L120.4,180 L125,178.6 L129.6,177.1 L134.2,175.5 L138.8,173.8 L143.3,172.1 L147.9,170.3 L152.5,168.5 L157.1,166.6 L161.7,164.6 L166.3,162.5 L170.8,160.4 L175.4,158.2 L180,155.9 L184.6,153.6 L189.2,151.2 L193.8,148.7 L198.3,146.2 L202.9,143.7 L207.5,141.1 L212.1,138.5 L216.7,135.8 L221.3,133.1 L225.8,130.4 L230.4,127.6 L235,124.8 L239.6,122 L244.2,119.2 L248.8,116.4 L253.3,113.5 L257.9,110.7 L262.5,107.9 L267.1,105.1 L271.7,102.3 L276.3,99.5 L280.8,96.8 L285.4,94.1 L290,91.4 L294.6,88.8 L299.2,86.2 L303.8,83.7 L308.3,81.2 L312.9,78.7 L317.5,76.3 L322.1,74 L326.7,71.8 L331.3,69.6 L335.8,67.4 L340.4,65.4 L345,63.4 L349.6,61.4 L354.2,59.6 L358.8,57.8 L363.3,56.1 L367.9,54.4 L372.5,52.9 L377.1,51.4 L381.7,49.9 L386.3,48.6 L390.8,47.3 L395.4,46.1 L400,44.9 L404.6,43.8 L409.2,42.8 L413.8,41.8 L418.3,40.9 L422.9,40 L427.5,39.2 L432.1,38.5 L436.7,37.8 L441.3,37.1 L445.8,36.5 L450.4,35.9 L455,35.4 L459.6,34.9 L464.2,34.5 L468.8,34.1 L473.3,33.7 L477.9,33.3 L482.5,33 L487.1,32.7 L491.7,32.4 L496.3,32.2 L500.8,32 L505.4,31.8 L510,31.6 L514.6,31.4 L519.2,31.3 L523.8,31.1 L528.3,31 L532.9,30.9 L537.5,30.8 L542.1,30.7 L546.7,30.6 L551.3,30.5 L555.8,30.5 L560.4,30.4 L565,30.4 L569.6,30.3 L574.2,30.3 L578.8,30.2 L583.3,30.2 L587.9,30.2 L592.5,30.2 L597.1,30.1 L601.7,30.1 L606.3,30.1 L610.8,30.1 L615.4,30.1 L620,30.1" fill="none" stroke="#00d4aa" stroke-width="3"/>
+<circle cx="70" cy="191.5" r="5" fill="#f7c948"/><text x="80" y="185.5" fill="#f7c948" font-size="12">β(20) = α = 0.05</text>
+<text x="360" y="240" fill="#94a3b8" font-size="12" text-anchor="middle">true mean μ  (illustration with σ/√n = 1)</text>
+<text x="80" y="22" fill="#e2e8f0" font-size="12">Power β(μ) = P(Z &gt; 1.645 − (μ − 20)/(σ/√n))</text></svg>
+
+    <h3>Example 2 – Proportion p of a binomial distribution, one-tailed</h3>
+    <div class="formula">H₀: p = p₀ &nbsp;&nbsp;&nbsp; H₁: p &gt; p₀</div>
+    <p>Use the <b>Likelihood Ratio Test for proportion</b>. With x successes in n trials, the likelihood under H₀ is the binomial pmf</p>
+    <div class="formula-sm">L(p₀) = ⁿCₓ (p₀)ˣ (1 − p₀)ⁿ⁻ˣ</div>
+    <p>and under the alternative</p>
+    <div class="formula-sm">L(p) = ⁿCₓ (p)ˣ (1 − p)ⁿ⁻ˣ</div>
+    <p>so the likelihood ratio is (ⁿCₓ cancels)</p>
+    <div class="formula">LR = L(p)/L(p₀) = pˣ(1 − p)ⁿ⁻ˣ / [ p₀ˣ (1 − p₀)ⁿ⁻ˣ ]</div>
+    <p>UMPT aims to maximise the power function uniformly across the parameter space (values of p). For a test of proportion we typically focus on the critical region where p is sufficiently greater than p₀. A choice is to reject H₀ if LR exceeds a threshold: <b>Critical region {LR &gt; k}</b>. If LR falls in the critical region, reject H₀; else do not reject. Determining k involves the significance level α and the statistical properties of the test.</p>
+    <div class="highlight2">
+      <b>Why it is UMP (added).</b> Write LR = [p(1−p₀)/(p₀(1−p))]ˣ · [(1−p)/(1−p₀)]ⁿ. For p &gt; p₀ the base p(1−p₀)/(p₀(1−p)) &gt; 1, so LR is an <b>increasing function of x</b>. Hence LR &gt; k ⇔ <b>x &gt; c</b>, where c is chosen from the Binomial(n, p₀) distribution so that P(X &gt; c | p₀) ≤ α. The cut-off c does not depend on the particular p &gt; p₀ ⇒ "reject for large x" is UMP. (This is the <b>monotone likelihood ratio</b> property.)
+      <br><b>Mini-example:</b> n = 10, p₀ = 0.5, α ≈ 0.05: P(X ≥ 9 | 0.5) = 11/1024 ≈ 0.011, P(X ≥ 8 | 0.5) = 56/1024 ≈ 0.055. A non-randomised test of size ≤ 0.05 therefore rejects H₀ when x ≥ 9 (actual size 0.011).
+    </div>
+
+    <h3>Summary of the week (from the notes)</h3>
+    <div class="highlight">
+      <ul style="margin-bottom:0">
+        <li>Neyman–Pearson is designed for situations where <b>both H₀ and H₁ are simple</b>. Main idea: compare the <b>likelihood ratio</b> of the observed data under the two hypotheses.</li>
+        <li>The test defines a <b>critical region</b> in the sample space based on the likelihood ratio; if the observed ratio falls in it, H₀ is rejected.</li>
+        <li>The lemma identifies the critical region that <b>maximises power subject to a fixed Type I error rate</b> α. No other test can achieve a higher probability of correctly rejecting H₀.</li>
+        <li>It is the basis for the <b>UMP test</b>, which extends the idea to families of distributions and composite hypotheses.</li>
+        <li><b>Power</b> of a test = its ability to correctly reject H₀ when H₁ is true. The <b>power function</b> gives the probability of rejecting H₀ for different parameter values; the UMPT maximises it across the entire parameter space.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVISION ============ -->
+<section id="revision">
+  <h2>📝 Quick Revision / Key Formulas</h2>
+  <div class="card">
+    <table>
+      <tr><th>Concept</th><th>Formula / Rule</th></tr>
+      <tr><td>Size of test</td><td>α = P(X ∈ C | θ₀)</td></tr>
+      <tr><td>Power</td><td>1 − β = P(X ∈ C | θ₁)</td></tr>
+      <tr><td>N–P lemma (MP test)</td><td>Reject H₀ if L(θ₁)/L(θ₀) &gt; k, where k gives size α</td></tr>
+      <tr><td>Normal mean, σ known</td><td>L(μ₁)/L(μ₀) = exp(−[n(X̄−μ₁)² − n(X̄−μ₀)²]/(2σ²)) ⇒ for μ₁ &gt; μ₀ reject if X̄ &gt; μ₀ + z<sub>α</sub>σ/√n</td></tr>
+      <tr><td>Exponential mean (n = 20)</td><td>L(2000)/L(1000) = 2⁻²⁰ exp(x̄/100) ⇒ reject if x̄ ≤ k*, P(X̄ ≤ k* | θ = 2000) = α</td></tr>
+      <tr><td>f(x;θ) = θ/(θ+x)²</td><td>α = 2/(2 + k*) ⇒ k* = 2/α − 2 = 38 at α = 0.05 (UMP for θ &gt; 2)</td></tr>
+      <tr><td>Power function</td><td>β(θ) = P(reject H₀ | θ);  β(θ₀) = α</td></tr>
+      <tr><td>One-sided Z power</td><td>Power(μ) = 1 − Φ(z<sub>α</sub> − (μ − μ₀)√n/σ)</td></tr>
+      <tr><td>Binomial LR</td><td>LR = pˣ(1−p)ⁿ⁻ˣ / [p₀ˣ(1−p₀)ⁿ⁻ˣ], increasing in x for p &gt; p₀ ⇒ reject for large x</td></tr>
+      <tr><td>UMP</td><td>MP for every θ in H₁ simultaneously; exists for one-sided H₁ in MLR families, generally not for two-sided H₁</td></tr>
+    </table>
+    <div class="highlight3"><b>Remember:</b> N–P → simple vs simple. UMP → simple vs composite. Critical region from N–P is "UMP" when it does <b>not depend on θ₁</b>.</div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice">
+  <h2>✍️ Practice Questions</h2>
+  <div class="card">
+    <p><b>Q1.</b> State the Neyman–Pearson lemma. What are "simple hypotheses" and why does the lemma require them?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>For H₀: θ = θ₀ vs H₁: θ = θ₁, the most powerful test of size α rejects H₀ when L(θ₁)/L(θ₀) &gt; k, where k is chosen so P(reject | θ₀) = α. A simple hypothesis specifies a unique value of the parameter (fully specifies the distribution), so both likelihoods L(θ₀), L(θ₁) are completely known numbers for given data and the ratio can be formed. With composite hypotheses one must consider every parameter value (→ UMP or generalized LRT).</p>
+    </details>
+
+    <p><b>Q2.</b> X₁,…,X₁₆ ~ N(μ, 4²). Use the N–P lemma to find the MP test of size 0.05 for H₀: μ = 50 vs H₁: μ = 53, and give its power.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>λ = exp((n/σ²)(μ₁−μ₀)x̄ − n(μ₁²−μ₀²)/(2σ²)), increasing in x̄ since μ₁ &gt; μ₀ ⇒ reject if x̄ &gt; c. σ/√n = 4/4 = 1, c = 50 + 1.645(1) = 51.645. Power = P(X̄ &gt; 51.645 | μ = 53) = P(Z &gt; −1.355) = 0.912.</p>
+    </details>
+
+    <p><b>Q3.</b> Using the notes' data (n = 20, x̄ = 11.5, σ = 2, H₀: μ = 10, H₁: μ = 12, k = 2), compute the likelihood ratio and decide.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>L(12)/L(10) = exp(−[20(−0.5)² − 20(1.5)²]/8) = exp(−(5 − 45)/8) = e⁵ ≈ 148.4 &gt; 2 ⇒ reject H₀. (The notes, using "+" instead of "−", obtain e<sup>−6.25</sup> ≈ 0.00193 and do not reject — that is a sign slip.)</p>
+    </details>
+
+    <p><b>Q4.</b> A single observation X has pdf f(x;θ) = θ/(θ+x)², x &gt; 0. Find the UMP test of size α for H₀: θ = 2 vs H₁: θ &gt; 2. What is the critical value when α = 0.05 and α = 0.10?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>N–P region for any θ₁ &gt; 2 reduces to x ≥ k*. P(X ≥ k* | θ=2) = 2/(2+k*) = α ⇒ k* = 2/α − 2. α = 0.05 ⇒ k* = 38; α = 0.10 ⇒ k* = 18. k* is free of θ₁ ⇒ UMP.</p>
+    </details>
+
+    <p><b>Q5.</b> Lifetimes are exponential with mean θ. With n = 20, derive the MP test of H₀: θ = 2000 vs H₁: θ = 1000 and find the cut-off for α = 0.05.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>L(θ) = θ⁻²⁰ e<sup>−20x̄/θ</sup>; L(2000)/L(1000) = 2⁻²⁰ e<sup>x̄/100</sup>, increasing in x̄ ⇒ MP region λ ≤ k ⇔ x̄ ≤ k*. Since 40X̄/θ ~ χ²₄₀ under H₀, k* = 50 χ²<sub>40, 0.95 upper</sub> = 50 × 26.509 ≈ 1325.5 h. Reject H₀ if x̄ ≤ 1325.5.</p>
+    </details>
+
+    <p><b>Q6.</b> Define the power function. Why does a UMP test usually not exist for H₁: μ ≠ μ₀?</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>β(θ) = P(reject H₀ | θ); β(θ₀) = α and for θ in H₁ it equals the power. For μ₁ &gt; μ₀ the MP region is "x̄ large", for μ₁ &lt; μ₀ it is "x̄ small". No single region is best against both sides, so no test is uniformly most powerful against the two-sided alternative.</p>
+    </details>
+
+    <p><b>Q7.</b> For a binomial test of H₀: p = p₀ vs H₁: p &gt; p₀, show that the LR test rejects for large x.</p>
+    <details class="ans"><summary>Show answer</summary>
+      <p>LR = [p(1−p₀)/(p₀(1−p))]ˣ [(1−p)/(1−p₀)]ⁿ. For p &gt; p₀ the bracketed base exceeds 1, so LR is increasing in x; LR &gt; k ⇔ x &gt; c with c from Binomial(n, p₀). Since c does not depend on p, the test is UMP.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE ============ -->
+<section id="interactive">
+  <h2>🧪 Interactive Tools</h2>
+
+  <div class="interactive-box">
+    <h3 style="margin-top:0; color:#f7c948;">Neyman–Pearson Likelihood Ratio – Normal Mean (σ known)</h3>
+    <p style="color:var(--muted);font-size:0.9rem">Computes L(μ₁)/L(μ₀) = exp(−[n(x̄−μ₁)² − n(x̄−μ₀)²]/(2σ²)), compares it with k, and also gives the exact size-α critical value for x̄.</p>
+    <div class="calc-row">
+      <div><label>n</label><input type="number" id="np_n" value="20"></div>
+      <div><label>x̄</label><input type="number" id="np_x" value="11.5" step="any"></div>
+      <div><label>σ</label><input type="number" id="np_s" value="2" step="any"></div>
+    </div>
+    <div class="calc-row">
+      <div><label>μ₀ (H₀)</label><input type="number" id="np_m0" value="10" step="any"></div>
+      <div><label>μ₁ (H₁)</label><input type="number" id="np_m1" value="12" step="any"></div>
+      <div><label>k (LR threshold)</label><input type="number" id="np_k" value="2" step="any"></div>
+    </div>
+    <div class="calc-row">
+      <div><label>α (for exact cut-off)</label><input type="number" id="np_a" value="0.05" step="any"></div>
+    </div>
+    <button onclick="npCalc()">Compute likelihood ratio</button>
+    <div class="result-box" id="np_out">Results will appear here...</div>
+  </div>
+
+  <div class="interactive-box" style="border-color:#00d4aa;">
+    <h3 style="margin-top:0; color:#00d4aa;">Power Function of the One-sided Z Test (UMP)</h3>
+    <p style="color:var(--muted);font-size:0.9rem">H₀: μ = μ₀ vs H₁: μ &gt; μ₀ (or &lt;). Power(μ) = P(reject H₀ | μ). Tabulates the power over a range of true means.</p>
+    <div class="calc-row">
+      <div><label>μ₀</label><input type="number" id="pw_m0" value="20" step="any"></div>
+      <div><label>σ</label><input type="number" id="pw_s" value="5" step="any"></div>
+      <div><label>n</label><input type="number" id="pw_n" value="25"></div>
+    </div>
+    <div class="calc-row">
+      <div><label>α</label><input type="number" id="pw_a" value="0.05" step="any"></div>
+      <div><label>Alternative</label><select id="pw_alt"><option value="gt">μ &gt; μ₀ (right tail)</option><option value="lt">μ &lt; μ₀ (left tail)</option></select></div>
+      <div><label>Range of μ: from, to</label><input type="text" id="pw_rng" value="20, 25"></div>
+    </div>
+    <button onclick="pwCalc()">Tabulate power</button>
+    <div class="result-box" id="pw_out" style="font-weight:400">Results will appear here...</div>
+  </div>
+
+  <div class="interactive-box" style="border-color:#f7c948;">
+    <h3 style="margin-top:0; color:#f7c948;">UMP Cut-off for f(x;θ) = θ/(θ+x)²</h3>
+    <div class="calc-row">
+      <div><label>θ₀</label><input type="number" id="u_t0" value="2" step="any"></div>
+      <div><label>α</label><input type="number" id="u_a" value="0.05" step="any"></div>
+      <div><label>θ (to evaluate power)</label><input type="number" id="u_t" value="10" step="any"></div>
+    </div>
+    <button onclick="uCalc()">Compute k* and power</button>
+    <div class="result-box" id="u_out">Results will appear here...</div>
+  </div>
+</section>
+
+</div>
+
+<nav class="week-pagination" aria-label="Week navigation"><!--PAGINATION-->
+<a class="pg pg-prev" href="week6.html"><span class="pg-dir">← Previous</span><span class="pg-title">Week 6 – Introduction to Testing of Hypothesis</span></a>
+<a class="pg pg-index" href="index.html">⌂ All Weeks</a>
+<a class="pg pg-next" href="week8.html"><span class="pg-dir">Next →</span><span class="pg-title">Week 8 – Large Sample Tests</span></a>
+</nav>
+
+<script>
+function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y;}
+function Phi(z){return 0.5*(1+erf(z/Math.SQRT2));}
+function invPhi(p){const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416];const pl=0.02425;let q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}q=p-0.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
+function v(id){return parseFloat(document.getElementById(id).value);}
+function fx(x,d){return (Math.abs(x)>=1e6||(Math.abs(x)<1e-4&&x!==0))?x.toExponential(4):x.toFixed(d===undefined?4:d);}
+function npCalc(){
+  const n=v('np_n'),x=v('np_x'),s=v('np_s'),m0=v('np_m0'),m1=v('np_m1'),k=v('np_k'),a=v('np_a');
+  const o=document.getElementById('np_out');
+  if(!(n>0&&s>0&&a>0&&a<1)||[x,m0,m1,k].some(isNaN)||m0===m1){o.innerHTML='Please enter valid numbers (n&gt;0, σ&gt;0, 0&lt;α&lt;1, μ₀≠μ₁).';return;}
+  const A=n*(x-m1)*(x-m1),B=n*(x-m0)*(x-m0),expo=-(A-B)/(2*s*s),lr=Math.exp(expo);
+  const se=s/Math.sqrt(n),z=invPhi(1-a);
+  const c=m1>m0?m0+z*se:m0-z*se, rej2=m1>m0?x>c:x<c;
+  const zobs=(x-m0)/se;
+  o.innerHTML='n(x̄−μ₁)² = '+fx(A)+', n(x̄−μ₀)² = '+fx(B)+'<br>exponent = −('+fx(A)+' − '+fx(B)+')/(2σ²) = '+fx(expo)+
+   '<br><b>L(μ₁)/L(μ₀) = '+fx(lr)+'</b> → '+(lr>k?'&gt; k = '+k+' ⇒ <span style="color:#ff6b6b">Reject H₀</span>':'≤ k = '+k+' ⇒ Do not reject H₀')+
+   '<br><br>Exact size-α MP test: reject if x̄ '+(m1>m0?'&gt; ':'&lt; ')+fx(c)+' (z<sub>α</sub> = '+fx(z,3)+', σ/√n = '+fx(se)+')'+
+   '<br>Observed Z = (x̄−μ₀)/(σ/√n) = '+fx(zobs,3)+' ⇒ '+(rej2?'<span style="color:#ff6b6b">Reject H₀</span>':'Do not reject H₀')+' at α = '+a;
+}
+function pwCalc(){
+  const m0=v('pw_m0'),s=v('pw_s'),n=v('pw_n'),a=v('pw_a'),alt=document.getElementById('pw_alt').value;
+  const r=document.getElementById('pw_rng').value.split(',').map(Number);const o=document.getElementById('pw_out');
+  if(!(s>0&&n>0&&a>0&&a<1)||r.length!==2||r.some(isNaN)||isNaN(m0)){o.innerHTML='Please enter valid inputs; range as "from, to".';return;}
+  const se=s/Math.sqrt(n),z=invPhi(1-a),c=alt==='gt'?m0+z*se:m0-z*se;
+  let h='Reject H₀ if x̄ '+(alt==='gt'?'&gt; ':'&lt; ')+fx(c)+'<table><tr><th>true μ</th><th>Power(μ)</th><th>Type II error</th></tr>';
+  for(let i=0;i<=10;i++){const mu=r[0]+(r[1]-r[0])*i/10;const p=alt==='gt'?1-Phi((c-mu)/se):Phi((c-mu)/se);h+='<tr><td>'+fx(mu,3)+'</td><td>'+fx(p)+'</td><td>'+fx(1-p)+'</td></tr>';}
+  o.innerHTML=h+'</table>';
+}
+function uCalc(){
+  const t0=v('u_t0'),a=v('u_a'),t=v('u_t');const o=document.getElementById('u_out');
+  if(!(t0>0&&t>0&&a>0&&a<1)){o.innerHTML='Please enter θ₀&gt;0, θ&gt;0 and 0&lt;α&lt;1.';return;}
+  const k=t0/a-t0; // P(X>=k|t0)=t0/(t0+k)=a
+  o.innerHTML='Size condition: θ₀/(θ₀ + k*) = α ⇒ <b>k* = θ₀/α − θ₀ = '+fx(k)+'</b> (reject H₀ if x ≥ k*)<br>Power at θ = '+t+': P(X ≥ k* | θ) = θ/(θ + k*) = <b>'+fx(t/(t+k))+'</b>';
+}
+</script>
+</body>
+</html>
